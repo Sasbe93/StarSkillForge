@@ -1,0 +1,705 @@
+//==================================================================================================
+// VibeStarForge runtime (custom script element; survives editor saves as part of the Triggers file)
+//==================================================================================================
+// Forward declarations
+unit vsf_NearestMineral (point p);
+void vsf_FinishPick ();
+void vsf_ApplyTiers ();
+void vsf_MissionStart ();
+string vsf_DifficultyName (int d);
+
+int vsf_difficulty = 2;                 // 1 Easy, 2 Normal, 3 Hard, 4 Brutal
+bool vsf_difficultyChosen = false;
+int vsf_dialog = c_invalidDialogId;
+int[5] vsf_buttons;
+trigger vsf_trigPick;
+trigger vsf_trigTimeout;
+
+// Map the campaign difficulty to the melee AI level per computer player (data from the design brief).
+int vsf_AILevel (int d) {
+    if (d == 1) { return @AI_EASY@; }
+    if (d == 2) { return @AI_NORMAL@; }
+    if (d == 3) { return @AI_HARD@; }
+    return @AI_BRUTAL@;
+}
+
+// Scale a number by difficulty (percent values from the design brief).
+int vsf_Scale (int base) {
+    int[5] pct;
+    pct[1] = @SCALE_EASY@; pct[2] = @SCALE_NORMAL@; pct[3] = @SCALE_HARD@; pct[4] = @SCALE_BRUTAL@;
+    return (base * pct[vsf_difficulty] + 50) / 100;
+}
+
+void vsf_StartAI () {
+    int p = 1;
+    while (p <= 15) {
+        if (PlayerType(p) == c_playerTypeComputer) {
+            PlayerSetDifficulty(p, vsf_AILevel(vsf_difficulty));
+        }
+        p += 1;
+    }
+    @AI_INIT@
+}
+
+void vsf_WorkersGather (int player) {
+    unitgroup g = UnitGroup(null, player, RegionEntireMap(), null, 0);
+    int i = 1;
+    unit u;
+    unit m;
+    string ab;
+    while (i <= UnitGroupCount(g, c_unitCountAll)) {
+        u = UnitGroupUnit(g, i);
+        ab = "";
+        if (UnitGetType(u) == "SCV") { ab = "SCVHarvest"; }
+        if (UnitGetType(u) == "Drone") { ab = "DroneHarvest"; }
+        if (UnitGetType(u) == "Probe") { ab = "ProbeHarvest"; }
+        if (ab != "") {
+            m = vsf_NearestMineral(UnitGetPosition(u));
+            if (m != null) { UnitIssueOrder(u, OrderTargetingUnit(AbilityCommand(ab, 0), m), c_orderQueueReplace); }
+        }
+        i += 1;
+    }
+}
+
+unit vsf_NearestMineral (point p) {
+    unitgroup g = UnitGroup(null, c_playerAny, RegionCircle(p, 14.0), null, 0);
+    unit best = null;
+    fixed bd = 9999.0;
+    int i = 1;
+    unit u;
+    while (i <= UnitGroupCount(g, c_unitCountAll)) {
+        u = UnitGroupUnit(g, i);
+        if (StringContains(UnitGetType(u), "MineralField", c_stringAnywhere, c_stringCase) && DistanceBetweenPoints(p, UnitGetPosition(u)) < bd) {
+            bd = DistanceBetweenPoints(p, UnitGetPosition(u));
+            best = u;
+        }
+        i += 1;
+    }
+    return best;
+}
+
+// Voice line as a campaign transmission (MIS-VOICE-01, MIS-STORY-02; docs/knowledge/sc2-story-delivery.md): a talking-head
+// portrait at the left of the screen (NativeLib cinematic portrait: centre left during play, bottom left during a
+// cinematic, as Blizzard's campaign libraries do), the speaker's voice and the subtitle. The duration is the measured
+// length of the voice file. Lines play strictly one after another in the order they were requested (ticket queue);
+// in-mission lines wait while a cinematic runs, cinematic lines do not wait for in-mission ones. The next line follows
+// 0.3 s after the previous one ends (Blizzard: 89 % of consecutive lines within 1 s). The portrait closes when no
+// further line is waiting.
+bool vsf_talking = false;
+bool vsf_sayInCine = false;
+bool vsf_inCinematic = false;
+bool vsf_cineCompleted = false;
+int vsf_sayTicket = 0;
+int vsf_sayServing = 1;
+int vsf_sayPortrait = c_invalidPortraitId;
+// Reactive lines (alarm, sighting) can be requested by several triggers at once: the same in-mission line is dropped when
+// it was requested less than vsf_sayCooldown seconds ago (Hollin Reach v1 played "Contact on the station!" twice in a row).
+string vsf_sayLastId = "";
+fixed vsf_sayLastAt = -100.0;
+fixed vsf_sayCooldown = 20.0;
+// Portrait talk animation (MIS-VOICE-05, playtest feedback). Stock voice lines move the portrait's face through the facial
+// data (.fxa) of their sound; our TTS ogg files have none, so a TTS line showed a still portrait. The portrait actor is
+// told to play its Talk animation for the whole line (the stock message Blizzard's own data uses:
+// "AnimPlay Talk Talk PlayForever", cleared with "AnimClear Talk"), then it returns to Stand.
+void vsf_PortraitTalk (int p, bool on) {
+    actor a;
+    if (p == c_invalidPortraitId) { return; }
+    a = ActorFromPortrait(p);
+    if (a == null) { return; }
+    if (on) { ActorSend(a, "AnimPlay Talk Talk PlayForever"); }
+    else { ActorSend(a, "AnimClear Talk"); }
+}
+void vsf_SayFrom (string soundId, string speakerUnit, text speaker, text line, fixed duration, bool cine) {
+    int ticket = 0;
+    int tr = c_invalidTransmissionId;
+    if (!cine) {
+        if (soundId == vsf_sayLastId && GameGetMissionTime() - vsf_sayLastAt < vsf_sayCooldown) { return; }
+        vsf_sayLastId = soundId;
+        vsf_sayLastAt = GameGetMissionTime();
+    }
+    if (!cine) {
+        vsf_sayTicket += 1;
+        ticket = vsf_sayTicket;
+        while (vsf_talking || ticket != vsf_sayServing || vsf_inCinematic) { Wait(0.0625, c_timeGame); }
+    }
+    else {
+        while (vsf_talking) { Wait(0.0625, c_timeGame); }
+    }
+    vsf_talking = true;
+    vsf_sayInCine = cine;
+    if (vsf_inCinematic) { vsf_sayPortrait = libNtve_gf_CinematicPortrait(libNtve_ge_CinematicPortraitPosition_BottomLeft); }
+    else { vsf_sayPortrait = libNtve_gf_CinematicPortrait(libNtve_ge_CinematicPortraitPosition_CenterLeft); }
+    PortraitSetVisible(vsf_sayPortrait, PlayerGroupAll(), true, false);
+    TransmissionSendForPlayer(PlayerGroupAll(), TransmissionSourceFromUnitType(speakerUnit, true), vsf_sayPortrait, "", "Talk",
+                              SoundLink(soundId, c_soundIndexAny), speaker, line, duration + 0.2, c_transmissionDurationSet, false, c_maxPlayers);
+    tr = TransmissionLastSent();
+    PortraitWaitForLoad(vsf_sayPortrait);
+    vsf_PortraitTalk(vsf_sayPortrait, true);
+    TransmissionWait(tr, 0.0);
+    vsf_PortraitTalk(vsf_sayPortrait, false);
+    Wait(0.3, c_timeGame);
+    if (!cine) { vsf_sayServing += 1; }
+    if (vsf_sayTicket < vsf_sayServing && !vsf_inCinematic) { PortraitSetVisible(vsf_sayPortrait, PlayerGroupAll(), false, false); }
+    vsf_talking = false;
+}
+void vsf_Say (string soundId, string speakerUnit, text speaker, text line, fixed duration) {
+    vsf_SayFrom(soundId, speakerUnit, speaker, line, duration, false);
+}
+// A line spoken inside a cinematic (MapProject.cinematic 'say' step).
+void vsf_SayCine (string soundId, string speakerUnit, text speaker, text line, fixed duration) {
+    vsf_SayFrom(soundId, speakerUnit, speaker, line, duration, true);
+}
+
+// Attack wave: units walk into the target base and keep re-issuing attack orders until they are dead.
+void vsf_Wave (int player, string unitType, int count, point from, point target) {
+    unitgroup g;
+    int i = 0;
+    UnitCreate(vsf_Scale(count), unitType, 0, player, from, 270.0);
+    g = UnitLastCreatedGroup();
+    while (UnitGroupCount(g, c_unitCountAlive) > 0 && i < 40) {
+        UnitGroupIssueOrder(g, OrderTargetingPoint(AbilityCommand("attack", 0), target), c_orderQueueReplace);
+        Wait(15.0, c_timeGame);
+        i += 1;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+// Mission helpers (MapProject.counter / countdown; docs/api.md "Mission helpers")
+//--------------------------------------------------------------------------------------------------
+// Live progress counter on screen (MIS-COUNTER-01): a small panel at the top centre, e.g. "Relays silenced: 1/3".
+// Progress is never shown by rewriting objective names.
+int[5] vsf_counterDialog;
+int[5] vsf_counterLabel;
+text[5] vsf_counterTitle;
+int[5] vsf_counterTotal;
+void vsf_CounterSet (int i, int value) {
+    DialogControlSetPropertyAsText(vsf_counterLabel[i], c_triggerControlPropertyText, PlayerGroupAll(),
+        vsf_counterTitle[i] + StringToText(": " + IntToString(value) + "/" + IntToString(vsf_counterTotal[i])));
+}
+void vsf_CounterShow (int i, text title, int total) {
+    vsf_counterTitle[i] = title;
+    vsf_counterTotal[i] = total;
+    // top centre, below the top bar (MIS-COUNTER-02): the top-left corner belongs to the objectives panel and the
+    // timer windows; a panel there overlapped the objectives in Kessel's Rest
+    vsf_counterDialog[i] = DialogCreate(330, 56, c_anchorTop, 0, 70 + i * 60, true);
+    vsf_counterLabel[i] = DialogControlCreate(vsf_counterDialog[i], c_triggerControlTypeLabel);
+    DialogControlSetSize(vsf_counterLabel[i], PlayerGroupAll(), 290, 40);
+    DialogControlSetPosition(vsf_counterLabel[i], PlayerGroupAll(), c_anchorCenter, 0, 0);
+    vsf_CounterSet(i, 0);
+    DialogSetVisible(vsf_counterDialog[i], PlayerGroupAll(), true);
+}
+void vsf_CounterHide (int i) {
+    DialogSetVisible(vsf_counterDialog[i], PlayerGroupAll(), false);
+}
+
+// Visible countdown (MIS-TIMER-01): a timer window with its title and remaining time. When it runs out the trigger
+// function named onExpire runs (it must do what the countdown announced); vsf_CountdownStop cancels it on success.
+timer[5] vsf_cdTimer;
+int[5] vsf_cdWindow;
+trigger[5] vsf_cdTrigger;
+void vsf_CountdownStart (int i, text title, fixed seconds, string onExpire) {
+    vsf_cdTimer[i] = TimerCreate();
+    TimerStart(vsf_cdTimer[i], seconds, false, c_timeGame);
+    vsf_cdWindow[i] = TimerWindowCreate(vsf_cdTimer[i], title, true, false);
+    TimerWindowShow(vsf_cdWindow[i], PlayerGroupAll(), true);
+    vsf_cdTrigger[i] = TriggerCreate(onExpire);
+    TriggerAddEventTimer(vsf_cdTrigger[i], vsf_cdTimer[i]);
+}
+void vsf_CountdownStop (int i) {
+    if (vsf_cdTimer[i] == null) { return; }                 // never started: nothing to stop (MIS-TIMER-02)
+    TriggerEnable(vsf_cdTrigger[i], false);
+    TimerPause(vsf_cdTimer[i], true);
+    TimerWindowShow(vsf_cdWindow[i], PlayerGroupAll(), false);
+}
+// Every timer read goes through these (MIS-TIMER-02, check timer_guards): a timer that was never created reads
+// as -1.0 ("not running"), so a watch that polls early cannot raise 'Could not get timer from parameter'
+// (The Molt, 2026-12-09: vsf_OnWatch read the countdown before the hold phase had started it). Callers that
+// need "time left" test for > 0.0.
+fixed vsf_TimerLeft (timer t) {
+    if (t == null) { return -1.0; }
+    return TimerGetRemaining(t);
+}
+fixed vsf_TimerElapsed (timer t) {
+    if (t == null) { return -1.0; }
+    return TimerGetElapsed(t);
+}
+bool vsf_CountdownRunning (int i) { return vsf_cdTimer[i] != null && TimerGetRemaining(vsf_cdTimer[i]) > 0.0; }
+fixed vsf_CountdownLeft (int i) { return vsf_TimerLeft(vsf_cdTimer[i]); }
+
+//--------------------------------------------------------------------------------------------------
+// In-mission cinematics (MapProject.cinematic, MIS-STORY-01/04, check story_delivery). Same frame as Blizzard's campaign
+// intros: Begin (fade to black, letterbox and input off through NativeLib cinematic mode, AI time, mission time and
+// cooldowns paused through the global cinematic setting, the forge's countdowns paused, camera and selection saved, all
+// units paused - the scene's actors are unpaused by their steps), the skippable body (a trigger that starts with
+// TriggerSkippableBegin), then End, which runs whether or not the player skipped: it clears transmissions and portraits,
+// removes the scene's temporary units, lets the build script's final-state code put every actor where the scene would
+// have left it, and gives back camera, selection, UI, input, AI and timers.
+unitgroup vsf_cineTemp;
+void vsf_TimersPause (bool pause) {
+    int i = 0;
+    while (i < 5) {
+        if (vsf_cdTimer[i] != null) { TimerPause(vsf_cdTimer[i], pause); }
+        i += 1;
+    }
+}
+void vsf_CineBegin (bool pauseWorld) {
+    vsf_inCinematic = true;
+    vsf_cineCompleted = false;
+    while (vsf_talking && !vsf_sayInCine) { Wait(0.0625, c_timeGame); }
+    CinematicFade(false, 0.5, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);
+    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);
+    libNtve_gf_GlobalCinematicSetting(true);
+    vsf_TimersPause(true);
+    CameraSave(1);
+    libNtve_gf_StoreUnitSelection(1, libNtve_ge_UnitSelectionStoreOption_ClearUnitSelection);
+    if (pauseWorld) { UnitPauseAll(true); }
+    vsf_cineTemp = UnitGroupEmpty();
+}
+// Camera shot: pan to a point and blend distance, pitch and yaw over `blend` seconds (no placed camera objects needed).
+void vsf_Shot (point p, fixed dist, fixed pitch, fixed yaw, fixed blend) {
+    CameraPan(1, p, blend, -1, 10.0, false);
+    CameraSetValue(1, c_cameraValueDistance, dist, blend, -1, 10.0);
+    CameraSetValue(1, c_cameraValuePitch, pitch, blend, -1, 10.0);
+    CameraSetValue(1, c_cameraValueYaw, yaw, blend, -1, 10.0);
+}
+// A scene actor: unpaused so it can move, act and animate while the rest of the world holds still.
+unit vsf_CineActor (unit u) {
+    if (u != null) { libNtve_gf_PauseUnit(u, false); }
+    return u;
+}
+// A temporary scene unit (removed when the cinematic ends or is skipped).
+unit vsf_CineTempUnit (string type, int player, point p, fixed facing) {
+    UnitCreate(1, type, 0, player, p, facing);
+    UnitGroupAdd(vsf_cineTemp, UnitLastCreated());
+    return UnitLastCreated();
+}
+void vsf_CineAnim (unit u, string anim) {
+    if (u != null) { libNtve_gf_PlayAnimation(libNtve_gf_MainActorofUnit(u), c_animNameDefault, anim, 0, 0.5); }
+}
+void vsf_CineEnd (point home, bool pauseWorld) {
+    unitgroup g = vsf_cineTemp;
+    int i = UnitGroupCount(g, c_unitCountAll);
+    TransmissionClearAll();
+    libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll());
+    if (vsf_talking && vsf_sayInCine) { vsf_talking = false; }
+    while (i >= 1) {
+        UnitRemove(UnitGroupUnit(g, i));
+        i -= 1;
+    }
+    if (!vsf_cineCompleted) { CinematicFade(false, 0.5, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); }
+    if (pauseWorld) { UnitPauseAll(false); }
+}
+void vsf_CineRestore (point home) {
+    CameraApplyInfo(1, CameraInfoDefault(), 0.0, -1, 10.0, false);
+    CameraPan(1, home, 0.0, -1, 10.0, false);
+    libNtve_gf_RestoreUnitSelection(1);
+    libNtve_gf_CinematicMode(false, PlayerGroupAll(), 1.0);
+    libNtve_gf_GlobalCinematicSetting(false);
+    vsf_TimersPause(false);
+    vsf_inCinematic = false;
+    CinematicFade(true, 1.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false);
+}
+
+// Minimap and world ping for all players.
+void vsf_Ping (point p, fixed duration) {
+    PingCreate(PlayerGroupAll(), "PingSimple", p, Color(100.0, 85.0, 10.0), duration);
+}
+
+// Side quest marker (MIS-SIDE-01): ping, label and vision all taken from the target unit's own position, so the
+// player sees one consistent place. Call it after the announcing vsf_Say line, before the countdown starts.
+revealer[5] vsf_questReveal;
+int[5] vsf_questLabel;
+void vsf_QuestMark (int i, unit target, text name, fixed sight) {
+    point p = UnitGetPosition(target);
+    PingCreate(PlayerGroupAll(), "PingSimple", p, Color(100.0, 85.0, 10.0), 6.0);
+    vsf_questLabel[i] = TextTagCreate(name, 22, p, 2.5, true, true, PlayerGroupAll());
+    vsf_questReveal[i] = VisRevealerCreate(1, RegionCircle(p, sight));
+}
+// Same as vsf_QuestMark for a place without a unit (a wreck model, a ruin): ping, label and vision at the point.
+void vsf_QuestMarkPoint (int i, point p, text name, fixed sight) {
+    PingCreate(PlayerGroupAll(), "PingSimple", p, Color(100.0, 85.0, 10.0), 6.0);
+    vsf_questLabel[i] = TextTagCreate(name, 22, p, 2.5, true, true, PlayerGroupAll());
+    vsf_questReveal[i] = VisRevealerCreate(1, RegionCircle(p, sight));
+}
+void vsf_QuestUnmark (int i) {
+    TextTagDestroy(vsf_questLabel[i]);
+    VisRevealerDestroy(vsf_questReveal[i]);
+}
+
+// Visible rewards (MIS-REWARD-01): announced beforehand in dialogue, then handed over where the player sees it.
+// Prefer units or resources; an upgrade is shown as finished research with a message, never granted silently.
+void vsf_RewardUnits (int player, string unitType, int count, point p) {
+    UnitCreate(count, unitType, 0, player, p, 270.0);
+    PingCreate(PlayerGroupAll(), "PingSimple", p, Color(20.0, 100.0, 20.0), 4.0);
+}
+void vsf_RewardResources (int player, int minerals, int gas, text note) {
+    PlayerModifyPropertyInt(player, c_playerPropMinerals, c_playerPropOperAdd, minerals);
+    PlayerModifyPropertyInt(player, c_playerPropVespene, c_playerPropOperAdd, gas);
+    UIDisplayMessage(PlayerGroupAll(), c_messageAreaObjective, note);
+}
+void vsf_RewardUpgrade (int player, string upgrade, text note) {
+    TechTreeUpgradeAddLevel(player, upgrade, 1);
+    UIDisplayMessage(PlayerGroupAll(), c_messageAreaObjective, note);
+}
+
+// Floating label over a world object (names a neutral objective object for the player).
+int vsf_Label (point p, text t) {
+    return TextTagCreate(t, 22, p, 2.5, true, true, PlayerGroupAll());
+}
+
+// Instant creep around a point at map start (a pre-placed Hatchery otherwise grows its creep over time).
+void vsf_Creep (point p, fixed radius) {
+    CreepModify(p, radius, true, true);
+}
+
+// Pressure groups: every unit handed to vsf_Push keeps attack-moving to the nearest structure of the victim player
+// (re-ordered when idle), so scripted attackers never stand around and never stop before victory.
+// Area buff loop (MapProject.area_buff, check area_buffs): while its source unit lives, every interval the buff is put
+// on the target player's non-structure units within the radius; the buff's own duration (longer than the interval)
+// lets it fade soon after a unit leaves. The loop stops for good when the source dies (e.g. a ward is destroyed).
+unit[9] vsf_abSource;
+fixed[9] vsf_abRadius;
+string[9] vsf_abBehavior;
+int[9] vsf_abPlayer;
+fixed[9] vsf_abInterval;
+fixed[9] vsf_abWait;
+bool[9] vsf_abOn;
+trigger vsf_abTrig;
+bool vsf_OnAreaBuff (bool testConds, bool runActions) {
+    int i = 0;
+    int k;
+    unitgroup g;
+    while (i < 9) {
+        if (vsf_abOn[i]) {
+            if (!UnitIsAlive(vsf_abSource[i])) { vsf_abOn[i] = false; }
+            else {
+                vsf_abWait[i] -= 0.25;
+                if (vsf_abWait[i] <= 0.0) {
+                    vsf_abWait[i] = vsf_abInterval[i];
+                    g = UnitGroup(null, vsf_abPlayer[i], RegionCircle(UnitGetPosition(vsf_abSource[i]), vsf_abRadius[i]), UnitFilter(0, 0, (1 << c_targetFilterStructure) | (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32))), 0);
+                    k = UnitGroupCount(g, c_unitCountAll);
+                    while (k > 0) {
+                        UnitBehaviorAdd(UnitGroupUnit(g, k), vsf_abBehavior[i], vsf_abSource[i], 1);
+                        k -= 1;
+                    }
+                }
+            }
+        }
+        i += 1;
+    }
+    return true;
+}
+void vsf_AreaBuffStart (int i, unit source, fixed radius, string behavior, int player, fixed interval) {
+    vsf_abSource[i] = source; vsf_abRadius[i] = radius; vsf_abBehavior[i] = behavior; vsf_abPlayer[i] = player;
+    vsf_abInterval[i] = interval; vsf_abWait[i] = 0.0; vsf_abOn[i] = true;
+    if (vsf_abTrig == null) {
+        vsf_abTrig = TriggerCreate("vsf_OnAreaBuff");
+        TriggerAddEventTimePeriodic(vsf_abTrig, 0.25, c_timeGame);
+    }
+}
+void vsf_AreaBuffStop (int i) { vsf_abOn[i] = false; }
+
+// Revive timer (MapProject.revive, check revive_timers): when the watched unit dies, its death trigger (built by
+// MapProject.revive: the announcing line, then the visible countdown) runs; the countdown's expiry calls vsf_ReviveNow,
+// which creates the unit again at its revive point, sets its energy and hides the timer window.
+unit[5] vsf_rvUnit;
+string[5] vsf_rvType;
+int[5] vsf_rvPlayer;
+point[5] vsf_rvPoint;
+fixed[5] vsf_rvEnergy;
+int[5] vsf_rvCd;
+trigger[5] vsf_rvDied;
+bool[5] vsf_rvOn;
+trigger vsf_rvTrig;
+bool vsf_OnReviveDied (bool testConds, bool runActions) {
+    int i = 0;
+    while (i < 5) {
+        if (vsf_rvOn[i] && EventUnit() == vsf_rvUnit[i]) { TriggerExecute(vsf_rvDied[i], false, false); }
+        i += 1;
+    }
+    return true;
+}
+void vsf_ReviveWatch (int i, unit u, point p, fixed energy, int cd, string onDeath) {
+    vsf_rvUnit[i] = u; vsf_rvType[i] = UnitGetType(u); vsf_rvPlayer[i] = UnitGetOwner(u); vsf_rvPoint[i] = p;
+    vsf_rvEnergy[i] = energy; vsf_rvCd[i] = cd; vsf_rvDied[i] = TriggerCreate(onDeath); vsf_rvOn[i] = true;
+    if (vsf_rvTrig == null) {
+        vsf_rvTrig = TriggerCreate("vsf_OnReviveDied");
+        TriggerAddEventUnitDied(vsf_rvTrig, null);
+    }
+}
+void vsf_ReviveNow (int i) {
+    UnitCreate(1, vsf_rvType[i], 0, vsf_rvPlayer[i], vsf_rvPoint[i], 270.0);
+    vsf_rvUnit[i] = UnitLastCreated();
+    if (vsf_rvEnergy[i] >= 0.0) { UnitSetPropertyFixed(vsf_rvUnit[i], c_unitPropEnergy, vsf_rvEnergy[i]); }
+    TimerWindowShow(vsf_cdWindow[vsf_rvCd[i]], PlayerGroupAll(), false);
+    vsf_Ping(vsf_rvPoint[i], 3.0);
+}
+unit vsf_ReviveUnit (int i) { return vsf_rvUnit[i]; }
+
+// Tint (MapProject.tint, check actor_messages): recolours every actor of a unit (model and attachments), e.g. the
+// stages of a structure's shell. The tint stays until the next tint.
+void vsf_Tint (unit u, int r, int g, int b) {
+    ActorScopeSend(ActorScopeFromUnit(u), "SetTintColor " + IntToString(r) + "," + IntToString(g) + "," + IntToString(b));
+}
+
+unitgroup vsf_pushGroup;
+int vsf_pushVictim = 1;
+trigger vsf_trigPush;
+unit vsf_NearestStructure (int player, point p) {
+    unitgroup g = UnitGroup(null, player, RegionEntireMap(), UnitFilter((1 << c_targetFilterStructure), 0, 0, (1 << (c_targetFilterDead - 32))), 0);
+    if (UnitGroupCount(g, c_unitCountAlive) == 0) { return null; }
+    return UnitGroupClosestToPoint(g, p);
+}
+bool vsf_OnPush (bool testConds, bool runActions) {
+    int i = 1;
+    unit u;
+    unit t;
+    while (i <= UnitGroupCount(vsf_pushGroup, c_unitCountAll)) {
+        u = UnitGroupUnit(vsf_pushGroup, i);
+        if (UnitIsAlive(u) && UnitOrderCount(u) == 0) {
+            t = vsf_NearestStructure(vsf_pushVictim, UnitGetPosition(u));
+            if (t != null) { UnitIssueOrder(u, OrderTargetingPoint(AbilityCommand("attack", 0), UnitGetPosition(t)), c_orderQueueReplace); }
+        }
+        i += 1;
+    }
+    return true;
+}
+void vsf_Push (unitgroup g, point target) {
+    if (vsf_trigPush == null) {
+        vsf_trigPush = TriggerCreate("vsf_OnPush");
+        TriggerAddEventTimePeriodic(vsf_trigPush, 8.0, c_timeGame);
+        vsf_pushGroup = UnitGroupEmpty();
+    }
+    UnitGroupAddUnitGroup(vsf_pushGroup, g);
+    UnitGroupIssueOrder(g, OrderTargetingPoint(AbilityCommand("attack", 0), target), c_orderQueueReplace);
+}
+
+// Cargo slots per unit type (CargoSize, Liberty/Swarm/Void UnitData, measured locally; data/cargo.json). Unknown: 2.
+int vsf_CargoSize (string t) {
+    if (t == "Marine" || t == "Reaper" || t == "Zergling" || t == "SCV" || t == "Probe" || t == "Drone") { return 1; }
+    if (t == "SiegeTank" || t == "HellionTank" || t == "Cyclone" || t == "Ravager" || t == "Immortal" || t == "Archon" || t == "Disruptor") { return 4; }
+    if (t == "Thor" || t == "Ultralisk" || t == "Colossus") { return 8; }
+    return 2;
+}
+// Transport capacity (TotalCargoSpace): Medivac, Overlord, Warp Prism 8; Hercules 30 (needs the Liberty campaign
+// dependency, components.LIBERTY_CAMPAIGN; MapProject.hercules()).
+int vsf_ShipCap (string ship) {
+    if (ship == "Hercules") { return 30; }
+    return 8;
+}
+
+// Visible drop (MIS-DROP-01): as many dropships as the cargo needs (each carries at most vsf_ShipCap slots, never a
+// whole army under one Medivac) take off at the pad in formation, fly to landing points around 'land' in view, and
+// each one unloads its own share when it arrives; the cargo attack-moves (vsf_Push) and the ships fly back and leave.
+// A ship shot down before it lands loses its share. Counts are scaled by difficulty (vsf_Scale), at most 8 ships.
+point vsf_lastDropLanding;
+bool vsf_Drop (int player, string ship, point pad, point land, point target, string t1, int n1, string t2, int n2, string t3, int n3, string t4, int n4) {
+    unit[9] s;
+    point[9] lp;
+    string[5] t;
+    int[5] n;
+    unitgroup cargo = UnitGroupEmpty();
+    int cap = vsf_ShipCap(ship);
+    int total = 0;
+    int ships;
+    int i;
+    int k;
+    int j = 1;
+    int left;
+    int w = 0;
+    int moving;
+    bool any = false;
+    fixed ang = AngleBetweenPoints(pad, land);
+    t[1] = t1; t[2] = t2; t[3] = t3; t[4] = t4;
+    n[1] = 0; n[2] = 0; n[3] = 0; n[4] = 0;
+    if (n1 > 0) { n[1] = vsf_Scale(n1); }
+    if (n2 > 0) { n[2] = vsf_Scale(n2); }
+    if (n3 > 0) { n[3] = vsf_Scale(n3); }
+    if (n4 > 0) { n[4] = vsf_Scale(n4); }
+    i = 1;
+    while (i <= 4) { total += n[i] * vsf_CargoSize(t[i]); i += 1; }
+    ships = (total + cap - 1) / cap;
+    if (ships < 1) { ships = 1; }
+    if (ships > 8) { ships = 8; }
+    i = 1;
+    while (i <= ships) {
+        lp[i] = land;
+        if (ships > 1) { lp[i] = PointWithOffsetPolar(land, 3.0, ang + 360.0 * IntToFixed(i) / IntToFixed(ships)); }
+        UnitCreate(1, ship, 0, player, PointWithOffsetPolar(pad, 2.0 * IntToFixed(i - 1), ang + 90.0), 270.0);
+        s[i] = UnitLastCreated();
+        UnitIssueOrder(s[i], OrderTargetingPoint(AbilityCommand("move", 0), lp[i]), c_orderQueueReplace);
+        i += 1;
+    }
+    moving = ships;
+    while (moving > 0 && w < 240) {
+        Wait(0.5, c_timeGame); w += 1; moving = 0;
+        i = 1;
+        while (i <= ships) {
+            if (UnitIsAlive(s[i]) && DistanceBetweenPoints(UnitGetPosition(s[i]), lp[i]) > 1.5) { moving += 1; }
+            i += 1;
+        }
+    }
+    vsf_lastDropLanding = land;
+    left = cap;
+    i = 1;
+    while (i <= 4) {
+        k = 0;
+        while (k < n[i] && j <= ships) {
+            if (vsf_CargoSize(t[i]) > left) { j += 1; left = cap; continue; }
+            if (UnitIsAlive(s[j])) {
+                UnitCreate(1, t[i], 0, player, lp[j], 270.0); UnitGroupAddUnitGroup(cargo, UnitLastCreatedGroup()); any = true;
+            }
+            left -= vsf_CargoSize(t[i]); k += 1;
+        }
+        i += 1;
+    }
+    if (!any) { return false; }
+    vsf_Push(cargo, target);
+    i = 1;
+    while (i <= ships) {
+        if (UnitIsAlive(s[i])) { UnitIssueOrder(s[i], OrderTargetingPoint(AbilityCommand("move", 0), pad), c_orderQueueReplace); }
+        i += 1;
+    }
+    Wait(20.0, c_timeGame);
+    i = 1;
+    while (i <= ships) {
+        if (UnitIsAlive(s[i])) { UnitRemove(s[i]); }
+        i += 1;
+    }
+    return true;
+}
+
+// AI reaction: every idle army unit of an AI player attack-moves to a point (workers and structures stay home).
+// The melee AI may take its units back for its own waves afterwards; that is intended.
+void vsf_ArmyAttack (int player, point p) {
+    unitgroup g = UnitGroup(null, player, RegionEntireMap(), UnitFilter(0, 0, (1 << c_targetFilterStructure) | (1 << c_targetFilterWorker) | (1 << c_targetFilterMissile), (1 << (c_targetFilterDead - 32))), 0);
+    int i = 1;
+    unit u;
+    while (i <= UnitGroupCount(g, c_unitCountAll)) {
+        u = UnitGroupUnit(g, i);
+        if (UnitOrderCount(u) == 0 && UnitGetType(u) != "Overlord" && UnitGetType(u) != "Larva") {
+            UnitIssueOrder(u, OrderTargetingPoint(AbilityCommand("attack", 0), p), c_orderQueueReplace);
+        }
+        i += 1;
+    }
+}
+
+// Blizzard defeat rule for base missions: the player owns no structure at all.
+bool vsf_NoStructures (int player) {
+    return UnitCount(null, player, RegionEntireMap(), UnitFilter((1 << c_targetFilterStructure), 0, 0, (1 << (c_targetFilterDead - 32))), 0) == 0;
+}
+
+bool vsf_OnPick (bool testConds, bool runActions) {
+    int b = 1;
+    if (vsf_difficultyChosen) { return true; }
+    while (b <= 4) {
+        if (EventDialogControl() == vsf_buttons[b]) { vsf_difficulty = b; }
+        b += 1;
+    }
+    vsf_FinishPick();
+    return true;
+}
+
+bool vsf_OnTimeout (bool testConds, bool runActions) {
+    if (!vsf_difficultyChosen) { vsf_FinishPick(); }
+    return true;
+}
+
+void vsf_FinishPick () {
+    vsf_difficultyChosen = true;
+    DialogSetVisible(vsf_dialog, PlayerGroupAll(), false);
+    UnitPauseAll(false);
+    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText(vsf_DifficultyName(vsf_difficulty)));
+    vsf_ApplyTiers();
+    vsf_StartAI();
+    vsf_WorkersGather(1);
+    vsf_MissionStart();
+}
+
+string vsf_DifficultyName (int d) {
+    if (d == 1) { return "Difficulty: Easy"; }
+    if (d == 2) { return "Difficulty: Normal"; }
+    if (d == 3) { return "Difficulty: Hard"; }
+    return "Difficulty: Brutal";
+}
+
+// Four-level difficulty dialog at mission start (default Normal after @PICK_TIMEOUT@ s without a choice).
+void vsf_DifficultyDialog () {
+    int b = 1;
+    string[5] names;
+    names[1] = "Easy"; names[2] = "Normal"; names[3] = "Hard"; names[4] = "Brutal";
+    UnitPauseAll(true);
+    vsf_dialog = DialogCreate(420, 380, c_anchorCenter, 0, 0, true);
+    DialogSetTitle(vsf_dialog, StringToText("Choose difficulty"));
+    while (b <= 4) {
+        vsf_buttons[b] = DialogControlCreate(vsf_dialog, c_triggerControlTypeButton);
+        DialogControlSetSize(vsf_buttons[b], PlayerGroupAll(), 300, 56);
+        DialogControlSetPosition(vsf_buttons[b], PlayerGroupAll(), c_anchorTop, 0, 50 + b * 64);
+        DialogControlSetPropertyAsText(vsf_buttons[b], c_triggerControlPropertyText, PlayerGroupAll(), StringToText(names[b]));
+        b += 1;
+    }
+    DialogSetVisible(vsf_dialog, PlayerGroupAll(), true);
+    vsf_trigPick = TriggerCreate("vsf_OnPick");
+    TriggerAddEventDialogControl(vsf_trigPick, c_playerAny, c_invalidDialogControlId, c_triggerControlEventTypeClick);
+    vsf_trigTimeout = TriggerCreate("vsf_OnTimeout");
+    TriggerAddEventTimeElapsed(vsf_trigTimeout, @PICK_TIMEOUT@.0, c_timeReal);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Mission logic (from the build script)
+//--------------------------------------------------------------------------------------------------
+@MISSION_CODE@
+
+// Start resources for every player slot and a fixed time of day so the tileset lighting is in daylight.
+void vsf_InitPlayers () {
+    int p = 1;
+    while (p <= 15) {
+        if (PlayerType(p) == c_playerTypeUser || PlayerType(p) == c_playerTypeComputer) {
+            PlayerModifyPropertyInt(p, c_playerPropMinerals, c_playerPropOperSetTo, @START_MINERALS@);
+            PlayerModifyPropertyInt(p, c_playerPropVespene, c_playerPropOperSetTo, @START_GAS@);
+        }
+        p += 1;
+    }
+    if ("@TIME_OF_DAY@" != "") {
+        GameSetLighting("@LIGHTING@", 0.0);
+        GameTimeOfDaySet("@TIME_OF_DAY@");
+        GameTimeOfDayPause(true);
+    }
+}
+
+// Alliances for every player pair (MIS-TEAM-01): same team = allied with shared vision, else enemies.
+void vsf_Team (int a, int b, bool ally) {
+    PlayerSetAlliance(a, c_allianceIdPassive, b, ally);
+    PlayerSetAlliance(a, c_allianceIdVision, b, ally);
+    PlayerSetAlliance(a, c_allianceIdChat, b, ally);
+    PlayerSetAlliance(a, c_allianceIdSeekHelp, b, ally);
+    PlayerSetAlliance(a, c_allianceIdGiveHelp, b, ally);
+    PlayerSetAlliance(a, c_allianceIdPushable, b, ally);
+}
+
+void vsf_SetupTeams () {
+@TEAMS@
+}
+
+// Tech restrictions and start upgrades (MapProject.tech, MIS-TECH-01).
+void vsf_TechInit () {
+@TECH@
+}
+
+// Pre-placed units with mission life values or invulnerability (MapProject.unit life=/invulnerable=).
+void vsf_UnitSetup () {
+@UNIT_SETUP@
+}
+
+// Pre-placed units present only from a difficulty up (MapProject.tier, MIS-DIFF-03): removed once the level is known.
+void vsf_ApplyTiers () {
+@TIERS@
+}
+
+void vsf_MissionInit () {
+    vsf_SetupTeams();
+    vsf_TechInit();
+    vsf_UnitSetup();
+    vsf_InitPlayers();
+    vsf_DifficultyDialog();
+}

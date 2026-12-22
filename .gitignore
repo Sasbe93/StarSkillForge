@@ -1,0 +1,27 @@
+# Generated maps and local study data never enter the repository (docs/quality-system.md, cause 11)
+output/*
+!output/README.md
+external/*
+!external/README.md
+*.SC2Map
+*.SC2Mod
+*.SC2Campaign
+*.SC2Components
+*.s2ma
+*.s2mod
+*.mpq
+*.provenance.json
+*.human-edited-*
+__pycache__/
+*.pyc
+*.bak*
+*SECRET*
+.DS_Store
+*.tmp
+node_modules/
+# Own campaigns, missions and map renders stay local (never published)
+campaigns/
+docs/terrain/img/
+
+# Own mods stay local (never published)
+mods/*/

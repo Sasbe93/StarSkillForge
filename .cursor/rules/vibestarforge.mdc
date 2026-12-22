@@ -1,0 +1,9 @@
+---
+description: VibeStarForge - StarCraft II map building. Always read AGENTS.md first.
+alwaysApply: true
+---
+Read `AGENTS.md` at the repository root before any StarCraft II map, mission or campaign work and follow its
+mandatory workflow. Deliver only the ZIP written by `python3 tools/deliver.py MAP` (it refuses on any FAIL).
+Never edit a check to make a map pass. Never commit Blizzard files.
+
+Task skills are in `skills/`, decisions in `docs/decision-logic.md`, step lists in `docs/workflows.md`, the knowledge index in `docs/README.md`. Examples (`examples/good-vs-bad/`) are for learning, never for copying.

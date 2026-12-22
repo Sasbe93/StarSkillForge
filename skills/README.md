@@ -1,0 +1,23 @@
+# Skills
+
+Self-contained skill files (`SKILL.md` with YAML frontmatter: `name` and a `description` that says when to use it) for
+agents that load skills. Each skill is short and points to the guides, rules, tools and checks of this repository.
+`AGENTS.md` stays the single mandatory entry point; the skills split its content by task.
+
+| Skill | Use it when |
+|---|---|
+| [`sc2-campaign-maps`](sc2-campaign-maps/SKILL.md) | planning, building, fixing or delivering a StarCraft II campaign mission or campaign (`.SC2Map`) |
+| [`sc2-editor`](sc2-editor/SKILL.md) | technical map file work: components, terrain files, triggers, editor visibility |
+| [`sc2-ladder-maps`](sc2-ladder-maps/SKILL.md) | designing or building ladder/melee maps |
+| [`sc2-new-content`](sc2-new-content/SKILL.md) | designing or building new units, buildings, heroes, abilities, upgrades |
+| [`sc2-custom-models`](sc2-custom-models/SKILL.md) | giving a unit, building or doodad a custom look (composed or imported model) |
+| [`sc2-quality-gate`](sc2-quality-gate/SKILL.md) | self-review, the delivery gate, provenance and honest reporting |
+| [`sc2-feedback-and-learning`](sc2-feedback-and-learning/SKILL.md) | handling playtest feedback, learning mode, keeping examples current |
+
+**Rule for every skill: examples are for learning, never for copying.** Do not copy layout, terrain, story, names,
+numbers or triggers from any example mission, design brief or good/bad case. Take only the principle. Accidentally
+reusing a few general ideas is fine. See `examples/good-vs-bad/README.md`.
+
+Custom units, abilities and models are not implemented in the library yet; the planned API and checks are in
+`docs/custom-content-notes.md` (unverified). The decision rules behind the skills are in `docs/decision-logic.md`, the
+step lists in `docs/workflows.md`.

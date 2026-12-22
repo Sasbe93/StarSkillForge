@@ -1,0 +1,11 @@
+# Ladder map rules
+
+- **LAD-SIZE-01** Map size and playable area inside the measured ladder band (`docs/terrain/measurements.md`).
+- **LAD-SYM-01** Rotational or mirror symmetry of start locations, resources, ramps and towers (tolerance 1 cell).
+- **LAD-TECH-01** Ranked / ladder maps use the full standard tech: no denied unit, structure, ability or upgrade and no start upgrade levels (`ranked_full_tech`). A mod test map that embeds a VibeStarForge gameplay mod (manifest `mod.embedded`) is judged without the mod's own library block (between its embed markers): the mod's role tech rules are its design; tech calls in the map's own code still FAIL.
+- **LAD-BASE-01** Each start has a main on high ground with one main ramp, a natural with a defensible choke and a third further out; base counts in the measured band.
+- **LAD-DIST-01** Ground rush distance (main to main) inside the measured band.
+- **LAD-FEAT-01** Watchtowers and destructible rocks placed on decision points; counts in the measured band.
+- **LAD-MAIN-01** Mains stay sparse and readable: the build space (deeper than 3 cells inside the main plateau) carries only flat doodads (trims, decals, splats, curbs, logos); at most 4 solid doodads per main. Set pieces, cliff props, spires, bricks and brambles go on the rim, outside the main or on low ground. Measured on 33 Blizzard ladder maps: at most 3 solid doodads in a main's build space, 2025 pool at most 1 (Rimegate LE had 23).
+- **LAD-ROUTE-01** The central attack routes are as wide as on the current pool: the widest route across the midline keeps at least 8 cells everywhere on its army path (local width = largest disc that fits), aim for 10–14. Narrower spots are deliberate chokes only (natural choke, rock-blocked side paths, towers), short and placed on purpose. Measured on 33 Blizzard ladder maps: widest route 8–23, 2025 pool 8–14 (median 11.5); Rimegate LE and Talematros Steps had 6.
+- **LAD-OUTLINE-01** The playable area need not be a rectangle: current pool maps shape the outline with void (level 0) and cliffs, 67–90 % of the playable rectangle is walkable. More than 92 % walkable is a plain box. Void inside the map is deliberate: every small void pit (under 40 cells) carries a doodad within 3 cells, as on all Blizzard maps; use `LadderProject.sym_outline` for the outer shape.

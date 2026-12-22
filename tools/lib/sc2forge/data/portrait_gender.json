@@ -1,0 +1,46 @@
+{
+ "note": "Gender of the stock portrait (talking head) per unit type, for check speaker_gender (MIS-VOICE-04). Source: IMDb full cast of StarCraft II: Wings of Liberty (tt1037854), checked 2026-12-15. Add a unit only with a source; unknown portraits FAIL.",
+ "voice_rule": "Kokoro voice ids: <language letter><f|m>_<name>; f = female, m = male (kokoro VOICES.md naming).",
+ "units": {
+  "Marine": {
+   "gender": "male",
+   "source": "Chris Metzen - Marine / Battlecruiser"
+  },
+  "Battlecruiser": {
+   "gender": "male",
+   "source": "Chris Metzen - Marine / Battlecruiser"
+  },
+  "SCV": {
+   "gender": "male",
+   "source": "Glenn Stafford - SCV"
+  },
+  "Ghost": {
+   "gender": "male",
+   "source": "Liam O'Brien - Ghost Unit"
+  },
+  "Reaper": {
+   "gender": "male",
+   "source": "Neil Kaplan - Tychus Findlay / Reaper"
+  },
+  "DarkTemplar": {
+   "gender": "male",
+   "source": "David Lodge - Dark Templar"
+  },
+  "Carrier": {
+   "gender": "male",
+   "source": "Jim Miller - Carrier"
+  },
+  "Medivac": {
+   "gender": "female",
+   "source": "Lani Minella - Medivac Pilot"
+  },
+  "Banshee": {
+   "gender": "female",
+   "source": "Grey DeLisle - Nova / Banshee"
+  },
+  "Medic": {
+   "gender": "female",
+   "source": "Julie Nathanson - Medic (campaign stack only)"
+  }
+ }
+}

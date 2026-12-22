@@ -1,0 +1,3071 @@
+{
+"source": "derived names and counts only: doodad types Blizzard places outside the playable outline (48 campaign missions: outside the outer cliff ring; 25 ladder pool maps: outside the playable bounds); no positions or map data",
+"types": {
+"AgriaCrops": {
+"count": 169,
+"maps": 1
+},
+"AgriaDebris": {
+"count": 6,
+"maps": 1
+},
+"AgriaFoliage": {
+"count": 34,
+"maps": 1
+},
+"AgriaTree": {
+"count": 810,
+"maps": 2
+},
+"AiurFoliage": {
+"count": 2,
+"maps": 1
+},
+"AiurProtossBuildingsSmallWrecked": {
+"count": 2,
+"maps": 1
+},
+"AiurRuinedShips": {
+"count": 2,
+"maps": 1
+},
+"AiurTempleAdunGeneratorDoodad": {
+"count": 2,
+"maps": 1
+},
+"AiurTempleBuildings": {
+"count": 25,
+"maps": 2
+},
+"AiurTree": {
+"count": 375,
+"maps": 3
+},
+"AiurTree_Ex2": {
+"count": 32,
+"maps": 2
+},
+"AiurTree_Grouped": {
+"count": 46,
+"maps": 2
+},
+"AiurUnderbrush": {
+"count": 2,
+"maps": 1
+},
+"Aiur_CityBuilding_Temple": {
+"count": 2,
+"maps": 1
+},
+"Aiur_City_GapFiller_Abandoned": {
+"count": 6,
+"maps": 1
+},
+"Aiur_Overgrowth": {
+"count": 6,
+"maps": 1
+},
+"Aiur_Plantlife": {
+"count": 2,
+"maps": 1
+},
+"Aiur_Rock_Cliff": {
+"count": 158,
+"maps": 3
+},
+"Aiur_Rock_Cliff_Jungle": {
+"count": 140,
+"maps": 2
+},
+"Aiur_Stone_Temple_Rubble": {
+"count": 4,
+"maps": 1
+},
+"Aiur_Temple_Archway": {
+"count": 8,
+"maps": 1
+},
+"Aiur_Temple_Bigwalls": {
+"count": 12,
+"maps": 1
+},
+"Aiur_Temple_BrickGroup": {
+"count": 23,
+"maps": 1
+},
+"Aiur_Temple_Bricks": {
+"count": 26,
+"maps": 1
+},
+"Aiur_Temple_BridgeArch": {
+"count": 26,
+"maps": 2
+},
+"Aiur_Temple_BridgeSection": {
+"count": 12,
+"maps": 1
+},
+"Aiur_Temple_GiantWalls": {
+"count": 20,
+"maps": 1
+},
+"Aiur_Temple_Pillars": {
+"count": 6,
+"maps": 1
+},
+"Aiur_Temple_Ruins_Set": {
+"count": 2,
+"maps": 1
+},
+"Aiur_Temple_Statue_ZealotBust_Crumbled": {
+"count": 2,
+"maps": 1
+},
+"Aiur_Tree_Large": {
+"count": 36,
+"maps": 2
+},
+"Aiur_Trees_Giant": {
+"count": 4,
+"maps": 1
+},
+"Aiur_Trees_Log": {
+"count": 24,
+"maps": 3
+},
+"Aiur_Trees_Log_Small": {
+"count": 10,
+"maps": 1
+},
+"Aiur_Trees_Regular": {
+"count": 112,
+"maps": 1
+},
+"Aiur_Trees_Regular_Grouped": {
+"count": 66,
+"maps": 1
+},
+"AsteroidsSky": {
+"count": 73,
+"maps": 3
+},
+"Balloons": {
+"count": 4,
+"maps": 1
+},
+"BarracksWrecked": {
+"count": 5,
+"maps": 3
+},
+"BattleStation_Buildings": {
+"count": 4,
+"maps": 1
+},
+"BattleStation_Floor_Interior_Gadget": {
+"count": 46,
+"maps": 1
+},
+"BelShirAlienPlant": {
+"count": 24,
+"maps": 1
+},
+"BelShirCanopyTreeIsland": {
+"count": 2,
+"maps": 1
+},
+"BelShirCanopyTrees": {
+"count": 32,
+"maps": 2
+},
+"BelShirCliffGapFiller": {
+"count": 12,
+"maps": 1
+},
+"BelShirCurtain": {
+"count": 12,
+"maps": 1
+},
+"BelShirTree": {
+"count": 800,
+"maps": 6
+},
+"BirdDriftSeeker": {
+"count": 7,
+"maps": 2
+},
+"BirdDriftSeekerZerus": {
+"count": 11,
+"maps": 2
+},
+"BirdHammerRay": {
+"count": 2,
+"maps": 2
+},
+"BirdXenomorph": {
+"count": 7,
+"maps": 2
+},
+"Birds": {
+"count": 5,
+"maps": 3
+},
+"Blast_Craters": {
+"count": 10,
+"maps": 1
+},
+"BloodSplats": {
+"count": 18,
+"maps": 1
+},
+"Bonepile": {
+"count": 27,
+"maps": 1
+},
+"BonesYeti": {
+"count": 11,
+"maps": 1
+},
+"Brambles": {
+"count": 168,
+"maps": 4
+},
+"BraxisAlphaBarrels": {
+"count": 25,
+"maps": 3
+},
+"BraxisAlphaBioDome": {
+"count": 19,
+"maps": 3
+},
+"BraxisAlphaFloodLights": {
+"count": 4,
+"maps": 3
+},
+"BridgeOrdinalFootprint": {
+"count": 2,
+"maps": 1
+},
+"BrokenGroundEdging": {
+"count": 4,
+"maps": 2
+},
+"BrokenGroundEdgingWide": {
+"count": 16,
+"maps": 2
+},
+"BubbleAcid": {
+"count": 9,
+"maps": 1
+},
+"BunkerWrecked": {
+"count": 13,
+"maps": 4
+},
+"Bush": {
+"count": 58,
+"maps": 8
+},
+"CargoTruck": {
+"count": 2,
+"maps": 1
+},
+"ChainLinkFenceDiagonal": {
+"count": 26,
+"maps": 3
+},
+"ChainLinkFencePost": {
+"count": 31,
+"maps": 4
+},
+"ChainLinkFenceStraight": {
+"count": 46,
+"maps": 4
+},
+"CharAcidAcidBurst": {
+"count": 17,
+"maps": 1
+},
+"CharAshWeather": {
+"count": 4,
+"maps": 2
+},
+"CharBlisterEgg": {
+"count": 5,
+"maps": 1
+},
+"CharClaws": {
+"count": 5,
+"maps": 1
+},
+"CharCrystal": {
+"count": 3,
+"maps": 1
+},
+"CharCrystalHuge": {
+"count": 135,
+"maps": 3
+},
+"CharCrystalLarge": {
+"count": 8,
+"maps": 3
+},
+"CharDuneRock": {
+"count": 41,
+"maps": 1
+},
+"CharDuneRockGiant": {
+"count": 30,
+"maps": 1
+},
+"CharDuneRockLarge": {
+"count": 3,
+"maps": 1
+},
+"CharFallingRock": {
+"count": 2,
+"maps": 1
+},
+"CharFlowerSmall": {
+"count": 2,
+"maps": 1
+},
+"CharGlowingPods": {
+"count": 9,
+"maps": 2
+},
+"CharHorn": {
+"count": 7,
+"maps": 2
+},
+"CharIntestines": {
+"count": 17,
+"maps": 2
+},
+"CharRockLarge": {
+"count": 3,
+"maps": 1
+},
+"CharTendrils": {
+"count": 11,
+"maps": 1
+},
+"CharTree": {
+"count": 12,
+"maps": 2
+},
+"CharWorm": {
+"count": 9,
+"maps": 3
+},
+"ChiseledRock": {
+"count": 3,
+"maps": 1
+},
+"ChiseledRockEx1Large": {
+"count": 9,
+"maps": 2
+},
+"ChiseledRockLarge": {
+"count": 3,
+"maps": 2
+},
+"CityBillboards": {
+"count": 8,
+"maps": 1
+},
+"CityBuilding": {
+"count": 17,
+"maps": 2
+},
+"CliffGlacierMedium": {
+"count": 13,
+"maps": 2
+},
+"CliffGlacierTall": {
+"count": 26,
+"maps": 2
+},
+"CliffSpikes": {
+"count": 2,
+"maps": 1
+},
+"CliffZerusRockShort": {
+"count": 46,
+"maps": 3
+},
+"CliffZerusRockTall": {
+"count": 4,
+"maps": 2
+},
+"ColonistCorpse": {
+"count": 14,
+"maps": 1
+},
+"ColonistHutDoodad": {
+"count": 11,
+"maps": 2
+},
+"ColonistShipWrecked": {
+"count": 2,
+"maps": 2
+},
+"ColonistSupplies": {
+"count": 2,
+"maps": 1
+},
+"CommandCenterWrecked": {
+"count": 3,
+"maps": 2
+},
+"CompoundMansion_Ladder": {
+"count": 2,
+"maps": 1
+},
+"CompoundSewer_Pipes": {
+"count": 4,
+"maps": 2
+},
+"CompoundSewers_ExhaustPipes": {
+"count": 10,
+"maps": 1
+},
+"CompoundSewers_Fan": {
+"count": 2,
+"maps": 1
+},
+"Crate": {
+"count": 20,
+"maps": 2
+},
+"CratorLarge": {
+"count": 4,
+"maps": 1
+},
+"CreepBlocker1x1Doodad": {
+"count": 620,
+"maps": 2
+},
+"CrystalHuge": {
+"count": 12,
+"maps": 3
+},
+"CrystalLarge": {
+"count": 70,
+"maps": 4
+},
+"DOM_Crate": {
+"count": 6,
+"maps": 1
+},
+"DOM_VentTower": {
+"count": 2,
+"maps": 1
+},
+"Decal": {
+"count": 83,
+"maps": 3
+},
+"DecalSpace": {
+"count": 17,
+"maps": 2
+},
+"DefendersCity_Building_Municipal": {
+"count": 16,
+"maps": 1
+},
+"DefendersCity_Buildings_Industrial": {
+"count": 44,
+"maps": 1
+},
+"DefendersCity_Buildings_Municiple": {
+"count": 32,
+"maps": 1
+},
+"DefendersCity_GreenBelt": {
+"count": 88,
+"maps": 1
+},
+"DefendersCity_SkyBridges": {
+"count": 18,
+"maps": 2
+},
+"DefendersCity_Wall_Municipal": {
+"count": 56,
+"maps": 2
+},
+"DefendersCity_Warehouse": {
+"count": 24,
+"maps": 1
+},
+"DefensiveWall45Doodad": {
+"count": 8,
+"maps": 1
+},
+"DefensiveWall45InnerDoodad": {
+"count": 8,
+"maps": 1
+},
+"DefensiveWall45OneThirdDoodad": {
+"count": 8,
+"maps": 1
+},
+"DefensiveWall45OuterDoodad": {
+"count": 4,
+"maps": 1
+},
+"DefensiveWall45RampDoodad": {
+"count": 2,
+"maps": 1
+},
+"DesertRockGiant": {
+"count": 19,
+"maps": 1
+},
+"DestroyedNydusWorm": {
+"count": 3,
+"maps": 1
+},
+"DestroyedPlatformChunks": {
+"count": 3,
+"maps": 1
+},
+"DustStorms": {
+"count": 10,
+"maps": 1
+},
+"ElectricConduitPathMedium": {
+"count": 39,
+"maps": 1
+},
+"ElectricConduitPathSmall": {
+"count": 5,
+"maps": 1
+},
+"Elsecaro_BeachPeople_Dead": {
+"count": 2,
+"maps": 1
+},
+"Elsecaro_Bush2x2": {
+"count": 9,
+"maps": 3
+},
+"Elsecaro_Bush4x4": {
+"count": 106,
+"maps": 3
+},
+"Elsecaro_Catamaran": {
+"count": 10,
+"maps": 2
+},
+"Elsecaro_Curtain1x1": {
+"count": 7,
+"maps": 1
+},
+"Elsecaro_Dock_Hut": {
+"count": 4,
+"maps": 2
+},
+"Elsecaro_Foliage": {
+"count": 18,
+"maps": 1
+},
+"Elsecaro_GroundCover": {
+"count": 35,
+"maps": 3
+},
+"Elsecaro_Jet_Ski": {
+"count": 4,
+"maps": 1
+},
+"Elsecaro_Large_Rock": {
+"count": 72,
+"maps": 5
+},
+"Elsecaro_Large_Rock_NoShadow": {
+"count": 114,
+"maps": 3
+},
+"Elsecaro_Medium_Rock": {
+"count": 4,
+"maps": 1
+},
+"Elsecaro_Medium_Rock_Group": {
+"count": 239,
+"maps": 7
+},
+"Elsecaro_Medium_Rock_NoShadow_Group": {
+"count": 54,
+"maps": 2
+},
+"Elsecaro_Palmtree": {
+"count": 5,
+"maps": 1
+},
+"Elsecaro_SandDrifts": {
+"count": 8,
+"maps": 1
+},
+"Elsecaro_SeaShell": {
+"count": 7,
+"maps": 2
+},
+"Elsecaro_SeaShell_Group": {
+"count": 84,
+"maps": 4
+},
+"Elsecaro_SeaShell_Terrain_Splat": {
+"count": 39,
+"maps": 3
+},
+"Elsecaro_SeaWeeds": {
+"count": 106,
+"maps": 2
+},
+"Elsecaro_SeaWeeds_Group": {
+"count": 26,
+"maps": 3
+},
+"Elsecaro_Sidewalks": {
+"count": 85,
+"maps": 1
+},
+"Elsecaro_Sign_Board": {
+"count": 6,
+"maps": 1
+},
+"Elsecaro_Small_Props_Group": {
+"count": 8,
+"maps": 1
+},
+"Elsecaro_Small_Rock": {
+"count": 10,
+"maps": 1
+},
+"Elsecaro_Small_Rock_Group": {
+"count": 135,
+"maps": 5
+},
+"Elsecaro_Small_Rock_NoShadow_Group": {
+"count": 28,
+"maps": 1
+},
+"Elsecaro_Tree": {
+"count": 8,
+"maps": 1
+},
+"Elsecaro_Waves": {
+"count": 8,
+"maps": 1
+},
+"FanVent": {
+"count": 13,
+"maps": 2
+},
+"FireMedium": {
+"count": 20,
+"maps": 6
+},
+"Fireworks": {
+"count": 4,
+"maps": 1
+},
+"Fish": {
+"count": 33,
+"maps": 4
+},
+"FishBlackFinMako": {
+"count": 5,
+"maps": 3
+},
+"FishSchool": {
+"count": 24,
+"maps": 3
+},
+"Floodlight": {
+"count": 6,
+"maps": 2
+},
+"FlySwarm": {
+"count": 3,
+"maps": 1
+},
+"FogBlue": {
+"count": 6,
+"maps": 1
+},
+"FogGrey": {
+"count": 35,
+"maps": 2
+},
+"FogMistSnow": {
+"count": 8,
+"maps": 2
+},
+"Fog_Aiur": {
+"count": 46,
+"maps": 1
+},
+"ForceFieldWall": {
+"count": 830,
+"maps": 4
+},
+"Garage": {
+"count": 5,
+"maps": 1
+},
+"GarageLarge": {
+"count": 10,
+"maps": 1
+},
+"GasGiantMist": {
+"count": 3,
+"maps": 2
+},
+"GasGiantStorm": {
+"count": 2,
+"maps": 1
+},
+"GasStation": {
+"count": 2,
+"maps": 1
+},
+"GenericBuildingRubble": {
+"count": 33,
+"maps": 2
+},
+"GenericSpacePipes": {
+"count": 32,
+"maps": 1
+},
+"GenericSpacePipesDiagonal": {
+"count": 15,
+"maps": 2
+},
+"Ground_Energy_Crack": {
+"count": 30,
+"maps": 1
+},
+"HalfStructurePlates": {
+"count": 30,
+"maps": 1
+},
+"HavenDoodadsCrates": {
+"count": 4,
+"maps": 1
+},
+"HavenFoliage": {
+"count": 19,
+"maps": 1
+},
+"HavenTree": {
+"count": 979,
+"maps": 3
+},
+"HavenUnderbrush": {
+"count": 24,
+"maps": 2
+},
+"HybridCannon": {
+"count": 17,
+"maps": 1
+},
+"HybridWallPanel1High": {
+"count": 4,
+"maps": 1
+},
+"HybridWallPanel2High": {
+"count": 6,
+"maps": 1
+},
+"HybridWallPillar2High": {
+"count": 2,
+"maps": 1
+},
+"IceCave": {
+"count": 3,
+"maps": 1
+},
+"IceLake": {
+"count": 14,
+"maps": 1
+},
+"IceRockTower": {
+"count": 9,
+"maps": 2
+},
+"IceShearedRocks": {
+"count": 13,
+"maps": 2
+},
+"IceShearedRocksLarge": {
+"count": 16,
+"maps": 1
+},
+"IceShearedRocksLargeRefractive": {
+"count": 18,
+"maps": 2
+},
+"IceSpikes": {
+"count": 24,
+"maps": 2
+},
+"IceWave": {
+"count": 10,
+"maps": 1
+},
+"IceWorldCurtain": {
+"count": 5,
+"maps": 1
+},
+"IceWorldRock": {
+"count": 10,
+"maps": 2
+},
+"IceWorldRockLarge": {
+"count": 44,
+"maps": 3
+},
+"InstallationRoof": {
+"count": 11,
+"maps": 1
+},
+"JarbanMinor_Blast_Craters_Big": {
+"count": 2,
+"maps": 1
+},
+"JarbanMinor_CranePart": {
+"count": 4,
+"maps": 1
+},
+"JarbanMinor_GroundCover": {
+"count": 293,
+"maps": 2
+},
+"JarbanMinor_Medium_Rock": {
+"count": 49,
+"maps": 2
+},
+"JarbanMinor_Medium_Rock_Group": {
+"count": 25,
+"maps": 1
+},
+"JarbanMinor_MiningBot": {
+"count": 4,
+"maps": 1
+},
+"JarbanMinor_Outpost": {
+"count": 2,
+"maps": 1
+},
+"JarbanMinor_Plants": {
+"count": 6,
+"maps": 1
+},
+"JarbanMinor_Small_Rock_Group": {
+"count": 42,
+"maps": 1
+},
+"JarbanMinor_TreeStump": {
+"count": 2,
+"maps": 1
+},
+"KorhalBuilding": {
+"count": 209,
+"maps": 4
+},
+"KorhalBuildingDebris": {
+"count": 72,
+"maps": 3
+},
+"KorhalBuildingWrecked": {
+"count": 64,
+"maps": 3
+},
+"KorhalBuildingWreckedSmall": {
+"count": 9,
+"maps": 1
+},
+"KorhalDestroyedBuilding": {
+"count": 56,
+"maps": 2
+},
+"KorhalLoneMarineStatue": {
+"count": 5,
+"maps": 1
+},
+"KorhalSkyScrapers": {
+"count": 35,
+"maps": 3
+},
+"KorhalSkyScrapersLarge": {
+"count": 17,
+"maps": 2
+},
+"KorhalSkyScrapersMedium": {
+"count": 4,
+"maps": 2
+},
+"KorhalSkyScrapersSmall": {
+"count": 60,
+"maps": 2
+},
+"KorhalStoreFront": {
+"count": 4,
+"maps": 1
+},
+"KorhalTopiary": {
+"count": 15,
+"maps": 1
+},
+"Korhal_Manhole": {
+"count": 4,
+"maps": 1
+},
+"Korhal_MengskBuildings": {
+"count": 30,
+"maps": 1
+},
+"Korhal_Platform_Debris": {
+"count": 2,
+"maps": 1
+},
+"Korhal_Skyscrapers_Cliff": {
+"count": 58,
+"maps": 1
+},
+"Korhal_SpacePort_LuggageTruck": {
+"count": 2,
+"maps": 1
+},
+"Korhal_SpacePort_SmallPlane": {
+"count": 56,
+"maps": 1
+},
+"LandingLights": {
+"count": 18,
+"maps": 4
+},
+"LavaFlare": {
+"count": 3,
+"maps": 1
+},
+"LavaPillars": {
+"count": 6,
+"maps": 3
+},
+"LavaSplashBig": {
+"count": 4,
+"maps": 1
+},
+"LightOmniCyan": {
+"count": 12,
+"maps": 1
+},
+"LightOmniPurpleLarge": {
+"count": 24,
+"maps": 1
+},
+"LightOmniWhiteLarge": {
+"count": 15,
+"maps": 3
+},
+"LightOmniYellowLarge": {
+"count": 7,
+"maps": 1
+},
+"MammothFossils": {
+"count": 6,
+"maps": 2
+},
+"MarSaraBones": {
+"count": 25,
+"maps": 2
+},
+"MarSaraBridgeDestroyed": {
+"count": 2,
+"maps": 1
+},
+"MarSaraBridgeLong": {
+"count": 16,
+"maps": 1
+},
+"MarSaraBridgeLongDestroyed": {
+"count": 4,
+"maps": 1
+},
+"MarSaraCactus": {
+"count": 143,
+"maps": 4
+},
+"MarSaraCliffDoodadLarge": {
+"count": 2,
+"maps": 1
+},
+"MarSaraConveyorBelt": {
+"count": 4,
+"maps": 1
+},
+"MarSaraCrack": {
+"count": 27,
+"maps": 2
+},
+"MarSaraFoliage": {
+"count": 68,
+"maps": 1
+},
+"MarSaraGroundProps": {
+"count": 448,
+"maps": 6
+},
+"MarSaraSkeletonLarge": {
+"count": 19,
+"maps": 4
+},
+"MarSaraSkeletonSmall": {
+"count": 41,
+"maps": 3
+},
+"MarSaraTree": {
+"count": 416,
+"maps": 4
+},
+"MarSaraTreeDead": {
+"count": 100,
+"maps": 2
+},
+"MarineHousing": {
+"count": 4,
+"maps": 1
+},
+"MeinhoffCrater": {
+"count": 4,
+"maps": 1
+},
+"MeinhoffCraterLarge": {
+"count": 2,
+"maps": 1
+},
+"MeinhoffCraterSmall": {
+"count": 4,
+"maps": 1
+},
+"MeinhoffCurtain": {
+"count": 30,
+"maps": 1
+},
+"MengskStatueAloneCreep": {
+"count": 5,
+"maps": 1
+},
+"MilitarySupplies": {
+"count": 8,
+"maps": 1
+},
+"MineralCart": {
+"count": 8,
+"maps": 1
+},
+"MoebiusLabTestingFacility": {
+"count": 2,
+"maps": 1
+},
+"MonlythCrystals": {
+"count": 26,
+"maps": 2
+},
+"MonoCar": {
+"count": 4,
+"maps": 1
+},
+"MonoRailEngine": {
+"count": 2,
+"maps": 1
+},
+"MonoTrackBendLeft45_90": {
+"count": 2,
+"maps": 1
+},
+"MonoTrackBendRight45_270": {
+"count": 2,
+"maps": 1
+},
+"MonoTrackDestroyed180": {
+"count": 7,
+"maps": 1
+},
+"MonoTrackDestroyed270": {
+"count": 7,
+"maps": 1
+},
+"MonoTrackDiagonalULDR": {
+"count": 4,
+"maps": 2
+},
+"MonoTrackDiagonalURDL": {
+"count": 6,
+"maps": 2
+},
+"MonoTrackPost": {
+"count": 6,
+"maps": 1
+},
+"Moopy": {
+"count": 12,
+"maps": 2
+},
+"Nanocloud_Currents": {
+"count": 2,
+"maps": 1
+},
+"NewFolsomFlameGeyser": {
+"count": 2,
+"maps": 1
+},
+"NewFolsomMisc": {
+"count": 6,
+"maps": 1
+},
+"NewFolsomRockLarge": {
+"count": 8,
+"maps": 1
+},
+"NewFolsomRockSmall": {
+"count": 6,
+"maps": 1
+},
+"PathingBlocker1x1Doodad": {
+"count": 29,
+"maps": 4
+},
+"PathingandSightBlocker1x1Doodad": {
+"count": 6,
+"maps": 1
+},
+"PathingandSightBlocker2x2Doodad": {
+"count": 10,
+"maps": 1
+},
+"PipeGroundBig": {
+"count": 3,
+"maps": 1
+},
+"PipesCorner": {
+"count": 11,
+"maps": 1
+},
+"PipesLong": {
+"count": 8,
+"maps": 1
+},
+"PipesLong45": {
+"count": 62,
+"maps": 2
+},
+"PipesShort": {
+"count": 4,
+"maps": 1
+},
+"PipesShort45": {
+"count": 2,
+"maps": 1
+},
+"PipesSmallCorner": {
+"count": 5,
+"maps": 1
+},
+"PipesSmallLong": {
+"count": 7,
+"maps": 1
+},
+"PipesSmallLong45": {
+"count": 9,
+"maps": 1
+},
+"PlantsAlien": {
+"count": 37,
+"maps": 1
+},
+"PlantsJungle": {
+"count": 61,
+"maps": 3
+},
+"PortCity_Bench": {
+"count": 18,
+"maps": 1
+},
+"PortCity_BuildingRound": {
+"count": 7,
+"maps": 1
+},
+"PortCity_CarTraffic_a": {
+"count": 4,
+"maps": 1
+},
+"PortCity_CarTraffic_d": {
+"count": 4,
+"maps": 1
+},
+"PortCity_Cargo": {
+"count": 9,
+"maps": 1
+},
+"PortCity_CargoBoat": {
+"count": 3,
+"maps": 1
+},
+"PortCity_CargoBoatDestroyed": {
+"count": 2,
+"maps": 1
+},
+"PortCity_CargoDestroyed": {
+"count": 2,
+"maps": 1
+},
+"PortCity_Fountain_Destroyed": {
+"count": 2,
+"maps": 1
+},
+"PortCity_Garden_Plants": {
+"count": 36,
+"maps": 1
+},
+"PortCity_Garden_PlantsTopiary": {
+"count": 72,
+"maps": 1
+},
+"PortCity_Signage": {
+"count": 4,
+"maps": 1
+},
+"PortCity_SubwayEntrance": {
+"count": 4,
+"maps": 1
+},
+"PortZionGroundMix": {
+"count": 302,
+"maps": 2
+},
+"PortZionScrapConveyorBelt": {
+"count": 6,
+"maps": 1
+},
+"PortZionTires": {
+"count": 32,
+"maps": 1
+},
+"PortZionTower": {
+"count": 8,
+"maps": 2
+},
+"PortZionTowerDestroyed": {
+"count": 7,
+"maps": 2
+},
+"PowerCables": {
+"count": 4,
+"maps": 1
+},
+"PowerLine": {
+"count": 9,
+"maps": 2
+},
+"PowerSupplyWarfield": {
+"count": 2,
+"maps": 1
+},
+"ProtossFireMedium": {
+"count": 6,
+"maps": 1
+},
+"ProtossTarmac": {
+"count": 2,
+"maps": 1
+},
+"Protoss_Base_GroundTrim_Dark": {
+"count": 4,
+"maps": 1
+},
+"PurificationDesert_Large_Rock": {
+"count": 22,
+"maps": 1
+},
+"PurificationDesert_Medium_Rock_Group": {
+"count": 34,
+"maps": 2
+},
+"PurificationDesert_Small_Rock_Group": {
+"count": 51,
+"maps": 1
+},
+"Purifier_Central_CoreArm": {
+"count": 2,
+"maps": 1
+},
+"Purifier_CityBuilding_Tower": {
+"count": 10,
+"maps": 1
+},
+"Purifier_Cliff_Facades": {
+"count": 16,
+"maps": 1
+},
+"Purifier_Core_Trims": {
+"count": 2,
+"maps": 1
+},
+"Purifier_Energy_Generator_Pieces": {
+"count": 2,
+"maps": 1
+},
+"Purifier_Foliage": {
+"count": 121,
+"maps": 4
+},
+"Purifier_Foliage_Clumps": {
+"count": 6,
+"maps": 2
+},
+"Purifier_Hanger_Bay": {
+"count": 4,
+"maps": 1
+},
+"Purifier_OuterWalls": {
+"count": 8,
+"maps": 1
+},
+"Purifier_OuterWallsCurve": {
+"count": 12,
+"maps": 1
+},
+"Purifier_Rock_Blend": {
+"count": 14,
+"maps": 1
+},
+"Purifier_StasisPods": {
+"count": 16,
+"maps": 1
+},
+"Purifier_Terminals": {
+"count": 4,
+"maps": 1
+},
+"Purifier_Trees_Regular": {
+"count": 10,
+"maps": 1
+},
+"Purifier_Warp_In_Pad": {
+"count": 4,
+"maps": 1
+},
+"QueenChamberSpire": {
+"count": 3,
+"maps": 1
+},
+"RainEmitterLarge": {
+"count": 37,
+"maps": 2
+},
+"RainEmitterMedium": {
+"count": 19,
+"maps": 3
+},
+"RedstoneFlameGeyser": {
+"count": 3,
+"maps": 2
+},
+"RedstonePlant": {
+"count": 24,
+"maps": 1
+},
+"RedstoneRockSpiresNoBase": {
+"count": 26,
+"maps": 1
+},
+"RedstoneTree": {
+"count": 10,
+"maps": 1
+},
+"RiverRapid": {
+"count": 28,
+"maps": 1
+},
+"RoadCornerDiagonal": {
+"count": 21,
+"maps": 2
+},
+"RoadCornerStraight": {
+"count": 13,
+"maps": 2
+},
+"RoadDestroyedCornerDiagonal": {
+"count": 5,
+"maps": 1
+},
+"RoadDestroyedDiagonal": {
+"count": 16,
+"maps": 1
+},
+"RoadDestroyedEndCap": {
+"count": 15,
+"maps": 1
+},
+"RoadDestroyedRoundAbout": {
+"count": 2,
+"maps": 1
+},
+"RoadDiagonal": {
+"count": 88,
+"maps": 3
+},
+"RoadEndCap": {
+"count": 5,
+"maps": 1
+},
+"RoadStraight": {
+"count": 12,
+"maps": 2
+},
+"Rock": {
+"count": 431,
+"maps": 17
+},
+"RockArch": {
+"count": 7,
+"maps": 3
+},
+"RockFormationLarge": {
+"count": 4,
+"maps": 1
+},
+"RockGiant": {
+"count": 229,
+"maps": 7
+},
+"RockLarge": {
+"count": 401,
+"maps": 16
+},
+"RockSmall": {
+"count": 178,
+"maps": 5
+},
+"RockTower": {
+"count": 68,
+"maps": 8
+},
+"RockVolcanicGiant": {
+"count": 22,
+"maps": 2
+},
+"RockWaterfall": {
+"count": 5,
+"maps": 2
+},
+"Rubble": {
+"count": 26,
+"maps": 2
+},
+"RubbleBuilding": {
+"count": 11,
+"maps": 2
+},
+"ScientistCorpseGory": {
+"count": 2,
+"maps": 1
+},
+"Shadow_Asteroids": {
+"count": 2,
+"maps": 1
+},
+"ShakurasBrush": {
+"count": 46,
+"maps": 1
+},
+"ShakurasCliffGapFiller": {
+"count": 2,
+"maps": 1
+},
+"ShakurasCurtain": {
+"count": 46,
+"maps": 1
+},
+"ShakurasRockColumn": {
+"count": 4,
+"maps": 1
+},
+"ShakurasTempleWall": {
+"count": 4,
+"maps": 1
+},
+"Shakuras_City_Debris_Splat": {
+"count": 6,
+"maps": 1
+},
+"Shakuras_SmallBrush": {
+"count": 130,
+"maps": 1
+},
+"Shakuras_SmallBrush_Windy": {
+"count": 14,
+"maps": 1
+},
+"Shakuras_StoneDoodads_Temple": {
+"count": 4,
+"maps": 1
+},
+"Shakuras_TallGrass": {
+"count": 64,
+"maps": 1
+},
+"Shakuras_TallGrass_Windy": {
+"count": 20,
+"maps": 1
+},
+"Shakuras_Vines_Cliffs": {
+"count": 32,
+"maps": 2
+},
+"ShearedRocksDesert": {
+"count": 23,
+"maps": 1
+},
+"ShipPiping": {
+"count": 2,
+"maps": 1
+},
+"ShipPlating": {
+"count": 3,
+"maps": 2
+},
+"SignsWarning": {
+"count": 2,
+"maps": 1
+},
+"Slayn_CliffSpires": {
+"count": 156,
+"maps": 1
+},
+"Slayn_TallGrass": {
+"count": 22,
+"maps": 1
+},
+"SmokePillarsTall": {
+"count": 5,
+"maps": 1
+},
+"Smoke_Pillar_Tall_DT": {
+"count": 2,
+"maps": 1
+},
+"Snow": {
+"count": 2,
+"maps": 1
+},
+"SnowBase_Clouds_Snow": {
+"count": 10,
+"maps": 1
+},
+"SnowBase_VentTower": {
+"count": 2,
+"maps": 1
+},
+"SnowDrifts": {
+"count": 2,
+"maps": 1
+},
+"SnowRefinery_FrozenWaterfalls": {
+"count": 10,
+"maps": 1
+},
+"SnowRefinery_IcePond": {
+"count": 2,
+"maps": 1
+},
+"SnowRefinery_IceRiver": {
+"count": 3,
+"maps": 1
+},
+"SnowRefinery_Mountain": {
+"count": 24,
+"maps": 1
+},
+"SnowRefinery_Natural_Brambles": {
+"count": 152,
+"maps": 1
+},
+"SnowRefinery_Terran_Antenna": {
+"count": 2,
+"maps": 1
+},
+"SnowRefinery_Terran_Pipes": {
+"count": 40,
+"maps": 2
+},
+"SnowTreeDead": {
+"count": 19,
+"maps": 1
+},
+"SpacePlatformArchwayLarge": {
+"count": 3,
+"maps": 2
+},
+"SpacePlatformBarrier": {
+"count": 26,
+"maps": 6
+},
+"SpacePlatformCliffDoodadMedium": {
+"count": 6,
+"maps": 2
+},
+"SpacePlatformExhaust": {
+"count": 19,
+"maps": 3
+},
+"SpacePlatformFan": {
+"count": 2,
+"maps": 2
+},
+"SpacePlatformGroundDecals": {
+"count": 11,
+"maps": 1
+},
+"SpacePlatformHatchLarge": {
+"count": 2,
+"maps": 2
+},
+"SpacePlatformSatellite": {
+"count": 2,
+"maps": 1
+},
+"SpacePlatformScaffold": {
+"count": 10,
+"maps": 3
+},
+"SpacePlatformSignDestructible": {
+"count": 3,
+"maps": 1
+},
+"SpacePlatformSignTowerLarge": {
+"count": 4,
+"maps": 1
+},
+"SpacePlatformTower": {
+"count": 4,
+"maps": 2
+},
+"SpacePlatformVents": {
+"count": 12,
+"maps": 1
+},
+"SpacePlatformWallDebris": {
+"count": 8,
+"maps": 2
+},
+"SpacePrisonPlatformExhaust": {
+"count": 2,
+"maps": 1
+},
+"SpaceShipPiping": {
+"count": 18,
+"maps": 1
+},
+"Spires": {
+"count": 77,
+"maps": 7
+},
+"SpiresLarge": {
+"count": 335,
+"maps": 9
+},
+"StarshipCockpit": {
+"count": 11,
+"maps": 1
+},
+"StarshipEngineSoundEmitter": {
+"count": 5,
+"maps": 1
+},
+"StarshipIceWorldFlora": {
+"count": 63,
+"maps": 2
+},
+"StarshipWingPiece": {
+"count": 2,
+"maps": 1
+},
+"StoreFrontCityProps": {
+"count": 8,
+"maps": 2
+},
+"StoreFrontWindows2Story": {
+"count": 2,
+"maps": 1
+},
+"Streetlight": {
+"count": 38,
+"maps": 2
+},
+"SupplyTanks": {
+"count": 2,
+"maps": 1
+},
+"TTosh01FlameGeyser": {
+"count": 7,
+"maps": 2
+},
+"TarsonisArrow": {
+"count": 27,
+"maps": 1
+},
+"TarsonisCharger": {
+"count": 36,
+"maps": 1
+},
+"TarsonisFoliage": {
+"count": 27,
+"maps": 1
+},
+"TarsonisStation": {
+"count": 3,
+"maps": 1
+},
+"TarsonisTree": {
+"count": 31,
+"maps": 1
+},
+"Tarsonis_Building_Barricade": {
+"count": 20,
+"maps": 1
+},
+"Tarsonis_Building_Decor": {
+"count": 8,
+"maps": 1
+},
+"Tarsonis_Building_Top": {
+"count": 2,
+"maps": 1
+},
+"Tarsonis_Debris_Splat": {
+"count": 8,
+"maps": 2
+},
+"Tarsonis_Guardrail": {
+"count": 20,
+"maps": 2
+},
+"Tarsonis_Interior_Decor": {
+"count": 12,
+"maps": 1
+},
+"Tarsonis_Light": {
+"count": 12,
+"maps": 1
+},
+"Tarsonis_Rubble": {
+"count": 32,
+"maps": 1
+},
+"Tarsonis_Store_Front": {
+"count": 8,
+"maps": 1
+},
+"Tarsonis_Store_Front_Props": {
+"count": 8,
+"maps": 1
+},
+"Tarsonis_Walkways": {
+"count": 6,
+"maps": 2
+},
+"Tarsonis_Windows": {
+"count": 50,
+"maps": 1
+},
+"TaurenFlyingOutHouse": {
+"count": 2,
+"maps": 2
+},
+"TempleBridgeBroken": {
+"count": 2,
+"maps": 1
+},
+"TerranCliffGapFiller": {
+"count": 23,
+"maps": 3
+},
+"TerranHalfWall": {
+"count": 86,
+"maps": 1
+},
+"TerranTarmac": {
+"count": 10,
+"maps": 2
+},
+"TheVoid_CliffEdges": {
+"count": 8,
+"maps": 1
+},
+"TheVoid_DeathCloud_Intense": {
+"count": 8,
+"maps": 1
+},
+"TheVoid_FloatingRocks": {
+"count": 35,
+"maps": 1
+},
+"TheVoid_LightRed": {
+"count": 12,
+"maps": 1
+},
+"TheVoid_RubblePile": {
+"count": 70,
+"maps": 3
+},
+"TrainDockingDoor": {
+"count": 5,
+"maps": 1
+},
+"TyphonRock": {
+"count": 34,
+"maps": 1
+},
+"TyphonTree": {
+"count": 423,
+"maps": 3
+},
+"UmojanLabBackgroundCatwalk": {
+"count": 4,
+"maps": 1
+},
+"UmojanLabCatwalkAnimated": {
+"count": 3,
+"maps": 1
+},
+"UmojanLabCliffWallsTall": {
+"count": 16,
+"maps": 2
+},
+"UmojanLabElectricalArcs": {
+"count": 4,
+"maps": 1
+},
+"UmojanLabPillar2High": {
+"count": 2,
+"maps": 1
+},
+"UmojanLabWallCap": {
+"count": 9,
+"maps": 1
+},
+"UmojanLabWallPanel2High": {
+"count": 62,
+"maps": 3
+},
+"Vespene_Crack": {
+"count": 4,
+"maps": 1
+},
+"Vines": {
+"count": 37,
+"maps": 5
+},
+"VoidRay_TalDarim_Nova04": {
+"count": 3,
+"maps": 1
+},
+"Void_CliffRocks_Edge": {
+"count": 40,
+"maps": 1
+},
+"Void_Cliff_Rocks": {
+"count": 2,
+"maps": 1
+},
+"Void_CorruptionPillar": {
+"count": 6,
+"maps": 1
+},
+"Void_Crystals": {
+"count": 2,
+"maps": 1
+},
+"Void_DeathGripCrystal": {
+"count": 4,
+"maps": 1
+},
+"Void_GoldPiles": {
+"count": 12,
+"maps": 2
+},
+"Void_Mist": {
+"count": 26,
+"maps": 1
+},
+"Void_SmallRocks": {
+"count": 6,
+"maps": 1
+},
+"Void_Temple_Small": {
+"count": 10,
+"maps": 1
+},
+"VolcanicSpire": {
+"count": 11,
+"maps": 2
+},
+"WaterTank": {
+"count": 12,
+"maps": 3
+},
+"WaterTankTall": {
+"count": 17,
+"maps": 5
+},
+"WindEnergyDust": {
+"count": 3,
+"maps": 1
+},
+"WindTurbine": {
+"count": 4,
+"maps": 1
+},
+"WreckedCargoTruck": {
+"count": 9,
+"maps": 4
+},
+"WreckedCargoTruckCorpse": {
+"count": 3,
+"maps": 1
+},
+"WreckedJackal": {
+"count": 5,
+"maps": 2
+},
+"WreckedMule": {
+"count": 27,
+"maps": 3
+},
+"WreckedVehicles": {
+"count": 4,
+"maps": 2
+},
+"XelNagaCliffWallSpires": {
+"count": 6,
+"maps": 2
+},
+"XelNagaWall": {
+"count": 12,
+"maps": 1
+},
+"XelNaga_Archpost_Broken": {
+"count": 2,
+"maps": 1
+},
+"XelNaga_Cavern_Shrine_Destroyed": {
+"count": 14,
+"maps": 1
+},
+"XelNaga_Crystal_Patch": {
+"count": 2,
+"maps": 1
+},
+"XelNaga_EnergyStreaks": {
+"count": 16,
+"maps": 2
+},
+"XelNaga_GiantCrystal": {
+"count": 27,
+"maps": 1
+},
+"XelNaga_Pyramid_TempleDoor_Building": {
+"count": 2,
+"maps": 1
+},
+"XelNaga_Tall_Column": {
+"count": 8,
+"maps": 1
+},
+"XilFoliage": {
+"count": 66,
+"maps": 2
+},
+"XilFossils": {
+"count": 10,
+"maps": 2
+},
+"XilSpire": {
+"count": 54,
+"maps": 1
+},
+"XilTree": {
+"count": 170,
+"maps": 3
+},
+"ZergBonePileMedium": {
+"count": 7,
+"maps": 1
+},
+"ZergBonePileSmall": {
+"count": 5,
+"maps": 1
+},
+"ZergCurbs": {
+"count": 53,
+"maps": 1
+},
+"ZergSpire": {
+"count": 4,
+"maps": 3
+},
+"ZergSpireLarge": {
+"count": 15,
+"maps": 2
+},
+"ZergThornSpire": {
+"count": 67,
+"maps": 4
+},
+"ZerusBrambles": {
+"count": 37,
+"maps": 3
+},
+"ZerusBubble": {
+"count": 17,
+"maps": 1
+},
+"ZerusCave": {
+"count": 4,
+"maps": 1
+},
+"ZerusChrysalisSpike": {
+"count": 14,
+"maps": 1
+},
+"ZerusCliffVines": {
+"count": 2,
+"maps": 2
+},
+"ZerusGroundVines": {
+"count": 130,
+"maps": 6
+},
+"ZerusLargeTree": {
+"count": 150,
+"maps": 4
+},
+"ZerusLargeTreeShadow": {
+"count": 38,
+"maps": 3
+},
+"ZerusLargeVines": {
+"count": 2,
+"maps": 2
+},
+"ZerusLavaGroundSpire": {
+"count": 17,
+"maps": 1
+},
+"ZerusLogBridge": {
+"count": 2,
+"maps": 2
+},
+"ZerusOrganicSpire": {
+"count": 11,
+"maps": 3
+},
+"ZerusPlant": {
+"count": 130,
+"maps": 3
+},
+"ZerusPlantClusterLarge": {
+"count": 710,
+"maps": 4
+},
+"ZerusPlantClusterMedium": {
+"count": 283,
+"maps": 3
+},
+"ZerusPlantClusterSmall": {
+"count": 290,
+"maps": 3
+},
+"ZerusPlantlife": {
+"count": 6,
+"maps": 2
+},
+"ZerusPoolSparkles": {
+"count": 33,
+"maps": 2
+},
+"ZerusRockCliffMedium": {
+"count": 3,
+"maps": 1
+},
+"ZerusRockCliffShort": {
+"count": 4,
+"maps": 1
+},
+"ZerusRockCliffTall": {
+"count": 71,
+"maps": 2
+},
+"ZerusRockLarge": {
+"count": 37,
+"maps": 2
+},
+"ZerusSwampPlants": {
+"count": 53,
+"maps": 2
+},
+"ZerusSwampPlantsLarge": {
+"count": 14,
+"maps": 1
+},
+"ZerusTallGrassCluster": {
+"count": 109,
+"maps": 4
+},
+"ZerusTree": {
+"count": 630,
+"maps": 3
+},
+"ZerusVolcano": {
+"count": 7,
+"maps": 1
+},
+"ZerusWaterPlant": {
+"count": 360,
+"maps": 4
+},
+"ZerusWaterfall": {
+"count": 2,
+"maps": 1
+},
+"ZhakulDasFoliage": {
+"count": 2,
+"maps": 2
+},
+"ZhakulDasShrine": {
+"count": 7,
+"maps": 1
+},
+"ZhakulDasTree": {
+"count": 122,
+"maps": 2
+}
+},
+"by_tileset": {
+"Agria": [
+"AgriaCrops",
+"AgriaFoliage",
+"AgriaTree",
+"Birds",
+"BraxisAlphaBarrels",
+"BunkerWrecked",
+"Bush",
+"ChainLinkFencePost",
+"ChainLinkFenceStraight",
+"FireMedium",
+"MarSaraGroundProps",
+"PortZionTower",
+"PowerLine",
+"Rock",
+"RockLarge",
+"SpacePlatformBarrier",
+"Vines",
+"WaterTank",
+"WaterTankTall",
+"WindTurbine",
+"WreckedCargoTruck",
+"WreckedMule"
+],
+"Aiur": [
+"AiurFoliage",
+"AiurProtossBuildingsSmallWrecked",
+"AiurRuinedShips",
+"AiurTempleBuildings",
+"AiurTree",
+"Bush",
+"Rock",
+"RockLarge",
+"Vines",
+"ZergSpireLarge",
+"ZergThornSpire"
+],
+"Aiur4Temple": [
+"AiurTree_Grouped",
+"Aiur_City_GapFiller_Abandoned",
+"Aiur_Rock_Cliff_Jungle",
+"Aiur_Stone_Temple_Rubble",
+"Aiur_Temple_Archway",
+"Aiur_Temple_Bigwalls",
+"Aiur_Temple_Bricks",
+"Aiur_Temple_BridgeArch",
+"Aiur_Temple_BridgeSection",
+"Aiur_Temple_GiantWalls",
+"Aiur_Temple_Pillars",
+"Aiur_Temple_Ruins_Set",
+"Aiur_Temple_Statue_ZealotBust_Crumbled",
+"Aiur_Trees_Giant",
+"Aiur_Trees_Log",
+"Aiur_Trees_Log_Small",
+"Aiur_Trees_Regular",
+"Aiur_Trees_Regular_Grouped",
+"BelShirCanopyTreeIsland",
+"Elsecaro_Large_Rock_NoShadow",
+"Elsecaro_Medium_Rock_Group",
+"PortCity_Fountain_Destroyed",
+"ProtossFireMedium",
+"Purifier_Foliage",
+"Purifier_Foliage_Clumps",
+"Purifier_Trees_Regular",
+"Shadow_Asteroids",
+"Slayn_TallGrass",
+"TempleBridgeBroken",
+"TheVoid_RubblePile",
+"ZerusGroundVines"
+],
+"AiurTemple": [
+"AgriaTree",
+"Aiur_Tree_Large",
+"Aiur_Trees_Log",
+"BelShirTree",
+"BraxisAlphaBioDome",
+"Elsecaro_Large_Rock_NoShadow",
+"Elsecaro_Medium_Rock_NoShadow_Group",
+"ForceFieldWall",
+"HavenTree",
+"Korhal_Skyscrapers_Cliff",
+"Korhal_SpacePort_SmallPlane",
+"LightOmniWhiteLarge",
+"MarSaraSkeletonLarge",
+"TerranCliffGapFiller",
+"TerranHalfWall",
+"TyphonTree",
+"ZerusTallGrassCluster"
+],
+"Avernus": [
+"AsteroidsSky"
+],
+"BelShir": [
+"BelShirTree",
+"PlantsJungle"
+],
+"BlackopsLab_A": [
+"DOM_VentTower",
+"GenericSpacePipesDiagonal",
+"KorhalSkyScrapers",
+"KorhalSkyScrapersLarge",
+"KorhalSkyScrapersSmall",
+"XelNaga_EnergyStreaks"
+],
+"BraxisAlpha": [
+"AsteroidsSky",
+"SpacePlatformSatellite"
+],
+"Castanar": [
+"AsteroidsSky"
+],
+"CastanarEx2": [
+"Aiur_Rock_Cliff",
+"ChiseledRockEx1Large",
+"CrystalHuge",
+"CrystalLarge",
+"IceWorldCurtain",
+"MeinhoffCurtain",
+"MoebiusLabTestingFacility",
+"MonlythCrystals",
+"PipesLong45",
+"ShakurasCliffGapFiller",
+"Shakuras_SmallBrush_Windy",
+"Shakuras_TallGrass_Windy",
+"StarshipIceWorldFlora",
+"TheVoid_RubblePile",
+"UmojanLabCatwalkAnimated",
+"ZerusOrganicSpire"
+],
+"Char": [
+"CharClaws",
+"CharCrystal",
+"CharCrystalHuge",
+"CharCrystalLarge",
+"CharFallingRock",
+"CharFlowerSmall",
+"CharGlowingPods",
+"CharIntestines",
+"CharRockLarge",
+"CharTree",
+"CharWorm",
+"DestroyedNydusWorm",
+"DestroyedPlatformChunks",
+"FireMedium",
+"LandingLights",
+"LightOmniWhiteLarge",
+"PathingBlocker1x1Doodad",
+"PathingandSightBlocker1x1Doodad",
+"QueenChamberSpire",
+"RedstoneFlameGeyser",
+"RockVolcanicGiant",
+"SpacePlatformBarrier",
+"Spires",
+"SpiresLarge",
+"TTosh01FlameGeyser",
+"ZergSpire",
+"ZergSpireLarge",
+"ZergThornSpire"
+],
+"Char2": [
+"ColonistHutDoodad",
+"DecalSpace",
+"DefensiveWall45Doodad",
+"DefensiveWall45InnerDoodad",
+"DefensiveWall45OneThirdDoodad",
+"DefensiveWall45OuterDoodad",
+"DefensiveWall45RampDoodad",
+"ElectricConduitPathMedium",
+"ElectricConduitPathSmall",
+"MarineHousing",
+"MilitarySupplies",
+"PathingBlocker1x1Doodad",
+"RoadDiagonal",
+"SpacePlatformGroundDecals"
+],
+"CharDunes": [
+"CharDuneRock",
+"CharDuneRockGiant",
+"CharDuneRockLarge",
+"CharIntestines",
+"CharTendrils",
+"CharTree",
+"CliffSpikes",
+"FogGrey",
+"RockTower",
+"Spires",
+"SpiresLarge"
+],
+"CompoundMansion": [
+"Elsecaro_Catamaran",
+"Elsecaro_Dock_Hut",
+"Elsecaro_Large_Rock",
+"Elsecaro_Medium_Rock_Group",
+"Elsecaro_SeaShell_Group",
+"Elsecaro_Small_Rock_Group",
+"Fish",
+"ZerusWaterPlant"
+],
+"Cybros": [
+"ForceFieldWall",
+"Purifier_Central_CoreArm",
+"Purifier_CityBuilding_Tower",
+"Purifier_Cliff_Facades",
+"Purifier_Core_Trims",
+"Purifier_Energy_Generator_Pieces",
+"Purifier_Hanger_Bay",
+"Purifier_OuterWalls",
+"Purifier_OuterWallsCurve",
+"Purifier_StasisPods",
+"Purifier_Terminals",
+"Purifier_Warp_In_Pad"
+],
+"DefendersCity": [
+"DefendersCity_SkyBridges",
+"ForceFieldWall",
+"KorhalBuilding",
+"KorhalSkyScrapers",
+"LightOmniPurpleLarge",
+"PortCity_Signage",
+"RainEmitterLarge",
+"Tarsonis_Windows",
+"UmojanLabBackgroundCatwalk"
+],
+"DesertWorld": [
+"ChiseledRockEx1Large",
+"DesertRockGiant",
+"PipeGroundBig",
+"RockTower",
+"ShearedRocksDesert"
+],
+"DominionLab": [
+"LavaPillars",
+"UmojanLabCliffWallsTall",
+"UmojanLabPillar2High",
+"UmojanLabWallCap",
+"UmojanLabWallPanel2High"
+],
+"Elsecaro": [
+"Aiur_CityBuilding_Temple",
+"Aiur_Rock_Cliff",
+"Aiur_Temple_BrickGroup",
+"Aiur_Temple_BridgeArch",
+"BattleStation_Buildings",
+"BelShirCanopyTrees",
+"CliffGlacierTall",
+"CompoundMansion_Ladder",
+"CompoundSewer_Pipes",
+"CompoundSewers_Fan",
+"CrystalLarge",
+"DefendersCity_Building_Municipal",
+"DefendersCity_Buildings_Municiple",
+"DefendersCity_SkyBridges",
+"DefendersCity_Wall_Municipal",
+"Elsecaro_BeachPeople_Dead",
+"Elsecaro_Bush4x4",
+"Elsecaro_Catamaran",
+"Elsecaro_Dock_Hut",
+"Elsecaro_GroundCover",
+"Elsecaro_Jet_Ski",
+"Elsecaro_Large_Rock",
+"Elsecaro_Large_Rock_NoShadow",
+"Elsecaro_Medium_Rock_Group",
+"Elsecaro_Medium_Rock_NoShadow_Group",
+"Elsecaro_SandDrifts",
+"Elsecaro_SeaShell_Group",
+"Elsecaro_SeaShell_Terrain_Splat",
+"Elsecaro_SeaWeeds",
+"Elsecaro_SeaWeeds_Group",
+"Elsecaro_Sidewalks",
+"Elsecaro_Sign_Board",
+"Elsecaro_Small_Props_Group",
+"Elsecaro_Small_Rock_Group",
+"Elsecaro_Small_Rock_NoShadow_Group",
+"Elsecaro_Waves",
+"Fish",
+"FishBlackFinMako",
+"FishSchool",
+"FogBlue",
+"JarbanMinor_Plants",
+"Korhal_Manhole",
+"MarSaraGroundProps",
+"PlantsAlien",
+"PlantsJungle",
+"PortCity_Bench",
+"PortCity_BuildingRound",
+"PortCity_CarTraffic_a",
+"PortCity_CarTraffic_d",
+"PortCity_CargoBoatDestroyed",
+"PortCity_Garden_Plants",
+"PortCity_Garden_PlantsTopiary",
+"PortCity_SubwayEntrance",
+"PortZionTires",
+"Purifier_Foliage",
+"Purifier_Rock_Blend",
+"RoadCornerDiagonal",
+"RoadCornerStraight",
+"RoadDiagonal",
+"RoadStraight",
+"RockGiant",
+"RockVolcanicGiant",
+"ShakurasBrush",
+"ShakurasCurtain",
+"ShakurasRockColumn",
+"Shakuras_Vines_Cliffs",
+"StarshipIceWorldFlora",
+"StoreFrontCityProps",
+"StoreFrontWindows2Story",
+"Streetlight",
+"Tarsonis_Guardrail",
+"Tarsonis_Interior_Decor",
+"Tarsonis_Light",
+"Tarsonis_Store_Front",
+"Tarsonis_Store_Front_Props",
+"Tarsonis_Walkways",
+"Void_GoldPiles",
+"WindEnergyDust",
+"XilFoliage",
+"ZerusGroundVines"
+],
+"Haven": [
+"Bush",
+"ColonistCorpse",
+"Fish",
+"FlySwarm",
+"HavenDoodadsCrates",
+"HavenFoliage",
+"HavenTree",
+"HavenUnderbrush",
+"LandingLights",
+"MammothFossils",
+"PowerCables",
+"RainEmitterMedium",
+"Rock",
+"RockFormationLarge",
+"RockGiant",
+"RockLarge",
+"RockTower",
+"RockWaterfall",
+"TerranTarmac",
+"WaterTankTall",
+"XilFossils"
+],
+"HybridLabInner": [],
+"HybridLabOuter": [
+"GasGiantStorm",
+"ShipPlating",
+"SpacePlatformScaffold"
+],
+"HybridLabXelNaga": [
+"HybridWallPanel1High",
+"HybridWallPanel2High",
+"HybridWallPillar2High",
+"RockTower",
+"XelNagaWall"
+],
+"IceWorld": [
+"BonesYeti",
+"CliffGlacierMedium",
+"IceCave",
+"IceLake",
+"IceRockTower",
+"IceShearedRocks",
+"IceShearedRocksLarge",
+"IceShearedRocksLargeRefractive",
+"IceSpikes",
+"IceWave",
+"IceWorldRock",
+"IceWorldRockLarge",
+"ProtossTarmac",
+"Snow",
+"SnowDrifts"
+],
+"Korhal": [
+"Balloons",
+"Birds",
+"ChainLinkFenceDiagonal",
+"ChainLinkFencePost",
+"ChainLinkFenceStraight",
+"CityBillboards",
+"CityBuilding",
+"Decal",
+"Fireworks",
+"KorhalBuilding",
+"KorhalLoneMarineStatue",
+"KorhalStoreFront",
+"MarSaraGroundProps",
+"PowerLine",
+"SpacePlatformExhaust"
+],
+"KorhalCity": [
+"BelShirTree",
+"CityBuilding",
+"CreepBlocker1x1Doodad",
+"Decal",
+"FireMedium",
+"GenericBuildingRubble",
+"KorhalBuilding",
+"KorhalBuildingDebris",
+"KorhalBuildingWrecked",
+"KorhalDestroyedBuilding",
+"KorhalSkyScrapers",
+"KorhalSkyScrapersLarge",
+"KorhalSkyScrapersSmall",
+"KorhalTopiary",
+"LandingLights",
+"MengskStatueAloneCreep",
+"MonoCar",
+"MonoRailEngine",
+"MonoTrackBendLeft45_90",
+"MonoTrackBendRight45_270",
+"MonoTrackDestroyed180",
+"MonoTrackDestroyed270",
+"MonoTrackDiagonalULDR",
+"MonoTrackDiagonalURDL",
+"PortZionGroundMix",
+"RoadCornerDiagonal",
+"RoadCornerStraight",
+"RoadDestroyedCornerDiagonal",
+"RoadDestroyedDiagonal",
+"RoadDestroyedEndCap",
+"RoadDiagonal",
+"RoadEndCap",
+"RoadStraight",
+"SmokePillarsTall",
+"TerranTarmac",
+"WreckedCargoTruckCorpse",
+"WreckedJackal",
+"WreckedMule",
+"ZergThornSpire"
+],
+"KorhalCityEx2": [
+"BelShirCliffGapFiller",
+"Blast_Craters",
+"ForceFieldWall",
+"GenericBuildingRubble",
+"JarbanMinor_Blast_Craters_Big",
+"JarbanMinor_GroundCover",
+"KorhalBuildingDebris",
+"KorhalBuildingWrecked",
+"KorhalBuildingWreckedSmall",
+"KorhalDestroyedBuilding",
+"KorhalSkyScrapersMedium",
+"MarSaraBridgeLong",
+"MarSaraBridgeLongDestroyed",
+"Moopy",
+"PortCity_CargoDestroyed",
+"PortZionTowerDestroyed",
+"RoadDestroyedRoundAbout",
+"Smoke_Pillar_Tall_DT",
+"Tarsonis_Debris_Splat",
+"Tarsonis_Rubble"
+],
+"KorhalOutskirts": [
+"Bush",
+"ChiseledRock",
+"ChiseledRockLarge",
+"CratorLarge"
+],
+"KorhalPlatform": [
+"GenericSpacePipes",
+"GenericSpacePipesDiagonal",
+"HybridCannon",
+"ShipPiping",
+"SpacePlatformScaffold",
+"SpaceShipPiping"
+],
+"MarSara": [
+"MarSaraCactus",
+"MarSaraSkeletonLarge",
+"MarSaraSkeletonSmall",
+"MarSaraTree",
+"RainEmitterMedium",
+"Rock",
+"RockLarge",
+"RockSmall",
+"Vines"
+],
+"MarSaraEx1": [
+"Brambles",
+"BraxisAlphaBioDome",
+"MarSaraFoliage",
+"MarSaraTree",
+"PipesLong45",
+"Rock",
+"RockArch",
+"RockGiant",
+"RockLarge",
+"SpacePlatformScaffold"
+],
+"MarSaraEx2": [
+"Brambles",
+"BraxisAlphaBarrels",
+"BraxisAlphaFloodLights",
+"CargoTruck",
+"ChainLinkFenceDiagonal",
+"ChainLinkFencePost",
+"ChainLinkFenceStraight",
+"ColonistHutDoodad",
+"Crate",
+"Floodlight",
+"GasStation",
+"HalfStructurePlates",
+"JarbanMinor_CranePart",
+"JarbanMinor_MiningBot",
+"MarSaraCactus",
+"MarSaraCliffDoodadLarge",
+"MarSaraGroundProps",
+"MarSaraTreeDead",
+"MineralCart",
+"NewFolsomMisc",
+"PathingandSightBlocker2x2Doodad",
+"PurificationDesert_Large_Rock",
+"PurificationDesert_Medium_Rock_Group",
+"PurificationDesert_Small_Rock_Group",
+"Rock",
+"RockLarge",
+"SignsWarning",
+"SpacePlatformBarrier",
+"SpacePlatformSignTowerLarge",
+"StoreFrontCityProps",
+"SupplyTanks",
+"WaterTankTall"
+],
+"Meinhoff": [
+"CharBlisterEgg",
+"Rock",
+"RockGiant",
+"RockLarge",
+"RockTower",
+"Spires",
+"SpiresLarge"
+],
+"MeinhoffEx3": [
+"Aiur_Overgrowth",
+"Aiur_Plantlife",
+"Aiur_Tree_Large",
+"Aiur_Trees_Log",
+"BelShirCanopyTrees",
+"BelShirCurtain",
+"BelShirTree",
+"CrystalHuge",
+"CrystalLarge",
+"Elsecaro_Bush2x2",
+"Elsecaro_Bush4x4",
+"Elsecaro_Large_Rock",
+"Elsecaro_Medium_Rock_Group",
+"Elsecaro_SeaShell",
+"Elsecaro_SeaShell_Group",
+"Elsecaro_SeaShell_Terrain_Splat",
+"Elsecaro_SeaWeeds_Group",
+"Elsecaro_Tree",
+"IceWorldRockLarge",
+"JarbanMinor_GroundCover",
+"JarbanMinor_TreeStump",
+"LightOmniCyan",
+"Protoss_Base_GroundTrim_Dark",
+"Purifier_Foliage",
+"Purifier_Foliage_Clumps",
+"Shakuras_City_Debris_Splat",
+"Shakuras_SmallBrush",
+"Shakuras_TallGrass",
+"SnowBase_Clouds_Snow",
+"SnowBase_VentTower",
+"SnowRefinery_FrozenWaterfalls",
+"SnowRefinery_IcePond",
+"SnowRefinery_IceRiver",
+"SnowRefinery_Mountain",
+"SnowRefinery_Natural_Brambles",
+"SnowRefinery_Terran_Antenna",
+"SnowRefinery_Terran_Pipes",
+"XelNaga_Crystal_Patch",
+"XelNaga_Pyramid_TempleDoor_Building",
+"ZerusGroundVines",
+"ZerusLargeTree",
+"ZerusPlantClusterLarge",
+"ZerusWaterPlant"
+],
+"Monlyth": [
+"SpiresLarge"
+],
+"NewFolsom": [
+"NewFolsomFlameGeyser",
+"NewFolsomRockLarge",
+"NewFolsomRockSmall"
+],
+"PortZion": [
+"RockGiant",
+"RockLarge"
+],
+"PrisonShip": [
+"FanVent",
+"FireMedium",
+"GasGiantMist",
+"InstallationRoof",
+"LavaPillars",
+"ScientistCorpseGory",
+"SpacePlatformCliffDoodadMedium",
+"SpacePlatformWallDebris",
+"SpacePrisonPlatformExhaust",
+"UmojanLabWallPanel2High"
+],
+"PurificationDesert": [
+"Elsecaro_Bush2x2",
+"Elsecaro_Curtain1x1",
+"Elsecaro_Foliage",
+"Elsecaro_GroundCover",
+"Elsecaro_Large_Rock",
+"Elsecaro_Medium_Rock",
+"Elsecaro_Palmtree",
+"Elsecaro_SeaShell",
+"Elsecaro_SeaShell_Group",
+"Elsecaro_SeaShell_Terrain_Splat",
+"Elsecaro_SeaWeeds",
+"Elsecaro_SeaWeeds_Group",
+"Elsecaro_Small_Rock",
+"Elsecaro_Small_Rock_Group",
+"FishSchool",
+"Void_GoldPiles",
+"XilTree"
+],
+"Redstone": [
+"BrokenGroundEdging",
+"CharAshWeather",
+"LavaFlare",
+"LavaSplashBig",
+"RedstonePlant",
+"RedstoneRockSpiresNoBase",
+"RedstoneTree",
+"RockLarge",
+"RockTower",
+"TTosh01FlameGeyser"
+],
+"Shakuras": [
+"ShakurasTempleWall"
+],
+"ShakurasTemple": [
+"AiurTree_Ex2",
+"CliffGlacierMedium",
+"CliffGlacierTall",
+"DOM_Crate",
+"Elsecaro_Large_Rock",
+"Elsecaro_Medium_Rock_Group",
+"Elsecaro_Small_Rock_Group",
+"Ground_Energy_Crack",
+"JarbanMinor_Medium_Rock",
+"MarSaraCrack",
+"MonlythCrystals",
+"PurificationDesert_Medium_Rock_Group",
+"Purifier_Foliage",
+"Shakuras_StoneDoodads_Temple",
+"Shakuras_Vines_Cliffs",
+"TheVoid_RubblePile",
+"TyphonTree",
+"Vespene_Crack",
+"XelNaga_Archpost_Broken",
+"XelNaga_Cavern_Shrine_Destroyed",
+"XelNaga_EnergyStreaks",
+"XelNaga_Tall_Column"
+],
+"Slayn": [
+"Aiur_Rock_Cliff",
+"BelShirAlienPlant",
+"JarbanMinor_Medium_Rock",
+"JarbanMinor_Medium_Rock_Group",
+"JarbanMinor_Small_Rock_Group",
+"PlantsJungle",
+"Slayn_CliffSpires",
+"SnowTreeDead",
+"XelNaga_GiantCrystal"
+],
+"Starship": [
+"LightOmniYellowLarge",
+"StarshipCockpit",
+"StarshipEngineSoundEmitter",
+"StarshipWingPiece",
+"UmojanLabElectricalArcs"
+],
+"Tarsonis": [
+"AgriaDebris",
+"BarracksWrecked",
+"Brambles",
+"BraxisAlphaBarrels",
+"BunkerWrecked",
+"Bush",
+"ChainLinkFenceDiagonal",
+"ChainLinkFencePost",
+"ChainLinkFenceStraight",
+"CommandCenterWrecked",
+"Crate",
+"DustStorms",
+"Floodlight",
+"Garage",
+"GarageLarge",
+"KorhalBuildingWrecked",
+"MarSaraGroundProps",
+"PortZionGroundMix",
+"PortZionTowerDestroyed",
+"Rock",
+"RockSmall",
+"Rubble",
+"RubbleBuilding",
+"SpacePlatformBarrier",
+"SpacePlatformSignDestructible",
+"TarsonisArrow",
+"TarsonisCharger",
+"TarsonisFoliage",
+"TarsonisStation",
+"TarsonisTree",
+"TrainDockingDoor",
+"WaterTank",
+"WreckedCargoTruck",
+"WreckedMule",
+"WreckedVehicles"
+],
+"TarsonisCity": [
+"AiurTempleAdunGeneratorDoodad",
+"BattleStation_Floor_Interior_Gadget",
+"ColonistSupplies",
+"CompoundSewers_ExhaustPipes",
+"DefendersCity_Buildings_Industrial",
+"DefendersCity_GreenBelt",
+"DefendersCity_Wall_Municipal",
+"DefendersCity_Warehouse",
+"FanVent",
+"Fog_Aiur",
+"Korhal_MengskBuildings",
+"MarSaraConveyorBelt",
+"PortZionScrapConveyorBelt",
+"PortZionTower",
+"PowerSupplyWarfield",
+"SnowRefinery_Terran_Pipes",
+"SpacePlatformExhaust",
+"SpacePlatformTower",
+"SpacePlatformVents",
+"Streetlight",
+"Tarsonis_Building_Barricade",
+"Tarsonis_Building_Decor",
+"Tarsonis_Building_Top",
+"Tarsonis_Guardrail",
+"Tarsonis_Walkways"
+],
+"TarsonisEx1": [
+"JarbanMinor_Outpost",
+"Korhal_Platform_Debris",
+"Korhal_SpacePort_LuggageTruck",
+"PortCity_Cargo",
+"PortCity_CargoBoat",
+"Tarsonis_Debris_Splat"
+],
+"TheVoid": [
+"Nanocloud_Currents",
+"TheVoid_CliffEdges",
+"TheVoid_DeathCloud_Intense",
+"TheVoid_FloatingRocks",
+"TheVoid_LightRed",
+"VoidRay_TalDarim_Nova04",
+"Void_CliffRocks_Edge",
+"Void_Cliff_Rocks",
+"Void_CorruptionPillar",
+"Void_Crystals",
+"Void_DeathGripCrystal",
+"Void_Mist",
+"Void_SmallRocks",
+"Void_Temple_Small"
+],
+"Typhon": [
+"CrystalHuge",
+"CrystalLarge",
+"MarSaraTreeDead",
+"SpiresLarge",
+"TyphonRock",
+"TyphonTree"
+],
+"Tyrador": [
+"BelShirTree",
+"BridgeOrdinalFootprint",
+"BunkerWrecked",
+"KorhalBuilding",
+"MarSaraBridgeDestroyed",
+"MarSaraGroundProps",
+"MonoTrackPost",
+"PathingBlocker1x1Doodad",
+"PipesSmallLong45",
+"RainEmitterMedium",
+"Rubble",
+"RubbleBuilding",
+"SpacePlatformBarrier"
+],
+"Ulaan": [
+"Spires",
+"SpiresLarge"
+],
+"Ulnar": [],
+"Valhalla": [
+"Decal",
+"FireMedium",
+"MeinhoffCrater",
+"MeinhoffCraterLarge",
+"MeinhoffCraterSmall",
+"PipesCorner",
+"PipesLong",
+"PipesShort",
+"PipesShort45",
+"PipesSmallCorner",
+"PipesSmallLong",
+"Rock",
+"RockLarge",
+"RockSmall",
+"SpacePlatformTower",
+"Spires",
+"SpiresLarge"
+],
+"VolcanoIsle": [
+"AiurTree_Ex2",
+"AiurTree_Grouped",
+"Aiur_Rock_Cliff_Jungle",
+"BelShirTree",
+"Elsecaro_Bush2x2",
+"Elsecaro_Bush4x4",
+"Elsecaro_GroundCover",
+"Elsecaro_Medium_Rock_Group",
+"Elsecaro_Small_Rock_Group",
+"KorhalBuildingDebris",
+"Moopy",
+"SpacePlatformArchwayLarge",
+"TerranCliffGapFiller",
+"Vines"
+],
+"Xil": [
+"Brambles",
+"MammothFossils",
+"Rock",
+"RockArch",
+"RockGiant",
+"RockLarge",
+"RockSmall",
+"XilFoliage",
+"XilFossils",
+"XilSpire",
+"XilTree",
+"ZhakulDasShrine"
+],
+"Zerus": [
+"AiurTree",
+"AiurUnderbrush",
+"BirdDriftSeeker",
+"BirdDriftSeekerZerus",
+"BirdHammerRay",
+"BirdXenomorph",
+"BloodSplats",
+"Bonepile",
+"BrokenGroundEdging",
+"BrokenGroundEdgingWide",
+"BubbleAcid",
+"CharAcidAcidBurst",
+"CharAshWeather",
+"CharHorn",
+"CliffZerusRockShort",
+"CliffZerusRockTall",
+"CreepBlocker1x1Doodad",
+"FishBlackFinMako",
+"FogGrey",
+"FogMistSnow",
+"MarSaraBones",
+"MarSaraSkeletonLarge",
+"MarSaraSkeletonSmall",
+"RainEmitterLarge",
+"RiverRapid",
+"Rock",
+"RockWaterfall",
+"Spires",
+"Vines",
+"VolcanicSpire",
+"XelNagaCliffWallSpires",
+"ZergBonePileMedium",
+"ZergBonePileSmall",
+"ZergCurbs",
+"ZerusBrambles",
+"ZerusBubble",
+"ZerusCave",
+"ZerusChrysalisSpike",
+"ZerusCliffVines",
+"ZerusGroundVines",
+"ZerusLargeTree",
+"ZerusLargeTreeShadow",
+"ZerusLargeVines",
+"ZerusLavaGroundSpire",
+"ZerusLogBridge",
+"ZerusOrganicSpire",
+"ZerusPlant",
+"ZerusPlantClusterLarge",
+"ZerusPlantClusterMedium",
+"ZerusPlantClusterSmall",
+"ZerusPlantlife",
+"ZerusPoolSparkles",
+"ZerusRockCliffMedium",
+"ZerusRockCliffShort",
+"ZerusRockCliffTall",
+"ZerusRockLarge",
+"ZerusSwampPlants",
+"ZerusSwampPlantsLarge",
+"ZerusTallGrassCluster",
+"ZerusTree",
+"ZerusVolcano",
+"ZerusWaterPlant",
+"ZerusWaterfall",
+"ZhakulDasTree"
+],
+"ZhakulDas": [
+"RockTower",
+"ZhakulDasTree"
+]
+}
+}

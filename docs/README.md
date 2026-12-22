@@ -1,0 +1,38 @@
+# Knowledge base index
+
+Everything an agent needs, in one place. `AGENTS.md` (repository root) is the mandatory entry point and wins on any difference.
+The ten parts of an exportable agent and where they live in this repository:
+
+| Part | Where |
+|---|---|
+| System prompt (role, identity, rules, goals) | `AGENTS.md`; pointers `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/vibestarforge.mdc`, `.github/copilot-instructions.md` |
+| Instructions | `AGENTS.md` (mandatory workflow), `docs/checklists/pre-build.md`, `docs/checklists/pre-delivery.md` |
+| Skills | `skills/` (`skills/README.md` lists them) |
+| Workflows | `docs/workflows.md` |
+| Knowledge base | this page: the guides below, `data/`, `templates/`, `campaigns/` |
+| Decision logic | `docs/decision-logic.md` |
+| Tools | `docs/tools-overview.md` (every script and every check), `DEPENDENCIES.md` |
+| Memory (experience and context) | `docs/rules/` (every rule with an id; rule-to-check table `data/rules.json`), `docs/lessons.md` (working mistakes) |
+| Examples (good and bad work) | `examples/good-vs-bad/`, `examples/` (structure-only build scripts) |
+| Quality control | `docs/quality-system.md`, `docs/quality-bar.md`, `docs/review-prompt.md`, `tools/deliver.py` (gate), `tools/selftest.py`, `tools/selftest_examples.py` |
+
+> **Examples are for learning, never for copying.** Never copy layout, terrain, story, names, numbers or triggers from an example.
+
+## Guides (StarCraft II)
+| File | Topic |
+|---|---|
+| `api.md` | High-level library API (`MapProject`, `LadderProject`) |
+| `ladder-map-design.md` | Ladder and melee map design |
+| `terrain/measurements.md`, `terrain/base-layout.md` | Measured terrain and base numbers from Blizzard ladder maps |
+| `format/README.md` and the other files in `format/` | What the SC2 Editor expects in a map archive (components, terrain, objects, triggers, editor invisibility) |
+| `custom-content-notes.md` | Planned custom units, abilities and models: API, files, checks (unverified) |
+
+## Process and quality
+| File | Topic |
+|---|---|
+| `lessons.md` | Working mistakes and how to avoid them |
+| `quality-bar.md`, `quality-system.md`, `review-prompt.md` | What delivery quality means, the gate, independent review |
+| `provenance.md` | Provenance record |
+| `decision-logic.md`, `workflows.md`, `tools-overview.md` | Decisions, step lists, every tool and check |
+| `rules/` | Rule files (`general`, `missions`, `ladder-maps`, `campaign-general`, `sc2-campaign`); `data/rules.json` maps every rule to its check |
+| `checklists/` | Pre-build and pre-delivery checklists |

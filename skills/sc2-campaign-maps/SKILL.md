@@ -1,0 +1,42 @@
+---
+name: sc2-campaign-maps
+description: Use when planning, building, fixing or delivering StarCraft II campaign missions (.SC2Map) with VibeStarForge - design brief, terrain, bases, AI, difficulty dialog, voiced transmissions, waves, objectives and the deliver.py gate.
+---
+
+> **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
+
+# SC2 campaign missions (VibeStarForge)
+
+The repository is the source of truth. This skill only routes you there.
+
+1. Open the VibeStarForge checkout and read `AGENTS.md` completely. Follow its numbered workflow. Do not skip steps.
+2. Once per checkout: `python3 tools/sc2/fetch_external.py`, then `python3 tools/selftest.py` must exit 0.
+3. Tick `docs/checklists/pre-build.md`. Rules: `docs/rules/missions.md`, `docs/rules/general.md`,
+   `docs/rules/campaign-general.md`, `docs/rules/sc2-campaign.md`. Bar: `docs/quality-bar.md`.
+4. Log the prompt with `tools/provenance.py add-prompt` (exact model id or `unknown`).
+5. Fill `output/<name>/Design_Brief.md` from the template first. It needs FIRST_CONTACT, power budget, difficulty table, voice cast and briefing.
+6. Build only through the API in `docs/api.md` (`MapProject`: `base`, `computer`, `decorate`, `say`, `mission_code`)
+   and `tools/build.py`. Never hand-write archive files. Never copy layout, story or numbers from `examples/`.
+7. `python3 tools/checks/run_all.py <map>`, then write `Self_Review.md` with concrete names, places and times, and tick `docs/checklists/pre-delivery.md`.
+8. Deliver only `output/delivery/<name>_delivery.zip` from `python3 tools/deliver.py <map>` (exit 0).
+9. Report honestly. Static checks are not editor or in-game proof. List what the user must test in the SC2 Editor and in game.
+
+Feedback: game rule -> `docs/rules/*.md` with an id; measurable -> a check and fixtures registered in `data/rules.json`; working mistake -> `docs/lessons.md`. Then run the selftest and commit.
+
+## Lessons from the Kessel's Rest user test (see `docs/lessons.md`)
+- Ramps: `t3CellFlags` follows the Blizzard ramp rule (GEN-TER-15, `ramp_cell_flags`). Black staircase patches came from flagging every mixed ramp cell.
+- Doodads: use only types Blizzard ladder/campaign maps place (`tools/lib/sc2forge/data/blizzard_doodads.json`, GEN-DOOD-01, `doodad_types`); no `SmokeStack_*`. Solid-looking doodads without a footprint never stand on walkable ground (GEN-DOOD-03, `walkthrough_rocks`). Vary and group doodads like Blizzard campaign maps: `decorate(..., groups=(lo, hi), max_type_share=)`, many tileset types (GEN-DOOD-02, `doodad_variety`).
+- Computer mains: reserve a plateau of ladder-main size before decorating (MIS-BASE-01, `enemy_base_space`, >= 120 free cells within 14).
+- Drops: `vsf_Drop` splits cargo over ships of real capacity; use the Hercules for a big drop only when it fits the design and the previous chapter had no drops (never a must-include; `MapProject.hercules()`, MIS-VAR-03, MIS-DROP-01, `drop_loads`).
+- Side quests: announce (voiced), then `vsf_QuestMark(i, targetUnit, name, sight)` for ping, label and vision from the target unit, then the countdown; the expiry pings nothing elsewhere. Declare with `MapProject.side_quest(...)`: ground path from start and entries, no non-guard enemy structures in the hold radius (MIS-SIDE-01, `side_quests`).
+- Rewards: announce beforehand; give units or resources visibly (`vsf_RewardUnits`, `vsf_RewardResources`), an upgrade only via `vsf_RewardUpgrade` (MIS-REWARD-01). Never let a unit suddenly gain abilities.
+- Counter panels: top centre (MIS-COUNTER-02, `counter_placement`).
+
+## Story delivery, outline, edges, resources (2026-12-09, owner feedback on The Molt)
+- Start every mission with a story-delivery plan: intro cinematic (`MapProject.cinematic`: letterbox, 2+ camera shots, scripted action, voiced lines, skippable, same end state on skip), reactions during play as portrait transmissions (`MapProject.say`, never BW-style text or voice only), an outro before the victory (`MIS-SD-01..04`, check `story_delivery`, `docs/knowledge/sc2-story-delivery.md`).
+- Read the previous chapter's brief before designing: its signature mechanics must not return (`SIGNATURE_MECHANICS`, `PREVIOUS_MISSION_BRIEF`, check `mechanic_variety`). A feedback rule says how to do something when it fits, never that it must appear.
+- Decide per computer or scripted player: `AI_PLAN: P<n> :: expand | rebuild | static | static_waves :: reason` (`MIS-AI-03`, `docs/knowledge/sc2-campaign-ai.md`); per key enemy unit `KEY_TARGETS` - destroyable early with a consequence is preferred over scripted invulnerability (`MIS-INVULN-01`).
+- Shape the playable outline organically (`MapProject.shape_outline`) and dress the outside (`MapProject.dress_edges`); no big doodad clumps on the wall (`GEN-EDGE-01..03`, `docs/knowledge/sc2-map-edges.md`).
+- Mineral lines have their back against a cliff or chasm; geyser and town-hall footprints stay fully buildable (`GEN-BASE-03`, `GEN-RES-06`, `docs/knowledge/sc2-mineral-backing.md`).
+- Never read a timer that may not exist: `vsf_TimerLeft` / `vsf_CountdownLeft` (`MIS-TIMER-02`, check `timer_guards`).
+- Examples (`examples/good-vs-bad`) are learned from, never copied; The Molt's failures are bad cases there.

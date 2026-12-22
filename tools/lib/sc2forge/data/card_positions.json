@@ -1,0 +1,2367 @@
+{
+"base": {
+"250mmStrikeCannons": [
+2,
+0
+],
+"AWrp": [
+2,
+3
+],
+"AcquireMove": [
+0,
+4
+],
+"ArchonHallucination": [
+1,
+1
+],
+"Armory": [
+1,
+1
+],
+"AssaultMode": [
+2,
+1
+],
+"Assimilator": [
+0,
+1
+],
+"Attack": [
+0,
+4
+],
+"AttackBuilding": [
+0,
+4
+],
+"AttackBuildingPFort": [
+0,
+4
+],
+"AttackGhost": [
+0,
+4
+],
+"AttackRedirect": [
+0,
+4
+],
+"AttackWorker": [
+0,
+4
+],
+"AutoTurret": [
+2,
+0
+],
+"Baneling": [
+2,
+0
+],
+"BanelingNest": [
+2,
+1
+],
+"Banshee": [
+0,
+3
+],
+"Barracks": [
+1,
+0
+],
+"Battlecruiser": [
+0,
+4
+],
+"Blink": [
+2,
+0
+],
+"BroodLord": [
+2,
+1
+],
+"BuildCreepTumor": [
+2,
+0
+],
+"BuildCreepTumorPropagate": [
+2,
+0
+],
+"BuildTechLabFactory": [
+2,
+0
+],
+"BuildTechLabStarport": [
+2,
+0
+],
+"Bunker": [
+2,
+0
+],
+"BunkerLoad": [
+2,
+1
+],
+"BunkerUnloadAll": [
+2,
+2
+],
+"BurrowDown": [
+2,
+4
+],
+"BurrowLurkerMP": [
+2,
+4
+],
+"BurrowMove": [
+2,
+4
+],
+"BurrowUp": [
+2,
+4
+],
+"CalldownMULE": [
+2,
+0
+],
+"Cancel": [
+2,
+4
+],
+"CancelBuilding": [
+2,
+4
+],
+"CancelCocoon": [
+2,
+4
+],
+"CancelCocoonMorph": [
+2,
+4
+],
+"CancelMutateMorph": [
+2,
+4
+],
+"CancelUpgradeMorph": [
+2,
+4
+],
+"Carrier": [
+0,
+2
+],
+"Charge": [
+2,
+0
+],
+"CliffWalk": [
+2,
+0
+],
+"CloakOff": [
+2,
+3
+],
+"CloakOnBanshee": [
+2,
+0
+],
+"CloakOnGhost": [
+2,
+2
+],
+"CloakingField": [
+2,
+2
+],
+"Colossus": [
+0,
+3
+],
+"ColossusHallucination": [
+2,
+1
+],
+"CommandCenter": [
+0,
+0
+],
+"CommandCenterLoad": [
+2,
+0
+],
+"CommandCenterUnloadAll": [
+2,
+1
+],
+"CorruptionAbility": [
+2,
+0
+],
+"Corruptor": [
+2,
+1
+],
+"CyberneticsCore": [
+2,
+0
+],
+"DarkShrine": [
+2,
+0
+],
+"DarkTemplar": [
+1,
+1
+],
+"Detector": [
+2,
+3
+],
+"Disguise": [
+2,
+0
+],
+"Drone": [
+0,
+0
+],
+"EMP": [
+2,
+1
+],
+"EngineeringBay": [
+1,
+1
+],
+"EvolutionChamber": [
+1,
+1
+],
+"EvolveAnabolicSynthesis2": [
+0,
+0
+],
+"EvolveCentrificalHooks": [
+0,
+0
+],
+"EvolveChitinousPlating": [
+0,
+1
+],
+"EvolveGlialRegeneration": [
+0,
+0
+],
+"EvolveInfestorEnergyUpgrade": [
+0,
+1
+],
+"EvolvePeristalsis": [
+0,
+0
+],
+"EvolveTunnelingClaws": [
+0,
+1
+],
+"EvolveVentralSacks": [
+1,
+1
+],
+"Explode": [
+2,
+0
+],
+"ExplosiveMode": [
+2,
+1
+],
+"Extractor": [
+0,
+1
+],
+"Factory": [
+1,
+0
+],
+"Feedback": [
+2,
+0
+],
+"FighterMode": [
+2,
+0
+],
+"FleetBeacon": [
+1,
+1
+],
+"ForceField": [
+2,
+0
+],
+"Forge": [
+1,
+1
+],
+"FungalGrowth": [
+2,
+2
+],
+"FusionCore": [
+2,
+1
+],
+"Gateway": [
+1,
+0
+],
+"GatherMULE": [
+1,
+0
+],
+"GatherProt": [
+1,
+0
+],
+"GatherTerr": [
+1,
+0
+],
+"GatherZerg": [
+1,
+0
+],
+"GenerateCreep": [
+2,
+1
+],
+"Ghost": [
+0,
+3
+],
+"GhostAcademy": [
+0,
+0
+],
+"GhostHoldFire": [
+1,
+2
+],
+"GravitonBeam": [
+2,
+0
+],
+"GravitonCatapult": [
+2,
+1
+],
+"GreaterSpire": [
+2,
+0
+],
+"GuardianShield": [
+2,
+1
+],
+"Halt": [
+2,
+3
+],
+"HardenedShield": [
+2,
+0
+],
+"Hatchery": [
+0,
+0
+],
+"Heal": [
+2,
+0
+],
+"Hellion": [
+0,
+0
+],
+"HighTemplar": [
+1,
+0
+],
+"HighTemplarHallucination": [
+1,
+0
+],
+"Hive": [
+2,
+0
+],
+"HunterSeekerMissile": [
+2,
+2
+],
+"Hydralisk": [
+1,
+1
+],
+"HydraliskDen": [
+0,
+0
+],
+"Immortal": [
+0,
+2
+],
+"ImmortalHallucination": [
+0,
+3
+],
+"InfestationPit": [
+0,
+1
+],
+"InfestedTerrans": [
+2,
+0
+],
+"Infestor": [
+1,
+2
+],
+"Interceptor": [
+2,
+0
+],
+"JetPack": [
+2,
+0
+],
+"Lair": [
+2,
+0
+],
+"Land": [
+2,
+3
+],
+"Larva": [
+0,
+0
+],
+"Lift": [
+2,
+3
+],
+"Load": [
+2,
+0
+],
+"Lower": [
+2,
+0
+],
+"LurkerBurrowUp": [
+2,
+4
+],
+"Marauder": [
+0,
+1
+],
+"Marine": [
+0,
+0
+],
+"MassRecall": [
+2,
+0
+],
+"Medivac": [
+0,
+1
+],
+"MedivacLoad": [
+2,
+2
+],
+"MedivacUnloadAll": [
+2,
+3
+],
+"MissileTurret": [
+2,
+1
+],
+"MorphBackToGateway": [
+2,
+1
+],
+"MorphMorphalisk": [
+2,
+1
+],
+"MorphToOverseer": [
+2,
+0
+],
+"Mothership": [
+0,
+1
+],
+"Move": [
+0,
+0
+],
+"MoveHoldPosition": [
+0,
+2
+],
+"MovePatrol": [
+0,
+3
+],
+"MuscularAugments": [
+0,
+1
+],
+"Mutalisk": [
+2,
+0
+],
+"NeuralParasite": [
+2,
+1
+],
+"Nexus": [
+0,
+0
+],
+"NukeArm": [
+2,
+0
+],
+"NukeCalldown": [
+1,
+0
+],
+"NydusCanalLoad": [
+2,
+1
+],
+"NydusCanalUnloadAll": [
+2,
+1
+],
+"NydusNetwork": [
+1,
+1
+],
+"Observer": [
+0,
+0
+],
+"OrbitalCommand": [
+0,
+3
+],
+"Overlord": [
+0,
+1
+],
+"OverlordTransportLoad": [
+2,
+2
+],
+"OverlordTransportUnload": [
+2,
+3
+],
+"PermanentlyCloaked": [
+2,
+0
+],
+"PermanentlyCloakedObserver": [
+2,
+0
+],
+"PhasingMode": [
+2,
+0
+],
+"Phoenix": [
+0,
+0
+],
+"PhoenixHallucination": [
+1,
+3
+],
+"PhotonCannon": [
+2,
+1
+],
+"PlanetaryFortressLoad": [
+2,
+0
+],
+"PointDefense": [
+1,
+0
+],
+"PointDefenseDrone": [
+2,
+1
+],
+"PrismaticBeam": [
+2,
+0
+],
+"Probe": [
+0,
+0
+],
+"ProbeHallucination": [
+0,
+0
+],
+"ProtossAirArmorLevel1": [
+0,
+1
+],
+"ProtossAirArmorLevel2": [
+0,
+1
+],
+"ProtossAirArmorLevel3": [
+0,
+1
+],
+"ProtossAirWeaponsLevel1": [
+0,
+0
+],
+"ProtossAirWeaponsLevel2": [
+0,
+0
+],
+"ProtossAirWeaponsLevel3": [
+0,
+0
+],
+"ProtossGroundArmorLevel1": [
+0,
+1
+],
+"ProtossGroundArmorLevel2": [
+0,
+1
+],
+"ProtossGroundArmorLevel3": [
+0,
+1
+],
+"ProtossGroundWeaponsLevel1": [
+0,
+0
+],
+"ProtossGroundWeaponsLevel2": [
+0,
+0
+],
+"ProtossGroundWeaponsLevel3": [
+0,
+0
+],
+"ProtossShieldsLevel1": [
+0,
+2
+],
+"ProtossShieldsLevel2": [
+0,
+2
+],
+"ProtossShieldsLevel3": [
+0,
+2
+],
+"PsiStorm": [
+2,
+1
+],
+"Pylon": [
+0,
+2
+],
+"Queen": [
+0,
+1
+],
+"RadarField": [
+1,
+0
+],
+"Raise": [
+2,
+0
+],
+"Rally": [
+1,
+4
+],
+"RallyEgg": [
+1,
+3
+],
+"RapidRegeneration": [
+2,
+0
+],
+"Raven": [
+0,
+2
+],
+"Reactor": [
+2,
+1
+],
+"Reaper": [
+0,
+2
+],
+"ReaperSpeed": [
+0,
+3
+],
+"Refinery": [
+0,
+1
+],
+"Repair": [
+2,
+2
+],
+"ResearchBansheeCloak": [
+0,
+4
+],
+"ResearchBattlecruiserEnergyUpgrade": [
+0,
+1
+],
+"ResearchBattlecruiserSpecializations": [
+0,
+0
+],
+"ResearchBurrow": [
+0,
+4
+],
+"ResearchCharge": [
+0,
+0
+],
+"ResearchDurableMaterials": [
+0,
+1
+],
+"ResearchExtendedThermalLance": [
+0,
+2
+],
+"ResearchGhostEnergyUpgrade": [
+0,
+1
+],
+"ResearchGraviticBooster": [
+0,
+0
+],
+"ResearchGraviticDrive": [
+0,
+1
+],
+"ResearchHallucination": [
+1,
+0
+],
+"ResearchHiSecAutoTracking": [
+1,
+0
+],
+"ResearchHighCapacityBarrels": [
+0,
+0
+],
+"ResearchHighTemplarEnergyUpgrade": [
+0,
+1
+],
+"ResearchInterceptorLaunchSpeedUpgrade": [
+0,
+1
+],
+"ResearchMedivacEnergyUpgrade": [
+0,
+0
+],
+"ResearchNeosteelFrame": [
+1,
+1
+],
+"ResearchPersonalCloaking": [
+0,
+0
+],
+"ResearchPsiStorm": [
+0,
+0
+],
+"ResearchPunisherGrenades": [
+0,
+2
+],
+"ResearchRavenEnergyUpgrade": [
+0,
+3
+],
+"ResearchSeekerMissile": [
+0,
+2
+],
+"ResearchShieldWall": [
+0,
+0
+],
+"ResearchSiegeTech": [
+0,
+1
+],
+"ResearchStalkerTeleport": [
+0,
+1
+],
+"ResearchVoidRaySpeedUpgrade": [
+0,
+0
+],
+"ResearchWarpGate": [
+2,
+0
+],
+"ReturnCargo": [
+1,
+1
+],
+"Roach": [
+1,
+0
+],
+"RoachWarren": [
+2,
+0
+],
+"RoboticsBay": [
+1,
+2
+],
+"RoboticsFacility": [
+0,
+2
+],
+"SCV": [
+0,
+0
+],
+"Salvage": [
+2,
+3
+],
+"SapStructure": [
+2,
+1
+],
+"Scan": [
+2,
+2
+],
+"SelectBuilder": [
+1,
+3
+],
+"SensorTower": [
+2,
+2
+],
+"Sentry": [
+0,
+1
+],
+"SetBunkerRallyPoint": [
+1,
+4
+],
+"SetRallyPoint": [
+1,
+4
+],
+"SetRallyPoint2": [
+1,
+4
+],
+"ShieldBatteryRecharge": [
+2,
+0
+],
+"SiegeMode": [
+2,
+0
+],
+"SiegeTank": [
+0,
+1
+],
+"Snipe": [
+2,
+0
+],
+"SpawnChangeling": [
+2,
+0
+],
+"SpawningPool": [
+1,
+0
+],
+"SpineCrawler": [
+2,
+2
+],
+"SpineCrawlerRoot": [
+2,
+0
+],
+"SpineCrawlerUproot": [
+2,
+0
+],
+"Spire": [
+1,
+0
+],
+"SporeCrawler": [
+1,
+2
+],
+"SporeCrawlerRoot": [
+2,
+0
+],
+"SporeCrawlerUproot": [
+2,
+0
+],
+"Stalker": [
+0,
+2
+],
+"StalkerHallucination": [
+0,
+2
+],
+"Stargate": [
+0,
+1
+],
+"Starport": [
+2,
+0
+],
+"Stim": [
+2,
+0
+],
+"StimMarauder": [
+2,
+0
+],
+"StimRedirect": [
+2,
+0
+],
+"Stimpack": [
+0,
+1
+],
+"Stop": [
+0,
+1
+],
+"StopGenerateCreep": [
+2,
+1
+],
+"StopPlanetaryFortress": [
+0,
+3
+],
+"SummonNydusWorm": [
+2,
+0
+],
+"SupplyDepot": [
+0,
+2
+],
+"SupplyDrop": [
+2,
+1
+],
+"SwarmSeeds": [
+2,
+0
+],
+"TechLabBarracks": [
+2,
+0
+],
+"TechLabFactory": [
+2,
+0
+],
+"TechLabStarport": [
+2,
+0
+],
+"TemplarArchive": [
+1,
+0
+],
+"TerranBuild": [
+2,
+0
+],
+"TerranBuildAdvanced": [
+2,
+1
+],
+"TerranInfantryArmorLevel1": [
+0,
+1
+],
+"TerranInfantryArmorLevel2": [
+0,
+1
+],
+"TerranInfantryArmorLevel3": [
+0,
+1
+],
+"TerranInfantryWeaponsLevel1": [
+0,
+0
+],
+"TerranInfantryWeaponsLevel2": [
+0,
+0
+],
+"TerranInfantryWeaponsLevel3": [
+0,
+0
+],
+"TerranShipPlatingLevel1": [
+1,
+1
+],
+"TerranShipPlatingLevel2": [
+1,
+1
+],
+"TerranShipPlatingLevel3": [
+1,
+1
+],
+"TerranShipWeaponsLevel1": [
+1,
+0
+],
+"TerranShipWeaponsLevel2": [
+1,
+0
+],
+"TerranShipWeaponsLevel3": [
+1,
+0
+],
+"TerranVehiclePlatingLevel1": [
+0,
+1
+],
+"TerranVehiclePlatingLevel2": [
+0,
+1
+],
+"TerranVehiclePlatingLevel3": [
+0,
+1
+],
+"TerranVehicleWeaponsLevel1": [
+0,
+0
+],
+"TerranVehicleWeaponsLevel2": [
+0,
+0
+],
+"TerranVehicleWeaponsLevel3": [
+0,
+0
+],
+"Thor": [
+0,
+2
+],
+"TimeWarp": [
+2,
+0
+],
+"Transfusion": [
+2,
+2
+],
+"TransportMode": [
+2,
+1
+],
+"TwilightCouncil": [
+0,
+0
+],
+"Ultralisk": [
+2,
+2
+],
+"UltraliskCavern": [
+2,
+0
+],
+"Unsiege": [
+2,
+1
+],
+"UpgradeBuildingArmorLevel1": [
+1,
+2
+],
+"UpgradeToPlanetaryFortress": [
+0,
+4
+],
+"UpgradeToWarpGate": [
+2,
+0
+],
+"VikingFighter": [
+0,
+0
+],
+"VoidRay": [
+0,
+1
+],
+"VoidRayHallucination": [
+1,
+2
+],
+"Vortex": [
+2,
+1
+],
+"WarpPrism": [
+0,
+1
+],
+"WarpPrismHallucination": [
+2,
+0
+],
+"WarpPrismLoad": [
+2,
+2
+],
+"WarpPrismUnloadAll": [
+2,
+3
+],
+"WeaponsFree": [
+1,
+3
+],
+"YamatoGun": [
+2,
+0
+],
+"Zealot": [
+0,
+0
+],
+"ZealotHallucination": [
+0,
+1
+],
+"Zergling": [
+0,
+2
+],
+"hydraliskspeed": [
+0,
+0
+],
+"overlordspeed": [
+1,
+0
+],
+"zergflyerarmor1": [
+0,
+1
+],
+"zergflyerarmor2": [
+0,
+1
+],
+"zergflyerarmor3": [
+0,
+1
+],
+"zergflyerattack1": [
+0,
+0
+],
+"zergflyerattack2": [
+0,
+0
+],
+"zergflyerattack3": [
+0,
+0
+],
+"zerggroundarmor1": [
+0,
+2
+],
+"zerggroundarmor2": [
+0,
+2
+],
+"zerggroundarmor3": [
+0,
+2
+],
+"zerglingattackspeed": [
+0,
+1
+],
+"zerglingmovementspeed": [
+0,
+0
+],
+"zergmeleeweapons1": [
+0,
+0
+],
+"zergmeleeweapons2": [
+0,
+0
+],
+"zergmeleeweapons3": [
+0,
+0
+],
+"zergmissileweapons1": [
+0,
+1
+],
+"zergmissileweapons2": [
+0,
+1
+],
+"zergmissileweapons3": [
+0,
+1
+]
+},
+"heroes": {
+"AcquireMove": [
+0,
+4
+],
+"AetherMawAetherStorm": [
+2,
+0
+],
+"AlarakDeadlyCharge": [
+2,
+2
+],
+"AlarakKnockback": [
+2,
+0
+],
+"AlarakMindBlast": [
+1,
+2
+],
+"AlarakPsiOrb": [
+2,
+1
+],
+"AmonCrystalDarkInertia": [
+2,
+1
+],
+"AmonCrystalDematerialize": [
+2,
+0
+],
+"AmonTentacleA": [
+2,
+0
+],
+"AmonTentacleB": [
+2,
+0
+],
+"AmonTentacleC": [
+2,
+0
+],
+"AmonTentacleCHeal": [
+2,
+1
+],
+"AmonTentacleD": [
+2,
+0
+],
+"AmonTentacleDShowsAoE": [
+2,
+1
+],
+"Apocalypse": [
+2,
+3
+],
+"ApolloCloakOnNova": [
+2,
+2
+],
+"ArtanisAstralWind": [
+2,
+2
+],
+"ArtanisChannel": [
+0,
+0
+],
+"ArtanisChannelOff": [
+0,
+1
+],
+"ArtanisForceOfWill": [
+2,
+3
+],
+"ArtanisLightningDash": [
+2,
+0
+],
+"ArtanisResurgence": [
+2,
+1
+],
+"AssaultMode": [
+2,
+3
+],
+"Attack": [
+0,
+4
+],
+"AttackBarrage": [
+1,
+4
+],
+"AttackBuilding": [
+0,
+4
+],
+"AttackChampions": [
+0,
+4
+],
+"AttackGhost": [
+0,
+4
+],
+"Banshee": [
+2,
+3
+],
+"BioPlasmidDischarge": [
+2,
+0
+],
+"BioStasis": [
+2,
+1
+],
+"BlightbringerCreateEggs": [
+2,
+0
+],
+"BlightbringerCreateLargeEggs": [
+2,
+1
+],
+"Blink": [
+2,
+0
+],
+"BuildCreepTumor": [
+2,
+0
+],
+"BurrowDown": [
+2,
+4
+],
+"BurrowUp": [
+2,
+4
+],
+"Cancel": [
+2,
+4
+],
+"CancelBuilding": [
+2,
+4
+],
+"Carrier": [
+0,
+4
+],
+"CelestialBeam": [
+2,
+0
+],
+"ChainReaction": [
+2,
+1
+],
+"ChangeFacing": [
+2,
+1
+],
+"CloakOff": [
+1,
+3
+],
+"CloakOnFlagship": [
+2,
+3
+],
+"Colossus": [
+0,
+2
+],
+"ConsumeDNA": [
+2,
+0
+],
+"DarkTemplarChampionPermanentlyCloaked": [
+2,
+1
+],
+"DeepTunnel": [
+2,
+3
+],
+"DehakaCliffJumper": [
+2,
+3
+],
+"DehakaHeal": [
+2,
+2
+],
+"DehakaMirrorImage": [
+2,
+1
+],
+"DehakaMirrorImageCliffJumper": [
+2,
+1
+],
+"Detector": [
+2,
+3
+],
+"DevastatingShot": [
+2,
+0
+],
+"Domination": [
+2,
+1
+],
+"Drag": [
+2,
+0
+],
+"EntropicBlast": [
+2,
+0
+],
+"Feedback": [
+2,
+0
+],
+"FenixSOACharge": [
+2,
+0
+],
+"FenixWhirlwind": [
+2,
+1
+],
+"FighterMode": [
+2,
+3
+],
+"FlagshipTimeBomb": [
+2,
+0
+],
+"FlagshipWarpInPhoenix": [
+2,
+1
+],
+"FlagshipWarpInScout": [
+2,
+2
+],
+"Frenzied": [
+2,
+1
+],
+"Ghost": [
+2,
+1
+],
+"GhostHoldFire": [
+1,
+2
+],
+"GravitonPrison": [
+2,
+1
+],
+"GrowHugeQueen": [
+2,
+3
+],
+"GrowLargeQueen": [
+2,
+2
+],
+"GrowSwarmQueen": [
+2,
+1
+],
+"Halt": [
+2,
+3
+],
+"HaveNovaGadgetDefensiveDroneSummon": [
+2,
+1
+],
+"HeroNukeCalldown": [
+2,
+4
+],
+"HotSBioPlasmidDischarge": [
+2,
+0
+],
+"HotSBioStasis": [
+2,
+1
+],
+"HybridCPlasmaBlast": [
+2,
+2
+],
+"HybridChannelEnd": [
+2,
+3
+],
+"HybridChannelStart": [
+2,
+3
+],
+"HybridDominatorPlasmaBlast": [
+2,
+0
+],
+"HybridFAoEStun": [
+2,
+1
+],
+"HybridGeneralMindControl": [
+2,
+0
+],
+"HybridGeneralPhaseShift": [
+2,
+0
+],
+"Hydralisk": [
+1,
+1
+],
+"HyperionKorhalRegen": [
+2,
+1
+],
+"HyperionKorhalRegenOff": [
+2,
+4
+],
+"HyperionKorhalYamato": [
+2,
+0
+],
+"HyperionYamatoGun": [
+2,
+0
+],
+"Immortal": [
+0,
+3
+],
+"Implosion": [
+2,
+1
+],
+"K5AutoExtractor": [
+1,
+0
+],
+"K5Cooldowns": [
+1,
+2
+],
+"K5CreepBonuses": [
+1,
+1
+],
+"K5DropPods": [
+2,
+3
+],
+"K5Fury": [
+1,
+2
+],
+"K5GasBonuses": [
+1,
+1
+],
+"K5HeroicFortitude": [
+2,
+0
+],
+"K5ImprovedOverlords": [
+1,
+0
+],
+"K5InfestBroodlings": [
+1,
+2
+],
+"K5Leviathan": [
+2,
+3
+],
+"K5TwoDrones": [
+1,
+1
+],
+"K5ZerglingRespawn": [
+1,
+0
+],
+"KaiserWormScourgeMissile": [
+2,
+0
+],
+"KerriganEpilogue03CreepTeleport": [
+2,
+2
+],
+"KerriganEpilogue03Extinction": [
+2,
+3
+],
+"KerriganEpilogue03Heal": [
+2,
+1
+],
+"KerriganEpilogue03QuantumRay": [
+2,
+0
+],
+"KerriganEpilogueDamageAura": [
+1,
+4
+],
+"KerriganNova": [
+2,
+4
+],
+"KerriganVoidApocalypse": [
+2,
+3
+],
+"KerriganVoidChainReaction": [
+2,
+1
+],
+"KerriganVoidFury": [
+1,
+0
+],
+"KerriganVoidKineticBlast": [
+2,
+0
+],
+"KerriganVoidSpawnBanelings": [
+2,
+2
+],
+"KraithCrashingCharge": [
+2,
+1
+],
+"KraithSpineVolley": [
+2,
+0
+],
+"LeviathanSpawnMutalisk": [
+2,
+2
+],
+"Lift": [
+2,
+4
+],
+"MaarChannelEnd": [
+2,
+3
+],
+"MaarChannelStart": [
+2,
+3
+],
+"Marine": [
+2,
+0
+],
+"MegalithCutterBeam": [
+2,
+0
+],
+"MegalithCutterDock": [
+2,
+2
+],
+"MindBolt": [
+2,
+0
+],
+"MissilePods": [
+2,
+1
+],
+"MohandarOmnislash": [
+2,
+2
+],
+"MorphMorphalisk": [
+2,
+1
+],
+"Move": [
+0,
+0
+],
+"MoveChampions": [
+0,
+0
+],
+"MoveHoldPosition": [
+0,
+2
+],
+"MovePatrol": [
+0,
+3
+],
+"Mutalisk": [
+1,
+2
+],
+"NarudEpilogueSpawnModeOff": [
+1,
+1
+],
+"NarudEpilogueSpawnModeOn": [
+1,
+1
+],
+"NarudEpilogueSummonShadeofNarud": [
+2,
+1
+],
+"NarudEpilogueTrain": [
+1,
+0
+],
+"NovaArmorBlinkSuitBlink": [
+2,
+2
+],
+"NovaArmorJumpSuit": [
+2,
+2
+],
+"NovaArmorMoebiusSuit": [
+1,
+0
+],
+"NovaArmorStealthSuit": [
+2,
+2
+],
+"NovaDomination": [
+2,
+3
+],
+"NovaEradicatorAssaultMode": [
+2,
+1
+],
+"NovaEradicatorFlamethrowerOff": [
+2,
+2
+],
+"NovaEradicatorFlamethrowerOn": [
+2,
+2
+],
+"NovaEradicatorLaunchMissile": [
+2,
+0
+],
+"NovaEradicatorMissileMode": [
+2,
+1
+],
+"NovaEradicatorRailgun": [
+2,
+3
+],
+"NovaEradicatorRailgunFire": [
+1,
+3
+],
+"NovaFrenzy": [
+2,
+4
+],
+"NovaGadgetFlashBangGrenades": [
+2,
+1
+],
+"NovaGadgetHolographicDecoy": [
+2,
+1
+],
+"NovaGadgetPulseGrenades": [
+2,
+1
+],
+"NovaHelmetGhostVisor": [
+2,
+3
+],
+"NovaHelmetRangefinderOculus": [
+2,
+3
+],
+"NovaReleaseMinion": [
+2,
+3
+],
+"NovaSilentkill": [
+2,
+0
+],
+"NovaWeaponBlazefireBladeShadowFury": [
+2,
+0
+],
+"NovaWeaponCanisterRifleSnipe": [
+2,
+0
+],
+"NovaWeaponCanisterRifleSwap": [
+0,
+0
+],
+"NovaWeaponHellfireShotgunBlast": [
+2,
+0
+],
+"NovaWeaponHellfireShotgunSwap": [
+0,
+1
+],
+"NovaWeaponInvictusLongshotLockdown": [
+2,
+0
+],
+"NovaWeaponInvictusLongshotSwap": [
+0,
+2
+],
+"NovaWeaponPlasmaBlastNew": [
+2,
+0
+],
+"NovaWeaponPsiBlade": [
+2,
+0
+],
+"NovaWeaponPsiBladeSwap": [
+1,
+0
+],
+"NovaWeaponPsiRifleAbduct": [
+2,
+0
+],
+"NovaWeaponPsiRifleSwap": [
+0,
+3
+],
+"OmegaStorm": [
+2,
+0
+],
+"ParasiticInvasion": [
+2,
+0
+],
+"PermanentlyCloakedNova": [
+1,
+0
+],
+"PhaseCannon": [
+2,
+2
+],
+"PitAlarakChargeUp": [
+1,
+0
+],
+"PitAlarakChargeUpCancel": [
+1,
+0
+],
+"PitAlarakFightDummyAbility": [
+1,
+3
+],
+"PitAlarakKillMalash": [
+1,
+4
+],
+"PitAlarakPsiShift": [
+1,
+1
+],
+"PitAlarakSuperMove": [
+2,
+2
+],
+"PitAlarakTerrazineTeleport": [
+2,
+3
+],
+"PitMalashChargeUp": [
+1,
+0
+],
+"PitMalashChargeUpCancel": [
+1,
+0
+],
+"PitMalashFightDummyAbility": [
+1,
+3
+],
+"PitMalashKillAlarak": [
+1,
+4
+],
+"PitMalashPsiShift": [
+2,
+0
+],
+"PitMalashSuperMove": [
+2,
+2
+],
+"PitMalashUppercut": [
+2,
+1
+],
+"PlanetCracker": [
+2,
+4
+],
+"PlanetCrackerOff": [
+2,
+1
+],
+"PrimalHeal": [
+2,
+2
+],
+"PrimalSlash": [
+2,
+0
+],
+"PrimalSpawning": [
+0,
+0
+],
+"ProdigalEngineer": [
+2,
+1
+],
+"PsiStorm": [
+2,
+1
+],
+"PsiStrike": [
+2,
+1
+],
+"PsionicLift": [
+2,
+1
+],
+"PsionicRadar": [
+1,
+1
+],
+"PsionicShockwave": [
+2,
+0
+],
+"PurifierPowerDown": [
+2,
+0
+],
+"PurifierPowerUp": [
+2,
+0
+],
+"Rally": [
+2,
+4
+],
+"RallyEgg": [
+1,
+4
+],
+"Reclamation": [
+2,
+0
+],
+"RepairSupportDroneA": [
+2,
+0
+],
+"RepairSupportDroneB": [
+2,
+1
+],
+"ResetTurret": [
+1,
+1
+],
+"SJPirateLightningStorm": [
+2,
+1
+],
+"SiegeTank": [
+2,
+2
+],
+"SlivanPuke": [
+2,
+0
+],
+"SoulAbsorption": [
+2,
+1
+],
+"SpawnBanelings": [
+2,
+2
+],
+"SpawnBroodLord": [
+2,
+3
+],
+"Stalker": [
+0,
+1
+],
+"Stop": [
+0,
+1
+],
+"StukovCrystalChannel": [
+2,
+2
+],
+"StukovInfestedTerrans": [
+2,
+1
+],
+"StukovRegenAura": [
+2,
+3
+],
+"SuperStimpackNova": [
+2,
+1
+],
+"SwarmQueenCorpser": [
+2,
+2
+],
+"SwarmQueenHydralisk": [
+2,
+3
+],
+"SwarmQueenHydraliskImpaler": [
+2,
+3
+],
+"SwarmQueenHydraliskLurker": [
+2,
+3
+],
+"SwarmQueenParasiticInvasion": [
+2,
+0
+],
+"SwarmQueenRaptor": [
+2,
+1
+],
+"SwarmQueenRegenAura": [
+1,
+0
+],
+"SwarmQueenRoach": [
+2,
+2
+],
+"SwarmQueenSwarmling": [
+2,
+1
+],
+"SwarmQueenVile": [
+2,
+2
+],
+"SwarmQueenZergling": [
+2,
+1
+],
+"TitanMechBombardment": [
+2,
+0
+],
+"TitanMechGunShot": [
+2,
+0
+],
+"TitanMechGunShotCharge": [
+1,
+1
+],
+"TitanMechMissileShot": [
+2,
+1
+],
+"TitanMechRepel": [
+2,
+2
+],
+"Transfusion": [
+2,
+2
+],
+"TurnTurret": [
+1,
+0
+],
+"Ultralisk": [
+1,
+3
+],
+"UmbraSpireSpawnShadowOfTheVoid": [
+2,
+0
+],
+"VoidRift": [
+2,
+0
+],
+"VoidShieldCapacitor": [
+2,
+2
+],
+"VoidThrasherLightningAoE": [
+2,
+1
+],
+"VoidThrasherLightningAoEExtra": [
+2,
+2
+],
+"VorazunBlink": [
+2,
+0
+],
+"Vortex": [
+2,
+1
+],
+"WarpPrismLoad": [
+2,
+2
+],
+"WarpPrismUnloadAll": [
+2,
+3
+],
+"WeaponsFree": [
+1,
+3
+],
+"WildMutation": [
+2,
+2
+],
+"XelNagaConstructChaseBeam": [
+2,
+3
+],
+"XelNagaConstructRegenerateOn": [
+2,
+4
+],
+"XelNagaConstructSmash": [
+2,
+2
+],
+"XelNagaConstructWhirlwindOff": [
+1,
+3
+],
+"XelNagaShadowStep": [
+2,
+1
+],
+"YagdraFireball": [
+2,
+1
+],
+"YagdraFirebreath": [
+2,
+2
+],
+"YagdraTunnel": [
+2,
+0
+],
+"YamatoGun": [
+2,
+0
+],
+"ZHybridPsychicClones": [
+2,
+3
+],
+"Zealot": [
+0,
+0
+],
+"Zergling": [
+1,
+0
+],
+"ZurvanLightningBreath": [
+1,
+0
+],
+"ZurvanSpawnPrimalHydralisk": [
+2,
+1
+],
+"ZurvanSpawnPrimalUltralisk": [
+2,
+3
+],
+"ZurvanSpawnPrimalZergling": [
+2,
+0
+],
+"ZurvanSpawnRavasaur": [
+2,
+2
+]
+},
+"note": "Command-card positions [row, column] per button face: heroes = Heroic units of the Blizzard campaigns, base = Liberty base mod. Rebuild with tools/scan_card_positions.py."
+}

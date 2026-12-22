@@ -1,0 +1,676 @@
+{
+ "AbyssalReefLE": {
+  "cliffs": [
+   "Elsecaro_Organic_Cliffs"
+  ],
+  "lighting": "Elsecaro",
+  "texture_sets": [
+   "Elsecaro"
+  ],
+  "textures": [
+   "Elsecaro1",
+   "ShakurasSandDark",
+   "HybridLabXelNaga8",
+   "RedstoneMud",
+   "ElsecaroCity3",
+   "XilDirtCracked",
+   "AgriaRock",
+   "IceWorldEx2_8"
+  ]
+ },
+ "AcropolisLE": {
+  "cliffs": [
+   "Elsecaro_Manmade_Cliffs",
+   "Elsecaro_Organic_Cliffs",
+   "MeinhoffEx1Cliff0",
+   "AiurTempleCliff1"
+  ],
+  "lighting": "Elsecaro",
+  "texture_sets": [
+   "Elsecaro",
+   "ElsecaroCity"
+  ],
+  "textures": [
+   "Elsecaro1",
+   "AiurTemple8",
+   "TyradorBigBricks",
+   "CastanarTilesEx2",
+   "CastanarPanelsEx2",
+   "Elsecaro7",
+   "Elsecaro3",
+   "TyradorSquareBricks",
+   "TyradorRubble",
+   "AiurTemple4",
+   "TarsonisRubble",
+   "Aiur4Temple5"
+  ]
+ },
+ "AscensiontoAiurLE": {
+  "cliffs": [
+   "AiurTempleCliff0",
+   "AiurTempleCliff1",
+   "EndionCliff0"
+  ],
+  "lighting": "Aiur4Temple",
+  "texture_sets": [
+   "Aiur4Temple"
+  ],
+  "textures": [
+   "Aiur4Temple1",
+   "Endion1",
+   "Endion4",
+   "Endion7",
+   "BelShirBricksLargeEx2",
+   "BelShirBrushEx2",
+   "AiurTemple3",
+   "AiurTemple4"
+  ]
+ },
+ "AutomatonLE": {
+  "cliffs": [
+   "TarsonisCityCliff1",
+   "TarsonisCityCliff0",
+   "AiurCityCliff0"
+  ],
+  "lighting": "TarsonisCity",
+  "texture_sets": [
+   "TarsonisCity"
+  ],
+  "textures": [
+   "CompoundMansion_2",
+   "BraxisAlphaMetalEx2",
+   "TarsonisInterior7",
+   "MarSaraPanelsEx2",
+   "EndionAiurProtoss1",
+   "UlnarPortal7",
+   "TarsonisCity2",
+   "Starship5"
+  ]
+ },
+ "BattleontheBoardwalkLE": {
+  "cliffs": [
+   "CompoundFacilityCliff1",
+   "Elsecaro_Organic_Cliffs"
+  ],
+  "lighting": "CompoundMansion",
+  "texture_sets": [
+   "CompoundMansion"
+  ],
+  "textures": [
+   "CompoundMansion_2",
+   "Elsecaro1",
+   "CompoundMansion_1",
+   "CompoundMansion_8",
+   "Elsecaro3",
+   "Endion4",
+   "Elsecaro5",
+   "AiurTemple2"
+  ]
+ },
+ "BlackpinkLE": {
+  "cliffs": [
+   "BlackopsLabCliff0"
+  ],
+  "lighting": "BlackopsLab_A",
+  "texture_sets": [
+   "BlackopsLab_A"
+  ],
+  "textures": [
+   "KorhalCityEx2_1",
+   "KorhalPlatformEx2_6",
+   "BlackOpsLabA3",
+   "BlackOpsLabA4",
+   "KorhalPlatformEx2_4",
+   "HybridLabOuter7",
+   "BlackOpsLabA7",
+   "BattleStation_2"
+  ]
+ },
+ "BlueshiftLE": {
+  "cliffs": [
+   "CastanarEx1Cliff0",
+   "HybridLabOuterCliff0"
+  ],
+  "lighting": "CastanarEx2",
+  "texture_sets": [
+   "CastanarEx2"
+  ],
+  "textures": [
+   "ShakurasCity3",
+   "ShakurasTemple2",
+   "ShakurasTemple3",
+   "ShakurasTemple4",
+   "DesertWorld3",
+   "DesertWorld1",
+   "DesertWorld7",
+   "DesertWorld6"
+  ]
+ },
+ "CatalystLE": {
+  "cliffs": [
+   "MarSaraEx1Cliff1",
+   "KorhalOutskirtsCliff0",
+   "KorhalOutskirtsCliff1"
+  ],
+  "lighting": "MarSaraEx1",
+  "texture_sets": [
+   "MarSaraEx1"
+  ],
+  "textures": [
+   "UlaanRoughRock",
+   "HybridLabXelNaga6",
+   "HybridLabXelNaga7",
+   "PortCityB7",
+   "MarSaraBlackenedRock",
+   "MarSaraRocky",
+   "MarSaraSand",
+   "HybridLabXelNaga5"
+  ]
+ },
+ "CeruleanFallLE": {
+  "cliffs": [
+   "ShakurasTempleCliff0",
+   "ShakurasTempleCliff1"
+  ],
+  "lighting": "ShakurasTemple",
+  "texture_sets": [
+   "ShakurasTemple"
+  ],
+  "textures": [
+   "Aiur4City1",
+   "AiurCity10",
+   "ShakurasTemple8",
+   "ShakurasTemple3",
+   "CharDirtLightEx2",
+   "NewFolsomSand",
+   "XelNagaCavern6",
+   "ShakurasDirtCracked"
+  ]
+ },
+ "CyberForestLE": {
+  "cliffs": [
+   "AiurTempleCliff0",
+   "HybridLabInnerCliff1",
+   "LabCliff1",
+   "AgriaEx1Cliff0"
+  ],
+  "lighting": "AiurTemple",
+  "texture_sets": [
+   "AiurTemple",
+   "Char2"
+  ],
+  "textures": [
+   "AiurTemple2",
+   "HybridLabInner7",
+   "UmojaEx3_2",
+   "BattleStation_5",
+   "DesertWorld3",
+   "UmojaEx3_3",
+   "TarsonisCity5",
+   "Purification_Desert_7"
+  ]
+ },
+ "DiscoBloodbathLE": {
+  "cliffs": [
+   "KorhalCityEx2"
+  ],
+  "lighting": "KorhalCityEx2",
+  "texture_sets": [
+   "KorhalCityEx2"
+  ],
+  "textures": [
+   "KorhalCityEx2_1",
+   "HybridLabOuter8",
+   "DefendersCity_1",
+   "ShakurasCity5",
+   "TarsonisInterior3",
+   "HybridLabInner7",
+   "BlackOpsLabA4",
+   "UlnarOuter7"
+  ]
+ },
+ "EphemeronLE": {
+  "cliffs": [
+   "Char2Cliff1",
+   "KorhalOutskirtsCliff1",
+   "Elsecaro_Organic_Cliffs"
+  ],
+  "lighting": "VolcanoIsle",
+  "texture_sets": [
+   "VolcanoIsle"
+  ],
+  "textures": [
+   "DefendersCity_2",
+   "ElsecaroCity8",
+   "VolcanoIsle_4",
+   "VolcanoIsle_8",
+   "HavenGrassRocky",
+   "DefendersCity_4",
+   "VolcanoIsle_2",
+   "Elsecaro3"
+  ]
+ },
+ "IncorporealAIE_v4": {
+  "cliffs": [
+   "EndionProtossCliff1",
+   "JarbanMinorJungleCliff0"
+  ],
+  "lighting": "Zerus",
+  "texture_sets": [
+   "Zerus"
+  ],
+  "textures": [
+   "ShakurasRockCracked",
+   "MeinhoffSandDunes",
+   "CharDunes_2",
+   "ProtossBase1",
+   "NewFolsomSand",
+   "Zerus4",
+   "EndionAiurProtoss1",
+   "EndionAiurProtoss2"
+  ]
+ },
+ "KairosJunctionLE": {
+  "cliffs": [
+   "LabCliff1",
+   "MarSaraEx2Cliff0",
+   "MarSaraEx2Cliff1"
+  ],
+  "lighting": "MarSaraEx2",
+  "texture_sets": [
+   "MarSaraEx2"
+  ],
+  "textures": [
+   "MarSaraSandEx2",
+   "StarShip9",
+   "PrisonShip7",
+   "CastanarSmallTiles",
+   "MarSaraRockyEx2",
+   "MarSaraDirtCrackedEx2",
+   "HybridLabOuter8",
+   "MarSaraBlackenedRockEx2"
+  ]
+ },
+ "KingsCoveLE": {
+  "cliffs": [
+   "PurificationDesertCliff0",
+   "PurificationDesertCliff1"
+  ],
+  "lighting": "PurificationDesert",
+  "texture_sets": [
+   "PurificationDesert"
+  ],
+  "textures": [
+   "Purification_Desert_1",
+   "ElsecaroCity5",
+   "Elsecaro3",
+   "Purification_Desert_5",
+   "VolcanoIsle_1",
+   "MeinhoffEx3_1",
+   "MeinhoffEx3_2",
+   "BelShirGrassLightEx2"
+  ]
+ },
+ "LastFantasyAIE": {
+  "cliffs": [
+   "Elsecaro_Organic_Cliffs",
+   "CompoundFacilityCliff0"
+  ],
+  "lighting": "Elsecaro",
+  "texture_sets": [
+   "Elsecaro"
+  ],
+  "textures": [
+   "DefendersCity_8",
+   "AiurTempleJungle5",
+   "AiurTempleJungle3",
+   "TarsonisInterior4",
+   "Elsecaro3",
+   "Endion4",
+   "MarSaraSandEx2",
+   "CompoundMansion_2"
+  ]
+ },
+ "LeyLinesAIE_v3": {
+  "cliffs": [
+   "KorhalOutskirtsCliff0",
+   "HybridLabOuterCliff0"
+  ],
+  "lighting": "HybridLabXelNaga",
+  "texture_sets": [
+   "HybridLabXelNaga"
+  ],
+  "textures": [
+   "AiurTempleJungle6",
+   "CharRock",
+   "UmojaEx3_2",
+   "UmojaEx3_1",
+   "Aiur4City6",
+   "Endion6",
+   "KorhalCity6",
+   "KorhalOutskirts7"
+  ]
+ },
+ "MagannathaAIE": {
+  "cliffs": [
+   "AiurCityCliff0",
+   "TyphonEx1Cliff0"
+  ],
+  "lighting": "Zerus",
+  "texture_sets": [
+   "Zerus"
+  ],
+  "textures": [
+   "Zerus1",
+   "Zerus6",
+   "EndionAiurProtoss2",
+   "SpearOfAdun6",
+   "Zerus4",
+   "Zerus7",
+   "Zerus3",
+   "Zerus2"
+  ]
+ },
+ "NeonVioletSquareLE": {
+  "cliffs": [
+   "KorhalCityEx2"
+  ],
+  "lighting": "DefendersCity",
+  "texture_sets": [
+   "DefendersCity"
+  ],
+  "textures": [
+   "DefendersCity_1",
+   "BattleStation_5",
+   "Purification_Desert_7",
+   "ShakurasCity5",
+   "BattleStation_8",
+   "DefendersCity_3",
+   "BlackOpsLabA3",
+   "UlnarPortal6"
+  ]
+ },
+ "NewRepugnancyLE": {
+  "cliffs": [
+   "KorhalCityEx2",
+   "XilEx1Cliff0"
+  ],
+  "lighting": "KorhalCityEx2",
+  "texture_sets": [
+   "KorhalCityEx2"
+  ],
+  "textures": [
+   "AiurTemple2",
+   "KorhalCityEx2_1",
+   "KorhalCityEx2_2",
+   "KorhalWastes_4",
+   "Aiur4City7",
+   "TarsonisCity3",
+   "KorhalWastes_2",
+   "KorhalCityEx2_7"
+  ]
+ },
+ "OdysseyLE": {
+  "cliffs": [
+   "StarShipDarkCliff0",
+   "HavenEx1Cliff0"
+  ],
+  "lighting": "MeinhoffEx3",
+  "texture_sets": [
+   "MeinhoffEx3"
+  ],
+  "textures": [
+   "MeinhoffEx3_1",
+   "MeinhoffEx3_2",
+   "Elsecaro5",
+   "ShakurasCity3",
+   "ShakurasCity1",
+   "Elsecaro3",
+   "BelShirBrushEx2",
+   "AiurCity10"
+  ]
+ },
+ "ParaSiteLE": {
+  "cliffs": [
+   "CastanarCliff0",
+   "BlackopsLabCliff0",
+   "LabCliff1"
+  ],
+  "lighting": "CastanarEx2",
+  "texture_sets": [
+   "CastanarEx2"
+  ],
+  "textures": [
+   "DominionLab3",
+   "CastanarRockEx2",
+   "Elsecaro5",
+   "XilGrass",
+   "CastanarMeshEx2",
+   "DominionLab1",
+   "CastanarSmallTilesEx2",
+   "KorhalCity5"
+  ]
+ },
+ "PersephoneAIE_v4": {
+  "cliffs": [
+   "EndionCliff0",
+   "EndionCliff1"
+  ],
+  "lighting": "Endion",
+  "texture_sets": [
+   "Endion"
+  ],
+  "textures": [
+   "JarbanMinor_Jungle2",
+   "BelShirDirtDarkEx2",
+   "HavenDirt",
+   "ShakurasCity6",
+   "ProtossBase6",
+   "Endion4",
+   "ShakurasCity7",
+   "ShakurasCity4"
+  ]
+ },
+ "PortAleksanderLE": {
+  "cliffs": [
+   "TarsonisEx1Cliff0",
+   "TarsonisCityCliff0"
+  ],
+  "lighting": "TarsonisEx1",
+  "texture_sets": [
+   "TarsonisEx1"
+  ],
+  "textures": [
+   "TarsonisDirt",
+   "AiurTemple1",
+   "MarSaraPanelsEx2",
+   "AvernusMesh",
+   "TarsonisCracks",
+   "KorhalCityEx2_7",
+   "TarsonisRubble",
+   "KorhalPlatformEx2_5"
+  ]
+ },
+ "PylonAIE_v4": {
+  "cliffs": [
+   "ProtossBaseManmadeCliffs",
+   "ShakurasEx1Cliff0"
+  ],
+  "lighting": "ShadowCorpsPlatform",
+  "texture_sets": [
+   "ShadowCorpsPlatform"
+  ],
+  "textures": [
+   "Elsecaro1",
+   "ShakurasTemple1",
+   "ShakurasSand",
+   "ShakurasCity3",
+   "ShakurasCity1",
+   "Aiur4City5",
+   "ShakurasTemple3",
+   "Elsecaro12"
+  ]
+ },
+ "StasisLE": {
+  "cliffs": [
+   "CybrossCliff0"
+  ],
+  "lighting": "Cybros",
+  "texture_sets": [
+   "Cybros"
+  ],
+  "textures": [
+   "Cybros2",
+   "Cybros1",
+   "Cybros6",
+   "Cybros7",
+   "Cybros8",
+   "Cybros4",
+   "UmojaEx3_3",
+   "Cybros5"
+  ]
+ },
+ "ThunderbirdLE": {
+  "cliffs": [
+   "ShakurasTempleCliff0",
+   "XelNagaCavernCliff1",
+   "ShakurasTempleCliff1"
+  ],
+  "lighting": "ShakurasTemple",
+  "texture_sets": [
+   "ShakurasTemple"
+  ],
+  "textures": [
+   "ShakurasTemple1",
+   "ShakurasTemple2",
+   "ShakurasTemple3",
+   "UlaanSand",
+   "ShakurasTemple8",
+   "ShakurasTemple6",
+   "XelNagaCavern4",
+   "UlnarPortal7"
+  ]
+ },
+ "TorchesAIE_v4": {
+  "cliffs": [
+   "HybridLabXelNagaCliff0",
+   "SlaynCliff0",
+   "SlaynCliff1"
+  ],
+  "lighting": "HybridLabXelNaga",
+  "texture_sets": [
+   "HybridLabXelNaga"
+  ],
+  "textures": [
+   "SlaynGrass2",
+   "Endion1",
+   "SlaynGrass3",
+   "TarsonisCity5",
+   "SlaynGrass5",
+   "SlaynGrass8",
+   "SlaynGrass4",
+   "Slayn4"
+  ]
+ },
+ "TritonLE": {
+  "cliffs": [
+   "ValhallaEx1Cliff1",
+   "ZhakulDasEx1Cliff0"
+  ],
+  "lighting": "MeinhoffEx3",
+  "texture_sets": [
+   "MeinhoffEx3"
+  ],
+  "textures": [
+   "SnowRefinery7",
+   "ShakurasSandDark",
+   "KorhalPlatform1",
+   "BattleStation_5",
+   "SnowRefinery4",
+   "AvernusLargeTiles",
+   "SnowRefinery5",
+   "IceWorld3"
+  ]
+ },
+ "UltraloveAIE": {
+  "cliffs": [
+   "LabCliff1",
+   "HybridLabOuterCliff0",
+   "TheVoidCliff0"
+  ],
+  "lighting": "RedstoneEx1",
+  "texture_sets": [
+   "RedstoneEx1"
+  ],
+  "textures": [
+   "DominionLab3",
+   "SlaynGrass4",
+   "JarbanMinor_Jungle3",
+   "KorhalCityEx2_5",
+   "KorhalCityEx2_8",
+   "DominionLab1",
+   "HybridLabInner6",
+   "HybridLabInner8"
+  ]
+ },
+ "WintersGateLE": {
+  "cliffs": [
+   "SlaynCliff1",
+   "SlaynCliff0"
+  ],
+  "lighting": "Slayn",
+  "texture_sets": [
+   "Slayn"
+  ],
+  "textures": [
+   "IceWorld1",
+   "Slayn7",
+   "Slayn8",
+   "Slayn4",
+   "Slayn2",
+   "IceWorldEx2_3",
+   "Slayn5",
+   "IceWorldEx2_5"
+  ]
+ },
+ "WorldofSleepersLE": {
+  "cliffs": [
+   "CastanarEx1Cliff0",
+   "HybridLabOuterCliff0"
+  ],
+  "lighting": "CastanarEx2",
+  "texture_sets": [
+   "CastanarEx2"
+  ],
+  "textures": [
+   "ZhakulDasTiles",
+   "ShakurasRockRough",
+   "SlaynGrass4",
+   "UlnarOuter7",
+   "ShakurasRockCracked",
+   "CompoundSewer_3",
+   "XilDirt",
+   "CompoundSewer_4"
+  ]
+ },
+ "YearZeroLE": {
+  "cliffs": [
+   "TheVoidCliff1",
+   "TheVoidCliff0"
+  ],
+  "lighting": "TheVoid",
+  "texture_sets": [
+   "TheVoid"
+  ],
+  "textures": [
+   "Void3",
+   "UlnarPortal4",
+   "JarbanMinor_Jungle7",
+   "KorhalCityEx2_5",
+   "KorhalCityEx2_8",
+   "CharRockEx2",
+   "JarbanMinor_Jungle6",
+   "SlaynGrass4"
+  ]
+ }
+}

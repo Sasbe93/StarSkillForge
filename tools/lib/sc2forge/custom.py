@@ -1,0 +1,438 @@
+"""Custom content: units, abilities, effects, behaviors, buttons and editor-composed models (GEN-CUSTOM-01).
+
+Collects catalog entries and serialises them into Base.SC2Data/GameData/<Type>Data.xml, plus GameStrings and
+GameHotkeys entries. Field names follow Blizzard GameData (SC2GameData, Liberty mod): CUnit AbilArray/CardLayouts,
+CAbilEffectInstant Effect index="0" / Cost / CmdButtonArray, CEffectSet EffectArray, CEffectEnumArea AreaArray,
+CEffectDamage Amount, CEffectModifyUnit ImpactUnit + VitalArray Change, CEffectApplyBehavior Behavior, CBehaviorBuff
+Alignment/Duration/InfoIcon/Modification, CModel ScaleMin/ScaleMax, CActorModel parent ModelAddition with HostSiteOps and
+UnitBirth/UnitDeath events, actor messages SetTintColor r,g,b and SetScale.
+PROOF LEVEL: static only. Whether the SC2 Editor loads generator-written GameData, and whether actors parented on concrete
+stock actors keep their look, is UNVERIFIED until the owner opens the map in the editor.
+Every id the content links to is checked by check custom_content against the map's own data and the names-only stock list
+data/sc2_catalog_refs.json."""
+import json, os
+from xml.sax.saxutils import quoteattr as qa
+
+PREFIX = 'VSF_'
+SITES = {'Origin': 'SOpAttachOrigin', 'Center': 'SOpAttachCenter', 'Overhead': 'SOpAttachOverhead', 'Head': 'SOpAttachHead',
+         'Weapon': 'SOpAttachWeapon', 'HardPoint': 'SOpAttachHardPoint', 'OriginStationary': 'SOpAttachOriginStationary'}
+FILES = {'CUnit': 'UnitData', 'CAbil': 'AbilData', 'CEffect': 'EffectData', 'CBehavior': 'BehaviorData', 'CButton': 'ButtonData',
+         'CActor': 'ActorData', 'CModel': 'ModelData', 'CWeapon': 'WeaponData', 'CUpgrade': 'UpgradeData',
+         'CValidator': 'ValidatorData', 'CRequirement': 'RequirementData', 'CRequirementNode': 'RequirementNodeData',
+         'CFootprint': 'FootprintData', 'CSound': 'SoundData', 'CTexture': 'TextureData'}
+
+def _family(cls):
+    # requirement NODES (CRequirementOr, CRequirementCountUpgrade, ...) live in their own catalog (RequirementNodeData)
+    # in Blizzard's data; only CRequirement itself is a RequirementData entry
+    if cls.startswith('CRequirement'): return 'CRequirement' if cls == 'CRequirement' else 'CRequirementNode'
+    return next((p for p in FILES if cls.startswith(p)), cls)
+_REFS = None
+def stock():
+    global _REFS
+    if _REFS is None: _REFS = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'sc2_catalog_refs.json')))
+    return _REFS
+
+_ARR = None
+def abil_arrays():
+    """Merged stock AbilArray link order per unit (names only; tools/scan_abil_arrays.py)."""
+    global _ARR
+    if _ARR is None: _ARR = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'abil_arrays.json')))['units']
+    return _ARR
+
+_ACT = None; _FACTS = None
+def actor_events():
+    """Stock CActorUnit own-unit event slots (data/unit_actor_events.json, tools/scan_unit_actors.py)."""
+    global _ACT
+    if _ACT is None: _ACT = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'unit_actor_events.json')))['actors']
+    return _ACT
+def unit_facts():
+    """Stock CUnit facts (data/unit_facts.json): food, structure, worker, heroic, radii, footprint, attack/move/morph ids."""
+    global _FACTS
+    if _FACTS is None: _FACTS = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'unit_facts.json')))
+    return _FACTS
+def stock_actor_for(unit):
+    """The stock CActorUnit whose unitName is <unit> (Blizzard names it like the unit)."""
+    A = actor_events()
+    if unit in A and A[unit]['unitName'] == unit: return unit
+    return next((k for k, v in sorted(A.items()) if v['unitName'] == unit), None)
+ROOT_SLOTS = 6     # On slots 0-5 (root template) are the only ones edited by index (see custom_unit)
+SCALE_BAND = (0.85, 1.15)     # Blizzard campaign maps never scale placed combat units or buildings outside this band
+
+def Attach(model, site='Overhead', scale=1.0, tint=None):
+    """One stock model hosted on a custom unit (editor composition, no import). site: a key of SITES."""
+    assert site in SITES, 'unknown attach site %s' % site
+    return dict(model=model, site=site, scale=scale, tint=tint)
+
+def _num(v): return ('%.6f' % v).rstrip('0').rstrip('.') if isinstance(v, float) else str(v)
+
+class Catalog:
+    def __init__(self, prefix=PREFIX):
+        self.prefix = prefix     # custom id prefix: VSF_ for maps, a mod's own prefix (e.g. XX_) for a ModProject
+        self.overrides = []      # (class, stock id, reason, body lines, default flag): intended edits of stock entries (mods)
+        self.entries = []        # (class, id, parent, body lines)
+        self.strings = {}; self.hotkeys = {}; self.meta = []     # meta: dicts for the manifest (role, visual ...)
+        self.models = {}         # composed model id -> dict(base, scale, tint, attachments)
+        self.stack = 'multiplayer'   # MapProject.stack() sets it: actor event slot numbers differ per dependency stack
+
+    def _add(self, cls, eid, parent, body, attrs=None):
+        """attrs: template token attributes of the element (e.g. CActorAction effectImpact/effectLaunch on GenericAttack)."""
+        assert eid.startswith(self.prefix), 'custom ids start with %s (%s)' % (self.prefix, eid)
+        assert not any(e[1] == eid and e[0][:5] == cls[:5] for e in self.entries), 'duplicate id %s' % eid
+        self.entries.append((cls, eid, parent, body))
+        if attrs: self.__dict__.setdefault('attrs', {})[(cls, eid)] = dict(attrs)
+
+    # ---- models ----
+    def composed_model(self, mid, base_model, scale=1.0, tint=None, attachments=(), reason=''):
+        """CModel <mid> parented on a stock CModel with a uniform scale; tint and attachments are applied by the unit
+        actor that uses it. Returns mid."""
+        body = []
+        if scale != 1.0:
+            s = ','.join([_num(float(scale))] * 3); body += ['<ScaleMax value="%s"/>' % s, '<ScaleMin value="%s"/>' % s]
+        self._add('CModel', mid, base_model, body)
+        self.models[mid] = dict(base=base_model, scale=scale, tint=tint, attachments=list(attachments))
+        self.meta.append(dict(kind='model', id=mid, base=base_model, scale=scale, tint=tint, attachments=[a['model'] for a in attachments], reason=reason))
+        return mid
+
+    # ---- units ----
+    def custom_unit(self, uid, parent, name, *, actor_parent=None, model=None, portrait=None, fields=None, abilities=(),
+                    remove_abilities=(), buttons=(), remove_buttons=(), heroic=False, role='', showcase='', description=None,
+                    keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason=''):
+        """CUnit <uid> parented on a stock unit plus a working CActorUnit (docs/knowledge/sc2-data-editor-units.md).
+
+        Identity: Name, Description and the Leader/Hotkey/Select/Subgroup aliases and ReviveType are set to <uid>.
+        A child of a CONCRETE stock entry inherits the template tokens (##id##, ##unitName##) already resolved to the
+        parent, so without this the unit shows the parent's name (Venn appeared as "Queen").
+        Actor: parented on the parent unit's stock actor (keeps portrait, wireframe, icons, sounds, death art), and every
+        inherited own-unit event slot (UnitBirth/UnitRevive/UnitConstruction.<parent>...) is re-pointed to <uid> by index,
+        as Blizzard does (voidmulti CarrierInterceptorDummy parent="Carrier": On index 0-5). Otherwise the actor is created
+        for the stock unit's births and never for <uid> ("Unable to create unit actor. Creating fallback sphere unit.").
+        Abilities: a second CAbilAttack/CAbilMove is refused; inherited stock morph abilities (e.g. BurrowQueenDown, which
+        turns the unit into the stock QueenBurrowed) are removed unless listed in keep_morphs; no stock entry is written.
+        Scale: a model scale outside 0.85-1.15 needs scale_reason and scale_cue (the visible in-game sign, e.g. the
+        briefing line that names it) and scales Radius/SeparationRadius/InnerRadius/MinimapRadius; a scaled structure
+        needs footprint= (a stock footprint id of the matching size). Check scale_justified, GEN-CUSTOM-04."""
+        F = unit_facts(); pf = F['units'].get(parent) or {}
+        removed = []
+        abilities = list(abilities); buttons = list(buttons); extra_events = []; rebind = []
+        if burrow:
+            # Burrow like the stock unit (Hollin Reach v1: the stock morph was removed, so Venn could not burrow): own
+            # morph abilities whose InfoArray points at the custom pair, and a burrowed form that shares this unit's
+            # actor, as Blizzard's Queen actor serves QueenBurrowed (UnitBirth.QueenBurrowed and the MorphFrom/MorphTo
+            # animation events, re-pointed here). The stock button faces BurrowDown/BurrowUp are reused.
+            b = dict(dict(row=2, col=4), **burrow); form = b['form']
+            down, up = uid + 'BurrowDown', uid + 'BurrowUp'
+            self._add('CAbilMorph', down, b['down'], ['<InfoArray index="0" Unit="%s"/>' % form])
+            self._add('CAbilMorph', up, b['up'], ['<InfoArray index="0" Unit="%s"/>' % uid])
+            self.strings['Abil/Name/' + down] = 'Burrow'; self.strings['Abil/Name/' + up] = 'Unburrow'
+            abilities.append(down)
+            # the stock card already has a Burrow button bound to the removed stock morph: re-bind that slot by index
+            # (a second button on the same row/column would stack two faces); without a known index append one
+            bdown = b.get('button_index'); bup = b.get('form_button_index')
+            if bdown is None: buttons.append(('BurrowDown', down + ',Execute', b['row'], b['col']))
+            else: rebind.append((bdown, down + ',Execute'))
+            extra_events = ['<On Terms="UnitBirth.%s" Send="Create"/>' % form,
+                            '<On Terms="UnitBirth.%s" Send="AnimBracketStart Burrow Burrow IGNORE Unburrow ClosingFull,OpeningPlayForever,Instant"/>' % form,
+                            '<On Terms="AbilMorph.*.Cancel; MorphFrom %s; MorphTo %s" Send="AnimClear Burrow"/>' % (uid, form),
+                            '<On Terms="AbilMorph.*.Finish; MorphTo %s; MorphFrom %s" Send="AnimBracketStop Burrow"/>' % (uid, form),
+                            '<On Terms="AbilMorph.*.Finish; MorphTo %s; MorphFrom %s" Send="AnimClear Burrow"/>' % (uid, form)]
+            fl = abil_arrays().get(b['stock_form']) or []
+            assert b['up'] in fl, '%s is not on %s (%s)' % (b['up'], b['stock_form'], fl)
+            fbody = ['<Name value="Unit/Name/%s"/>' % uid, '<Description value="Button/Tooltip/%s"/>' % uid]
+            fbody += ['<%s value="%s"/>' % (k, uid) for k in ('LeaderAlias', 'HotkeyAlias', 'SelectAlias', 'SubgroupAlias', 'ReviveType')]
+            if heroic: fbody.append('<Attributes index="Heroic" value="1"/>')
+            fbody += ['<AbilArray index="%d" removed="1"/>' % fl.index(b['up']), '<AbilArray Link="%s"/>' % up,
+                      '<CardLayouts index="0">', ('    <LayoutButtons index="%d" AbilCmd="%s,Execute"/>' % (bup, up) if bup is not None else
+                      '    <LayoutButtons Face="BurrowUp" Type="AbilCmd" AbilCmd="%s,Execute" Row="%d" Column="%d"/>' % (up, b['row'], b['col'])), '</CardLayouts>']
+            self._add('CUnit', form, b['stock_form'], fbody)
+            self.meta.append(dict(kind='unit', id=form, parent=b['stock_form'], morph_of=uid, role='burrowed form of %s (shares its actor)' % uid,
+                                  removed_abilities=[[fl.index(b['up']), b['up']]], scale=1.0, behaviors=[], removed_behaviors=[]))
+        lst = abil_arrays().get(parent) or []
+        for a in remove_abilities:
+            assert isinstance(a, str), 'remove_abilities takes ability ids, not indices (%r)' % (a,)
+            assert lst and a in lst, 'ability %s is not in the merged AbilArray of %s (%s)' % (a, parent, lst)
+            removed.append((lst.index(a), a))
+        for a in pf.get('morph', []):          # stock morphs lead back to stock units
+            if a not in keep_morphs and a in lst and all(a != r for _, r in removed): removed.append((lst.index(a), a))
+        atk, mov = set(F['attack_abils']), set(F['move_abils'])
+        left = [x for i, x in enumerate(lst) if x and i not in {k for k, _ in removed}] + list(abilities)
+        assert sum(x in atk for x in left) <= 1, 'unit %s would have more than one CAbilAttack: %s' % (uid, [x for x in left if x in atk])
+        assert sum(x in mov for x in left) <= 1, 'unit %s would have more than one CAbilMove: %s' % (uid, [x for x in left if x in mov])
+        mdl = self.models.get(model) or {}; sc = float(mdl.get('scale', 1.0))
+        scaled = not (SCALE_BAND[0] <= sc <= SCALE_BAND[1])
+        if scaled:
+            assert scale_reason and scale_cue, 'unit %s: model scale %.2f needs scale_reason and scale_cue (GEN-CUSTOM-04)' % (uid, sc)
+            assert not pf.get('structure') or footprint, 'unit %s: a structure scaled %.2f needs footprint= of the matching size' % (uid, sc)
+        f = dict(fields or {})
+        if scaled:
+            for k in ('radius', 'separationradius', 'innerradius', 'minimapradius'):
+                if k in pf:
+                    key = {'radius': 'Radius', 'separationradius': 'SeparationRadius', 'innerradius': 'InnerRadius', 'minimapradius': 'MinimapRadius'}[k]
+                    f.setdefault(key, round(pf[k] * sc, 3))
+        if footprint: f.setdefault('Footprint', footprint); f.setdefault('PlacementFootprint', footprint)
+        body = ['<Name value="Unit/Name/%s"/>' % uid, '<Description value="Button/Tooltip/%s"/>' % uid]
+        body += ['<%s value="%s"/>' % (k, uid) for k in ('LeaderAlias', 'HotkeyAlias', 'SelectAlias', 'SubgroupAlias', 'ReviveType')]
+        body += ['<%s value=%s/>' % (k, qa(_num(v))) for k, v in f.items()]
+        if heroic: body.append('<Attributes index="Heroic" value="1"/>')
+        body += ['<AbilArray index="%d" removed="1"/>' % i for i, _ in sorted(removed)]
+        body += ['<AbilArray Link=%s/>' % qa(a) for a in abilities]
+        # behaviors: remove_behaviors are stock BehaviorArray ids (e.g. SensorTowerRadar, whose range actor would draw the
+        # stock 22-30 ring on the clone); the index comes from data/unit_facts.json 'behaviors' or must be index 0
+        sb = pf.get('behaviors') or []
+        for b in remove_behaviors:
+            assert not sb or b in sb, 'behavior %s is not on %s (%s)' % (b, parent, sb)
+            body.append('<BehaviorArray index="%d" removed="1"/>' % (sb.index(b) if sb else 0))
+        body += ['<BehaviorArray Link=%s/>' % qa(b) for b in behaviors]
+        if buttons or remove_buttons or rebind:
+            body.append('<CardLayouts index="0">')
+            body += ['    <LayoutButtons index="%d" AbilCmd=%s/>' % (i, qa(c)) for i, c in rebind]
+            body += ['    <LayoutButtons index="%d" removed="1"/>' % i for i in remove_buttons]
+            body += ['    <LayoutButtons Face=%s Type="AbilCmd" AbilCmd=%s Row="%d" Column="%d"/>' % (qa(fc), qa(c), r, k) for fc, c, r, k in buttons]
+            body.append('</CardLayouts>')
+        self._add('CUnit', uid, parent, body)
+        self.strings['Unit/Name/' + uid] = name
+        self.strings['Button/Tooltip/' + uid] = description or role or name
+        apar = actor_parent or stock_actor_for(parent)
+        self._unit_actor(uid, parent, apar, model, portrait, extra_events)
+        self.meta.append(dict(kind='unit', id=uid, parent=parent, model=model, role=role, showcase=showcase,
+                              removed_abilities=[[i, a] for i, a in sorted(removed)], scale=sc, scale_reason=scale_reason,
+                              scale_cue=scale_cue, actor_parent=apar, behaviors=list(behaviors), removed_behaviors=list(remove_behaviors),
+                              stats=stats, power_reason=power_reason))   # stats: MIS-CUSTOM-05; power_reason: MIS-CUSTOM-06
+        return uid
+
+    # ---- campaign heroes ----
+    HERO_MIN = dict(life_factor=1.6, life_abs=250, armor=1, regen=0.5)    # MIS-HERO-10 (2026-12-09)
+
+    def hero_unit(self, uid, name, *, look, race, life, life_regen, armor, energy, energy_start, energy_regen, speed,
+                  creep_mult, sight, radius, weapons, kit, attributes=('Biological',), armor_name=None, model=None,
+                  portrait=None, burrow=None, role='hero', showcase='', description=None, inner_radius=None,
+                  cargo=2, speed_reason=''):
+        """A campaign hero as Blizzard builds one (swarm campaign K5Kerrigan / KerriganGhostLab): a CUnit WITHOUT a parent,
+        every field written, its own AbilArray (attack, stop, move + the kit) and its own CardLayout. Nothing is inherited,
+        so no stock ability (Creep Tumor, Spawn Larva, stock morphs) and no stock card slot can leak in, and no index edit
+        of a stock array is needed (Hollin Reach v2: Venn was a plain stock Queen with Creep Tumor, burrow on column 3).
+        look: the stock unit whose actor (model, portrait, sounds, death) the hero wears.
+        kit: [(ability, face, row, column)] - every position is checked against Blizzard's campaign heroes (card_positions).
+        burrow: dict(form=<burrowed id>, down=<stock CAbilMorph parent>, up=<stock CAbilMorph parent>, look=<stock burrowed unit>)
+        gives the hero its own burrow pair and a parentless burrowed form; buttons at the campaign position Row 2 Column 4."""
+        F = unit_facts(); pf = F['units'].get(look) or {}
+        ab = ['attack', 'stop', 'move'] + [k[0] for k in kit]
+        card = [('Move', 'move,Move', 0, 0), ('Stop', 'stop,Stop', 0, 1), ('MoveHoldPosition', 'move,HoldPos', 0, 2),
+                ('MovePatrol', 'move,Patrol', 0, 3), ('Attack', 'attack,Execute', 0, 4)]
+        card += [(face, '%s,Execute' % a, r, col) for a, face, r, col in kit]
+        def body_common(u, form=False):
+            b = ['<Name value="Unit/Name/%s"/>' % uid, '<Description value="Button/Tooltip/%s"/>' % uid]
+            b += ['<%s value="%s"/>' % (k, uid) for k in ('LeaderAlias', 'HotkeyAlias', 'SelectAlias', 'SubgroupAlias', 'ReviveType')]
+            b += ['<Race value="%s"/>' % race, '<Mob value="Campaign"/>', '<DeathRevealRadius value="3"/>',
+                  '<FlagArray index="UseLineOfSight" value="1"/>', '<FlagArray index="ArmySelect" value="1"/>',
+                  '<FlagArray index="PreventDestroy" value="1"/>', '<PlaneArray index="Ground" value="1"/>']
+            b += ['<Attributes index="%s" value="1"/>' % a for a in tuple(attributes) + ('Heroic',)]
+            b += ['<LifeStart value="%s"/>' % _num(life), '<LifeMax value="%s"/>' % _num(life), '<LifeRegenRate value="%s"/>' % _num(life_regen),
+                  '<LifeArmor value="%s"/>' % _num(armor), '<EnergyStart value="%s"/>' % _num(energy_start),
+                  '<EnergyMax value="%s"/>' % _num(energy), '<EnergyRegenRate value="%s"/>' % _num(energy_regen),
+                  '<AttackTargetPriority value="20"/>', '<Food value="0"/>', '<CostCategory value="Army"/>',
+                  '<SubgroupPriority value="99"/>', '<RankDisplay value="Never"/>', '<KillDisplay value="Always"/>',
+                  '<Radius value="%s"/>' % _num(radius), '<MinimapRadius value="%s"/>' % _num(radius),
+                  '<InnerRadius value="%s"/>' % _num(inner_radius if inner_radius is not None else min(radius, 0.5)),
+                  '<EditorCategories value="ObjectType:Hero,ObjectFamily:Campaign"/>']
+            if armor_name: b.append('<LifeArmorName value="%s"/>' % armor_name)
+            return b
+        b = body_common(uid)
+        b += ['<Speed value="%s"/>' % _num(speed), '<SpeedMultiplierCreep value="%s"/>' % _num(creep_mult),
+              '<Acceleration value="1000"/>', '<LateralAcceleration value="46"/>', '<TurningRate value="999.8437"/>',
+              '<StationaryTurningRate value="999.8437"/>', '<Sight value="%s"/>' % _num(sight),
+              '<SeparationRadius value="%s"/>' % _num(radius), '<CargoSize value="%d"/>' % cargo,
+              '<Collide index="Ground" value="1"/>', '<Collide index="ForceField" value="1"/>', '<Collide index="Small" value="1"/>',
+              '<Collide index="Locust" value="1"/>', '<PushPriority value="11"/>']
+        extra_events = []; hero_morphs = []
+        if burrow:
+            form = burrow['form']; down, up = uid + 'BurrowDown', uid + 'BurrowUp'
+            self._add('CAbilMorph', down, burrow['down'], ['<InfoArray index="0" Unit="%s"/>' % form])
+            self._add('CAbilMorph', up, burrow['up'], ['<InfoArray index="0" Unit="%s"/>' % uid])
+            self.strings['Abil/Name/' + down] = 'Burrow'; self.strings['Abil/Name/' + up] = 'Unburrow'
+            ab.append(down); card.append(('BurrowDown', down + ',Execute', 2, 4)); hero_morphs = [down]
+            fb = body_common(form, True)
+            fb += ['<Mover value="Burrowed"/>', '<Sight value="5"/>', '<SeparationRadius value="0"/>', '<Collide index="Burrow" value="1"/>',
+                   '<FlagArray index="Cloaked" value="1"/>', '<FlagArray index="Buried" value="1"/>',
+                   '<TurningRate value="719.4726"/>', '<StationaryTurningRate value="719.4726"/>',
+                   '<AbilArray Link="stop"/>', '<AbilArray Link="%s"/>' % up, '<CardLayouts>',
+                   '    <LayoutButtons Face="BurrowUp" Type="AbilCmd" AbilCmd="%s,Execute" Row="2" Column="4"/>' % up, '</CardLayouts>']
+            self._add('CUnit', form, None, fb)
+            self.meta.append(dict(kind='unit', id=form, parent=None, morph_of=uid, role='burrowed form of %s (shares its actor)' % uid,
+                                  removed_abilities=[], scale=1.0, behaviors=[], removed_behaviors=[], hero=True))
+            extra_events = ['<On Terms="UnitBirth.%s" Send="Create"/>' % form,
+                            '<On Terms="UnitBirth.%s" Send="AnimBracketStart Burrow Burrow IGNORE Unburrow ClosingFull,OpeningPlayForever,Instant"/>' % form,
+                            '<On Terms="AbilMorph.*.Cancel; MorphFrom %s; MorphTo %s" Send="AnimClear Burrow"/>' % (uid, form),
+                            '<On Terms="AbilMorph.*.Finish; MorphTo %s; MorphFrom %s" Send="AnimBracketStop Burrow"/>' % (uid, form),
+                            '<On Terms="AbilMorph.*.Finish; MorphTo %s; MorphFrom %s" Send="AnimClear Burrow"/>' % (uid, form)]
+        b += ['<AbilArray Link=%s/>' % qa(a) for a in ab]
+        b += ['<WeaponArray Link=%s/>' % qa(w) for w in weapons]
+        b.append('<CardLayouts>')
+        b += ['    <LayoutButtons Face=%s Type="AbilCmd" AbilCmd=%s Row="%d" Column="%d"/>' % (qa(f), qa(c), r, k) for f, c, r, k in card]
+        b.append('</CardLayouts>')
+        self._add('CUnit', uid, None, b)
+        self.strings['Unit/Name/' + uid] = name
+        self.strings['Button/Tooltip/' + uid] = description or role or name
+        apar = stock_actor_for(look)
+        self._unit_actor(uid, look, apar, model, portrait, extra_events)
+        self.meta.append(dict(kind='unit', id=uid, parent=None, look=look, model=model, role=role, showcase=showcase, hero=True, morphs=hero_morphs,
+                              kit=[list(k) for k in kit], life=life, armor=armor, speed=speed, speed_reason=speed_reason,
+                              removed_abilities=[], scale=1.0, actor_parent=apar, behaviors=[], removed_behaviors=[]))
+        return uid
+
+    def _unit_actor(self, uid, parent, apar, model, portrait, extra_events):
+        """Unit actor parented on the stock actor apar (see custom_unit); returns its attachments' ids."""
+        mdl = self.models.get(model) or {}
+        assert apar, 'no stock unit actor for %s' % parent
+        ab = []
+        ae = actor_events().get(apar) or {}
+        slots = (ae.get('events') or {}).get(self.stack, ae.get('own_slots', {}))
+        n_on = (ae.get('n_on') or {}).get(self.stack)
+        pun = ae.get('unitName', parent)
+        import re as _re
+        full = (ae.get('full') or {}).get(self.stack, {})
+        deep = []
+        for k in sorted(slots, key=int):
+            # Hollin Reach v2 (2026-12-09): index edits past the root slots gave "invalid Send field" / "event without a
+            # triggering message" in game, because the live client's deep slot numbers differ from our local data. Only
+            # the root slots 0-5 are edited by index, and always complete (Terms + Send + Target); every deeper own-unit
+            # event is appended complete instead (never an index edit that relies on the parent's Send).
+            t = _re.sub(r'(?<=[. ])%s(?=\.|;|$|\s)' % _re.escape(pun), uid, slots[k])
+            assert t.strip(), 'empty Terms for slot %s of %s' % (k, apar)
+            fe = full.get(k)
+            assert fe and fe[0].strip(), 'no Send known for slot %s of %s: rescan with tools/scan_unit_actors.py' % (k, apar)
+            send = fe[0]; tgt = fe[1] if len(fe) > 1 else ''
+            ta = (' Target=%s' % qa(tgt)) if tgt else ''
+            if int(k) < ROOT_SLOTS: ab.append('<On index="%s" Terms=%s Send=%s%s/>' % (k, qa(t), qa(send), ta))
+            else: deep.append('<On Terms=%s Send=%s%s/>' % (qa(t), qa(send), ta))
+        ab += deep
+        ab += extra_events
+        if model: ab.append('<Model value=%s/>' % qa(model))
+        if portrait: ab.append('<PortraitModel value=%s/>' % qa(portrait))
+        ab.append('<HighlightTooltip value="Unit/Name/%s"/>' % uid)
+        if mdl.get('tint'): ab.append('<On Terms="ActorCreation" Send="SetTintColor %d,%d,%d"/>' % tuple(mdl['tint']))
+        atts = []
+        for k, a in enumerate(mdl.get('attachments', [])):
+            aid = '%s_Attach%d' % (uid, k); atts.append(aid)
+            ab.append('<On Terms="ActorCreation" Send="Create %s"/>' % aid)
+        self._add('CActorUnit', uid, apar, ab)
+        for aid, a in zip(atts, mdl.get('attachments', [])):
+            att = ['<Model value=%s/>' % qa(a['model']), '<HostSiteOps Ops="%s"/>' % SITES[a['site']], '<On Terms="ActorOrphan" Send="Destroy"/>']
+            if a['scale'] != 1.0: att.append('<On Terms="ActorCreation" Send="SetScale %s"/>' % _num(float(a['scale'])))
+            if a['tint']: att.append('<On Terms="ActorCreation" Send="SetTintColor %d,%d,%d"/>' % tuple(a['tint']))
+            self._add('CActorModel', aid, 'ModelAddition', att)
+        return atts
+
+    # ---- abilities, effects, behaviors, buttons ----
+    def custom_button(self, bid, icon, name, tooltip, hotkey):
+        self._add('CButton', bid, None, ['<Icon value=%s/>' % qa(icon)])
+        self.strings['Button/Name/' + bid] = name; self.strings['Button/Tooltip/' + bid] = tooltip
+        self.hotkeys['Button/Hotkey/' + bid] = hotkey.upper()
+        return bid
+
+    def range_ring(self, bid, radius, name, tooltip, icon='Assets\\Textures\\btn-status-radar.dds'):
+        """A visible range ring on a structure, built like the Sensor Tower's: a hidden CBehaviorBuff (no radar, so it
+        reveals nothing) and a CActorRange parented on the stock SensorTowerRadar ring, created on Behavior.<bid>.On and
+        destroyed on .Off, Range = radius, visible to every player (FogVisibility Visible, as the stock ring). Put bid in
+        the unit's behaviors= and remove the stock SensorTowerRadar from a Sensor Tower clone (else the clone also shows
+        the stock 22/30 ring). Returns bid; the actor is <bid>_Ring."""
+        self._add('CBehaviorBuff', bid, None, ['<InfoIcon value=%s/>' % qa(icon), '<Alignment value="Positive"/>', '<InfoFlags index="Hidden" value="1"/>'])
+        self.strings['Behavior/Name/' + bid] = name; self.strings['Behavior/Tooltip/' + bid] = tooltip
+        self._add('CActorRange', bid + '_Ring', 'SensorTowerRadar', ['<Range value="%s"/>' % _num(float(radius)), '<RangeFlags index="Minimap" value="1"/>',
+                  '<On Terms="Behavior.%s.On" Send="Create"/>' % bid, '<On Terms="Behavior.%s.Off" Send="Destroy"/>' % bid,
+                  '<Inherits index="Visibility" value="0"/>', '<FogVisibility value="Visible"/>'])
+        self.meta.append(dict(kind='range_ring', id=bid, radius=float(radius)))
+        return bid
+
+    def custom_target_ability(self, aid, name, tooltip, effect, *, icon, hotkey, range_, cursor_effect=None, energy=0, cooldown=0, novel=''):
+        """CAbilEffectTarget (unit or point target, like Psionic Storm): Effect, Range, CursorEffect (an enum-area
+        effect whose radius the targeting cursor shows), Cost; button with the same id. Script reactions use
+        TriggerAddEventUnitAbility(..., AbilityCommand(aid, 0), c_abilEffectStageCast) and EventUnitTargetPoint()."""
+        body = ['<Effect index="0" value=%s/>' % qa(effect), '<Range value="%s"/>' % _num(float(range_))]
+        if cursor_effect: body.append('<CursorEffect value=%s/>' % qa(cursor_effect))
+        cost = []
+        if energy: cost.append('    <Vital index="Energy" value="%s"/>' % _num(energy))
+        if cooldown: cost.append('    <Cooldown TimeUse="%s"/>' % _num(cooldown))
+        if cost: body += ['<Cost>'] + cost + ['</Cost>']
+        body.append('<CmdButtonArray index="Execute" DefaultButtonFace=%s/>' % qa(aid))
+        self._add('CAbilEffectTarget', aid, None, body)
+        self.strings['Abil/Name/' + aid] = name
+        self.custom_button(aid, icon, name, tooltip, hotkey)
+        self.meta.append(dict(kind='ability', id=aid, effect=effect, energy=energy, hotkey=hotkey.upper(), novel=novel, target='point', range=float(range_)))
+        return aid
+
+    def custom_ability(self, aid, name, tooltip, effect, *, icon, hotkey, energy=0, cooldown=0, life_cost=0, novel=''):
+        """CAbilEffectInstant (no target) running one effect, with its button (same id)."""
+        body = ['<Effect index="0" value=%s/>' % qa(effect)]
+        cost = []
+        if energy: cost.append('    <Vital index="Energy" value="%s"/>' % _num(energy))
+        if life_cost: cost.append('    <Vital index="Life" value="%s"/>' % _num(life_cost))
+        if cooldown: cost.append('    <Cooldown TimeUse="%s"/>' % _num(cooldown))
+        if cost: body += ['<Cost>'] + cost + ['</Cost>']
+        body.append('<CmdButtonArray index="Execute" DefaultButtonFace=%s/>' % qa(aid))
+        self._add('CAbilEffectInstant', aid, None, body)
+        self.strings['Abil/Name/' + aid] = name
+        self.custom_button(aid, icon, name, tooltip, hotkey)
+        self.meta.append(dict(kind='ability', id=aid, effect=effect, energy=energy, hotkey=hotkey.upper(), novel=novel))
+        return aid
+
+    def custom_effect(self, eid, kind, **kw):
+        """kind: 'set' (effects=[...]), 'enum_area' (radius, effect, filters), 'damage' (amount, damage_kind='Spell'),
+        'modify_unit' (life=+n/-n, impact='Target'|'Caster'), 'apply_behavior' (behavior)."""
+        if kind == 'set': cls, body = 'CEffectSet', ['<EffectArray value=%s/>' % qa(e) for e in kw['effects']]
+        elif kind == 'enum_area':
+            cls = 'CEffectEnumArea'
+            body = ['<SearchFilters value=%s/>' % qa(kw['filters']), '<AreaArray Radius="%s" Effect=%s/>' % (_num(kw['radius']), qa(kw['effect']))]
+        elif kind == 'damage': cls, body = 'CEffectDamage', ['<Amount value="%s"/>' % _num(kw['amount']), '<Kind value="%s"/>' % kw.get('damage_kind', 'Spell')]
+        elif kind == 'modify_unit':
+            cls = 'CEffectModifyUnit'
+            body = ['<ImpactUnit Value="%s"/>' % kw.get('impact', 'Target'), '<VitalArray index="Life">', '    <Change value="%s"/>' % _num(kw['life']), '</VitalArray>']
+        elif kind == 'apply_behavior': cls, body = 'CEffectApplyBehavior', ['<Behavior value=%s/>' % qa(kw['behavior'])]
+        else: raise ValueError('unknown effect kind %s' % kind)
+        self._add(cls, eid, None, body); return eid
+
+    def custom_behavior(self, bid, name, tooltip, *, duration, icon, alignment='Negative', move_speed=None, attack_speed=None):
+        """CBehaviorBuff. move_speed / attack_speed: Modification MoveSpeedMultiplier / AttackSpeedMultiplier (Blizzard
+        BehaviorData attribute names; attack_speed below 1 attacks slower, Stimpack uses 1.5)."""
+        body = ['<Alignment value="%s"/>' % alignment, '<InfoIcon value=%s/>' % qa(icon), '<Duration value="%s"/>' % _num(duration)]
+        mod = ([' MoveSpeedMultiplier="%s"' % _num(move_speed)] if move_speed is not None else []) + \
+              ([' AttackSpeedMultiplier="%s"' % _num(attack_speed)] if attack_speed is not None else [])
+        if mod: body.append('<Modification%s/>' % ''.join(mod))
+        self._add('CBehaviorBuff', bid, None, body)
+        self.strings['Behavior/Name/' + bid] = name; self.strings['Behavior/Tooltip/' + bid] = tooltip
+        return bid
+
+    # ---- output ----
+    def override(self, cls, stock_id, reason, body, default=False):
+        """Intended edit of a STOCK entry (a mod changes stock rules, e.g. DroneHarvest amounts). Written as a sparse
+        override with the stock id (Blizzard's layers do the same); every override carries a reason that the mod
+        check prints, so an accidental stock-id collision is never silent (GEN-CUSTOM-01 id_collision)."""
+        assert reason, 'override of %s %s needs a reason' % (cls, stock_id)
+        self.overrides.append((cls, stock_id, reason, list(body), default))
+        self.meta.append(dict(kind='override', cls=cls, id=stock_id, reason=reason))
+
+    def files(self):
+        out = {}
+        for prefix, fname in FILES.items():
+            ents = [e for e in self.entries if _family(e[0]) == prefix]
+            ovs0 = [o for o in self.overrides if _family(o[0]) == prefix]
+            if not ents and not ovs0: continue
+            # several overrides of one stock entry are merged into ONE element (two elements with the same id in one
+            # catalog file would leave the result to the engine's load order); the reasons are joined
+            ovs = []; at = {}
+            for cls, sid, why, body, dflt in ovs0:
+                k = (cls, sid)
+                if k in at:
+                    o = ovs[at[k]]; ovs[at[k]] = (cls, sid, o[2] + '; ' + why, o[3] + list(body), o[4] or dflt)
+                else: at[k] = len(ovs); ovs.append((cls, sid, why, list(body), dflt))
+            lines = ['<?xml version="1.0" encoding="utf-8"?>', '<Catalog>']
+            for cls, sid, why, body, dflt in ovs:
+                lines += ['    <!-- override: %s -->' % why.replace('--', '-'),
+                          '    <%s%s id=%s>' % (cls, ' default="1"' if dflt else '', qa(sid))] + ['        ' + b for b in body] + ['    </%s>' % cls]
+            for cls, eid, parent, body in ents:
+                extra = ' unitName=%s' % qa(eid) if cls == 'CActorUnit' else ''
+                extra += ''.join(' %s=%s' % (k, qa(v)) for k, v in sorted(getattr(self, 'attrs', {}).get((cls, eid), {}).items()))
+                head = '    <%s id=%s%s%s' % (cls, qa(eid), ' parent=%s' % qa(parent) if parent else '', extra)
+                lines += [head + ('/>' if not body else '>')] + (['        ' + b for b in body] + ['    </%s>' % cls] if body else [])
+            lines.append('</Catalog>')
+            out['Base.SC2Data\\GameData\\%s.xml' % fname] = ('\n'.join(lines) + '\n').encode('utf-8')
+        return out

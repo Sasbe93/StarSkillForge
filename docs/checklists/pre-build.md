@@ -1,0 +1,18 @@
+# Pre-build checklist
+
+Tick every line before you build a map. Each line points to the rule docs in `docs/rules/`.
+
+- [ ] I read `AGENTS.md`, `docs/quality-bar.md`, `docs/rules/general.md` and the StarCraft II rule files.
+- [ ] I build only what was asked; any extra idea goes into the report as a proposal (GEN-BUILD-ONLY-WHAT-WAS-ASKED).
+- [ ] The design brief exists from `templates/Design_Brief_template.md` (saved as `output/<name>/Design_Brief.md`) with TARGET_DURATION, POWER_BUDGET, FIRST_CONTACT and
+      VARIETY filled with concrete values of this map.
+- [ ] The enemy is clearly stronger than the player and owns more than one base or outpost (GEN-ENEMY-HAS-OUTPOSTS).
+- [ ] The first fight comes before the main objective can be done (GEN-FIRST-CONTACT-BEFORE-COMPLETION).
+- [ ] Characters have traits, goals and flaws; a recurring antagonist where the campaign has one.
+- [ ] Terrain plan: several height levels with ramps, varied organic edges, landmarks, no large empty areas, a tileset
+      that differs from the previous mission.
+- [ ] Every objective, timer, hazard and special building is introduced in the story before the player meets it.
+- [ ] Voice lines are planned for every spoken line, with delivery notes; dialogue never overlaps.
+- [ ] Difficulty levels are planned with concrete wave sizes per level; the hardest level is winnable.
+- [ ] Things that exist in the world are pre-placed; only arrivals are spawned, from a visible source.
+- [ ] The prompt is logged in the provenance record before the first build.

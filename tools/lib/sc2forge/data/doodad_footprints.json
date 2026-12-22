@@ -1,0 +1,5497 @@
+{
+"note": "Footprint name and editor category of doodad actors (names only, read locally from the Liberty mod ActorData of SC2GameData). A type missing here has no known footprint.",
+"types": {
+"AcidFalls": {
+"category": "Environment",
+"footprint": null
+},
+"AcidSplash": {
+"category": "Environment",
+"footprint": null
+},
+"AgriaCrops": {
+"category": "Environment",
+"footprint": null
+},
+"AgriaCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"AgriaDebris": {
+"category": "Environment",
+"footprint": "FootprintDebrisDoodad1x1"
+},
+"AgriaDebrisLarge": {
+"category": "Environment",
+"footprint": "FootprintDebrisDoodad2x2"
+},
+"AgriaFoliage": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"AgriaShrub": {
+"category": "Environment",
+"footprint": null
+},
+"AgriaTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"AgriaUnderbrush": {
+"category": "Environment",
+"footprint": null
+},
+"AiurChefCounterSwarm": {
+"category": "Environment",
+"footprint": null
+},
+"AiurChefMeatRackSwarm": {
+"category": "Environment",
+"footprint": null
+},
+"AiurChefPantrySwarm": {
+"category": "Environment",
+"footprint": null
+},
+"AiurChefRefrigeratorSwarm": {
+"category": "Environment",
+"footprint": null
+},
+"AiurChefStoveSwarm": {
+"category": "Environment",
+"footprint": null
+},
+"AiurCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"AiurFoliage": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"AiurFoliage_Ex2": {
+"category": "Environment",
+"footprint": null
+},
+"AiurProtossBuildings": {
+"category": "Structures",
+"footprint": "FootprintDoodad8x8"
+},
+"AiurProtossBuildingsSmall": {
+"category": "Structures",
+"footprint": "FootprintDoodad3x3"
+},
+"AiurProtossBuildingsSmallWrecked": {
+"category": "Structures",
+"footprint": "FootprintDoodad3x3"
+},
+"AiurProtossBuildingsWrecked": {
+"category": "Structures",
+"footprint": "FootprintDoodad8x8"
+},
+"AiurRuinedShips": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"AiurTempleAdunGeneratorDoodad": {
+"category": null,
+"footprint": null
+},
+"AiurTempleAdunGeneratorDoodadWork": {
+"category": null,
+"footprint": null
+},
+"AiurTempleBuildings": {
+"category": "Structures",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"AiurTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"AiurTree_Ex2": {
+"category": "Environment",
+"footprint": null
+},
+"AiurTree_Grouped": {
+"category": "Environment",
+"footprint": null
+},
+"AiurUnderbrush": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"Aiur_CityBuilding_Floating_Temple": {
+"category": null,
+"footprint": null
+},
+"Aiur_CityBuilding_Floating_Temple_Abandoned": {
+"category": null,
+"footprint": null
+},
+"Aiur_CityBuilding_Temple": {
+"category": null,
+"footprint": null
+},
+"Aiur_CityBuilding_Temple_Abandoned": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_City_Archway_Large": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_Archway_Large_Abandoned": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_Banners_Abandoned": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_CreepWebbing": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_Curb": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_GapFiller_Abandoned": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_Light": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"Aiur_City_Pillar_Destroyed": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_Platform": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_Platform_Abandoned": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_City_Ramps_Abandoned": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Aiur_City_Ramps_Dark": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Aiur_City_Road": {
+"category": null,
+"footprint": null
+},
+"Aiur_City_Weeds": {
+"category": null,
+"footprint": null
+},
+"Aiur_CliffDoodads_Medium_Abandoned": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Aiur_CliffRocks_Islands": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Cliff_City_Waterfall": {
+"category": null,
+"footprint": null
+},
+"Aiur_Cliff_City_Waterfall_Abandoned": {
+"category": null,
+"footprint": null
+},
+"Aiur_Destroyed_Protoss_Carrier": {
+"category": null,
+"footprint": null
+},
+"Aiur_Destroyed_Protoss_Units": {
+"category": null,
+"footprint": null
+},
+"Aiur_GroundConsole_Abandoned": {
+"category": null,
+"footprint": null
+},
+"Aiur_GroundCover": {
+"category": null,
+"footprint": null
+},
+"Aiur_LightBridgeBase_Destroyed": {
+"category": null,
+"footprint": null
+},
+"Aiur_Medium_Buildings_Destroyed": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Nydus_Bite": {
+"category": null,
+"footprint": null
+},
+"Aiur_Nydus_Corpse": {
+"category": null,
+"footprint": null
+},
+"Aiur_Overgrowth": {
+"category": null,
+"footprint": null
+},
+"Aiur_PortLight": {
+"category": null,
+"footprint": null
+},
+"Aiur_PowerCrystal": {
+"category": null,
+"footprint": null
+},
+"Aiur_Power_PointA": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Puddle": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Ramp_Stairs": {
+"category": null,
+"footprint": null
+},
+"Aiur_Road_Window": {
+"category": null,
+"footprint": null
+},
+"Aiur_Road_Window_Abandoned": {
+"category": null,
+"footprint": null
+},
+"Aiur_Rock_Cliff": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Aiur_Rock_Cliff_Jungle": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Aiur_Rock_Cliff_Jungle_Chunks": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Aiur_Statue_RockPillar": {
+"category": null,
+"footprint": null
+},
+"Aiur_Stone_Temple": {
+"category": null,
+"footprint": null
+},
+"Aiur_Stone_Temple_Doodads": {
+"category": null,
+"footprint": null
+},
+"Aiur_Stone_Temple_Rubble": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Stone_Temple_Shrine": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Temple_Archway": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Aiur_Temple_Bigwalls": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Temple_BrickGroup": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Temple_Bricks": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Temple_BridgeArch": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Temple_BridgeSection": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Temple_CliffDoodads": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Aiur_Temple_GiantWalls": {
+"category": null,
+"footprint": null
+},
+"Aiur_Temple_GroundDecal": {
+"category": null,
+"footprint": null
+},
+"Aiur_Temple_Inlay": {
+"category": null,
+"footprint": null
+},
+"Aiur_Temple_OldWalls": {
+"category": null,
+"footprint": null
+},
+"Aiur_Temple_Pillars": {
+"category": null,
+"footprint": null
+},
+"Aiur_Temple_Pillars_Broken": {
+"category": null,
+"footprint": null
+},
+"Aiur_Temple_Ruins_Set": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Temple_Small_Pillar": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Temple_Statue": {
+"category": null,
+"footprint": "FootprintDoodadContour4x4"
+},
+"Aiur_Temple_Statue_Large": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Temple_Statue_ZealotBust": {
+"category": null,
+"footprint": null
+},
+"Aiur_Temple_Statue_ZealotBust_Crumbled": {
+"category": null,
+"footprint": null
+},
+"Aiur_Temple_StoneAltar": {
+"category": "Structures",
+"footprint": null
+},
+"Aiur_Tree_Large": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Trees_Giant": {
+"category": "Environment",
+"footprint": "FootprintDoodad4x4"
+},
+"Aiur_Trees_Log": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Trees_Log_Small": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Trees_Regular": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"Aiur_Trees_Regular_Grouped": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Trees_Tall": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2BlockLOS"
+},
+"Aiur_Vines": {
+"category": null,
+"footprint": null
+},
+"Aiur_Vines_Cliff": {
+"category": "Environment",
+"footprint": null
+},
+"Aiur_Zerg_GlowingPods": {
+"category": null,
+"footprint": null
+},
+"Aiur_Zerg_Horn": {
+"category": null,
+"footprint": null
+},
+"Aiur_Zerg_Intestines": {
+"category": null,
+"footprint": null
+},
+"Aiur_Zerg_NydusNest": {
+"category": null,
+"footprint": null
+},
+"Aiur_Zerg_Ribs": {
+"category": null,
+"footprint": null
+},
+"AlarmLight": {
+"category": null,
+"footprint": null
+},
+"Amon": {
+"category": "Environment",
+"footprint": null
+},
+"AnimalCorpse": {
+"category": "Environment",
+"footprint": null
+},
+"Antenna": {
+"category": null,
+"footprint": "FootprintDoodad5x5"
+},
+"ArthasIceCliff": {
+"category": "Environment",
+"footprint": null
+},
+"ArtifactShrine": {
+"category": null,
+"footprint": "FootprintDoodadContour4x4"
+},
+"AsteroidCliff": {
+"category": "CliffRamps",
+"footprint": null
+},
+"AsteroidCliffDeep": {
+"category": "CliffRamps",
+"footprint": null
+},
+"AsteroidCliffGirder": {
+"category": "CliffRamps",
+"footprint": null
+},
+"AsteroidCliffMetal": {
+"category": "CliffRamps",
+"footprint": null
+},
+"AsteroidsSky": {
+"category": "Environment",
+"footprint": null
+},
+"AvernusBarrier": {
+"category": null,
+"footprint": "FootprintDoodad3x1"
+},
+"AvernusUltraliskSevered": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"AvernusUltraliskShackled": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"AvernusUltraliskShackledEmpty": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"BarracksWrecked": {
+"category": null,
+"footprint": "FootprintDoodad5x5"
+},
+"BattleStation_Buildings": {
+"category": "Environment",
+"footprint": null
+},
+"BattleStation_Floor_Interior_Gadget": {
+"category": null,
+"footprint": null
+},
+"BattleStation_Line_Decals": {
+"category": null,
+"footprint": null
+},
+"BattleStation_RefuelingPiping": {
+"category": "Environment",
+"footprint": null
+},
+"BattleStation_RefuelingStation": {
+"category": "Environment",
+"footprint": null
+},
+"BattleStation_Symbol_Decals": {
+"category": "Environment",
+"footprint": null
+},
+"BattleStation_Text_Decals": {
+"category": null,
+"footprint": null
+},
+"BelShirAlienPlant": {
+"category": "Environment",
+"footprint": null
+},
+"BelShirCanopyTreeIsland": {
+"category": "Environment",
+"footprint": null
+},
+"BelShirCanopyTrees": {
+"category": "Environment",
+"footprint": null
+},
+"BelShirCliffGapFiller": {
+"category": "CliffRamps",
+"footprint": null
+},
+"BelShirCliffRoots": {
+"category": "CliffRamps",
+"footprint": null
+},
+"BelShirCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"BelShirFoliage": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"BelShirTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"BillboardDestroyed": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"BillboardScrollingTextBroken": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"BillboardTall": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"BioDomeDoodad": {
+"category": "Structures",
+"footprint": "Footprint5x5Contour"
+},
+"BioDomeHalfBuiltDoodad": {
+"category": "Structures",
+"footprint": "Footprint5x5Contour"
+},
+"BirdDriftSeeker": {
+"category": "Environment",
+"footprint": null
+},
+"BirdDriftSeekerZerus": {
+"category": "Environment",
+"footprint": null
+},
+"BirdHammerRay": {
+"category": "Environment",
+"footprint": null
+},
+"BirdXenomorph": {
+"category": "Environment",
+"footprint": null
+},
+"Birds": {
+"category": "Environment",
+"footprint": null
+},
+"BirdsTarsonis": {
+"category": "Environment",
+"footprint": null
+},
+"BlastCratersDoodad": {
+"category": null,
+"footprint": null
+},
+"Blast_Craters": {
+"category": "Environment",
+"footprint": null
+},
+"Blast_Craters_Big": {
+"category": "Environment",
+"footprint": null
+},
+"BlimpAdsDoodad": {
+"category": null,
+"footprint": null
+},
+"BlimpDoodad": {
+"category": null,
+"footprint": null
+},
+"BloodSplats": {
+"category": "Environment",
+"footprint": null
+},
+"Bodybag": {
+"category": "Environment",
+"footprint": "Footprint2x2"
+},
+"Bonepile": {
+"category": "Environment",
+"footprint": null
+},
+"Brambles": {
+"category": "Environment",
+"footprint": null
+},
+"BraxisAlphaBarrels": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"BraxisAlphaBioDome": {
+"category": "Structures",
+"footprint": "FootprintDoodad5x5"
+},
+"BraxisAlphaFloodLights": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"BraxisAlphaTallSign": {
+"category": null,
+"footprint": null
+},
+"BridgeCardinalFootprint": {
+"category": "Structures",
+"footprint": "ShortBridgeVertical"
+},
+"BridgeOrdinalFootprint": {
+"category": "Structures",
+"footprint": "MarSaraBridge"
+},
+"BrokenGroundEdging": {
+"category": null,
+"footprint": null
+},
+"BrokenGroundEdgingWide": {
+"category": null,
+"footprint": null
+},
+"BrokenPlating": {
+"category": null,
+"footprint": null
+},
+"BrokenRocksSmall": {
+"category": "Environment",
+"footprint": null
+},
+"BubbasFuelStop": {
+"category": "Structures",
+"footprint": "FootprintDoodad3x3"
+},
+"BubbleAcid": {
+"category": "Environment",
+"footprint": null
+},
+"BuildingBlocker1x1Doodad": {
+"category": "Blocker",
+"footprint": "FootprintNoBuild1x1"
+},
+"BullhornLights": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"BunkerWrecked": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"Bush": {
+"category": "Environment",
+"footprint": null
+},
+"CableLight": {
+"category": null,
+"footprint": null
+},
+"CarbonMarineBlock": {
+"category": null,
+"footprint": null
+},
+"CargoMover": {
+"category": "Environment",
+"footprint": null
+},
+"CargoTruck": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"CargoTruckCreep": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"CastanarCabinet": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"CastanarCamera": {
+"category": null,
+"footprint": null
+},
+"CastanarDissectionArm": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"CastanarDissectionTable": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"CastanarFloodlight": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"CastanarGenerator": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"CastanarHoloProjector": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"CastanarLightboard": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"CastanarMonitorFloor": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"CastanarMonitorWall": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"CastanarStasisTube": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"CastanarStasisTubeDebris": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"CastanarStasisTubeQuad": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"CastanarStasisTubeRising": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"CastanarStasisTubeWall": {
+"category": null,
+"footprint": null
+},
+"CastanarUltraliskSevered": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"CastanarWindowLarge": {
+"category": null,
+"footprint": "FootprintDoodad11x1"
+},
+"CastanarWindowLargeDiagonal": {
+"category": null,
+"footprint": "CastanarWindowLargeDiagonalULBR"
+},
+"CastanarWorkstation": {
+"category": null,
+"footprint": null
+},
+"CaveEntrance": {
+"category": "CliffRamps",
+"footprint": null
+},
+"ChainLinkFenceDiagonal": {
+"category": null,
+"footprint": "FootprintChainLinkFenceDiagonal"
+},
+"ChainLinkFencePost": {
+"category": null,
+"footprint": null
+},
+"ChainLinkFenceStraight": {
+"category": null,
+"footprint": "FootprintChainLinkFenceStraight"
+},
+"CharAcidAcidBurst": {
+"category": "Environment",
+"footprint": null
+},
+"CharArm": {
+"category": "Environment",
+"footprint": "Footprint1x1"
+},
+"CharAshWeather": {
+"category": "Environment",
+"footprint": null
+},
+"CharBlisterEgg": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CharBones": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"CharBridge": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"CharClaws": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"CharCliffStructureLarge": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CharCliffStructureSmall": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CharCrater": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CharCrystal": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"CharCrystalHuge": {
+"category": "Environment",
+"footprint": "Footprint3x3Contour"
+},
+"CharCrystalLarge": {
+"category": "Environment",
+"footprint": "Footprint2x2Contour"
+},
+"CharDuneRock": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"CharDuneRockGiant": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"CharDuneRockLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CharFallingRock": {
+"category": "Environment",
+"footprint": null
+},
+"CharFlower": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CharFlowerSmall": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"CharFoliage": {
+"category": "Environment",
+"footprint": null
+},
+"CharGlowingPods": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CharHorn": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"CharIntestines": {
+"category": "Environment",
+"footprint": "FootprintDoodad4x4"
+},
+"CharRibs": {
+"category": "Environment",
+"footprint": "Footprint2x4DestructibleRockHorizontal"
+},
+"CharRock": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"CharRockLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CharSpineLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CharTendrils": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"CharTendrilsCliff": {
+"category": "CliffRamps",
+"footprint": "FootprintDoodad1x1"
+},
+"CharTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"CharWeed": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CharWorm": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"Checkpoint": {
+"category": "Structures",
+"footprint": null
+},
+"ChiseledRockEx1": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"ChiseledRockEx1Large": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"ChiseledRockLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CityBillboards": {
+"category": null,
+"footprint": null
+},
+"CityBuilding": {
+"category": "Structures",
+"footprint": null
+},
+"City_Plane_Background": {
+"category": "Environment",
+"footprint": null
+},
+"CivilianCars": {
+"category": "Environment",
+"footprint": null
+},
+"CliffGlacierCollapsing": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CliffGlacierMedium": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CliffGlacierShort": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CliffGlacierTall": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CliffIcicles": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CliffScaffolding": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CliffSpikes": {
+"category": "CliffRamps",
+"footprint": "Footprint2x2"
+},
+"CliffSpikesDestructible": {
+"category": "CliffRamps",
+"footprint": "Footprint2x2"
+},
+"CliffSpires": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CliffZerusRockShort": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CliffZerusRockTall": {
+"category": "CliffRamps",
+"footprint": null
+},
+"CloudShadows": {
+"category": "Environment",
+"footprint": null
+},
+"CloudsChar": {
+"category": "Environment",
+"footprint": null
+},
+"CloudsUlaan": {
+"category": "Environment",
+"footprint": null
+},
+"CloudsWhite": {
+"category": "Environment",
+"footprint": null
+},
+"ColonistHutBurntOut": {
+"category": "Structures",
+"footprint": "FootprintDoodad3x3"
+},
+"ColonistHutDeserted": {
+"category": "Structures",
+"footprint": "Footprint3x3Contour"
+},
+"ColonistHutDoodad": {
+"category": "Structures",
+"footprint": "Footprint3x3"
+},
+"ColonistHutHalfBuilt": {
+"category": "Structures",
+"footprint": "FootprintDoodad3x3"
+},
+"ColonistShipAbandonedAngled": {
+"category": null,
+"footprint": "FootprintColonistShipAbandonedAngled"
+},
+"ColonistShipWrecked": {
+"category": null,
+"footprint": "FootprintDoodad3x7"
+},
+"ColonistSupplies": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"ColonistSupplyCrate": {
+"category": null,
+"footprint": "Footprint1x1Contour"
+},
+"ColonistVehicleAbandoned": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"ColonistVehicleWrecked": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"CommandCenterWrecked": {
+"category": null,
+"footprint": "FootprintDoodad6x6"
+},
+"CompoundMansion_Banister": {
+"category": null,
+"footprint": null
+},
+"CompoundMansion_Fountain": {
+"category": null,
+"footprint": null
+},
+"CompoundMansion_Interior_Decor": {
+"category": null,
+"footprint": null
+},
+"CompoundMansion_Ladder": {
+"category": null,
+"footprint": null
+},
+"CompoundMansion_Valerian_Monitor": {
+"category": null,
+"footprint": null
+},
+"CompoundMansion_Vase": {
+"category": null,
+"footprint": null
+},
+"CompoundSewer_Pipes": {
+"category": null,
+"footprint": null
+},
+"CompoundSewers_ExhaustPipes": {
+"category": null,
+"footprint": null
+},
+"CompoundSewers_Fan": {
+"category": null,
+"footprint": null
+},
+"CompoundSewers_FuelingPipes": {
+"category": null,
+"footprint": null
+},
+"CompoundSewers_Grates": {
+"category": "Environment",
+"footprint": null
+},
+"CompoundSewers_RubblePile": {
+"category": "Debris",
+"footprint": null
+},
+"CompoundSewers_Tank": {
+"category": null,
+"footprint": null
+},
+"CompoundSewers_Trashes": {
+"category": null,
+"footprint": null
+},
+"ConstructionCrane": {
+"category": "Environment",
+"footprint": "Footprint4x4Contour"
+},
+"Crate": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"CratorLarge": {
+"category": "Environment",
+"footprint": null
+},
+"CreepBlocker1x1Doodad": {
+"category": "Blocker",
+"footprint": "Footprint1x1BlockCreep"
+},
+"CreepCloud": {
+"category": "Environment",
+"footprint": null
+},
+"CreepSporeEmitter": {
+"category": "Environment",
+"footprint": null
+},
+"CrystalHuge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"CrystalLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"DOM_Crate": {
+"category": null,
+"footprint": null
+},
+"DOM_Decals": {
+"category": null,
+"footprint": null
+},
+"DOM_Fire_Large": {
+"category": "Environment",
+"footprint": null
+},
+"DOM_GroundTrims": {
+"category": null,
+"footprint": null
+},
+"DOM_Groundlights": {
+"category": "Environment",
+"footprint": null
+},
+"DOM_LabConsoles": {
+"category": null,
+"footprint": null
+},
+"DOM_LabGlassWalls": {
+"category": "Environment",
+"footprint": null
+},
+"DOM_LabStasisTubeWalls": {
+"category": null,
+"footprint": null
+},
+"DOM_LabWallScreens": {
+"category": "Environment",
+"footprint": null
+},
+"DOM_Rocket": {
+"category": "Environment",
+"footprint": null
+},
+"DOM_Table_WarRoom": {
+"category": null,
+"footprint": null
+},
+"DOM_VentTower": {
+"category": "Environment",
+"footprint": null
+},
+"DeadPrimalisk": {
+"category": "Environment",
+"footprint": null
+},
+"Decal": {
+"category": null,
+"footprint": null
+},
+"DecalProtoss": {
+"category": null,
+"footprint": null
+},
+"DecalSpace": {
+"category": null,
+"footprint": null
+},
+"DecalSpace_Baked": {
+"category": null,
+"footprint": null
+},
+"Decal_Baked": {
+"category": null,
+"footprint": null
+},
+"DefendersCity_Building_Municipal": {
+"category": "Structures",
+"footprint": null
+},
+"DefendersCity_Buildings_Industrial": {
+"category": "Environment",
+"footprint": null
+},
+"DefendersCity_Buildings_Municiple": {
+"category": "Environment",
+"footprint": null
+},
+"DefendersCity_Buildings_Pipes_Tanks_Industrial": {
+"category": "Structures",
+"footprint": null
+},
+"DefendersCity_Flag": {
+"category": null,
+"footprint": null
+},
+"DefendersCity_GreenBelt": {
+"category": "Environment",
+"footprint": null
+},
+"DefendersCity_Museum_Banner": {
+"category": null,
+"footprint": null
+},
+"DefendersCity_Museum_NaturalHistory": {
+"category": "Structures",
+"footprint": null
+},
+"DefendersCity_Ramps": {
+"category": "Environment",
+"footprint": null
+},
+"DefendersCity_SkyBridges": {
+"category": "Environment",
+"footprint": null
+},
+"DefendersCity_Wall_Municipal": {
+"category": null,
+"footprint": null
+},
+"DefendersCity_Warehouse": {
+"category": "Environment",
+"footprint": null
+},
+"DesertCaveEntrance": {
+"category": "Environment",
+"footprint": null
+},
+"DesertPlanetLandingLight": {
+"category": null,
+"footprint": null
+},
+"DesertRockGiant": {
+"category": "Environment",
+"footprint": null
+},
+"DiscoFloorLarge": {
+"category": null,
+"footprint": null
+},
+"DiscoFloorMed": {
+"category": null,
+"footprint": null
+},
+"DiscoFloorSmall": {
+"category": null,
+"footprint": null
+},
+"DominionEnergyCannon": {
+"category": "Structures",
+"footprint": null
+},
+"DominionLandingPad": {
+"category": "Structures",
+"footprint": null
+},
+"Dumpster": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"DustLeaves": {
+"category": "Environment",
+"footprint": null
+},
+"DustStorms": {
+"category": "Environment",
+"footprint": null
+},
+"ElectricConduitPathLarge": {
+"category": "Environment",
+"footprint": null
+},
+"ElectricConduitPathMedium": {
+"category": "Environment",
+"footprint": null
+},
+"ElectricConduitPathSmall": {
+"category": "Environment",
+"footprint": null
+},
+"ElectricalArcs": {
+"category": null,
+"footprint": null
+},
+"Elsecaro_Barricade": {
+"category": null,
+"footprint": null
+},
+"Elsecaro_BeachPeople_Dead": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Bush1x1": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Bush2x2": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Bush4x4": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Catamaran": {
+"category": null,
+"footprint": null
+},
+"Elsecaro_Civilian_Car_Orange": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Curb": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Curtain1x1": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"Elsecaro_Curtain2x2": {
+"category": "Blocker",
+"footprint": "ShrubFootprint2x2"
+},
+"Elsecaro_Curtain4x4": {
+"category": "Blocker",
+"footprint": "ShrubFootprint4x4"
+},
+"Elsecaro_Dock": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Dock_Hut": {
+"category": "TerrainObject",
+"footprint": null
+},
+"Elsecaro_Foliage": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_GroundCover": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Jet_Ski": {
+"category": null,
+"footprint": null
+},
+"Elsecaro_Large_Rock": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Large_Rock_NoShadow": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Leaf_Wind": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Medium_Rock": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Medium_Rock_Group": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Medium_Rock_NoShadow_Group": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Palmtree": {
+"category": "TerrainObject",
+"footprint": null
+},
+"Elsecaro_Resorts_Hotels": {
+"category": "TerrainObject",
+"footprint": null
+},
+"Elsecaro_SandDrifts": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_SandDriftsSplat": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_SeaShell": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_SeaShell_Group": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_SeaShell_Terrain_Splat": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_SeaWeeds": {
+"category": "TerrainObject",
+"footprint": null
+},
+"Elsecaro_SeaWeeds_Group": {
+"category": "TerrainObject",
+"footprint": null
+},
+"Elsecaro_Sidewalks": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Sign_Board": {
+"category": null,
+"footprint": null
+},
+"Elsecaro_Small_Props": {
+"category": null,
+"footprint": null
+},
+"Elsecaro_Small_Props_Group": {
+"category": null,
+"footprint": null
+},
+"Elsecaro_Small_Props_Group_Destroyed": {
+"category": "TerrainObject",
+"footprint": null
+},
+"Elsecaro_Small_Rock": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Small_Rock_Group": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Small_Rock_NoShadow_Group": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_StoreFront": {
+"category": "Structures",
+"footprint": null
+},
+"Elsecaro_Tree": {
+"category": "Environment",
+"footprint": null
+},
+"Elsecaro_Waves": {
+"category": "Environment",
+"footprint": null
+},
+"ExhaustPipes": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"ExplosiveMineEntrance": {
+"category": null,
+"footprint": null
+},
+"FanVent": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"FanVentCliff": {
+"category": "CliffRamps",
+"footprint": null
+},
+"FireMedium": {
+"category": "Environment",
+"footprint": null
+},
+"Fireworks": {
+"category": "Environment",
+"footprint": null
+},
+"Fish": {
+"category": "Environment",
+"footprint": null
+},
+"FishBlackFinMako": {
+"category": "Environment",
+"footprint": null
+},
+"FishSchool": {
+"category": null,
+"footprint": null
+},
+"FloatingCreepPad": {
+"category": "Environment",
+"footprint": null
+},
+"Floodlight": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"FlySwarm": {
+"category": "Environment",
+"footprint": null
+},
+"FogBlue": {
+"category": "Environment",
+"footprint": null
+},
+"FogGrey": {
+"category": "Environment",
+"footprint": null
+},
+"FogMist": {
+"category": "Environment",
+"footprint": null
+},
+"FogMistSnow": {
+"category": "Environment",
+"footprint": null
+},
+"FogStormDeep": {
+"category": "Environment",
+"footprint": null
+},
+"FogStormDeepWhite": {
+"category": "Environment",
+"footprint": null
+},
+"Fog_Aiur": {
+"category": "Environment",
+"footprint": null
+},
+"Fog_Aiur_Thick": {
+"category": "Environment",
+"footprint": null
+},
+"Fog_Shakuras": {
+"category": "NotDoodad",
+"footprint": null
+},
+"ForceFieldWall": {
+"category": null,
+"footprint": null
+},
+"Furnace": {
+"category": "Environment",
+"footprint": null
+},
+"FurnaceSmall": {
+"category": "Environment",
+"footprint": null
+},
+"Garage": {
+"category": "Structures",
+"footprint": "FootprintDoodad3x3"
+},
+"GarageLarge": {
+"category": "Structures",
+"footprint": "FootprintDoodad5x5"
+},
+"GarageLarge_Warfield": {
+"category": "Structures",
+"footprint": null
+},
+"GasGiantMist": {
+"category": "Environment",
+"footprint": null
+},
+"GasGiantStorm": {
+"category": "Environment",
+"footprint": null
+},
+"GasStation": {
+"category": "Structures",
+"footprint": "FootprintDoodad5x5"
+},
+"GasStationAngled": {
+"category": "Structures",
+"footprint": "GasStation"
+},
+"GenericBuildingRubble": {
+"category": null,
+"footprint": null
+},
+"GenericSpacePipes": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"GenericSpacePipesDiagonal": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"GroundCracks": {
+"category": "Environment",
+"footprint": null
+},
+"Ground_Energy_Crack": {
+"category": "Environment",
+"footprint": null
+},
+"HalfStructure": {
+"category": "Environment",
+"footprint": null
+},
+"HalfStructurePlates": {
+"category": "Environment",
+"footprint": null
+},
+"HavenCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"HavenDoodadsCrates": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"HavenFoliage": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"HavenTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"HavenUnderbrush": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"HeavySnowTree": {
+"category": "Environment",
+"footprint": null
+},
+"HighYieldConveyorBelt": {
+"category": null,
+"footprint": null
+},
+"HighYieldMineralCart": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"HighYieldStorage": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"Hybrid01GasCloud": {
+"category": "Environment",
+"footprint": null
+},
+"HybridCannon": {
+"category": "Structures",
+"footprint": null
+},
+"HybridCliffGasVent": {
+"category": "CliffRamps",
+"footprint": null
+},
+"HybridGenerator": {
+"category": null,
+"footprint": null
+},
+"HybridGlassWallPanel": {
+"category": null,
+"footprint": null
+},
+"HybridHoloProjector": {
+"category": "Structures",
+"footprint": "FootprintDoodad2x2"
+},
+"HybridHologram": {
+"category": "Structures",
+"footprint": null
+},
+"HybridLabCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"HybridLabFakeShadows": {
+"category": null,
+"footprint": null
+},
+"HybridMonitorFloor": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"HybridMonitorLarge": {
+"category": null,
+"footprint": null
+},
+"HybridMonitorWall": {
+"category": null,
+"footprint": null
+},
+"HybridObelisk": {
+"category": null,
+"footprint": null
+},
+"HybridPowerConduit": {
+"category": null,
+"footprint": null
+},
+"HybridProtossChamberDestructible": {
+"category": null,
+"footprint": null
+},
+"HybridSecurityWall": {
+"category": null,
+"footprint": null
+},
+"HybridShearedRocks": {
+"category": null,
+"footprint": null
+},
+"HybridStasisTube": {
+"category": null,
+"footprint": null
+},
+"HybridStasisTubeLarge": {
+"category": null,
+"footprint": null
+},
+"HybridStasisWallTube": {
+"category": null,
+"footprint": null
+},
+"HybridTechpit": {
+"category": "Structures",
+"footprint": null
+},
+"HybridTempleObeliskRelay": {
+"category": null,
+"footprint": "Footprint6x6Contour"
+},
+"HybridTestTubeCrane": {
+"category": null,
+"footprint": null
+},
+"HybridWallConsoles": {
+"category": "Structures",
+"footprint": null
+},
+"HybridWallPanel1High": {
+"category": null,
+"footprint": null
+},
+"HybridWallPanel2High": {
+"category": null,
+"footprint": null
+},
+"HybridWallPanelTall": {
+"category": null,
+"footprint": null
+},
+"HybridWallPillar1High": {
+"category": null,
+"footprint": null
+},
+"HybridWallPillar2High": {
+"category": null,
+"footprint": null
+},
+"HybridWallPowerLines": {
+"category": null,
+"footprint": null
+},
+"HybridZergChamberLarge": {
+"category": null,
+"footprint": null
+},
+"HydraliskDoodad": {
+"category": null,
+"footprint": null
+},
+"IceBridge": {
+"category": null,
+"footprint": "IceBridge"
+},
+"IceBridgeBroken": {
+"category": null,
+"footprint": null
+},
+"IceBrokenGroundEdging": {
+"category": "Environment",
+"footprint": null
+},
+"IceCave": {
+"category": "Environment",
+"footprint": null
+},
+"IceLake": {
+"category": "Environment",
+"footprint": null
+},
+"IceMiscChunks": {
+"category": "Environment",
+"footprint": null
+},
+"IceProtossBaseArch": {
+"category": "Environment",
+"footprint": null
+},
+"IceProtossReliquary": {
+"category": "Environment",
+"footprint": null
+},
+"IceRockTower": {
+"category": "Environment",
+"footprint": null
+},
+"IceShearedRocks": {
+"category": null,
+"footprint": null
+},
+"IceShearedRocksLarge": {
+"category": null,
+"footprint": null
+},
+"IceShearedRocksLargeRefractive": {
+"category": null,
+"footprint": null
+},
+"IceShearedRocksUpright": {
+"category": null,
+"footprint": null
+},
+"IceSpikes": {
+"category": "Environment",
+"footprint": "Footprint3x3Contour"
+},
+"IceWave": {
+"category": "Environment",
+"footprint": null
+},
+"IceWorldAmbientCrystals": {
+"category": "Environment",
+"footprint": null
+},
+"IceWorldCrackingIce": {
+"category": "Environment",
+"footprint": null
+},
+"IceWorldCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"IceWorldEx2_CliffGlacierMedium": {
+"category": "CliffRamps",
+"footprint": null
+},
+"IceWorldRock": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"IceWorldRockLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"InvisibleCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"InvisibleWalkablePlatform4x4": {
+"category": "CliffRamps",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"InvisibleWalkablePlatform4x8": {
+"category": "CliffRamps",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"JarbanMinor_Antenne": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_Blast_Craters_Big": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_BloodSmear": {
+"category": null,
+"footprint": null
+},
+"JarbanMinor_CaveEntrance": {
+"category": null,
+"footprint": null
+},
+"JarbanMinor_CranePart": {
+"category": null,
+"footprint": null
+},
+"JarbanMinor_Crate": {
+"category": null,
+"footprint": null
+},
+"JarbanMinor_Fence": {
+"category": null,
+"footprint": null
+},
+"JarbanMinor_FenceBarbwire": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_Flag": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_Grass": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_GroundCover": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_Ground_Lights": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_IndustrialGarage": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_LabStasisTubeWalls": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_Large_Rock": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_Medium_Rock": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_Medium_Rock_Group": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_MiningBot": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_MiningBot_Broken": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_MiningCart": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_Outpost": {
+"category": "Structures",
+"footprint": null
+},
+"JarbanMinor_Plants": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_Platform_Ramp": {
+"category": null,
+"footprint": null
+},
+"JarbanMinor_Ramp": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_SandDrifts": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_SecurityGate": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_Small_Rock": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_Small_Rock_Group": {
+"category": "TerrainObject",
+"footprint": null
+},
+"JarbanMinor_TentCover": {
+"category": null,
+"footprint": null
+},
+"JarbanMinor_TreeLarge": {
+"category": null,
+"footprint": null
+},
+"JarbanMinor_TreeStump": {
+"category": "Environment",
+"footprint": null
+},
+"JarbanMinor_Vines_Cliff": {
+"category": "Environment",
+"footprint": null
+},
+"JunkPileSpaceShips": {
+"category": null,
+"footprint": "FootprintDoodad5x5"
+},
+"KillwallLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x7"
+},
+"KorhalBridge": {
+"category": "Structures",
+"footprint": "MarSaraBridge"
+},
+"KorhalBridgeLongDestroyed": {
+"category": null,
+"footprint": null
+},
+"KorhalBuilding": {
+"category": "Structures",
+"footprint": null
+},
+"KorhalBuildingDebris": {
+"category": "Structures",
+"footprint": "Footprint3x3Contour"
+},
+"KorhalBuildingWrecked": {
+"category": "Structures",
+"footprint": "FootprintDoodad5x5"
+},
+"KorhalBuildingWreckedSmall": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"KorhalCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"KorhalDestroyedBuilding": {
+"category": null,
+"footprint": null
+},
+"KorhalFlag": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"KorhalLoneMarineStatue": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"KorhalMengskSymbol": {
+"category": null,
+"footprint": null
+},
+"KorhalMengskSymbolSplat": {
+"category": "Environment",
+"footprint": null
+},
+"KorhalOverpass": {
+"category": "Structures",
+"footprint": null
+},
+"KorhalRedCarpet": {
+"category": null,
+"footprint": null
+},
+"KorhalSkyScrapers": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"KorhalSkyScrapersLarge": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"KorhalSkyScrapersMedium": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"KorhalSkyScrapersSmall": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"KorhalStoreFront": {
+"category": "CliffRamps",
+"footprint": null
+},
+"KorhalStreet_Props": {
+"category": null,
+"footprint": null
+},
+"KorhalTopiary": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"KorhalWallDoodad": {
+"category": "Structures",
+"footprint": null
+},
+"KorhalWraithSquadronStatue": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"Korhal_ControlTower": {
+"category": "Structures",
+"footprint": null
+},
+"Korhal_CorporateSignage": {
+"category": null,
+"footprint": null
+},
+"Korhal_Curbs": {
+"category": null,
+"footprint": null
+},
+"Korhal_Destructible_Platform_Large_Dead_Doodad": {
+"category": "Structures",
+"footprint": null
+},
+"Korhal_Destructible_Platform_Medium_Dead_Doodad": {
+"category": "Structures",
+"footprint": null
+},
+"Korhal_EMP_Structures": {
+"category": "Structures",
+"footprint": null
+},
+"Korhal_FuelTank": {
+"category": null,
+"footprint": null
+},
+"Korhal_FuelTank_Destroyed": {
+"category": null,
+"footprint": null
+},
+"Korhal_Manhole": {
+"category": null,
+"footprint": null
+},
+"Korhal_MarineStatueRuined": {
+"category": null,
+"footprint": null
+},
+"Korhal_MengskBuildings": {
+"category": null,
+"footprint": null
+},
+"Korhal_Platform_CliffTower": {
+"category": "Structures",
+"footprint": null
+},
+"Korhal_Platform_CommandCenter": {
+"category": "Structures",
+"footprint": null
+},
+"Korhal_Platform_Debris": {
+"category": "Debris",
+"footprint": null
+},
+"Korhal_Platform_GrimeSplats": {
+"category": null,
+"footprint": null
+},
+"Korhal_Platform_Hatches": {
+"category": "Structures",
+"footprint": null
+},
+"Korhal_Platform_OilMarks": {
+"category": null,
+"footprint": null
+},
+"Korhal_Platform_Post": {
+"category": null,
+"footprint": null
+},
+"Korhal_Skybox_BattleVikings": {
+"category": "Environment",
+"footprint": null
+},
+"Korhal_Skyscrapers_Cliff": {
+"category": null,
+"footprint": null
+},
+"Korhal_SpacePort_LuggageTruck": {
+"category": null,
+"footprint": null
+},
+"Korhal_SpacePort_SmallPlane": {
+"category": null,
+"footprint": null
+},
+"Korhal_Thor_Building_Destroyed": {
+"category": null,
+"footprint": null
+},
+"LabWeaponCase": {
+"category": null,
+"footprint": null
+},
+"LandingLights": {
+"category": "Structures",
+"footprint": null
+},
+"LavaFlare": {
+"category": "Environment",
+"footprint": null
+},
+"LavaPillars": {
+"category": "Environment",
+"footprint": null
+},
+"LavaSplash": {
+"category": "Environment",
+"footprint": null
+},
+"LavaSplashBig": {
+"category": "Environment",
+"footprint": null
+},
+"Lavafall": {
+"category": "Environment",
+"footprint": null
+},
+"LoSBlockerColumn": {
+"category": "Blocker",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"Logo_LeaguePrimary": {
+"category": null,
+"footprint": null
+},
+"Logo_LeagueSecondary": {
+"category": null,
+"footprint": null
+},
+"Logo_PlayerPrimary": {
+"category": null,
+"footprint": null
+},
+"Logo_PlayerSecondary": {
+"category": null,
+"footprint": null
+},
+"LurkerDoodad": {
+"category": null,
+"footprint": null
+},
+"MammothFossils": {
+"category": "Environment",
+"footprint": "FootprintDoodad4x4"
+},
+"MarSaraBones": {
+"category": "Environment",
+"footprint": null
+},
+"MarSaraBridge": {
+"category": "Structures",
+"footprint": "MarSaraBridge"
+},
+"MarSaraBridgeDestroyed": {
+"category": "Structures",
+"footprint": null
+},
+"MarSaraBridgeLong": {
+"category": "Structures",
+"footprint": null
+},
+"MarSaraBridgeLongDestroyed": {
+"category": "Structures",
+"footprint": null
+},
+"MarSaraCactus": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"MarSaraCliffDoodadLarge": {
+"category": "CliffRamps",
+"footprint": null
+},
+"MarSaraCliffDoodadLargeLow": {
+"category": "CliffRamps",
+"footprint": null
+},
+"MarSaraConveyorBelt": {
+"category": null,
+"footprint": "FootprintDoodad10x2"
+},
+"MarSaraCrack": {
+"category": "Environment",
+"footprint": null
+},
+"MarSaraCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"MarSaraDirtPileLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodadContour4x4"
+},
+"MarSaraDirtPileSmall": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"MarSaraFoliage": {
+"category": "Environment",
+"footprint": "FootprintDebrisDoodad1x1"
+},
+"MarSaraGroundProps": {
+"category": "Environment",
+"footprint": null
+},
+"MarSaraMineCart": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"MarSaraSkeletonLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"MarSaraSkeletonSmall": {
+"category": "Environment",
+"footprint": null
+},
+"MarSaraTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"MarSaraTreeDead": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"MarSaraTunnel": {
+"category": "Structures",
+"footprint": "FootprintTunnel"
+},
+"MarineHousing": {
+"category": "Structures",
+"footprint": null
+},
+"MarineStatue": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"MeinhoffCrater": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"MeinhoffCraterLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad4x4"
+},
+"MeinhoffCraterSmall": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"MeinhoffCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"MekkaJunk": {
+"category": "Environment",
+"footprint": null
+},
+"MengskBuildingFront": {
+"category": null,
+"footprint": null
+},
+"MengskBuildingSide": {
+"category": null,
+"footprint": null
+},
+"MengskPalace": {
+"category": null,
+"footprint": "MengskPalace"
+},
+"MengskStatueAloneDoodad": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"MetalWall": {
+"category": "Structures",
+"footprint": null
+},
+"MetalWallCorner": {
+"category": "Structures",
+"footprint": null
+},
+"MetalWallDiagonal": {
+"category": "Structures",
+"footprint": null
+},
+"MilitaryFenceCorner": {
+"category": null,
+"footprint": "Footprint1x1"
+},
+"MilitaryFenceDiagonal": {
+"category": null,
+"footprint": "MilitaryFenceDiagonal"
+},
+"MilitaryFenceDiagonalShort": {
+"category": null,
+"footprint": "MilitaryFenceDiagonalShort"
+},
+"MilitaryFenceStraight": {
+"category": null,
+"footprint": "MilitaryFenceStraight"
+},
+"MilitaryFenceStraightShort": {
+"category": null,
+"footprint": "MilitaryFenceStraightShort"
+},
+"MilitarySupplies": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"MineralCart": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"MiningBot": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"MiningBotWrecked": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"MoebiusLabDecals": {
+"category": "NotDoodad",
+"footprint": null
+},
+"MoebiusLabTestingFacility": {
+"category": null,
+"footprint": null
+},
+"MoebiusLab_Splat": {
+"category": null,
+"footprint": null
+},
+"MonlythCrystals": {
+"category": "Blocker",
+"footprint": "FootprintDoodad2x2"
+},
+"MonlythCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"MonlythHead": {
+"category": null,
+"footprint": "FootprintDoodad3x4"
+},
+"MonlythStonePieces": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"MonlythTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"MonoCar": {
+"category": "Track",
+"footprint": null
+},
+"MonoRailEngine": {
+"category": "Track",
+"footprint": null
+},
+"MonoTrackBend90_180": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4Corner"
+},
+"MonoTrackBendLeft45": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackBendLeft45_180": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackBendLeft45_270": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackBendLeft45_90": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackBendRight45": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackBendRight45_180": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackBendRight45_270": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackBendRight45_90": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackDestroyed0": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackDestroyed180": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackDestroyed270": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackDestroyed90": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackDiagonalULDR": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackDiagonalURDL": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackHorizontal": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"MonoTrackPost": {
+"category": "Track",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"MonoTrackVertical": {
+"category": "Track",
+"footprint": "FootprintMonoTrack4x4"
+},
+"Moopy": {
+"category": null,
+"footprint": null
+},
+"Nanocloud_Currents": {
+"category": "Environment",
+"footprint": null
+},
+"Nanocloud_Currents_Glow": {
+"category": null,
+"footprint": null
+},
+"NewFolsomCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"NewFolsomEquipment": {
+"category": null,
+"footprint": "FootprintDoodad2x1"
+},
+"NewFolsomFlameGeyser": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"NewFolsomMisc": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"NewFolsomPrisonCell": {
+"category": "Structures",
+"footprint": "FootprintDoodad3x3"
+},
+"NewFolsomPrisonTower": {
+"category": "Structures",
+"footprint": "FootprintDoodad2x2"
+},
+"NewFolsomRockLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"NewFolsomRockMedium": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"NewFolsomRockSmall": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"NewFolsomSandbags": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"NorthernLights": {
+"category": "Environment",
+"footprint": null
+},
+"NukeTowerWarfield": {
+"category": "Environment",
+"footprint": null
+},
+"OilSplash": {
+"category": "Environment",
+"footprint": null
+},
+"OrbitDemo2": {
+"category": null,
+"footprint": null
+},
+"OrbitDemo4": {
+"category": null,
+"footprint": null
+},
+"Outhouse": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PandaItems": {
+"category": "Environment",
+"footprint": null
+},
+"PathingBlocker1x1Doodad": {
+"category": "Blocker",
+"footprint": "Footprint1x1"
+},
+"PathingBlocker2x2Doodad": {
+"category": "Blocker",
+"footprint": "Footprint2x2"
+},
+"PathingBlocker45DegreesDoodad": {
+"category": "Blocker",
+"footprint": "Footprint1x145Degrees"
+},
+"PathingandSightBlocker1x1Doodad": {
+"category": "Blocker",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"PathingandSightBlocker2x2Doodad": {
+"category": "Blocker",
+"footprint": "Footprint2x2DoodadBlockLOS"
+},
+"PipesCap": {
+"category": null,
+"footprint": null
+},
+"PipesCorner": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PipesCorner45": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PipesLong": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PipesLong45": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PipesShort": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PipesShort45": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PipesStack": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"PlantsAlien": {
+"category": "Environment",
+"footprint": null
+},
+"PlantsJungle": {
+"category": "Environment",
+"footprint": null
+},
+"PlantsWasteland": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_Bench": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_Bridge": {
+"category": "Structures",
+"footprint": null
+},
+"PortCity_BuildingRound": {
+"category": "Structures",
+"footprint": null
+},
+"PortCity_Canal_Walls": {
+"category": "Structures",
+"footprint": null
+},
+"PortCity_CarTraffic_a": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_CarTraffic_d": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_Cargo": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_CargoBoat": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_CargoBoatDestroyed": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_CargoDestroyed": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_Downtown_Building_Destroyed": {
+"category": "Structures",
+"footprint": null
+},
+"PortCity_Fountain_Destroyed": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_Garden_Plants": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_Garden_PlantsTopiary": {
+"category": null,
+"footprint": null
+},
+"PortCity_GroundLights": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_IndustrialCrane": {
+"category": "Structures",
+"footprint": null
+},
+"PortCity_Rubble": {
+"category": "TerrainObject",
+"footprint": null
+},
+"PortCity_Signage": {
+"category": null,
+"footprint": null
+},
+"PortCity_Signage_Destroyed": {
+"category": null,
+"footprint": null
+},
+"PortCity_Stadium_Destroyed": {
+"category": "Environment",
+"footprint": null
+},
+"PortCity_Statue": {
+"category": "TerrainObject",
+"footprint": null
+},
+"PortCity_StreetLight": {
+"category": null,
+"footprint": null
+},
+"PortCity_StreetLightPost": {
+"category": null,
+"footprint": null
+},
+"PortCity_StreetSigns": {
+"category": null,
+"footprint": null
+},
+"PortCity_SubwayEntrance": {
+"category": null,
+"footprint": null
+},
+"PortCity_Trims": {
+"category": "Environment",
+"footprint": null
+},
+"PortZionBarrel": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PortZionCompactor": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"PortZionCrane": {
+"category": null,
+"footprint": "FootprintDoodad5x5"
+},
+"PortZionCrusherDoodad": {
+"category": "TerrainObject",
+"footprint": "FootprintDoodad3x3"
+},
+"PortZionDumpster": {
+"category": null,
+"footprint": "FootprintDoodad5x2"
+},
+"PortZionGarbagePile": {
+"category": null,
+"footprint": "FootprintDoodad3x1"
+},
+"PortZionGroundMix": {
+"category": "Environment",
+"footprint": null
+},
+"PortZionJunkPile": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"PortZionScrapConveyorBelt": {
+"category": null,
+"footprint": null
+},
+"PortZionStorage": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PortZionTires": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PortZionTower": {
+"category": "Structures",
+"footprint": "FootprintDoodad1x1"
+},
+"PortZionTowerDestroyed": {
+"category": "Structures",
+"footprint": "FootprintDoodad1x1"
+},
+"PowerCables": {
+"category": null,
+"footprint": null
+},
+"PowerCablesWarfield": {
+"category": "Environment",
+"footprint": null
+},
+"PowerLine": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"PowerSupplyWarfield": {
+"category": "Environment",
+"footprint": null
+},
+"ProtossBaseArch": {
+"category": "Environment",
+"footprint": null
+},
+"ProtossBaseLights": {
+"category": "Structures",
+"footprint": null
+},
+"ProtossCratesDoodad": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"ProtossEnergyGust": {
+"category": "Environment",
+"footprint": null
+},
+"ProtossEnergyLine": {
+"category": null,
+"footprint": null
+},
+"ProtossFireMedium": {
+"category": null,
+"footprint": null
+},
+"ProtossReliquary": {
+"category": "Environment",
+"footprint": "Footprint3x3Contour"
+},
+"ProtossTarmac": {
+"category": "Environment",
+"footprint": null
+},
+"ProtossTarmacDockingBay": {
+"category": "Structures",
+"footprint": null
+},
+"ProtossTarmacDoodad": {
+"category": "Environment",
+"footprint": null
+},
+"ProtossTarmacSplat": {
+"category": "Environment",
+"footprint": null
+},
+"ProtossWarpInPadFlat": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"Protoss_Base_Building_Temple": {
+"category": "Structures",
+"footprint": null
+},
+"Protoss_Base_Central_CoreArm": {
+"category": null,
+"footprint": null
+},
+"Protoss_Base_Console_Small": {
+"category": null,
+"footprint": null
+},
+"Protoss_Base_Decals": {
+"category": null,
+"footprint": null
+},
+"Protoss_Base_Force_Field_Pillar": {
+"category": null,
+"footprint": null
+},
+"Protoss_Base_GlassFloors": {
+"category": "Structures",
+"footprint": null
+},
+"Protoss_Base_GroundTrim": {
+"category": "NotDoodad",
+"footprint": null
+},
+"Protoss_Base_GroundTrim_Dark": {
+"category": null,
+"footprint": null
+},
+"Protoss_Base_GroundTrim_Destroyed": {
+"category": "Environment",
+"footprint": null
+},
+"Protoss_Base_MechanicalBay": {
+"category": "Structures",
+"footprint": null
+},
+"Protoss_Base_OmniLights": {
+"category": null,
+"footprint": null
+},
+"Protoss_Base_Pads": {
+"category": null,
+"footprint": null
+},
+"PsyBall": {
+"category": null,
+"footprint": null
+},
+"PurificationDesert_Blast_Splats": {
+"category": "Environment",
+"footprint": null
+},
+"PurificationDesert_Large_Rock": {
+"category": "Environment",
+"footprint": null
+},
+"PurificationDesert_Medium_Rock_Group": {
+"category": "Environment",
+"footprint": null
+},
+"PurificationDesert_Small_Rock_Group": {
+"category": null,
+"footprint": null
+},
+"Purifier_Central_CoreArm": {
+"category": null,
+"footprint": null
+},
+"Purifier_Central_CoreMatrix": {
+"category": null,
+"footprint": null
+},
+"Purifier_Central_CoreMatrix_Parts": {
+"category": null,
+"footprint": null
+},
+"Purifier_CityBuilding_Temple": {
+"category": "Structures",
+"footprint": null
+},
+"Purifier_CityBuilding_Tower": {
+"category": "Structures",
+"footprint": null
+},
+"Purifier_City_Decals": {
+"category": null,
+"footprint": null
+},
+"Purifier_Cliff_Facades": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Purifier_Containers": {
+"category": null,
+"footprint": null
+},
+"Purifier_CoreMachineParts": {
+"category": null,
+"footprint": null
+},
+"Purifier_Core_Trims": {
+"category": null,
+"footprint": null
+},
+"Purifier_Curb": {
+"category": "Track",
+"footprint": null
+},
+"Purifier_Destroyed_Units": {
+"category": null,
+"footprint": null
+},
+"Purifier_Drill_GroundPieces": {
+"category": null,
+"footprint": null
+},
+"Purifier_Energy_Generator_Pieces": {
+"category": null,
+"footprint": null
+},
+"Purifier_Energy_Pipes": {
+"category": null,
+"footprint": null
+},
+"Purifier_Foliage": {
+"category": "Environment",
+"footprint": null
+},
+"Purifier_Foliage_Clumps": {
+"category": null,
+"footprint": null
+},
+"Purifier_Force_Field_Pillar": {
+"category": "Structures",
+"footprint": null
+},
+"Purifier_GroundTrim": {
+"category": null,
+"footprint": null
+},
+"Purifier_Hanger_Bay": {
+"category": "Structures",
+"footprint": null
+},
+"Purifier_Hexgrid_EnergyLine": {
+"category": null,
+"footprint": null
+},
+"Purifier_LandingDeck": {
+"category": "Structures",
+"footprint": null
+},
+"Purifier_OuterWalls": {
+"category": "Structures",
+"footprint": null
+},
+"Purifier_OuterWallsCurve": {
+"category": "Structures",
+"footprint": null
+},
+"Purifier_Railings": {
+"category": null,
+"footprint": null
+},
+"Purifier_Ramp": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Purifier_Rock_Blend": {
+"category": "Environment",
+"footprint": null
+},
+"Purifier_Screens": {
+"category": null,
+"footprint": null
+},
+"Purifier_StasisPods": {
+"category": null,
+"footprint": null
+},
+"Purifier_Tarmac": {
+"category": null,
+"footprint": null
+},
+"Purifier_TeleportPad": {
+"category": null,
+"footprint": null
+},
+"Purifier_Terminals": {
+"category": null,
+"footprint": null
+},
+"Purifier_Trees_Regular": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"Purifier_Wall_Window": {
+"category": null,
+"footprint": null
+},
+"Purifier_Warp_In_Pad": {
+"category": "Structures",
+"footprint": null
+},
+"RainEmitterLarge": {
+"category": "Environment",
+"footprint": null
+},
+"RainEmitterMedium": {
+"category": "Environment",
+"footprint": null
+},
+"RainSprinkle": {
+"category": "Environment",
+"footprint": null
+},
+"RedstoneFlameGeyser": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"RedstonePlant": {
+"category": "Environment",
+"footprint": null
+},
+"RedstoneRockSpires": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"RedstoneRockSpiresNoBase": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"RedstoneTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"RiverRapid": {
+"category": "Environment",
+"footprint": null
+},
+"RoadCornerDiagonal": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadCornerStraight": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadDestroyedCornerDiagonal": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadDestroyedCornerStraight": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadDestroyedDiagonal": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadDestroyedEndCap": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadDestroyedRoundAbout": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadDestroyedStraight": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadDiagonal": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadEndCap": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadMetalCornerDiagonal": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadMetalCornerStraight": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadMetalDiagonal": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadMetalEndCap": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadMetalStraight": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"RoadStraight": {
+"category": "Environment",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"Rock": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"RockArch": {
+"category": "Environment",
+"footprint": null
+},
+"RockFormationLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad4x4"
+},
+"RockGiant": {
+"category": "Environment",
+"footprint": null
+},
+"RockLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"RockSmall": {
+"category": "Environment",
+"footprint": null
+},
+"RockTower": {
+"category": "Environment",
+"footprint": "FootprintDoodad10x10"
+},
+"RockVolcanicGiant": {
+"category": "Environment",
+"footprint": null
+},
+"RockWaterfall": {
+"category": "Environment",
+"footprint": null
+},
+"Rock_Cliff": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Rock_Cliff_Chunks": {
+"category": "CliffRamps",
+"footprint": null
+},
+"RooftopAC": {
+"category": "Structures",
+"footprint": "Footprint1x1"
+},
+"RooftopACCreeped": {
+"category": "Structures",
+"footprint": "FootprintDoodad1x1"
+},
+"RooftopEntrance": {
+"category": "Structures",
+"footprint": "FootprintDoodad2x2"
+},
+"RooftopSolarPanels": {
+"category": "Structures",
+"footprint": "FootprintDoodad2x2"
+},
+"Rubble": {
+"category": "Structures",
+"footprint": "FootprintDoodad3x3"
+},
+"RubbleBuilding": {
+"category": "Structures",
+"footprint": "FootprintDoodad4x4"
+},
+"RubbleWall45": {
+"category": "Structures",
+"footprint": null
+},
+"RubbleWall90": {
+"category": "Structures",
+"footprint": null
+},
+"RubbleWallCorner": {
+"category": "Structures",
+"footprint": null
+},
+"SOA_Beam": {
+"category": null,
+"footprint": null
+},
+"Searchlight": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SecurityFenceDiagonal": {
+"category": null,
+"footprint": "FootprintChainLinkFenceDiagonalBLUR"
+},
+"SecurityFenceStraight": {
+"category": null,
+"footprint": "FootprintChainLinkFenceHorizontalFF"
+},
+"ShadowCore_AsteroidBase_LandingPlatform": {
+"category": null,
+"footprint": null
+},
+"ShadowCore_AsteroidBase_Windows": {
+"category": null,
+"footprint": null
+},
+"Shadow_Asteroids": {
+"category": "Environment",
+"footprint": null
+},
+"Shadow_Tarmac_Splat": {
+"category": null,
+"footprint": null
+},
+"Shadow_Tower_Buildings": {
+"category": "Structures",
+"footprint": null
+},
+"ShakurasArchonStatue": {
+"category": null,
+"footprint": "Footprint2x2"
+},
+"ShakurasArchway": {
+"category": "Structures",
+"footprint": "FootprintDoodad4x4"
+},
+"ShakurasBrush": {
+"category": "Environment",
+"footprint": null
+},
+"ShakurasCliffGapFiller": {
+"category": null,
+"footprint": null
+},
+"ShakurasCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"ShakurasFoliage": {
+"category": "Environment",
+"footprint": "Footprint1x1"
+},
+"ShakurasHexColumns": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"ShakurasRockColumn": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"ShakurasRuinDebris": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"ShakurasTempleBuildings": {
+"category": "Structures",
+"footprint": "Footprint6x6"
+},
+"ShakurasTempleWall": {
+"category": null,
+"footprint": "FootprintDoodad5x1"
+},
+"ShakurasTempleWallDebris": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"ShakurasTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"Shakuras_Banner_Torn": {
+"category": null,
+"footprint": null
+},
+"Shakuras_City_Debris": {
+"category": "Debris",
+"footprint": null
+},
+"Shakuras_City_Debris_Splat": {
+"category": "Debris",
+"footprint": null
+},
+"Shakuras_Highway": {
+"category": "Environment",
+"footprint": null
+},
+"Shakuras_PowerCrystal": {
+"category": "Structures",
+"footprint": null
+},
+"Shakuras_Ramp_Stairs": {
+"category": null,
+"footprint": null
+},
+"Shakuras_SandDriftsLarge": {
+"category": "Environment",
+"footprint": null
+},
+"Shakuras_SmallBrush": {
+"category": "Environment",
+"footprint": null
+},
+"Shakuras_SmallBrush_Windy": {
+"category": "Environment",
+"footprint": null
+},
+"Shakuras_StoneDoodads_Temple": {
+"category": null,
+"footprint": null
+},
+"Shakuras_Stone_Temple_Rubble": {
+"category": "Structures",
+"footprint": null
+},
+"Shakuras_Stone_Temple_Shrine": {
+"category": null,
+"footprint": null
+},
+"Shakuras_TallGrass": {
+"category": "Environment",
+"footprint": null
+},
+"Shakuras_TallGrass_Windy": {
+"category": "Environment",
+"footprint": null
+},
+"Shakuras_Temple_PlatesGiant": {
+"category": "Structures",
+"footprint": null
+},
+"Shakuras_Temple_Statue": {
+"category": "Structures",
+"footprint": "FootprintDoodadContour4x4"
+},
+"Shakuras_Vines_Cliffs": {
+"category": null,
+"footprint": null
+},
+"Shakuras_Wall_Trims": {
+"category": "Structures",
+"footprint": null
+},
+"Shakuras_XelNaga_PyramidWalls": {
+"category": "Environment",
+"footprint": null
+},
+"Shakuras_XelNaga_Temple": {
+"category": "Structures",
+"footprint": null
+},
+"Shakuras_XelNaga_Temple_CenterRing": {
+"category": null,
+"footprint": null
+},
+"ShearedRocks": {
+"category": null,
+"footprint": null
+},
+"ShearedRocksDesert": {
+"category": null,
+"footprint": null
+},
+"ShipDisplays": {
+"category": null,
+"footprint": null
+},
+"ShipDock": {
+"category": "Environment",
+"footprint": null
+},
+"ShipForceFieldWall": {
+"category": null,
+"footprint": null
+},
+"ShipMiscParts": {
+"category": null,
+"footprint": null
+},
+"ShipPiping": {
+"category": "Environment",
+"footprint": null
+},
+"ShipPlating": {
+"category": "Environment",
+"footprint": null
+},
+"SignsConstruction": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SignsDirectional": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SignsFunny": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SignsIcons": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SignsWarning": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"Slayn_Banner": {
+"category": null,
+"footprint": null
+},
+"Slayn_Brambles": {
+"category": null,
+"footprint": null
+},
+"Slayn_Brazier_Fire": {
+"category": null,
+"footprint": null
+},
+"Slayn_Braziers": {
+"category": null,
+"footprint": null
+},
+"Slayn_BrickFloor": {
+"category": "Structures",
+"footprint": null
+},
+"Slayn_CliffDoodads": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Slayn_CliffSpires": {
+"category": "Environment",
+"footprint": null
+},
+"Slayn_Cliff_Temple_Entrance": {
+"category": null,
+"footprint": null
+},
+"Slayn_Generic_Temple": {
+"category": "Structures",
+"footprint": null
+},
+"Slayn_Ramps": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Slayn_Road_Inlay": {
+"category": null,
+"footprint": null
+},
+"Slayn_RockCliffShort": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Slayn_RockCliffTall": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Slayn_Sacrificial_Altar": {
+"category": null,
+"footprint": null
+},
+"Slayn_Sacrificial_Altar_Big": {
+"category": "Structures",
+"footprint": null
+},
+"Slayn_Statues": {
+"category": null,
+"footprint": null
+},
+"Slayn_StoneDoodads": {
+"category": null,
+"footprint": null
+},
+"Slayn_StoneDoodads_Temple": {
+"category": null,
+"footprint": null
+},
+"Slayn_Stone_Bricks": {
+"category": null,
+"footprint": null
+},
+"Slayn_Stone_Bricks_Crumbled": {
+"category": null,
+"footprint": null
+},
+"Slayn_Stone_Bricks_Piece": {
+"category": null,
+"footprint": null
+},
+"Slayn_TallGrass": {
+"category": "Environment",
+"footprint": null
+},
+"Slayn_TallGrassWindy": {
+"category": "Environment",
+"footprint": null
+},
+"Slayn_Temple_BigWalls": {
+"category": "Structures",
+"footprint": null
+},
+"Slayn_Temple_CliffDoodads_Small": {
+"category": null,
+"footprint": null
+},
+"Slayn_Temple_Deco": {
+"category": null,
+"footprint": null
+},
+"Slayn_Temple_Inlay": {
+"category": "Environment",
+"footprint": null
+},
+"Slayn_Temple_Rubble": {
+"category": null,
+"footprint": null
+},
+"Slayn_Tree": {
+"category": "Environment",
+"footprint": null
+},
+"Slayn_Weeds": {
+"category": "Environment",
+"footprint": null
+},
+"SmokeEmbersMedium": {
+"category": null,
+"footprint": null
+},
+"SmokeEruption": {
+"category": null,
+"footprint": null
+},
+"SmokeMedium": {
+"category": "Environment",
+"footprint": null
+},
+"SmokePillar_Tall_Protoss": {
+"category": null,
+"footprint": null
+},
+"SmokePillarsTall": {
+"category": "Environment",
+"footprint": null
+},
+"Smoke_Battle": {
+"category": "Environment",
+"footprint": null
+},
+"Smoke_Pillar_Tall_DT": {
+"category": "Environment",
+"footprint": null
+},
+"Snow": {
+"category": "Environment",
+"footprint": null
+},
+"SnowBase_Clouds_Snow": {
+"category": "Environment",
+"footprint": null
+},
+"SnowBase_Fog_Mountain_Upper": {
+"category": "Environment",
+"footprint": null
+},
+"SnowBase_VentTower": {
+"category": null,
+"footprint": null
+},
+"SnowBlizzard": {
+"category": "Environment",
+"footprint": null
+},
+"SnowDrifts": {
+"category": "Environment",
+"footprint": null
+},
+"SnowDriftsLarge": {
+"category": "Environment",
+"footprint": null
+},
+"SnowLight": {
+"category": "Environment",
+"footprint": null
+},
+"SnowRefinery_FrozenWaterfalls": {
+"category": "Environment",
+"footprint": null
+},
+"SnowRefinery_FrozenWaterfallsCliff": {
+"category": "Environment",
+"footprint": null
+},
+"SnowRefinery_IcePond": {
+"category": "Environment",
+"footprint": null
+},
+"SnowRefinery_IceRiver": {
+"category": "Environment",
+"footprint": null
+},
+"SnowRefinery_Mountain": {
+"category": null,
+"footprint": null
+},
+"SnowRefinery_Natural_Brambles": {
+"category": "Environment",
+"footprint": null
+},
+"SnowRefinery_RockCliffs_Large": {
+"category": "Environment",
+"footprint": null
+},
+"SnowRefinery_SnowDrift_Opaque": {
+"category": "Environment",
+"footprint": null
+},
+"SnowRefinery_Terran_Antenna": {
+"category": null,
+"footprint": null
+},
+"SnowRefinery_Terran_Barrier": {
+"category": null,
+"footprint": null
+},
+"SnowRefinery_Terran_BaseSplats": {
+"category": null,
+"footprint": null
+},
+"SnowRefinery_Terran_Crates": {
+"category": null,
+"footprint": null
+},
+"SnowRefinery_Terran_Pipes": {
+"category": null,
+"footprint": null
+},
+"SnowRefinery_Terran_WireConduits": {
+"category": "Environment",
+"footprint": null
+},
+"SnowTreeDead": {
+"category": "Environment",
+"footprint": null
+},
+"SnowWind": {
+"category": "Environment",
+"footprint": null
+},
+"SpaceBadgeReader": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SpaceCabinet": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"SpaceCamera": {
+"category": "Environment",
+"footprint": null
+},
+"SpaceDockEquipment": {
+"category": "Environment",
+"footprint": null
+},
+"SpaceDockPowerLines": {
+"category": "Environment",
+"footprint": null
+},
+"SpaceDockWelder": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"SpaceElevatorDoodad": {
+"category": null,
+"footprint": null
+},
+"SpaceElevatorRamp": {
+"category": null,
+"footprint": null
+},
+"SpaceFloodLight": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"SpaceGunRack": {
+"category": "Environment",
+"footprint": null
+},
+"SpaceHornetRepairPanel": {
+"category": null,
+"footprint": null
+},
+"SpaceMineralDepleted": {
+"category": "Environment",
+"footprint": null
+},
+"SpacePlatformArchwayLarge": {
+"category": "Structures",
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePlatformBarrier": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePlatformBillboard": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePlatformBillboardTall": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePlatformCablesLarge": {
+"category": "CliffRamps",
+"footprint": null
+},
+"SpacePlatformCautionLights": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformCliffBillboard": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformCliffDecal": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformCliffDoodadLarge": {
+"category": "CliffRamps",
+"footprint": null
+},
+"SpacePlatformCliffDoodadMedium": {
+"category": "CliffRamps",
+"footprint": null
+},
+"SpacePlatformCliffDoor": {
+"category": "CliffRamps",
+"footprint": null
+},
+"SpacePlatformCreepedDoodads": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePlatformCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"SpacePlatformExhaust": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePlatformFan": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePlatformFanLarge": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"SpacePlatformGenerator": {
+"category": "Structures",
+"footprint": "FootprintDoodad5x5"
+},
+"SpacePlatformGroundDecals": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformGroundDecals_Baked": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformHatch": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformHatchLarge": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePlatformHose": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformLEDTicker": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformMonitor": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformRadar": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePlatformReactor": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePlatformRockFormation": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePlatformRockSpire": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePlatformRockSpireLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePlatformSatellite": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformScaffold": {
+"category": "Environment",
+"footprint": null
+},
+"SpacePlatformSign": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePlatformSignDestructible": {
+"category": null,
+"footprint": "FootprintDoodad1x5"
+},
+"SpacePlatformSignLarge": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformSignTowerLarge": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePlatformSteamVent": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformTower": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePlatformVents": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"SpacePlatformWallDamage": {
+"category": "CliffRamps",
+"footprint": null
+},
+"SpacePlatformWallDebris": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformWallDebrisLarge": {
+"category": null,
+"footprint": null
+},
+"SpacePlatformWallLight": {
+"category": null,
+"footprint": null
+},
+"SpacePlatform_Lantern_Blue_Blink": {
+"category": "Environment",
+"footprint": null
+},
+"SpacePlatform_Lantern_Red": {
+"category": "Environment",
+"footprint": null
+},
+"SpacePlatform_Lantern_Red_Blink": {
+"category": "Environment",
+"footprint": null
+},
+"SpacePrisonCell": {
+"category": null,
+"footprint": null
+},
+"SpacePrisonDockEquipment": {
+"category": null,
+"footprint": null
+},
+"SpacePrisonDockPowerLines": {
+"category": null,
+"footprint": null
+},
+"SpacePrisonDockWelder": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"SpacePrisonPlatformExhaust": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePrisonPlatformFan": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"SpacePrisonPlatformFanLarge": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"SpacePrisonPlatformHose": {
+"category": null,
+"footprint": null
+},
+"SpacePrisonPlatformScaffold": {
+"category": null,
+"footprint": null
+},
+"SpaceShipPiping": {
+"category": null,
+"footprint": null
+},
+"SpaceTankTrap": {
+"category": null,
+"footprint": null
+},
+"SpaceTurbine": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"SpaceTurbineSquare": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"SpaceVent": {
+"category": null,
+"footprint": null
+},
+"SpaceWallPanel": {
+"category": "Structures",
+"footprint": null
+},
+"Spires": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"SpiresLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"StarShipAdun_StasisPods_Platform": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipArch": {
+"category": null,
+"footprint": null
+},
+"StarshipCockpit": {
+"category": null,
+"footprint": null
+},
+"StarshipContainers": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"StarshipEngine": {
+"category": null,
+"footprint": null
+},
+"StarshipHallTrim": {
+"category": null,
+"footprint": null
+},
+"StarshipHoldingPen": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipHoldingPenLarge": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipIceWorldFauna": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipIceWorldFlora": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipIceWorldIceSamples": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipIceWorldMinerals": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipOrnateElements": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipOrnateWindowCurved": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipOuterHullPlates": {
+"category": null,
+"footprint": null
+},
+"StarshipProtossWallpost": {
+"category": null,
+"footprint": null
+},
+"StarshipVent": {
+"category": "Environment",
+"footprint": null
+},
+"StarshipWallLights": {
+"category": null,
+"footprint": null
+},
+"StarshipWingPiece": {
+"category": null,
+"footprint": null
+},
+"StoreFront2Story": {
+"category": "CliffRamps",
+"footprint": null
+},
+"StoreFrontCanopy": {
+"category": null,
+"footprint": null
+},
+"StoreFrontCityProps": {
+"category": null,
+"footprint": null
+},
+"StoreFrontNeonSigns": {
+"category": null,
+"footprint": null
+},
+"StoreFrontNeonTubes": {
+"category": null,
+"footprint": null
+},
+"StoreFrontWindows": {
+"category": "CliffRamps",
+"footprint": null
+},
+"StoreFrontWindows2Story": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Streetlight": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"StrobeLight_Group": {
+"category": null,
+"footprint": null
+},
+"Sunrays": {
+"category": "Environment",
+"footprint": null
+},
+"SuperCrane": {
+"category": null,
+"footprint": null
+},
+"SupplyTanks": {
+"category": null,
+"footprint": "FootprintDoodadContour4x4"
+},
+"TIMAppendix": {
+"category": "Environment",
+"footprint": null
+},
+"TRaynor02Crane": {
+"category": null,
+"footprint": "FootprintDoodad5x5"
+},
+"TRaynor02CranePart2x2": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"TRaynor02CranePart3x3": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"TRaynor02CranePart5x5": {
+"category": null,
+"footprint": "FootprintDoodad5x5"
+},
+"TarBubble": {
+"category": "Environment",
+"footprint": null
+},
+"TarsonisArrow": {
+"category": null,
+"footprint": null
+},
+"TarsonisCharger": {
+"category": null,
+"footprint": null
+},
+"TarsonisCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"TarsonisFoliage": {
+"category": "Environment",
+"footprint": "ShrubFootprint1x1"
+},
+"TarsonisStation": {
+"category": null,
+"footprint": "FootprintDoodad4x5"
+},
+"TarsonisTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"TarsonisWall": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Tarsonis_Bridge_DiagonalAlt": {
+"category": "CliffRamps",
+"footprint": "TarsonisBridgeDiagonalAltDoodad"
+},
+"Tarsonis_Building_Barricade": {
+"category": null,
+"footprint": null
+},
+"Tarsonis_Building_Decor": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Building_Top": {
+"category": "Structures",
+"footprint": null
+},
+"Tarsonis_Carpet": {
+"category": null,
+"footprint": null
+},
+"Tarsonis_Concrete_Cliff": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_DeadMarine": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Debris_Splat": {
+"category": "Debris",
+"footprint": null
+},
+"Tarsonis_Furniture": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Garden_Plant": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_GroundTrims": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Guardrail": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Interior_Decor": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Interior_Stairs": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Light": {
+"category": null,
+"footprint": null
+},
+"Tarsonis_Ramp_Stairs": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Tarsonis_Rubble": {
+"category": null,
+"footprint": null
+},
+"Tarsonis_Sidewalk_Corner": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Sidewalk_Straight": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Store_Front": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Store_Front_Props": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_Walkways": {
+"category": "Structures",
+"footprint": null
+},
+"Tarsonis_Windows": {
+"category": "Structures",
+"footprint": null
+},
+"Tarsonis_WireConduits": {
+"category": "Environment",
+"footprint": null
+},
+"Tarsonis_WoodTrim": {
+"category": "Environment",
+"footprint": null
+},
+"TempleArch": {
+"category": null,
+"footprint": null
+},
+"TempleBricks": {
+"category": null,
+"footprint": null
+},
+"TempleBricksLarge": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"TempleBridgeBroken": {
+"category": null,
+"footprint": null
+},
+"TempleCliffSection": {
+"category": "CliffRamps",
+"footprint": null
+},
+"TempleColumn": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"TempleColumnSet": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"TempleColumnWalls": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"TempleDebris": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"TempleGate": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"TempleGatePiece": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"TempleSpout": {
+"category": "CliffRamps",
+"footprint": null
+},
+"TempleStatue": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"TempleStoneInlay": {
+"category": null,
+"footprint": null
+},
+"TempleWall45": {
+"category": "Structures",
+"footprint": null
+},
+"TempleWall90": {
+"category": "Structures",
+"footprint": null
+},
+"TempleWallCorner": {
+"category": "Structures",
+"footprint": "FootprintDoodad2x2"
+},
+"TerrainObjectCollapsingIceLargeDoodad": {
+"category": "TerrainObject",
+"footprint": "CollapsingIceLarge"
+},
+"TerrainObjectHybridGasVentDoodad": {
+"category": "Structures",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"TerrainObjectHybridLabBrutaliskCageDoodad": {
+"category": "TerrainObject",
+"footprint": null
+},
+"TerrainObjectSpacePrisonFloorDoodad": {
+"category": null,
+"footprint": null
+},
+"TerrainObjectStarshipFloraPodDoodadB": {
+"category": "TerrainObject",
+"footprint": "Footprint8x8Contoured"
+},
+"TerrainObjectStarshipFloraPodDoodadC": {
+"category": "TerrainObject",
+"footprint": "Footprint8x8Contoured"
+},
+"TerrainObjectStarshipFloraPodDoodadH": {
+"category": "TerrainObject",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"TerrainObjectValhallaAircraftElevatorDoodad": {
+"category": "TerrainObject",
+"footprint": "ValhallasAircraftElevator"
+},
+"TerrainObjectValhallaGlassFloorDoodad": {
+"category": "TerrainObject",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"TerrainObjectValhallaGrid45FloorDoodad": {
+"category": "TerrainObject",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"TerrainObjectXelNagaHullReactorDoodad": {
+"category": "TerrainObject",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"TerrainObjectXelNagaShipBayDoodad": {
+"category": "TerrainObject",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"TerranButcherPropLarge": {
+"category": null,
+"footprint": null
+},
+"TerranButcherPropSmall": {
+"category": null,
+"footprint": null
+},
+"TerranCliffGapFiller": {
+"category": "CliffRamps",
+"footprint": null
+},
+"TerranHalfWall": {
+"category": "Environment",
+"footprint": null
+},
+"TerranTarmac": {
+"category": null,
+"footprint": null
+},
+"Terran_Industrial_Garage": {
+"category": "Environment",
+"footprint": null
+},
+"Terran_Target_Splat": {
+"category": "Environment",
+"footprint": null
+},
+"TheVoid_CliffEdges": {
+"category": "Environment",
+"footprint": null
+},
+"TheVoid_DeathCloud_Intense": {
+"category": null,
+"footprint": null
+},
+"TheVoid_FloatingRocks": {
+"category": "Environment",
+"footprint": null
+},
+"TheVoid_GroundScar": {
+"category": "Environment",
+"footprint": null
+},
+"TheVoid_LightRed": {
+"category": "Environment",
+"footprint": null
+},
+"TheVoid_RockPointy2": {
+"category": "Environment",
+"footprint": null
+},
+"TheVoid_RubblePile": {
+"category": "Environment",
+"footprint": null
+},
+"ThunderLightning": {
+"category": "Environment",
+"footprint": null
+},
+"TrafficSignalBroken": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"TrainDockingDoor": {
+"category": null,
+"footprint": null
+},
+"TyphonRock": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"TyphonTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"UlaanCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"UlaanDestructibleBridge": {
+"category": null,
+"footprint": null
+},
+"UlnarCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"UmojanLabAlarms": {
+"category": null,
+"footprint": null
+},
+"UmojanLabBackgroundCatwalk": {
+"category": null,
+"footprint": null
+},
+"UmojanLabCatwalkAnimated": {
+"category": null,
+"footprint": null
+},
+"UmojanLabCatwalkBroken": {
+"category": null,
+"footprint": null
+},
+"UmojanLabCellTable": {
+"category": null,
+"footprint": null
+},
+"UmojanLabCliffStructure": {
+"category": "CliffRamps",
+"footprint": null
+},
+"UmojanLabCliffWallsTall": {
+"category": "CliffRamps",
+"footprint": null
+},
+"UmojanLabConsoleSmall": {
+"category": "Structures",
+"footprint": null
+},
+"UmojanLabCrates": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"UmojanLabDebrisDoodad": {
+"category": null,
+"footprint": "CastanarDestructibleDebris"
+},
+"UmojanLabDissectionTable": {
+"category": null,
+"footprint": "Footprint3x3Contour"
+},
+"UmojanLabElectricalArcs": {
+"category": null,
+"footprint": null
+},
+"UmojanLabFloodLights": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"UmojanLabGlassWallPanel": {
+"category": null,
+"footprint": null
+},
+"UmojanLabKerriganCell": {
+"category": null,
+"footprint": "UmojanLabPlatformCellMassive"
+},
+"UmojanLabKerriganDoor": {
+"category": null,
+"footprint": null
+},
+"UmojanLabKerriganExitDoor": {
+"category": null,
+"footprint": null
+},
+"UmojanLabLabGate": {
+"category": null,
+"footprint": null
+},
+"UmojanLabMonitorFloor": {
+"category": "Structures",
+"footprint": null
+},
+"UmojanLabPillar1High": {
+"category": null,
+"footprint": null
+},
+"UmojanLabPillar2High": {
+"category": null,
+"footprint": null
+},
+"UmojanLabPlatformCellMassive": {
+"category": null,
+"footprint": "UmojanLabPlatformCellMassive"
+},
+"UmojanLabPlatformCellMassiveTerrainObjectDoodad": {
+"category": null,
+"footprint": null
+},
+"UmojanLabPowerConduit": {
+"category": "Structures",
+"footprint": null
+},
+"UmojanLabRoom": {
+"category": null,
+"footprint": null
+},
+"UmojanLabScienceComplex": {
+"category": null,
+"footprint": null
+},
+"UmojanLabTestTube": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"UmojanLabTram": {
+"category": "Structures",
+"footprint": null
+},
+"UmojanLabTramBackground": {
+"category": null,
+"footprint": null
+},
+"UmojanLabTramBackgroundNaturalCliffs": {
+"category": "CliffRamps",
+"footprint": null
+},
+"UmojanLabTramParked": {
+"category": null,
+"footprint": null
+},
+"UmojanLabTramParkedEngineLeftBack": {
+"category": null,
+"footprint": null
+},
+"UmojanLabTramParkedEngineLeftFront": {
+"category": null,
+"footprint": null
+},
+"UmojanLabTramParkedEngineRightBack": {
+"category": null,
+"footprint": null
+},
+"UmojanLabTramParkedEngineRightFront": {
+"category": null,
+"footprint": null
+},
+"UmojanLabTramRail": {
+"category": null,
+"footprint": null
+},
+"UmojanLabViewingDeck": {
+"category": null,
+"footprint": null
+},
+"UmojanLabWallCap": {
+"category": null,
+"footprint": null
+},
+"UmojanLabWallConsoles": {
+"category": null,
+"footprint": null
+},
+"UmojanLabWallDebris": {
+"category": null,
+"footprint": null
+},
+"UmojanLabWallPanel1High": {
+"category": null,
+"footprint": null
+},
+"UmojanLabWallPanel2High": {
+"category": null,
+"footprint": null
+},
+"UmojanLabWeaponCase": {
+"category": null,
+"footprint": null
+},
+"UmojanLabZergCage": {
+"category": null,
+"footprint": null
+},
+"UmojanLabZergChamberLarge": {
+"category": null,
+"footprint": "Footprint3x2"
+},
+"UmojanLabZergCrates": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"UnbuildablePlates": {
+"category": "Blocker",
+"footprint": "Unbuildable3x3"
+},
+"UnbuildablePlatesSmall": {
+"category": "Blocker",
+"footprint": "Unbuildable1x1"
+},
+"UnbuildableRocks": {
+"category": "Blocker",
+"footprint": "Unbuildable3x3"
+},
+"UnbuildableRocksSmall": {
+"category": "Blocker",
+"footprint": "Unbuildable1x1"
+},
+"ValhallaBaseDoorDoodad": {
+"category": "Structures",
+"footprint": "Footprint2x2PlacementOnly"
+},
+"ValhallaCabinet": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"ValhallaGenerator": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"ValhallaThorConstruction": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"VespeneTank": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"Vespene_Crack": {
+"category": "Environment",
+"footprint": null
+},
+"Vespene_Pump_Small": {
+"category": null,
+"footprint": null
+},
+"Vines": {
+"category": "Environment",
+"footprint": null
+},
+"VoidAmonCrystalCatalystFloatingDoodad": {
+"category": null,
+"footprint": null
+},
+"VoidRay_TalDarim_Nova04": {
+"category": "Environment",
+"footprint": null
+},
+"VoidShardFortressDoodad": {
+"category": null,
+"footprint": null
+},
+"Void_Amon_Cliff_Effect": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Void_CliffRocks_Edge": {
+"category": null,
+"footprint": null
+},
+"Void_CliffRocks_Mass_A": {
+"category": null,
+"footprint": null
+},
+"Void_CliffRocks_Rubble": {
+"category": null,
+"footprint": null
+},
+"Void_Cliff_Rocks": {
+"category": "CliffRamps",
+"footprint": null
+},
+"Void_CorruptionPillar": {
+"category": null,
+"footprint": null
+},
+"Void_CrackSplat": {
+"category": "Environment",
+"footprint": null
+},
+"Void_Crystals": {
+"category": null,
+"footprint": null
+},
+"Void_DeathGripCrystal": {
+"category": null,
+"footprint": null
+},
+"Void_GoldPiles": {
+"category": "Environment",
+"footprint": null
+},
+"Void_Hole": {
+"category": "Environment",
+"footprint": null
+},
+"Void_Mist": {
+"category": null,
+"footprint": null
+},
+"Void_Nebula_Storm": {
+"category": "Environment",
+"footprint": null
+},
+"Void_Rift_Static": {
+"category": null,
+"footprint": null
+},
+"Void_SmallRocks": {
+"category": "Environment",
+"footprint": null
+},
+"Void_Temple_Small": {
+"category": null,
+"footprint": null
+},
+"Void_XelNaga_Structure": {
+"category": "Structures",
+"footprint": null
+},
+"VolcanicSpire": {
+"category": "Environment",
+"footprint": "FootprintDoodad4x4"
+},
+"VolcanicWeevil": {
+"category": "Environment",
+"footprint": null
+},
+"WallDockingBay": {
+"category": "CliffRamps",
+"footprint": null
+},
+"WaterGenerator": {
+"category": "Structures",
+"footprint": null
+},
+"WaterGeneratorLarge": {
+"category": "Structures",
+"footprint": "FootprintDoodad4x4"
+},
+"WaterPuddle": {
+"category": null,
+"footprint": null
+},
+"WaterTank": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"WaterTankTall": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"Waterfall": {
+"category": "Environment",
+"footprint": null
+},
+"WindEmitterBrownMedium": {
+"category": "Environment",
+"footprint": null
+},
+"WindEmitterBrownSmall": {
+"category": "Environment",
+"footprint": null
+},
+"WindEmitterMedium": {
+"category": "Environment",
+"footprint": null
+},
+"WindEnergyDust": {
+"category": "Environment",
+"footprint": null
+},
+"WindRough": {
+"category": "Environment",
+"footprint": null
+},
+"WindTurbine": {
+"category": null,
+"footprint": "FootprintDoodad1x1"
+},
+"WindVertical": {
+"category": "Environment",
+"footprint": null
+},
+"WindowBoards": {
+"category": "CliffRamps",
+"footprint": null
+},
+"WindyAsh": {
+"category": "Environment",
+"footprint": null
+},
+"WolfStatueDoodad": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"WreckedBattlecruiser": {
+"category": null,
+"footprint": "FootprintDoodad4x4"
+},
+"WreckedCargoTruck": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"WreckedCargoTruckCorpse": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"WreckedJackal": {
+"category": null,
+"footprint": "FootprintDoodad2x2"
+},
+"WreckedMule": {
+"category": null,
+"footprint": "Footprint2x2"
+},
+"WreckedNomad": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"WreckedSandbags": {
+"category": null,
+"footprint": "Footprint2x2"
+},
+"WreckedVehicles": {
+"category": null,
+"footprint": "FootprintDoodad3x3"
+},
+"XelNagaCliffWallRuins": {
+"category": null,
+"footprint": null
+},
+"XelNagaCliffWallSpires": {
+"category": "CliffRamps",
+"footprint": null
+},
+"XelNagaColumn": {
+"category": "Structures",
+"footprint": "FootprintDoodad1x1"
+},
+"XelNagaDebris": {
+"category": null,
+"footprint": null
+},
+"XelNagaDockingbay": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaEngine": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaHalo": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaHullCliffWalls": {
+"category": "Structures",
+"footprint": null
+},
+"XelNagaHullGirderBack": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaHullGirderFront": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaHullPlate": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaHullReactorConduit": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaHullWalls": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaLargePlate": {
+"category": "Environment",
+"footprint": null
+},
+"XelNagaTempleDirt": {
+"category": "Environment",
+"footprint": "Footprint2x2NoCollision"
+},
+"XelNagaTornPlates": {
+"category": null,
+"footprint": null
+},
+"XelNagaTowerSmall": {
+"category": "Structures",
+"footprint": "FootprintDoodad1x1"
+},
+"XelNagaTurret": {
+"category": "Structures",
+"footprint": "FootprintDoodad2x2"
+},
+"XelNagaWall": {
+"category": "Structures",
+"footprint": null
+},
+"XelNaga_Archpost": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Archpost_Broken": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Base_Decals": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Cavern_ArchPost": {
+"category": "Structures",
+"footprint": null
+},
+"XelNaga_Cavern_ArchPost_Broken": {
+"category": "Structures",
+"footprint": null
+},
+"XelNaga_Cavern_Pillars": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Cavern_Rock_Cliffs": {
+"category": "Environment",
+"footprint": null
+},
+"XelNaga_Cavern_Rubble": {
+"category": "Environment",
+"footprint": null
+},
+"XelNaga_Cavern_Shrine": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Cavern_Shrine_Destroyed": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Cavern_Stone_Bricks_Piece": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Cavern_Tall_Column": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Cavern_Wall_Statue": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Crates": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Crates_Animating": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Crates_Skinny": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Crystal_Patch": {
+"category": null,
+"footprint": null
+},
+"XelNaga_EnergyStreaks": {
+"category": "Environment",
+"footprint": null
+},
+"XelNaga_GiantCrystal": {
+"category": "Structures",
+"footprint": null
+},
+"XelNaga_GroundPlates_Amon": {
+"category": null,
+"footprint": null
+},
+"XelNaga_GroundPlates_TheVoid": {
+"category": "Environment",
+"footprint": null
+},
+"XelNaga_HugeGate_Doodads": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Lantern": {
+"category": "Environment",
+"footprint": null
+},
+"XelNaga_LargeCrates_Cliff": {
+"category": null,
+"footprint": null
+},
+"XelNaga_ObeliskConstructDestroyed": {
+"category": "Structures",
+"footprint": null
+},
+"XelNaga_Outer_CliffPanels": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Pyramid_TempleDoor_Building": {
+"category": null,
+"footprint": null
+},
+"XelNaga_Sarcophagus": {
+"category": null,
+"footprint": null
+},
+"XelNaga_SmallProps": {
+"category": null,
+"footprint": null
+},
+"XelNaga_SurfaceCliff_Inner_Short": {
+"category": "CliffRamps",
+"footprint": null
+},
+"XelNaga_Tall_Column": {
+"category": "Environment",
+"footprint": null
+},
+"XelNaga_Tall_Pillar": {
+"category": "Environment",
+"footprint": null
+},
+"XelNaga_Temple_Small_Destroyed": {
+"category": "Structures",
+"footprint": null
+},
+"XelNaga_Trim_Curb": {
+"category": null,
+"footprint": null
+},
+"XelNaga_VoidGate": {
+"category": "Structures",
+"footprint": null
+},
+"XelNaga_Wall_Statue": {
+"category": "Structures",
+"footprint": null
+},
+"XilCreature": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"XilCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"XilFoliage": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"XilFossils": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"XilSpire": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"XilSpireLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"XilTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1BlockLOS"
+},
+"ZergBonePileLarge": {
+"category": "Environment",
+"footprint": null
+},
+"ZergBonePileMedium": {
+"category": "Environment",
+"footprint": null
+},
+"ZergBonePileSmall": {
+"category": "Environment",
+"footprint": null
+},
+"ZergBuildingLarge": {
+"category": null,
+"footprint": null
+},
+"ZergCarcasses": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"ZergCarcassesMedium": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"ZergCliffWeb": {
+"category": "CliffRamps",
+"footprint": null
+},
+"ZergCliffWebbingOneHigh": {
+"category": "CliffRamps",
+"footprint": null
+},
+"ZergCurbs": {
+"category": "Environment",
+"footprint": null
+},
+"ZergRoots": {
+"category": "Environment",
+"footprint": "Footprint4x4Contour"
+},
+"ZergRootsCliff": {
+"category": "CliffRamps",
+"footprint": null
+},
+"ZergSpire": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"ZergSpireDead": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"ZergSpireLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad4x4"
+},
+"ZergThornSpire": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"ZergWallDecorTentacle": {
+"category": null,
+"footprint": null
+},
+"ZergWallDecorTwoHigh": {
+"category": "Environment",
+"footprint": null
+},
+"ZergWallDecorTwoHighSmall": {
+"category": "Environment",
+"footprint": null
+},
+"ZergedCombs": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"ZerusBrambles": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusBubble": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusCave": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusChrysalisEggBase": {
+"category": null,
+"footprint": null
+},
+"ZerusChrysalisSpike": {
+"category": null,
+"footprint": null
+},
+"ZerusCliffVines": {
+"category": "CliffRamps",
+"footprint": null
+},
+"ZerusCurtain": {
+"category": "Blocker",
+"footprint": "ShrubFootprint1x1"
+},
+"ZerusGroundVines": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusLargeTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"ZerusLargeTreeShadow": {
+"category": null,
+"footprint": null
+},
+"ZerusLargeVines": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusLavaGroundCrack": {
+"category": "Environment",
+"footprint": "Footprint3x3Contour"
+},
+"ZerusLavaGroundSpire": {
+"category": "Environment",
+"footprint": "Footprint1x1"
+},
+"ZerusLightning": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusLogBridge": {
+"category": null,
+"footprint": "ZerusLogBridge"
+},
+"ZerusOrganicSpire": {
+"category": "Environment",
+"footprint": "Footprint3x3Contour"
+},
+"ZerusPlant": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusPlantClusterLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad3x3"
+},
+"ZerusPlantClusterMedium": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"ZerusPlantClusterSmall": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"ZerusPlantlife": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"ZerusPoolSparkles": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusRockCliffMedium": {
+"category": "CliffRamps",
+"footprint": null
+},
+"ZerusRockCliffShort": {
+"category": "CliffRamps",
+"footprint": null
+},
+"ZerusRockCliffTall": {
+"category": "CliffRamps",
+"footprint": null
+},
+"ZerusRockLarge": {
+"category": "Environment",
+"footprint": "FootprintDoodad2x2"
+},
+"ZerusSwampPlants": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"ZerusSwampPlantsLarge": {
+"category": "Environment",
+"footprint": "Footprint3x3Contour"
+},
+"ZerusTallGrassCluster": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusTarPit": {
+"category": "Environment",
+"footprint": "FootprintDoodad4x4"
+},
+"ZerusTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"ZerusVolcano": {
+"category": "Environment",
+"footprint": "FootprintDoodad8x8"
+},
+"ZerusWaterPlant": {
+"category": "Environment",
+"footprint": null
+},
+"ZerusWaterfall": {
+"category": "Environment",
+"footprint": null
+},
+"ZhakulDasFoliage": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+},
+"ZhakulDasObelisk": {
+"category": "Structures",
+"footprint": "FootprintDoodad2x2"
+},
+"ZhakulDasShrine": {
+"category": "Structures",
+"footprint": null
+},
+"ZhakulDasTree": {
+"category": "Environment",
+"footprint": "FootprintDoodad1x1"
+}
+}
+}

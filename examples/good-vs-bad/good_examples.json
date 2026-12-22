@@ -1,0 +1,12 @@
+{
+  "note": "Registry of good examples. tools/selftest_examples.py rebuilds each entry and runs the current map checks over it. A good example that fails is moved to moved_to_bad with a reason and replaced. Examples are for learning, never for copying.",
+  "good": [
+    {"id": "GOOD-SC2-ASH-RIDGE", "kind": "example_build", "path": "examples/ash_ridge/build.py",
+     "teaches": "Structure of a small mission build script on the library API: two cliff mains with ramps, naturals, AI opponent, difficulty dialog, one voiced line (structure only)."},
+    {"id": "GOOD-SC2-CINDER-STEPS-LADDER", "kind": "example_build", "path": "examples/cinder_steps_ladder/build.py",
+     "teaches": "Structure of a symmetric ladder map build script (structure only)."},
+    {"id": "GOOD-SC2-GLASS-DUNES-HOLDOUT", "kind": "example_build", "path": "examples/glass_dunes_holdout/build.py",
+     "teaches": "Structure of a holdout mission build script with waves and a countdown (structure only)."}
+  ],
+  "moved_to_bad": []
+}

@@ -1,0 +1,52 @@
+{
+ "note": "CargoSize per unit (Liberty/Swarm/Void UnitData, read locally) and transport capacity (TotalCargoSpace).",
+ "cargo": {
+  "Marine": 1,
+  "Reaper": 1,
+  "Zergling": 1,
+  "SCV": 1,
+  "Probe": 1,
+  "Drone": 1,
+  "SiegeTank": 4,
+  "HellionTank": 4,
+  "Cyclone": 4,
+  "Ravager": 4,
+  "Immortal": 4,
+  "Archon": 4,
+  "Disruptor": 4,
+  "Thor": 8,
+  "Ultralisk": 8,
+  "Colossus": 8,
+  "Marauder": 2,
+  "Ghost": 2,
+  "Hellion": 2,
+  "WidowMine": 2,
+  "Roach": 2,
+  "Hydralisk": 2,
+  "Baneling": 2,
+  "Queen": 2,
+  "Infestor": 2,
+  "Zealot": 2,
+  "Stalker": 2,
+  "Adept": 2,
+  "Sentry": 2,
+  "HighTemplar": 2,
+  "DarkTemplar": 2
+ },
+ "capacity": {
+  "Medivac": 8,
+  "Overlord": 8,
+  "OverlordTransport": 8,
+  "WarpPrism": 8,
+  "Hercules": 30
+ },
+ "hercules_dependency": "bnet:Liberty (Campaign)/0.0/999,file:Campaigns/Liberty.SC2Campaign",
+ "max_unit_size": {
+  "Medivac": 8,
+  "Overlord": 8,
+  "OverlordTransport": 8,
+  "WarpPrism": 8,
+  "Hercules": 8
+ },
+ "verified": "Transport numbers read locally on 2026-12-09 from Blizzard AbilData (numbers only): MedivacTransport, WarpPrismTransport, OverlordTransport in Liberty (Mod) TotalCargoSpace 8, MaxCargoCount 8, MaxCargoSize 8; HerculesTransport in Liberty (Campaign) TotalCargoSpace 30, MaxCargoCount 30, MaxCargoSize 8 (Allied Commanders overrides it to 32, not used). A Hercules carries 30 slots, so e.g. 2 Thors (16) + 2 Siege Tanks (8) + 3 Marauders (6) = 30 is one ship."
+}

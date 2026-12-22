@@ -1,0 +1,75 @@
+# StarCraft II M3 Model & Animation Design Guide
+
+Practical rules and pitfalls distilled from building and validating custom StarCraft II `.m3` unit and portrait models in Blender (`m3studio` / `m3io`).
+
+> Static checks (M3 section validation, facing/visibility checks, Blender re-import, and rendered review sheets) catch structural and visual defects early, but are **not** in-game proof. Final verification always requires loading the exported `.m3` in the StarCraft II Editor and testing in-game.
+
+---
+
+## 1. Coordinate System & Facing Convention
+
+- **Forward is `-Y`** in SC2 M3 space (`Ref_Head.y < 0`, tail/back `y > 0`, left is `+X`, right is `-X`, up is `+Z`, feet rest at `z = 0.0`).
+- Always verify facing both statically (`facing_check.py`) and visually on ortho side/front/3/4 sheets. A model facing `+Y` will walk backwards in-game.
+- Keep thin surfaces (such as Zerg wing membranes) **two-sided** (`TWO_SIDED` material flag) so top-down SC2 cameras never backface-cull them.
+
+## 2. Dynamic Team Colour & Disintegrate Alpha Fade
+
+- For standard units with dynamic player colour, keep the M3 standard material `blend_mode = OPAQUE` and set `layer_diff.color_channels = 'ARGB'`.
+  - In SC2, an opaque material interprets the diffuse alpha channel as the **team-colour mask** (`0` = full team colour, `255` = untinted).
+  - Switching the unit material to alpha-blend or alpha-test turns diffuse alpha into opacity and breaks team colour (or hides painted plates).
+- Therefore, for **`Death Disintegrate`** alpha fades, keep the M3 material `OPAQUE` and drive the fade via SC2's native `CActorModel` message `SetOpacity 0.0 1.4` on `DeathArray[Disintegrate]` (or use a dedicated `layer_alpha1` cutout mask only when a custom dissolve texture is required).
+
+## 3. Official SC2 Animation Tokens
+
+`m3studio` validates every space-separated word in an animation group name against SC2's `bl_enum.anim_tokens`. Invalid tokens can prevent SC2 from matching the sequence.
+
+- Use **`Death Electrocute`** (not `Death Electric`).
+- `Acid` is not a core animation token in `bl_enum.anim_tokens`; export acid-melt deaths as **`Death Alternate`** and map `DeathArray[Acid]` to `AnimProps="Death,Alternate"`.
+- Standard verified tokens for full-featured melee/mobile units:
+  - Core: `Stand`, `Stand 01`, `Stand 02`, `Walk`, `Walk Spell`, `Attack`, `Attack 01`, `Attack 02`, `Spell`, `Dance`, `Birth`.
+  - Burrow: `Burrow`, `Stand Burrow`, `Unburrow` (verify all burrowed vertices satisfy `max_z < 0`).
+  - Cliff jump: `Jump Start`, `Jump`, `Jump End`, plus **`Death Jump`** for midair deaths.
+  - Deaths: `Death`, `Death 01` (e.g. Eviscerate/halving), `Death Fire`, `Death Electrocute`, `Death Freeze`, `Death Blast`, `Death Disintegrate`, `Death Alternate` (Acid), `Death Squish`, `Death Jump`.
+
+## 4. Pose Continuity & Seamless Joins
+
+- **Ground sequences** (`Stand 01/02`, `Attack*`, `Spell`, `Dance`, ground `Death*`) must match `Stand` frame 0 with **`0.000000` vertex distance** at frame 0.
+- Non-death one-shots (`Stand 01/02`, `Spell`, `Attack*`) and loops (`Stand`, `Walk`, `Dance`) must also return to their join/loop pose with `0.000000` difference at the final frame.
+- **Midair deaths (`Death Jump`)** must join **`Jump` frame 0** (at airborne jump height, e.g. `min_z > 0.4`), **not** `Stand` frame 0 — otherwise the unit teleports to the ground for one frame before falling.
+- **Split-rig synchronization**: If a rig uses a split-waist bone (e.g. `LowerPelvis` alongside `Bone_000` for an Eviscerate halving death), synchronize `LowerPelvis.matrix = Bone_000.matrix` on every frame of every non-halving animation so the waist seam stays invisible.
+
+## 5. Ground Contact, Leg IK & Avoiding Foot Sliding
+
+- **Never lift pelvis above `Stand` f0** (`pel_z <= 0`) during grounded standing/casting/idling poses — lifting hips above resting leg reach pulls feet off the floor and breaks IK.
+- **Pure-mathutils IK over depsgraph-loop IK**: Calling `bpy.context.view_layer.update()` inside a coordinate-descent IK loop is ~1,000x slower. Solve 3-DOF hip + 2-DOF knee rotations in pure `mathutils.Matrix` space first, then write the final hip and knee matrices and call `view_layer.update()` once.
+- Lock ankle world orientation during stance/planted frames (`set_world_orientation(ankle, REST_ANKLE_R)`) so claws stay flat on `z = 0` with `max_foot_slide < 0.001`.
+- **Tail-clamp trap**: During standing thrashes/convulsions, keep the tail lifted slightly clear of the ground (`+X`). If the tail dips below `z = 0`, a global `min_z` ground clamp will lift the entire character — causing the planted feet to float.
+- **Never hard-switch IK -> FK mid-fall** without blending: keep continuous IK through buckling/kneeling phases to avoid single-frame knee pops.
+
+## 6. Root Scaling for Melt & Squish Deaths
+
+- Before applying vertical squash scaling (`Death Acid`, `Death Squish`) on the root bone, inspect the root bone's local axes in `Stand` f0.
+- On many rigs, the root bone's local **Y** axis (not Z) points along world `+Z`, and may have a slight rest pitch (e.g. `(0, -0.146, 0.989)` = `8.4°` tilt).
+- Pitch the root bone by the exact compensating angle (`-8.4°` around X) so local Y aligns 100% with vertical world Z before applying `LocRotScale(loc, q, (sxy, sz, sxy))`. Otherwise, non-uniform scaling tilts the squashed mesh diagonally off the ground.
+
+## 7. Speaking Portraits (`UnitPortrait.m3`)
+
+- Speaking portraits must actively articulate the mouth/jaw (`Talk`, `Talk 01`, `Talk 02`) for the duration of voiced transmissions — never ship a static portrait.
+- Share the unit's existing `Diffuse`, `Normal`, and `Specular` DDS textures so the portrait inherits dynamic team colour with minimal ZIP overhead.
+- Include an M3 camera named `Portrait` attached to a dedicated `PortraitCamera` bone aimed at the head/jaw/shoulders, and verify framing from that exact camera position.
+
+## 8. Per-Sequence Bounding Spheres & Static Validation
+
+- `m3studio` can export empty per-sequence `bounding_sphere` records unless populated explicitly. Always compute tight per-sequence `min`/`max`/`radius` bounds from the evaluated mesh across each sequence and write them into the exported M3 so SC2 never frustum-culls jumping, blasted, or squished units.
+- Mandatory static validation checklist before delivery:
+  1. Raw `M3SectionList.load` -> `save` byte-identity check.
+  2. All expected sequences present with non-zero bounding sphere volume and radius.
+  3. `layer_diff.color_channels == 1` (`ARGB`) and expected `Assets\Textures\...` paths.
+  4. `facing_check.py` passes with 0 FAIL (forward `-Y`, visible from above, no alpha-hidden regions).
+  5. Re-import round-trip into a clean Blender scene succeeds (verify bone count, vertex/tri count, attachment points, cameras, and burrowed `max_z < 0`).
+
+## 9. Frame-by-Frame Self-Review & Preview Video Standards
+
+- **Always self-review every animation frame by frame** on orthographic **side, front, and 3/4** contact sheets before rendering a preview video. Front/3/4 views immediately reveal inverted left/right arm or wing rotation signs that look plausible from a single side angle.
+- **Final preview video** must be rendered from the **re-imported `.m3`** (not the source `.blend`), showing one model in one player colour (at most one colour switch), playing each animation once with a top caption, encoded with `libx264`, `yuv420p`, `+faststart`.
+- Always verify the encoded MP4 decodes cleanly (`ffmpeg -v error -i out.mp4 -f null -`) and visually inspect extracted frames from the encoded MP4 before delivering.

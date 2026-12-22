@@ -1,0 +1,28 @@
+{
+ "note": "Names only. Doodad actor types whose model file lies under Assets\\Effects (particle-only effect models; SmokeStack_* raised \"Model produces empty (zero) bounds\"). used_by_blizzard lists such types that Blizzard ladder/campaign maps place anyway (measured locally), so the check only warns.",
+ "effects_model_types": [
+  "ProtossEnergyLine",
+  "ProtossSummoning",
+  "PsiDecimatorWave",
+  "SOA_Beam",
+  "SmokeStack_Fire_Constant_Burst_2x2",
+  "SmokeStack_Fire_Constant_Burst_Lg",
+  "SmokeStack_Fire_Constant_Burst_Sm",
+  "SmokeStack_Fire_Constant_Lg",
+  "SmokeStack_Fire_Constant_Sm",
+  "SmokeStack_Flame_Burst_2x2",
+  "SmokeStack_Flame_Burst_Lg",
+  "SmokeStack_Flame_Burst_Sm",
+  "SmokeStack_Smoke_Constant_Lg",
+  "SmokeStack_Smoke_Constant_Sm",
+  "SmokeStack_Smoke_Lg",
+  "WaterDropsDoodad"
+ ],
+ "used_by_blizzard": [
+  "ProtossEnergyLine",
+  "ProtossSummoning",
+  "PsiDecimatorWave",
+  "SOA_Beam",
+  "WaterDropsDoodad"
+ ]
+}

@@ -1,0 +1,21 @@
+---
+name: sc2-quality-gate
+description: Use before delivering any StarCraft II map built with VibeStarForge - self-review, the delivery gate, rule traceability, provenance record and the honest report of proof levels.
+---
+
+# Quality gate and delivery (VibeStarForge)
+
+Files: `docs/quality-system.md`, `docs/quality-bar.md`, `docs/checklists/pre-build.md`, `docs/checklists/pre-delivery.md`, `docs/review-prompt.md`, `docs/provenance.md`.
+
+> **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
+
+## Do this
+1. Log every prompt that changes a map (`tools/provenance.py add-prompt`); write `unknown` for what you do not know.
+2. `python3 tools/checks/run_all.py output/<name>/<name>.SC2Map` and read every FAIL and WARN as the player would.
+3. Fill `templates/Self_Review_template.md` with concrete names, places and times of this map; no shortcut admissions, no padding.
+4. Tick `docs/checklists/pre-delivery.md`.
+5. `python3 tools/deliver.py output/<name>/<name>.SC2Map`. Deliver only the ZIP. A FAIL blocks delivery; never edit a check to pass, never call a FAIL "known".
+6. Optional: independent review with `docs/review-prompt.md`.
+7. Report honestly: structural, static, or seen in the editor or game. The build box cannot run StarCraft II, so list what the user must test.
+
+Decisions (when a FAIL blocks, what counts as proof): `docs/decision-logic.md`.

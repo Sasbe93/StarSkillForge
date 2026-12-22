@@ -1,0 +1,1143 @@
+{
+ "note": "Every rule id in docs/rules maps to checks (tools/checks/checks.py) or is manual with a reason. Checked by rules_traceability.",
+ "rules": {
+  "EDITOR-01": {
+   "checks": [
+    "editor_structure"
+   ]
+  },
+  "EDITOR-02": {
+   "checks": [
+    "editor_structure"
+   ]
+  },
+  "EDITOR-03": {
+   "checks": [
+    "editor_structure"
+   ]
+  },
+  "EDITOR-04": {
+   "checks": [
+    "editor_structure"
+   ]
+  },
+  "EDITOR-05": {
+   "checks": [
+    "editor_structure"
+   ]
+  },
+  "EDITOR-06": {
+   "checks": [
+    "template_leftovers"
+   ]
+  },
+  "EDITOR-07": {
+   "checks": [
+    "triggers_persist"
+   ]
+  },
+  "EDITOR-08": {
+   "checks": [
+    "galaxy_script"
+   ]
+  },
+  "GEN-ANTICIPATE-THE-PLAYER": {
+   "manual": "Exported rule, judged by the author and reviewer: Objective-shortcut checks per player ability."
+  },
+  "GEN-ASK-HOW-NEW-CONTENT-IS-TESTED": {
+   "manual": "Exported rule, judged by the author and reviewer: Design note records the answer; manual."
+  },
+  "GEN-BUILD-ONLY-WHAT-WAS-ASKED": {
+   "manual": "Exported rule, judged by the author and reviewer: Design note lists each mechanic with its source (request, outline, or a rule here). Reviewer reads the list."
+  },
+  "GEN-CHOICE-BEACON-COLORS": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual: walk to each beacon; read the text."
+  },
+  "GEN-CLEAR-OBJECTIVES": {
+   "manual": "Exported rule, judged by the author and reviewer: Quest message checks (WC3); objective change triggers are reviewed in the opening review (BW)."
+  },
+  "GEN-DECIDE-AND-DEFEND": {
+   "manual": "Exported rule, judged by the author and reviewer: Report shows decisions made and their reasons; no open \"which do you prefer\" lists."
+  },
+  "GEN-DEL-01": {
+   "checks": [
+    "deliver_gate",
+    "selftest"
+   ]
+  },
+  "GEN-DEL-02": {
+   "checks": [
+    "provenance"
+   ]
+  },
+  "GEN-DEL-03": {
+   "checks": [
+    "self_review"
+   ]
+  },
+  "GEN-DEL-04": {
+   "checks": [
+    "exceptions"
+   ]
+  },
+  "GEN-DEL-05": {
+   "manual": "Honest proof levels in reports cannot be read from files; reviewed by the user and the deliver output wording."
+  },
+  "GEN-DEL-06": {
+   "checks": [
+    "repo_clean"
+   ]
+  },
+  "GEN-DEL-07": {
+   "checks": [
+    "not_example"
+   ]
+  },
+  "GEN-DEL-08": {
+   "checks": [
+    "rules_traceability"
+   ]
+  },
+  "GEN-DESCRIPTIVE-FILE-NAMES": {
+   "manual": "Exported rule, judged by the author and reviewer: Gate names the delivery ZIP; manual."
+  },
+  "GEN-DESTROYED-BUILDINGS-DIE": {
+   "manual": "Exported rule, judged by the author and reviewer: Script review."
+  },
+  "GEN-DIALOGUE-MATCHES-MAP": {
+   "manual": "Exported rule, judged by the author and reviewer: Mention checks compare named objects with placed objects; directions are manual."
+  },
+  "GEN-DIALOGUE-TIMING": {
+   "checks": [
+    "voice"
+   ],
+   "partial": "The check covers part: Dialogue gap checks (BW); voice delivery checks (WC3); timing review in the opening review."
+  },
+  "GEN-DOODADS-HAVE-A-STORY": {
+   "manual": "Exported rule, judged by the author and reviewer: Doodad purpose checks (WC3); manual (BW)."
+  },
+  "GEN-ENEMY-HAS-OUTPOSTS": {
+   "checks": [
+    "ai_players"
+   ],
+   "partial": "The check covers part: Design note ROSTER/base list; enemy-base-pressure checks count independent pressure sources."
+  },
+  "GEN-ENGLISH-DELIVERABLES": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual; the design note template is English."
+  },
+  "GEN-ESCORT-ROUTES-DANGEROUS": {
+   "manual": "Exported rule, judged by the author and reviewer: Escort route checks."
+  },
+  "GEN-EXAMPLES-ARE-STRUCTURE": {
+   "checks": [
+    "not_example"
+   ]
+  },
+  "GEN-EXPLAIN-TIMERS-AND-HAZARDS": {
+   "manual": "Exported rule, judged by the author and reviewer: Countdown and mechanic-reason checks; visibility is manual."
+  },
+  "GEN-FACTION-COLOURS-AND-HEROES": {
+   "manual": "Exported rule, judged by the author and reviewer: Player colour checks; manual review."
+  },
+  "GEN-FIRST-CONTACT-BEFORE-COMPLETION": {
+   "checks": [
+    "design_brief"
+   ]
+  },
+  "GEN-FRESH-SIDE-QUESTS": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual; side-objective variety check (BW)."
+  },
+  "GEN-HERO-AND-INFILTRATION-MISSIONS": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual."
+  },
+  "GEN-HONEST-PROOF-LEVEL": {
+   "checks": [
+    "self_review"
+   ],
+   "partial": "The check covers part: Self-review \"not tested in game\" answer; review-claims check (BW)."
+  },
+  "GEN-INTRODUCE-DESTRUCTIBLE-TARGETS": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual."
+  },
+  "GEN-MAP-LOOKS-DIFFERENT": {
+   "checks": [
+    "design_brief"
+   ],
+   "partial": "The check covers part: Design brief VARIETY_VS_PREVIOUS line (gate); manual comparison of previews."
+  },
+  "GEN-MEMORABLE-CHARACTERS": {
+   "checks": [
+    "design_brief"
+   ],
+   "partial": "The check covers part: Design note \"## Characters\" section with trait/goal/weakness per character; checked for presence, quality is manual."
+  },
+  "GEN-MENTIONED-EVENTS-HAPPEN": {
+   "manual": "Exported rule, judged by the author and reviewer: Announced-event checks look for the matching effect or trigger; whether it is visible is manual."
+  },
+  "GEN-NO-AIR-INDOORS": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual review of roster vs tileset."
+  },
+  "GEN-NO-ATTACK-WARNINGS": {
+   "manual": "Exported rule, judged by the author and reviewer: Announcement checks flag attack-warning texts unless an ANNOUNCE_OK reason exists."
+  },
+  "GEN-NO-DEAD-SPEAKERS": {
+   "manual": "Exported rule, judged by the author and reviewer: Dead-speaker check (WC3); manual elsewhere."
+  },
+  "GEN-NO-LARGE-EMPTY-AREAS": {
+   "checks": [
+    "empty_areas"
+   ],
+   "partial": "The check covers part: Quarter/region emptiness checks; then look at the preview yourself."
+  },
+  "GEN-NO-SPOILERS-IN-OBJECTIVES": {
+   "checks": [
+    "objective_text"
+   ],
+   "partial": "The check covers part: Grep quest/objective strings for \"reward\", amounts and item names before delivery."
+  },
+  "GEN-NON-SQUARE-OK": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual."
+  },
+  "GEN-OBJECTIVE-CLEANUP": {
+   "manual": "Exported rule, judged by the author and reviewer: Progress-display cleanup checks."
+  },
+  "GEN-OPTIONAL-REVEALED-DURING-PLAY": {
+   "manual": "Exported rule, judged by the author and reviewer: Quest-reveal timing checks."
+  },
+  "GEN-ORGANIC-MAP-EDGES": {
+   "manual": "Exported rule, judged by the author and reviewer: Edge checks measure variety and tree-wall share; look at the preview."
+  },
+  "GEN-ORGANIC-REWARDS": {
+   "manual": "Exported rule, judged by the author and reviewer: REWARD_WHY lines checked; weight vs effort answered in the self-review."
+  },
+  "GEN-PLAUSIBLE-HAZARDS": {
+   "manual": "Exported rule, judged by the author and reviewer: HP-setting check (BW); manual review of hazard scripts."
+  },
+  "GEN-PORT-ONLY-EXISTING-MECHANICS": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual: each rule doc names its game."
+  },
+  "GEN-PRAISED-IDEA-NOT-COPIED": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual."
+  },
+  "GEN-PREPLACE-WHAT-EXISTS": {
+   "manual": "Exported rule, judged by the author and reviewer: Spawn-origin checks flag creation of buildings and units without a visible source; review spawns in the design note."
+  },
+  "GEN-RES-01": {
+   "checks": [
+    "resources_playable"
+   ]
+  },
+  "GEN-RES-02": {
+   "checks": [
+    "geyser_clearance"
+   ]
+  },
+  "GEN-RES-03": {
+   "checks": [
+    "base_layout"
+   ]
+  },
+  "GEN-RESCUE-NOT-DEFAULT": {
+   "manual": "Exported rule, judged by the author and reviewer: Side-objective variety across the campaign."
+  },
+  "GEN-RESOURCES-BACK-TO-WALL": {
+   "manual": "Exported rule, judged by the author and reviewer: Resource ground and backing checks; look at each base in the preview."
+  },
+  "GEN-RESPECT-DELIVERED-AND-EDITED": {
+   "checks": [
+    "provenance"
+   ],
+   "partial": "The check covers part: Provenance check before changing a map; manual."
+  },
+  "GEN-RULE-LEVELS": {
+   "checks": [
+    "exceptions"
+   ]
+  },
+  "GEN-SECOND-HERO-VIA-STORY": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual (design note heroes section)."
+  },
+  "GEN-SPAWNS-FEW-STAGGERED": {
+   "manual": "Exported rule, judged by the author and reviewer: Spawn cap and origin checks."
+  },
+  "GEN-STRAY-TILES": {
+   "manual": "Exported rule, judged by the author and reviewer: Tile patch checks; then look at close-ups yourself."
+  },
+  "GEN-SUPPLY-HEADROOM": {
+   "checks": [
+    "start_supply"
+   ]
+  },
+  "GEN-TARGET-DURATION-AND-THREAT-BUDGET": {
+   "checks": [
+    "design_brief"
+   ],
+   "partial": "The check covers part: Objective-path checks trace routes and count encounters against the budget."
+  },
+  "GEN-TECH-GROWS": {
+   "manual": "Exported rule, judged by the author and reviewer: Tech progression checks across the campaign folder."
+  },
+  "GEN-TER-01": {
+   "checks": [
+    "terrain_quality"
+   ]
+  },
+  "GEN-TER-02": {
+   "checks": [
+    "terrain_quality"
+   ]
+  },
+  "GEN-TER-03": {
+   "checks": [
+    "terrain_quality"
+   ]
+  },
+  "GEN-TER-04": {
+   "checks": [
+    "terrain_quality"
+   ]
+  },
+  "GEN-TER-05": {
+   "checks": [
+    "terrain_quality"
+   ]
+  },
+  "GEN-TEST-EVERY-INSTANCE": {
+   "manual": "Exported rule, judged by the author and reviewer: Self-review question on per-instance testing; trigger test maps where available."
+  },
+  "GEN-TIMER-EXPIRY-ACTS": {
+   "manual": "Exported rule, judged by the author and reviewer: Countdown checks."
+  },
+  "GEN-TOP-DOWN-PREVIEW": {
+   "checks": [
+    "deliver_gate"
+   ]
+  },
+  "GEN-UNITS-HAVE-A-PURPOSE": {
+   "manual": "Exported rule, judged by the author and reviewer: Unit tooltip/role checks (WC3). Brood War: SHOWCASE lines checked by tools/bw/check_showcase.py, which the gate does not run yet; run it yourself."
+  },
+  "GEN-VARIED-BASE-ELEVATION": {
+   "manual": "Exported rule, judged by the author and reviewer: Base-elevation checks compare a base with its surroundings and earlier missions."
+  },
+  "GEN-VARY-INTRO-CONCEPTS": {
+   "manual": "Exported rule, judged by the author and reviewer: Design note intro line; manual."
+  },
+  "GEN-VARY-QUEST-STRUCTURE": {
+   "manual": "Exported rule, judged by the author and reviewer: Mission-type variety checks across the campaign folder (BW); manual in WC3."
+  },
+  "GEN-VARY-START-POSITION": {
+   "manual": "Exported rule, judged by the author and reviewer: Manual, compare with previous missions."
+  },
+  "GEN-VOICE-DELIVERY-NOTES": {
+   "manual": "Exported rule, judged by the author and reviewer: Voice delivery markup checks."
+  },
+  "LAD-BASE-01": {
+   "checks": [
+    "ladder_layout"
+   ]
+  },
+  "LAD-DIST-01": {
+   "checks": [
+    "ladder_layout"
+   ]
+  },
+  "LAD-FEAT-01": {
+   "checks": [
+    "ladder_layout"
+   ]
+  },
+  "LAD-SIZE-01": {
+   "checks": [
+    "ladder_layout"
+   ]
+  },
+  "LAD-SYM-01": {
+   "checks": [
+    "ladder_layout"
+   ]
+  },
+  "MIS-AI-01": {
+   "checks": [
+    "ai_players"
+   ]
+  },
+  "MIS-AI-02": {
+   "checks": [
+    "ai_players"
+   ]
+  },
+  "MIS-BRIEF-01": {
+   "checks": [
+    "briefing"
+   ]
+  },
+  "MIS-DIFF-01": {
+   "checks": [
+    "difficulty"
+   ]
+  },
+  "MIS-DIFF-02": {
+   "checks": [
+    "difficulty",
+    "design_brief"
+   ]
+  },
+  "MIS-OBJ-01": {
+   "checks": [
+    "objective_text"
+   ],
+   "partial": "Reward spoilers are checked; quests completed inside a cinematic need a human review."
+  },
+  "MIS-OBJ-02": {
+   "checks": [
+    "resources_playable"
+   ]
+  },
+  "MIS-PACE-01": {
+   "checks": [
+    "design_brief"
+   ]
+  },
+  "MIS-PACE-02": {
+   "checks": [
+    "design_brief"
+   ]
+  },
+  "MIS-START-01": {
+   "checks": [
+    "start_supply"
+   ]
+  },
+  "MIS-STORY-01": {
+   "manual": "Character depth is a writing judgement; the self-review and the brief CHARACTERS field are read by a human."
+  },
+  "MIS-STORY-02": {
+   "manual": "Whether a speaker can die before a line depends on play; self-review question 6 and an in-game test cover it."
+  },
+  "MIS-STORY-03": {
+   "manual": "Whether mentioned battles are visible needs a playthrough; covered by the self-review and the in-game test."
+  },
+  "MIS-TRIG-01": {
+   "checks": [
+    "dummy_triggers"
+   ]
+  },
+  "MIS-VOICE-01": {
+   "checks": [
+    "voice"
+   ]
+  },
+  "MIS-VOICE-02": {
+   "checks": [
+    "voice"
+   ]
+  },
+  "MIS-WAVE-01": {
+   "checks": [
+    "wave_padding"
+   ]
+  },
+  "SC2-FOUR-DIFFICULTIES": {
+   "checks": [
+    "difficulty"
+   ]
+  },
+  "SC2-GEYSERS-BUILDABLE": {
+   "checks": [
+    "geyser_clearance"
+   ]
+  },
+  "SC2-LOGIC-IN-TRIGGERS": {
+   "checks": [
+    "triggers_persist"
+   ]
+  },
+  "SC2-OPENS-IN-EDITOR": {
+   "checks": [
+    "editor_structure",
+    "template_leftovers",
+    "galaxy_script"
+   ],
+   "partial": "The check covers part: Structural comparison with real ladder maps; the owner opens the map in the editor."
+  },
+  "SC2-PLAYABLE-AREA-CONTENT": {
+   "checks": [
+    "resources_playable"
+   ]
+  },
+  "SC2-REAL-AI-BASES": {
+   "checks": [
+    "ai_players"
+   ],
+   "partial": "The check covers part: Manual."
+  },
+  "SC2-REAL-CLIFF-LEVELS": {
+   "checks": [
+    "terrain_quality"
+   ],
+   "partial": "The check covers part: Manual until an SC2 terrain check exists."
+  },
+  "SC2-REAL-VOICE": {
+   "checks": [
+    "voice"
+   ]
+  },
+  "EDITOR-09": {
+   "checks": [
+    "dependencies"
+   ]
+  },
+  "GEN-BOUNDS-01": {
+   "checks": [
+    "objects_in_playable"
+   ]
+  },
+  "GEN-BOUNDS-02": {
+   "checks": [
+    "painted_layers"
+   ]
+  },
+  "GEN-RES-04": {
+   "checks": [
+    "base_spots_clear"
+   ]
+  },
+  "GEN-TER-06": {
+   "checks": [
+    "cliff_vertex_rule"
+   ]
+  },
+  "GEN-TER-07": {
+   "checks": [
+    "terrain_tables"
+   ]
+  },
+  "GEN-TER-08": {
+   "checks": [
+    "doodad_mix"
+   ]
+  },
+  "MIS-START-02": {
+   "checks": [
+    "start_resources"
+   ]
+  },
+  "SC2-FROM-BW-LEGAL-PLACEMENT": {
+   "manual": "Carried from Brood War: no placement-overlap check for buildings and doodads yet; the design note lists each base and the preview is looked at. Related checks: `base_spots_clear`, `geyser_clearance`, `objects_in_playable`."
+  },
+  "SC2-FROM-BW-WORKERS-AT-THE-HALL": {
+   "manual": "Carried from Brood War: worker positions relative to hall and minerals are not measured yet; reviewed in the preview."
+  },
+  "SC2-FROM-BW-MINERAL-LINES": {
+   "checks": [
+    "base_layout"
+   ],
+   "partial": "Carried from Brood War: `base_layout` checks mineral count and hall-to-mineral and hall-to-geyser distances (GEN-RES-03); the arc shape and type mix are reviewed by eye."
+  },
+  "SC2-FROM-BW-ENEMIES-STRONGER": {
+   "manual": "Carried from Brood War: enemy-to-player strength comparison is not automated; the brief POWER_BUDGET lists both forces."
+  },
+  "SC2-FROM-BW-SAME-FACTION-ENEMIES": {
+   "manual": "Carried from Brood War: campaign-level design judgement."
+  },
+  "SC2-FROM-BW-DETECTION-AGAINST-CLOAK": {
+   "manual": "Carried from Brood War: needs knowledge of the player's roster and stealth; answered in the design note."
+  },
+  "SC2-FROM-BW-NO-WORKER-RAIDS": {
+   "manual": "Carried from Brood War: `vsf_Wave` creates new units of the given type, but units picked from placed groups by mission code are not analysed; script review."
+  },
+  "SC2-FROM-BW-WAVES-REACH-THE-BASE": {
+   "checks": [
+    "wave_padding"
+   ],
+   "partial": "Carried from Brood War: the library helper `vsf_Wave(player, unitType, count, from, target)` re-issues an attack order to the target every 15 s; `wave_padding` checks for copied waves (MIS-WAVE-01). The target point and esca"
+  },
+  "SC2-FROM-BW-TECH-BY-MISSION": {
+   "manual": "Carried from Brood War: no tech or upgrade restriction check in the forge yet; the design note lists the tech."
+  },
+  "SC2-FROM-BW-BRIEFING-OBJECTIVES": {
+   "checks": [
+    "briefing",
+    "voice"
+   ],
+   "partial": "Carried from Brood War: `briefing` checks that the main objective is created at mission start (MIS-BRIEF-01), `voice` checks the line order (MIS-VOICE-02); length, terminology and live counters are reviewed by hand."
+  },
+  "SC2-FROM-BW-DIALOGUE-LOUD": {
+   "manual": "Carried from Brood War: order is checked (`voice`); volume and pausing depend on the playback settings and need an in-game test."
+  },
+  "SC2-FROM-BW-SPEAKER-FITS": {
+   "manual": "Carried from Brood War: the brief VOICE_CAST and the `vsf_Say` unit argument are compared by hand."
+  },
+  "SC2-FROM-BW-CAMERA-SHOWS-THE-EVENT": {
+   "manual": "Carried from Brood War: cinematic scripts are reviewed by hand; in-game test."
+  },
+  "SC2-FROM-BW-HAZARDS-VISIBLE": {
+   "manual": "Carried from Brood War: the Brood War trick (kill an effect-only unit for its death animation) is replaced by StarCraft II actors or effects; hazard scripts are reviewed by hand."
+  },
+  "SC2-FROM-BW-RESCUE-PLAUSIBLE": {
+   "manual": "Carried from Brood War: rescue layouts are reviewed in the preview and the script."
+  },
+  "SC2-FROM-BW-HERO-COLOURS": {
+   "manual": "Carried from Brood War: StarCraft II player colours are set per player; review the roster."
+  },
+  "SC2-FROM-BW-ALLIES-SHARE-VISION": {
+   "manual": "Carried from Brood War: alliance settings are not read yet."
+  },
+  "SC2-FROM-BW-NO-HARD-SEAMS": {
+   "checks": [
+    "cliff_vertex_rule",
+    "terrain_tables",
+    "cliff_cell_shapes"
+   ],
+   "partial": "Carried from Brood War: `cliff_vertex_rule` catches the inverted cliff shapes that render as black stepped holes (GEN-TER-06), `cliff_cell_shapes` the black squares beside ramps (GEN-TER-10), `terrain_tables` the texture weight sums (GEN-TER-07); texture seams are reviewed in the preview."
+  },
+  "SC2-FROM-BW-ORGANIC-TERRAIN": {
+   "checks": [
+    "terrain_quality"
+   ],
+   "partial": "Carried from Brood War: `terrain_quality` measures levels, ramps and edges (GEN-TER-01..04); the organic look is judged in the preview."
+  },
+  "SC2-FROM-BW-EXPANSIONS-VARY": {
+   "manual": "Carried from Brood War: layout judgement in the design note BASES."
+  },
+  "SC2-FROM-BW-ROTATE-TILESETS-AND-RACES": {
+   "manual": "Carried from Brood War: campaign planning."
+  },
+  "SC2-FROM-BW-BUNKERS-MANNED": {
+   "manual": "Carried from Brood War: loaded units are not read from the Objects component yet."
+  },
+  "SC2-FROM-BW-BASE-LOSS-DEFEAT": {
+   "manual": "Carried from Brood War: defeat triggers are reviewed in the script; self-review question 7."
+  },
+  "SC2-FROM-BW-MORPHING-TARGETS": {
+   "manual": "Carried from Brood War: script review of the count conditions."
+  },
+  "SC2-FROM-BW-TAKEOVER-BASES": {
+   "manual": "Carried from Brood War: reviewed in the preview and design note."
+  },
+  "GEN-TER-09": {
+   "checks": [
+    "terrain_ids_verified"
+   ]
+  },
+  "GEN-RES-05": {
+   "checks": [
+    "special_objects_clear"
+   ]
+  },
+  "GEN-TER-10": {
+   "checks": [
+    "cliff_cell_shapes"
+   ]
+  },
+  "GEN-TER-11": {
+   "checks": [
+    "ramp_widths"
+   ]
+  },
+  "GEN-TER-12": {
+   "checks": [
+    "unreachable_ground"
+   ]
+  },
+  "GEN-TER-13": {
+   "checks": [
+    "ramp_template"
+   ]
+  },
+  "GEN-TER-14": {
+   "checks": [
+    "cliff_cell_flags"
+   ]
+  },
+  "LAD-MAIN-01": {
+   "checks": [
+    "main_restraint"
+   ]
+  },
+  "LAD-ROUTE-01": {
+   "checks": [
+    "central_routes"
+   ]
+  },
+  "LAD-OUTLINE-01": {
+   "checks": [
+    "outline_shape"
+   ]
+  },
+  "MIS-VOICE-03": {
+   "checks": [
+    "voice_delivery"
+   ]
+  },
+  "MIS-TEAM-01": {
+   "checks": [
+    "teams"
+   ]
+  },
+  "MIS-TECH-01": {
+   "checks": [
+    "tech_ids"
+   ]
+  },
+  "GEN-IDS-01": {
+   "checks": [
+    "object_ids"
+   ]
+  },
+  "GEN-PLACE-01": {
+   "checks": [
+    "building_placement"
+   ]
+  },
+  "MIS-MAIN-01": {
+   "checks": [
+    "mission_mains"
+   ]
+  },
+  "MIS-ROUTE-01": {
+   "checks": [
+    "mission_routes"
+   ]
+  },
+  "MIS-COUNTER-01": {
+   "checks": [
+    "live_counters"
+   ]
+  },
+  "MIS-TIMER-01": {
+   "checks": [
+    "timer_expiry"
+   ]
+  },
+  "GEN-BOUNDS-03": {
+   "checks": [
+    "script_points"
+   ]
+  },
+  "GEN-TER-15": {
+   "checks": [
+    "ramp_cell_flags"
+   ]
+  },
+  "GEN-DOOD-01": {
+   "checks": [
+    "doodad_types"
+   ]
+  },
+  "GEN-UI-01": {
+   "checks": [
+    "ui_layout_refs"
+   ]
+  },
+  "MIS-COUNTER-02": {
+   "checks": [
+    "counter_placement"
+   ]
+  },
+  "GEN-DOOD-02": {
+   "checks": [
+    "doodad_variety"
+   ]
+  },
+  "GEN-DOOD-03": {
+   "checks": [
+    "walkthrough_rocks"
+   ]
+  },
+  "MIS-BASE-01": {
+   "checks": [
+    "enemy_base_space"
+   ]
+  },
+  "MIS-DROP-01": {
+   "checks": [
+    "drop_loads"
+   ]
+  },
+  "MIS-SIDE-01": {
+   "checks": [
+    "side_quests"
+   ]
+  },
+  "MIS-REWARD-01": {
+   "checks": [
+    "side_quests"
+   ]
+  },
+  "SC2-CAMPAIGN-OUTLINE-FIRST": {
+   "manual": "Reviewer checks that the campaign outline and the recorded roll exist before the chapter design note."
+  },
+  "SC2-LADDER-CURRENT-POOL": {
+   "manual": "Reviewer checks that the design brief names the current ladder pool and the measured bands it follows."
+  },
+  "SC2-CUSTOM-CONTENT-FREELY": {
+   "checks": [
+    "custom_content"
+   ]
+  },
+  "GEN-CUSTOM-01": {
+   "checks": [
+    "custom_content"
+   ]
+  },
+  "MIS-AREA-BUFF-01": {
+   "checks": [
+    "area_buffs"
+   ]
+  },
+  "MIS-REVIVE-01": {
+   "checks": [
+    "revive_timers"
+   ]
+  },
+  "GEN-ACTOR-01": {
+   "checks": [
+    "actor_messages"
+   ]
+  },
+  "MIS-VAR-03": {
+   "checks": [
+    "mechanic_variety"
+   ]
+  },
+  "GEN-EDGE-01": {
+   "checks": [
+    "playable_outline"
+   ]
+  },
+  "GEN-EDGE-02": {
+   "checks": [
+    "oob_terrain"
+   ]
+  },
+  "GEN-EDGE-03": {
+   "checks": [
+    "edge_doodads"
+   ]
+  },
+  "GEN-BASE-03": {
+   "checks": [
+    "mineral_backing"
+   ]
+  },
+  "GEN-CUSTOM-02": {
+   "checks": [
+    "unit_actor_wiring"
+   ]
+  },
+  "GEN-CUSTOM-03": {
+   "checks": [
+    "ability_slots_unique"
+   ]
+  },
+  "GEN-CUSTOM-04": {
+   "checks": [
+    "scale_justified"
+   ]
+  },
+  "GEN-DEPS-02": {
+   "checks": [
+    "dependency_stack"
+   ]
+  },
+  "MIS-PLACE-02": {
+   "checks": [
+    "natural_grouping"
+   ]
+  },
+  "MIS-INVULN-01": {
+   "checks": [
+    "invulnerable_cue"
+   ]
+  },
+  "MIS-START-03": {
+   "checks": [
+    "start_forces"
+   ]
+  },
+  "MIS-TIMER-02": {
+   "checks": [
+    "timer_guards"
+   ]
+  },
+  "GEN-RES-06": {
+   "checks": [
+    "base_spots_clear"
+   ]
+  },
+  "MIS-SD-01": {
+   "checks": [
+    "story_delivery"
+   ]
+  },
+  "MIS-SD-02": {
+   "checks": [
+    "story_delivery",
+    "voice"
+   ]
+  },
+  "MIS-SD-03": {
+   "checks": [
+    "story_delivery"
+   ]
+  },
+  "MIS-SD-04": {
+   "checks": [
+    "story_delivery"
+   ]
+  },
+  "MIS-AI-03": {
+   "checks": [
+    "ai_plan"
+   ]
+  },
+  "MIS-ALARM-01": {
+   "checks": [
+    "stealth_rules"
+   ]
+  },
+  "MIS-ALARM-02": {
+   "checks": [
+    "stealth_rules"
+   ]
+  },
+  "MIS-NOBASE-01": {
+   "checks": [
+    "base_layout"
+   ]
+  },
+  "MIS-HERO-01": {
+   "checks": [
+    "hero_mission_type"
+   ]
+  },
+  "MIS-HERO-02": {
+   "checks": [
+    "hero_outline"
+   ]
+  },
+  "MIS-HERO-03": {
+   "checks": [
+    "hero_corridors"
+   ]
+  },
+  "MIS-HERO-04": {
+   "checks": [
+    "hero_forces"
+   ]
+  },
+  "MIS-HERO-05": {
+   "checks": [
+    "hero_reveals"
+   ]
+  },
+  "MIS-HERO-06": {
+   "checks": [
+    "hero_stealth_cues"
+   ]
+  },
+  "MIS-HERO-07": {
+   "checks": [
+    "hero_doodads"
+   ]
+  },
+  "MIS-HERO-08": {
+   "checks": [
+    "hero_cave_share"
+   ]
+  },
+  "MIS-HERO-09": {
+   "checks": [
+    "hero_ramps"
+   ]
+  },
+  "MIS-HERO-10": {
+   "checks": [
+    "hero_stock_kit"
+   ]
+  },
+  "MIS-ALARM-04": {
+   "checks": [
+    "stealth_rules",
+    "voice"
+   ]
+  },
+  "MIS-HERO-11": {
+   "checks": [
+    "hero_cave_air"
+   ]
+  },
+  "MIS-HERO-12": {
+   "checks": [
+    "hero_start_routes"
+   ]
+  },
+  "MIS-HERO-14": {
+   "checks": [
+    "hero_card_positions"
+   ]
+  },
+  "MIS-HERO-13": {
+   "checks": [
+    "hero_corridor_widths"
+   ]
+  },
+  "MIS-TECH-02": {
+   "checks": [
+    "player_morphs"
+   ]
+  },
+  "MIS-DIFF-03": {
+   "checks": [
+    "difficulty_easy"
+   ]
+  },
+  "MIS-DIFF-04": {
+   "checks": [
+    "hero_encounters"
+   ]
+  },
+  "MIS-PLACE-03": {
+   "checks": [
+    "placement_walkable"
+   ]
+  },
+  "MIS-TERRAIN-04": {
+   "checks": [
+    "level_transitions"
+   ]
+  },
+  "MIS-VIEW-01": {
+   "checks": [
+    "doodad_occlusion"
+   ]
+  },
+  "TECH-DATA-01": {
+   "checks": [
+    "techtree_data"
+   ]
+  },
+  "MIS-TECH-03": {
+   "checks": [
+    "tech_level"
+   ]
+  },
+  "MIS-TECH-04": {
+   "checks": [
+    "tech_chapter_fit"
+   ]
+  },
+  "MIS-TECH-05": {
+   "checks": [
+    "tech_progression"
+   ]
+  },
+  "MIS-TECH-06": {
+   "checks": [
+    "enemy_tech"
+   ]
+  },
+  "LAD-TECH-01": {
+   "checks": [
+    "ranked_full_tech"
+   ]
+  },
+  "MIS-VOICE-04": {
+   "checks": [
+    "speaker_gender"
+   ]
+  },
+  "MIS-RESCUE-01": {
+   "checks": [
+    "rescue_safety"
+   ]
+  },
+  "MIS-RESCUE-02": {
+   "checks": [
+    "repair_site"
+   ]
+  },
+  "MIS-CUSTOM-05": {
+   "checks": [
+    "custom_stats"
+   ]
+  },
+  "GEN-REMAKE-01": {
+   "checks": [
+    "remake_area"
+   ]
+  },
+  "GEN-WATER-01": {
+   "checks": [
+    "water_layer"
+   ]
+  },
+  "GEN-MOD-01": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-02": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-03": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-04": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-05": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-06": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-07": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-08": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-09": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-10": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-11": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-12": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "MIS-VOICE-05": {
+   "checks": [
+    "speaker_talk_anim"
+   ]
+  },
+  "MIS-CUSTOM-06": {
+   "checks": [
+    "custom_power"
+   ]
+  },
+  "MIS-DIFF-05": {
+   "checks": [
+    "wave_budget"
+   ]
+  },
+  "GEN-MOD-13": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-14": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-15": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-16": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  },
+  "GEN-MOD-17": {
+   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+  }
+ }
+}

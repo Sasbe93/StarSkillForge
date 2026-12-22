@@ -1,0 +1,3980 @@
+{
+"note": "Merged stock CUnit AbilArray link order (names only), dependencies mods/core.sc2mod, mods/liberty.sc2mod, mods/swarm.sc2mod, mods/void.sc2mod, mods/voidmulti.sc2mod, campaigns/liberty.sc2campaign. Rebuild with tools/scan_abil_arrays.py.",
+"units": {
+"AbandonedBuilding": [
+"BuildInProgress"
+],
+"Adept": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"ProgressRally",
+"AdeptPhaseShift",
+"AdeptPhaseShiftCancel"
+],
+"AdeptPhaseShift": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"ProgressRally",
+"AdeptShadePhaseShiftCancel"
+],
+"AiurLightBridgeAbandonedNE10": [
+"AiurLightBridgeAbandonedNE10Out"
+],
+"AiurLightBridgeAbandonedNE10Out": [
+"AiurLightBridgeAbandonedNE10"
+],
+"AiurLightBridgeAbandonedNE12": [
+"AiurLightBridgeAbandonedNE12Out"
+],
+"AiurLightBridgeAbandonedNE12Out": [
+"AiurLightBridgeAbandonedNE12"
+],
+"AiurLightBridgeAbandonedNE8": [
+"AiurLightBridgeAbandonedNE8Out"
+],
+"AiurLightBridgeAbandonedNE8Out": [
+"AiurLightBridgeAbandonedNE8"
+],
+"AiurLightBridgeAbandonedNW10": [
+"AiurLightBridgeAbandonedNW10Out"
+],
+"AiurLightBridgeAbandonedNW10Out": [
+"AiurLightBridgeAbandonedNW10"
+],
+"AiurLightBridgeAbandonedNW12": [
+"AiurLightBridgeAbandonedNW12Out"
+],
+"AiurLightBridgeAbandonedNW12Out": [
+"AiurLightBridgeAbandonedNW12"
+],
+"AiurLightBridgeAbandonedNW8": [
+"AiurLightBridgeAbandonedNW8Out"
+],
+"AiurLightBridgeAbandonedNW8Out": [
+"AiurLightBridgeAbandonedNW8"
+],
+"AiurLightBridgeNE10": [
+"AiurLightBridgeNE10Out"
+],
+"AiurLightBridgeNE10Out": [
+"AiurLightBridgeNE10"
+],
+"AiurLightBridgeNE12": [
+"AiurLightBridgeNE12Out"
+],
+"AiurLightBridgeNE12Out": [
+"AiurLightBridgeNE12"
+],
+"AiurLightBridgeNE8": [
+"AiurLightBridgeNE8Out"
+],
+"AiurLightBridgeNE8Out": [
+"AiurLightBridgeNE8"
+],
+"AiurLightBridgeNW10": [
+"AiurLightBridgeNW10Out"
+],
+"AiurLightBridgeNW10Out": [
+"AiurLightBridgeNW10"
+],
+"AiurLightBridgeNW12": [
+"AiurLightBridgeNW12Out"
+],
+"AiurLightBridgeNW12Out": [
+"AiurLightBridgeNW12"
+],
+"AiurLightBridgeNW8": [
+"AiurLightBridgeNW8Out"
+],
+"AiurLightBridgeNW8Out": [
+"AiurLightBridgeNW8"
+],
+"Anteplott": [
+"stop",
+"move",
+"CritterFlee"
+],
+"ArbiterMP": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"ArbiterMPRecall",
+"ArbiterMPStasisField"
+],
+"Archive": [
+"ArchiveSeal"
+],
+"Archon": [
+"stop",
+"attack",
+"move",
+"Mergeable",
+"ProgressRally"
+],
+"Armory": [
+"BuildInProgress",
+"que5",
+"ArmoryResearch"
+],
+"Artanis": [
+"move",
+"attack",
+"stop",
+"ArtanisWormholeTransit",
+"ArtanisVortex",
+"ArtanisTemporalRift",
+"Vortex",
+"MassRecall"
+],
+"Artifact": [
+"EnergyNova"
+],
+"Artosilope": [
+"stop",
+"move",
+"CritterFlee"
+],
+"Assimilator": [
+"BuildInProgress"
+],
+"AssimilatorRich": [
+"BuildInProgress"
+],
+"AutoTestAttackTargetAir": [
+"stop",
+"move"
+],
+"AutoTestAttackTargetGround": [
+"stop",
+"move"
+],
+"AutoTestAttacker": [
+"stop",
+"attack",
+"move"
+],
+"AutoTurret": [
+"BuildInProgress",
+"stop",
+"attack"
+],
+"AutomatedRefinery": [
+"BuildInProgress"
+],
+"Ball": [
+"stop",
+"move",
+"Taunt"
+],
+"Baneling": [
+"stop",
+"attack",
+"move",
+"BurrowBanelingDown",
+"SapStructure",
+"Explode",
+"VolatileBurstBuilding"
+],
+"BanelingBurrowed": [
+"Explode",
+"BurrowBanelingUp",
+"VolatileBurstBuilding"
+],
+"BanelingCocoon": [
+"MorphToBaneling",
+"Rally"
+],
+"BanelingNest": [
+"BuildInProgress",
+"que5",
+"BanelingNestResearch"
+],
+"Banshee": [
+"stop",
+"attack",
+"move",
+"BansheeCloak"
+],
+"Barracks": [
+"BuildInProgress",
+"que5",
+"BarracksTrain",
+"Rally",
+"BarracksAddOns",
+"BarracksLiftOff"
+],
+"BarracksFlying": [
+"BarracksLand",
+"BarracksAddOns",
+"move",
+"stop"
+],
+"BarracksReactor": [
+"BuildInProgress",
+"FactoryReactorMorph",
+"StarportReactorMorph",
+"ReactorMorph"
+],
+"BarracksTechLab": [
+"BuildInProgress",
+"que5Addon",
+"TechLabMorph",
+"FactoryTechLabMorph",
+"StarportTechLabMorph",
+"BarracksTechLabResearch",
+""
+],
+"BarracksTechReactor": [
+"BuildInProgress",
+"que5Addon",
+"TechReactorMorph",
+"FactoryTechReactorMorph",
+"StarportTechReactorMorph",
+"BarracksTechLabResearch",
+"MercCompoundResearch"
+],
+"Battlecruiser": [
+"BattlecruiserStop",
+"BattlecruiserAttack",
+"BattlecruiserMove",
+"Yamato",
+"que1",
+"Hyperjump"
+],
+"BattlecruiserHelios": [
+"BattlecruiserStop",
+"BattlecruiserAttack",
+"BattlecruiserMove",
+"Yamato",
+"que1",
+"Hyperjump",
+"HeliosCrashMorph"
+],
+"BattlecruiserHeliosMorph": [
+"BattlecruiserStop",
+"BattlecruiserAttack",
+"BattlecruiserMove",
+"Yamato",
+"que1",
+"Hyperjump"
+],
+"BioDomeCommand": [
+"BuildInProgress",
+"que5",
+"Rally",
+"BioDomeCommandLiftOff"
+],
+"BioDomeCommandFlying": [
+"BioDomeCommandLand",
+"move",
+"stop"
+],
+"Biodome": [
+"BiodomeTransport"
+],
+"BiodomeHalfBuilt": [
+"BiodomeTransport"
+],
+"Blimp": [
+"stop",
+"move"
+],
+"BlimpAds": [
+"stop",
+"move"
+],
+"BroodLord": [
+"stop",
+"attack",
+"move",
+"BroodLordHangar",
+"BroodLordQueue2"
+],
+"BroodLordCocoon": [
+"MorphToBroodLord",
+"move"
+],
+"Broodling": [
+"stop",
+"attack",
+"move"
+],
+"BroodlingEscort": [
+"stop",
+"attack",
+"move"
+],
+"Brutalisk": [
+"stop",
+"attack",
+"move"
+],
+"Bunker": [
+"BuildInProgress",
+"BunkerTransport",
+"SalvageEffect",
+"Rally",
+"StimpackRedirect",
+"StimpackMarauderRedirect",
+"StopRedirect",
+"AttackRedirect",
+""
+],
+"BypassArmorDrone": [
+"stop",
+"move",
+"attack"
+],
+"Caboose": [
+"stop",
+"move",
+"attack"
+],
+"CargoTruckUnitBarrels": [
+"stop",
+"move"
+],
+"CargoTruckUnitFlatbed": [
+"stop",
+"move"
+],
+"CargoTruckUnitTrailer": [
+"stop",
+"move"
+],
+"Carrier": [
+"stop",
+"attack",
+"move",
+"CarrierHangar",
+"HangarQueue5",
+"Warpable"
+],
+"CarrionBird": [
+"stop",
+"move"
+],
+"Changeling": [
+"stop",
+"move",
+"DisguiseAsMarineWithShield",
+"DisguiseAsMarineWithoutShield",
+"DisguiseAsZerglingWithWings",
+"DisguiseAsZerglingWithoutWings"
+],
+"ChangelingMarine": [
+"stop",
+"move",
+"",
+""
+],
+"ChangelingMarineShield": [
+"stop",
+"move",
+"",
+""
+],
+"ChangelingZealot": [
+"stop",
+"move",
+"",
+"",
+"",
+""
+],
+"ChangelingZergling": [
+"stop",
+"move",
+"",
+"",
+"",
+""
+],
+"ChangelingZerglingWings": [
+"stop",
+"move",
+"",
+"",
+"",
+""
+],
+"CheckStation": [
+"CheckStationOpened"
+],
+"CheckStationDiagonalBLUR": [
+"CheckStationDiagonalBLUROpened"
+],
+"CheckStationDiagonalBLUROpened": [
+"CheckStationDiagonalBLUR"
+],
+"CheckStationDiagonalULBR": [
+"CheckStationDiagonalULBROpened"
+],
+"CheckStationDiagonalULBROpened": [
+"CheckStationDiagonalULBR"
+],
+"CheckStationOpened": [
+"CheckStation"
+],
+"CheckStationVertical": [
+"CheckStationVerticalOpened"
+],
+"CheckStationVerticalOpened": [
+"CheckStationVertical"
+],
+"ChrysalisEgg": [
+"Pickup"
+],
+"Civilian": [
+"stop",
+"move",
+"attack",
+"MorphToInfestedCivilian"
+],
+"CivilianCarsUnit": [
+"stop",
+"move"
+],
+"CivilianFemale": [
+"stop",
+"move",
+"attack",
+"MorphToInfestedCivilian"
+],
+"CleaningBot": [
+"stop",
+"move"
+],
+"CollapsiblePurifierTowerDiagonal": [
+"MorphToCollapsiblePurifierTowerDebris"
+],
+"CollapsiblePurifierTowerPushUnit": [
+"MorphToCollapsiblePurifierTowerDebris"
+],
+"CollapsibleRockTower": [
+"MorphToCollapsibleRockTowerDebris"
+],
+"CollapsibleRockTowerDiagonal": [
+"MorphToCollapsibleRockTowerDebris"
+],
+"CollapsibleRockTowerPushUnit": [
+"MorphToCollapsibleRockTowerDebris"
+],
+"CollapsibleRockTowerPushUnitRampLeft": [
+"MorphToCollapsibleRockTowerDebrisRampLeft"
+],
+"CollapsibleRockTowerPushUnitRampLeftGreen": [
+"MorphToCollapsibleRockTowerDebrisRampLeftGreen"
+],
+"CollapsibleRockTowerPushUnitRampRight": [
+"MorphToCollapsibleRockTowerDebrisRampRight"
+],
+"CollapsibleRockTowerPushUnitRampRightGreen": [
+"MorphToCollapsibleRockTowerDebrisRampRightGreen"
+],
+"CollapsibleRockTowerRampLeft": [
+"MorphToCollapsibleRockTowerDebrisRampLeft"
+],
+"CollapsibleRockTowerRampLeftGreen": [
+"MorphToCollapsibleRockTowerDebrisRampLeftGreen"
+],
+"CollapsibleRockTowerRampRight": [
+"MorphToCollapsibleRockTowerDebrisRampRight"
+],
+"CollapsibleRockTowerRampRightGreen": [
+"MorphToCollapsibleRockTowerDebrisRampRightGreen"
+],
+"CollapsibleTerranTower": [
+"MorphToCollapsibleTerranTowerDebris"
+],
+"CollapsibleTerranTowerDiagonal": [
+"MorphToCollapsibleTerranTowerDebris"
+],
+"CollapsibleTerranTowerPushUnit": [
+"MorphToCollapsibleTerranTowerDebris"
+],
+"CollapsibleTerranTowerPushUnitRampLeft": [
+"MorphToCollapsibleTerranTowerDebrisRampLeft"
+],
+"CollapsibleTerranTowerPushUnitRampRight": [
+"MorphToCollapsibleTerranTowerDebrisRampRight"
+],
+"CollapsibleTerranTowerRampLeft": [
+"MorphToCollapsibleTerranTowerDebrisRampLeft"
+],
+"CollapsibleTerranTowerRampRight": [
+"MorphToCollapsibleTerranTowerDebrisRampRight"
+],
+"Colonist": [
+"stop",
+"move",
+"attack",
+"MorphToInfestedCivilian"
+],
+"ColonistBiodome": [
+"BiodomeTransport"
+],
+"ColonistBiodomeHalfBuilt": [
+"BiodomeTransport"
+],
+"ColonistFemale": [
+"stop",
+"move",
+"attack",
+"MorphToInfestedCivilian"
+],
+"ColonistHut": [
+"HutTransport",
+"Rally"
+],
+"ColonistShip": [
+"ColonistShipLiftOff",
+"ColonyShipTransport"
+],
+"ColonistShipFlying": [
+"ColonistShipLand",
+"move",
+"stop",
+"ColonyShipTransport"
+],
+"ColonistTransport": [
+"stop",
+"attack",
+"move",
+"Rally",
+"ColonistTransportTransport"
+],
+"ColonistVehicleUnit": [
+"stop",
+"ParkColonistVehicle",
+"StartColonistVehicle",
+"move"
+],
+"ColonistVehicleUnit01": [
+"stop",
+"ParkColonistVehicle",
+"StartColonistVehicle",
+"move"
+],
+"Colossus": [
+"stop",
+"attack",
+"move",
+""
+],
+"CommandCenter": [
+"BuildInProgress",
+"que5CancelToSelection",
+"CommandCenterTrain",
+"RallyCommand",
+"CommandCenterTransport",
+"CommandCenterLiftOff",
+"UpgradeToPlanetaryFortress",
+"UpgradeToOrbital"
+],
+"CommandCenterFlying": [
+"CommandCenterLand",
+"move",
+"stop",
+"CommandCenterTransport"
+],
+"CommentatorBot1": [
+"stop",
+"move"
+],
+"CommentatorBot2": [
+"stop",
+"move"
+],
+"CommentatorBot3": [
+"stop",
+"move"
+],
+"CommentatorBot4": [
+"stop",
+"move"
+],
+"CompoundMansion_DoorE": [
+"CompoundMansion_DoorELowered"
+],
+"CompoundMansion_DoorELowered": [
+"CompoundMansion_DoorE"
+],
+"CompoundMansion_DoorN": [
+"CompoundMansion_DoorNLowered"
+],
+"CompoundMansion_DoorNE": [
+"CompoundMansion_DoorNELowered"
+],
+"CompoundMansion_DoorNELowered": [
+"CompoundMansion_DoorNE"
+],
+"CompoundMansion_DoorNLowered": [
+"CompoundMansion_DoorN"
+],
+"CompoundMansion_DoorNW": [
+"CompoundMansion_DoorNWLowered"
+],
+"CompoundMansion_DoorNWLowered": [
+"CompoundMansion_DoorNW"
+],
+"Corruptor": [
+"CausticSpray",
+"MorphToBroodLord",
+"stop",
+"attack",
+"move"
+],
+"CorsairMP": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"CorsairMPDisruptionWeb"
+],
+"Cow": [
+"stop",
+"move",
+"HerdInteract"
+],
+"Crabeetle": [
+"stop",
+"move",
+"CritterFlee"
+],
+"CreepTumor": [
+"BuildInProgress",
+"BurrowCreepTumorDown"
+],
+"CreepTumorBurrowed": [
+"CreepTumorBuild",
+"BuildInProgress"
+],
+"CreepTumorQueen": [
+"BuildInProgress",
+"BurrowCreepTumorDown"
+],
+"Critter": [
+"stop",
+"move"
+],
+"CruiserBike": [
+"stop",
+"move"
+],
+"CyberneticsCore": [
+"BuildInProgress",
+"que5",
+"CyberneticsCoreResearch"
+],
+"Cyclone": [
+"attack",
+"stop",
+"move",
+"LockOnCancel",
+"LockOn"
+],
+"DarkShrine": [
+"BuildInProgress",
+"DarkShrineResearch",
+"que5"
+],
+"DarkTemplar": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"ArchonWarp",
+"ProgressRally",
+"DarkTemplarBlink"
+],
+"DataCore": [
+"Rally",
+"ResearchLabTransport"
+],
+"DefilerBoneSample": [
+"Pickup"
+],
+"DefilerMP": [
+"stop",
+"move",
+"DefilerMPConsume",
+"DefilerMPDarkSwarm",
+"DefilerMPPlague",
+"DefilerMPBurrow"
+],
+"DefilerMPBurrowed": [
+"DefilerMPUnburrow"
+],
+"DesertPlanetSearchlight": [
+"MassiveKnockover"
+],
+"DesertPlanetStreetlight": [
+"MassiveKnockover"
+],
+"DestructibleBillboardScrollingText": [
+"MassiveKnockover"
+],
+"DestructibleBillboardTall": [
+"MassiveKnockover"
+],
+"DestructibleBullhornLights": [
+"MassiveKnockover"
+],
+"DestructibleGateDiagonalBLUR": [
+"DestructibleGateDiagonalBLURLowered"
+],
+"DestructibleGateDiagonalBLURLowered": [
+"DestructibleGateDiagonalBLUR"
+],
+"DestructibleGateDiagonalULBR": [
+"DestructibleGateDiagonalULBRLowered"
+],
+"DestructibleGateDiagonalULBRLowered": [
+"DestructibleGateDiagonalULBR"
+],
+"DestructibleGateStraightHorizontal": [
+"DestructibleGateStraightHorizontalLowered"
+],
+"DestructibleGateStraightHorizontalBF": [
+"DestructibleGateStraightHorizontalBFLowered"
+],
+"DestructibleGateStraightHorizontalBFLowered": [
+"DestructibleGateStraightHorizontalBF"
+],
+"DestructibleGateStraightHorizontalLowered": [
+"DestructibleGateStraightHorizontal"
+],
+"DestructibleGateStraightVertical": [
+"DestructibleGateStraightVerticalLowered"
+],
+"DestructibleGateStraightVerticalLF": [
+"DestructibleGateStraightVerticalLFLowered"
+],
+"DestructibleGateStraightVerticalLFLowered": [
+"DestructibleGateStraightVerticalLF"
+],
+"DestructibleGateStraightVerticalLowered": [
+"DestructibleGateStraightVertical"
+],
+"DestructibleSearchlight": [
+"MassiveKnockover"
+],
+"DestructibleSignsConstruction": [
+"MassiveKnockover"
+],
+"DestructibleSignsDirectional": [
+"MassiveKnockover"
+],
+"DestructibleSignsFunny": [
+"MassiveKnockover"
+],
+"DestructibleSignsIcons": [
+"MassiveKnockover"
+],
+"DestructibleSignsWarning": [
+"MassiveKnockover"
+],
+"DestructibleSpacePlatformBarrier": [
+"MassiveKnockover"
+],
+"DestructibleSpacePlatformSign": [
+"MassiveKnockover"
+],
+"DestructibleStoreFrontCityProps": [
+"MassiveKnockover"
+],
+"DestructibleStreetlight": [
+"MassiveKnockover"
+],
+"DestructibleTrafficSignal": [
+"MassiveKnockover"
+],
+"DevilDog": [
+"stop",
+"attack",
+"move"
+],
+"DevourerCocoonMP": [
+"MorphToDevourerMP",
+"move"
+],
+"DevourerMP": [
+"stop",
+"attack",
+"move"
+],
+"DevourerTissueDoodad": [
+"Pickup"
+],
+"DevourerTissueSample": [
+"Pickup"
+],
+"DevourerTissueSampleTube": [
+"Pickup"
+],
+"Diamondback": [
+"stop",
+"attack",
+"move"
+],
+"Disruptor": [
+"stop",
+"move",
+"Warpable",
+"PurificationNovaTargeted",
+"PurificationNova",
+"PurificationNovaMorph",
+"attack"
+],
+"DisruptorPhased": [
+"stop",
+"move",
+"Warpable",
+"PurificationNova",
+"PurificationNovaMorphBack"
+],
+"Dog": [
+"stop",
+"move"
+],
+"DominionKillTeam": [
+"stop",
+"attack",
+"move",
+"StimpackMarauder"
+],
+"DrakkenLaserDrill": [
+"stop",
+"AttackAllowsInvulnerable"
+],
+"Drone": [
+"stop",
+"attack",
+"move",
+"ZergBuild",
+"DroneHarvest",
+"BurrowDroneDown",
+"SprayZerg",
+"WorkerStopIdleAbilityVespene"
+],
+"DroneBurrowed": [
+"BurrowDroneUp"
+],
+"DukesRevenge": [
+"stop",
+"attack",
+"move",
+"DukesRevengeYamato",
+"DukesRevengeMissilePods",
+"DukesRevengeDefensiveMatrix"
+],
+"DumpTruck": [
+"stop",
+"move"
+],
+"DuskWing": [
+"stop",
+"attack",
+"move",
+"DuskWingBansheeCloakingField"
+],
+"Egg": [
+"que1",
+"Rally"
+],
+"EggPurple": [
+"que1",
+"Rally"
+],
+"Elsecaro_Colonist_Hut": [
+"HutTransport",
+"Rally"
+],
+"EngineeringBay": [
+"BuildInProgress",
+"que5",
+"EngineeringBayResearch"
+],
+"EvolutionChamber": [
+"BuildInProgress",
+"que5",
+"evolutionchamberresearch"
+],
+"ExtendingBridgeNEWide10": [
+"ExtendingBridgeNEWide10Out"
+],
+"ExtendingBridgeNEWide10Out": [
+"ExtendingBridgeNEWide10"
+],
+"ExtendingBridgeNEWide12": [
+"ExtendingBridgeNEWide12Out"
+],
+"ExtendingBridgeNEWide12Out": [
+"ExtendingBridgeNEWide12"
+],
+"ExtendingBridgeNEWide8": [
+"ExtendingBridgeNEWide8Out"
+],
+"ExtendingBridgeNEWide8Out": [
+"ExtendingBridgeNEWide8"
+],
+"ExtendingBridgeNWWide10": [
+"ExtendingBridgeNWWide10Out"
+],
+"ExtendingBridgeNWWide10Out": [
+"ExtendingBridgeNWWide10"
+],
+"ExtendingBridgeNWWide12": [
+"ExtendingBridgeNWWide12Out"
+],
+"ExtendingBridgeNWWide12Out": [
+"ExtendingBridgeNWWide12"
+],
+"ExtendingBridgeNWWide8": [
+"ExtendingBridgeNWWide8Out"
+],
+"ExtendingBridgeNWWide8Out": [
+"ExtendingBridgeNWWide8"
+],
+"Extractor": [
+"BuildInProgress"
+],
+"ExtractorRich": [
+"BuildInProgress"
+],
+"Factory": [
+"BuildInProgress",
+"que5",
+"FactoryTrain",
+"FactoryAddOns",
+"Rally",
+"FactoryLiftOff"
+],
+"FactoryFlying": [
+"FactoryAddOns",
+"FactoryLand",
+"move",
+"stop"
+],
+"FactoryReactor": [
+"BuildInProgress",
+"BarracksReactorMorph",
+"StarportReactorMorph",
+"ReactorMorph"
+],
+"FactoryTechLab": [
+"BuildInProgress",
+"que5Addon",
+"BarracksTechLabMorph",
+"TechLabMorph",
+"StarportTechLabMorph",
+"FactoryTechLabResearch"
+],
+"FactoryTechReactor": [
+"BuildInProgress",
+"que5Addon",
+"BarracksTechReactorMorph",
+"TechReactorMorph",
+"StarportTechReactorMorph",
+"FactoryTechLabResearch"
+],
+"Feederling": [
+"stop",
+"move"
+],
+"Firebat": [
+"stop",
+"attack",
+"move"
+],
+"FlamingBetty": [
+"stop",
+"attack"
+],
+"FlatbedTruck": [
+"stop",
+"move"
+],
+"FleetBeacon": [
+"BuildInProgress",
+"que5",
+"FleetBeaconResearch"
+],
+"FlyoverUnit": [
+"stop",
+"attack",
+"move"
+],
+"ForceField": [
+"Shatter"
+],
+"Forge": [
+"BuildInProgress",
+"que5",
+"ForgeResearch"
+],
+"FreightCar": [
+"stop",
+"move",
+"attack"
+],
+"FusionCore": [
+"BuildInProgress",
+"que5",
+"FusionCoreResearch"
+],
+"GasCanister": [
+"PickupGas100"
+],
+"GasCanisterProtoss": [
+"PickupGas100"
+],
+"GasCanisterZerg": [
+"PickupGas100"
+],
+"Gateway": [
+"BuildInProgress",
+"que5",
+"GatewayTrain",
+"Rally",
+"UpgradeToWarpGate",
+"MorphBuildingGatewayWarpGateFree"
+],
+"Ghost": [
+"stop",
+"attack",
+"move",
+"GhostCloak",
+"ChannelSnipe",
+"TacNukeStrike",
+"GhostHoldFire",
+"EMP",
+"GhostWeaponsFree"
+],
+"GhostAcademy": [
+"BuildInProgress",
+"que5",
+"ArmSiloWithNuke",
+"GhostAcademyResearch",
+""
+],
+"GhostAlternate": [
+"stop",
+"attack",
+"move",
+"GhostCloak",
+"MorphToGhostNova",
+"TacNukeStrike",
+"GhostHoldFire",
+"EMP",
+"GhostWeaponsFree",
+"ChannelSnipe"
+],
+"GhostLaserLines": [
+"stop",
+"attack",
+"move",
+"GhostCloak",
+"ChannelSnipe",
+"TacNukeStrike",
+"GhostHoldFire",
+"EMP",
+"GhostWeaponsFree"
+],
+"GhostNova": [
+"stop",
+"attack",
+"move",
+"GhostCloak",
+"ChannelSnipe",
+"TacNukeStrike",
+"GhostHoldFire",
+"EMP",
+"GhostWeaponsFree"
+],
+"Goliath": [
+"stop",
+"attack",
+"move"
+],
+"GreaterSpire": [
+"BuildInProgress",
+"SpireResearch",
+"que5CancelToSelection",
+""
+],
+"GuardianCocoonMP": [
+"MorphToGuardianMP",
+"move"
+],
+"GuardianMP": [
+"attack",
+"move",
+"stop"
+],
+"HERC": [
+"stop",
+"attack",
+"move"
+],
+"HERCPlacement": [
+"stop",
+"attack",
+"move"
+],
+"HammerSecurity": [
+"stop",
+"attack",
+"move",
+"StimpackMarauder"
+],
+"Hatchery": [
+"BuildInProgress",
+"que5CancelToSelection",
+"UpgradeToLair",
+"RallyHatchery",
+"TrainQueen",
+"LairResearch"
+],
+"Hellion": [
+"stop",
+"attack",
+"move",
+"MorphToHellionTank"
+],
+"HellionTank": [
+"stop",
+"attack",
+"move",
+"MorphToHellion"
+],
+"HelsAngelAssault": [
+"stop",
+"attack",
+"move",
+"WreckingCrewFighterMode"
+],
+"HelsAngelFighter": [
+"stop",
+"attack",
+"move",
+"WreckingCrewAssaultMode"
+],
+"Hercules": [
+"stop",
+"move",
+"HerculesTransport"
+],
+"HerculesLander": [
+"move",
+"HerculesLiftOff",
+"HerculesTransport"
+],
+"HerculesLanderFlying": [
+"stop",
+"move",
+"HerculesTransport",
+"HerculesLand"
+],
+"HeroNuke": [
+"move"
+],
+"HighTemplar": [
+"stop",
+"move",
+"PsiStorm",
+"ArchonWarp",
+"Warpable",
+"ProgressRally",
+"Feedback",
+"BuildInProgress",
+"attack"
+],
+"Hive": [
+"BuildInProgress",
+"que5CancelToSelection",
+"LairResearch",
+"RallyHatchery",
+"TrainQueen"
+],
+"HiveMindEmulator": [
+"BuildInProgress",
+"MindControl"
+],
+"HunterKiller": [
+"stop",
+"attack",
+"move",
+"BurrowHunterKillerDown"
+],
+"HunterKillerBurrowed": [
+"BurrowHunterKillerUp"
+],
+"Hut": [
+"HutTransport",
+"Rally"
+],
+"Hybrid": [
+"stop",
+"attack",
+"move",
+"ConsumeDNA",
+"HybridFAoEStun",
+"HybridFZergyRoots",
+"PsionicShockwave",
+"GravitonPrison",
+"StaticDischarge",
+"JumpStompF",
+"MorphToJumpForm",
+"HybridFPlasmaBlast",
+"PsiRift",
+"HybridBlink"
+],
+"HybridDestroyer": [
+"stop",
+"attack",
+"move"
+],
+"HybridReaver": [
+"stop",
+"attack",
+"move"
+],
+"Hydralisk": [
+"stop",
+"attack",
+"move",
+"BurrowHydraliskDown",
+"MorphToLurker",
+"que1",
+"HydraliskFrenzy"
+],
+"HydraliskBurrowed": [
+"BurrowHydraliskUp"
+],
+"HydraliskDen": [
+"BuildInProgress",
+"que5",
+"HydraliskDenResearch",
+"UpgradeToLurkerDen"
+],
+"Hyperion": [
+"stop",
+"move",
+"attack",
+"HyperionYamatoSpecial"
+],
+"Immortal": [
+"stop",
+"attack",
+"move",
+""
+],
+"InfestableBiodome": [
+"que1",
+"BiodomeTransport",
+"InfestedMonsterTrain"
+],
+"InfestableColonistBiodome": [
+"que1",
+"BiodomeTransport",
+"InfestedMonsterTrain"
+],
+"InfestableColonistHut": [
+"InfestedMonsterTrain",
+"que1",
+"InfestableHutTransport",
+"Rally"
+],
+"InfestableHut": [
+"InfestedMonsterTrain",
+"que1",
+"InfestableHutTransport",
+"Rally"
+],
+"InfestationPit": [
+"BuildInProgress",
+"que5",
+"InfestationPitResearch"
+],
+"InfestedAbomination": [
+"stop",
+"attack",
+"move",
+"BurrowInfestedAbominationDown"
+],
+"InfestedAbominationBurrowed": [
+"BurrowInfestedAbominationUp"
+],
+"InfestedArmory": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedBarracks": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedBunker": [
+"BuildInProgress",
+"BunkerTransport",
+"Rally",
+"InfestedMonsterTrain",
+"que1"
+],
+"InfestedCC": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedCivilian": [
+"stop",
+"attack",
+"move",
+"BurrowInfestedCivilianDown"
+],
+"InfestedCivilianBurrowed": [
+"BurrowInfestedCivilianUp"
+],
+"InfestedEngBay": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedFactory": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedMercHaven": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedMissileTurret": [
+"BuildInProgress",
+"stop",
+"attack",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedRefinery": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedStarport": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedSupply": [
+"BuildInProgress",
+"InfestedMonsterTrain",
+"que5",
+"Rally"
+],
+"InfestedTerran": [
+"stop",
+"attack",
+"move"
+],
+"InfestedTerranCampaign": [
+"stop",
+"BurrowInfestedTerranCampaignDown",
+"attack",
+"move"
+],
+"InfestedTerranCampaignBurrowed": [
+"BurrowInfestedTerranCampaignUp"
+],
+"InfestedTerransEgg": [
+"move",
+"MorphToInfestedTerran"
+],
+"Infestor": [
+"stop",
+"move",
+"BurrowInfestorDown",
+"NeuralParasite",
+"FungalGrowth",
+"InfestorEnsnare",
+"",
+"AmorphousArmorcloud",
+"attack"
+],
+"InfestorBurrowed": [
+"stop",
+"move",
+"BurrowInfestorUp",
+"NeuralParasite",
+"InfestorEnsnare",
+"AmorphousArmorcloud"
+],
+"InfestorTerran": [
+"stop",
+"attack",
+"move",
+"BurrowInfestorTerranDown"
+],
+"InfestorTerranBurrowed": [
+"BurrowInfestorTerranUp"
+],
+"Interceptor": [
+"stop",
+"attack",
+"move"
+],
+"KarakFemale": [
+"stop",
+"move"
+],
+"KarakMale": [
+"stop",
+"move"
+],
+"Karass": [
+"stop",
+"move",
+"attack",
+"KarassPlasmaSurge",
+"KarassPsiStorm"
+],
+"Kerrigan": [
+"stop",
+"attack",
+"move",
+"QueenOfBladesInfestation",
+"Tychus03OmegaStorm",
+"KerriganSearch"
+],
+"KerriganChar": [
+"stop",
+"attack",
+"move",
+"Implosion",
+"OmegaStorm",
+"Val03QueenOfBladesDeepTunnel",
+"Val03QueenOfBladesBurrow"
+],
+"KerriganCharBurrowed": [
+"stop",
+"Val03QueenOfBladesDeepTunnel",
+"Val03QueenOfBladesUnburrow"
+],
+"LabBot": [
+"stop",
+"move"
+],
+"Lair": [
+"BuildInProgress",
+"que5CancelToSelection",
+"LairResearch",
+"UpgradeToHive",
+"RallyHatchery",
+"TrainQueen"
+],
+"Larva": [
+"LarvaTrain",
+"que1"
+],
+"Leviathan": [
+"move",
+"attack",
+"stop",
+"BioPlasmidDischarge",
+"BioStasis",
+"LeviathanSpawnMutalisk",
+"LeviathanSpawnBroodLord"
+],
+"Liberator": [
+"stop",
+"attack",
+"move",
+"LiberatorMorphtoAG",
+"LiberatorAGTarget"
+],
+"LiberatorAG": [
+"stop",
+"attack",
+"LiberatorMorphtoAA",
+"LiberatorMorphtoAG",
+"LiberatorAATarget"
+],
+"LocustMP": [
+"stop",
+"attack",
+"move",
+"LocustMPMorphToAir"
+],
+"LocustMPFlying": [
+"stop",
+"attack",
+"move",
+"LocustMPFlyingMorphToGround",
+"LocustMPFlyingSwoop",
+"LocustMPFlyingSwoopAttack"
+],
+"Loki": [
+"stop",
+"attack",
+"move",
+"LokiMissilePods",
+"LokiYamato",
+"LokiUndock"
+],
+"Lurker": [
+"stop",
+"move",
+"BurrowLurkerDown"
+],
+"LurkerBurrowed": [
+"attack",
+"BurrowLurkerUp",
+"BurrowLurkerDown"
+],
+"LurkerDen": [
+"BuildInProgress",
+"que5",
+"HydraliskDenResearch"
+],
+"LurkerDenMP": [
+"BuildInProgress",
+"que5",
+"LurkerDenResearch"
+],
+"LurkerEgg": [
+"stop",
+"LurkerAspect",
+"LurkerAspectFromHydraliskBurrowed",
+"move"
+],
+"LurkerMP": [
+"stop",
+"move",
+"BurrowLurkerMPDown",
+"attack"
+],
+"LurkerMPBurrowed": [
+"attack",
+"BurrowLurkerMPUp",
+"BurrowLurkerMPDown",
+"move",
+"stop",
+"LurkerHoldFire",
+"LurkerRemoveHoldFire"
+],
+"LurkerMPEgg": [
+"MorphToLurker",
+"Rally",
+""
+],
+"Lyote": [
+"stop",
+"move"
+],
+"MULE": [
+"stop",
+"move",
+"MULEGather",
+"MULERepair"
+],
+"Maar": [
+"stop",
+"attack",
+"move",
+"PsionicShockwave",
+"GravitonPrison",
+"HybridCPlasmaBlast",
+"HybridBlink"
+],
+"Marauder": [
+"stop",
+"attack",
+"move",
+"StimpackMarauder"
+],
+"Marine": [
+"stop",
+"attack",
+"move",
+"Stimpack"
+],
+"Medic": [
+"stop",
+"Flare",
+"move",
+"heal"
+],
+"Medivac": [
+"MedivacHeal",
+"stop",
+"move",
+"MedivacTransport",
+"MedivacSpeedBoost"
+],
+"MercCompound": [
+"BuildInProgress",
+"que1",
+"Rally",
+"MercCompoundResearch",
+"SummonMercenaries"
+],
+"MercenaryFortress": [
+"BuildInProgress",
+"stop",
+"attack",
+"Rally",
+"CommandCenterTrain",
+"que5Passive",
+"CommandCenterTransport"
+],
+"MetalGateDiagonalBLUR": [
+"MetalGateDiagonalBLURLowered"
+],
+"MetalGateDiagonalBLURLowered": [
+"MetalGateDiagonalBLUR"
+],
+"MetalGateDiagonalULBR": [
+"MetalGateDiagonalULBRLowered"
+],
+"MetalGateDiagonalULBRLowered": [
+"MetalGateDiagonalULBR"
+],
+"MetalGateStraightHorizontal": [
+"MetalGateStraightHorizontalLowered"
+],
+"MetalGateStraightHorizontalBF": [
+"MetalGateStraightHorizontalBFLowered"
+],
+"MetalGateStraightHorizontalBFLowered": [
+"MetalGateStraightHorizontalBF"
+],
+"MetalGateStraightHorizontalLowered": [
+"MetalGateStraightHorizontal"
+],
+"MetalGateStraightVertical": [
+"MetalGateStraightVerticalLowered"
+],
+"MetalGateStraightVerticalLF": [
+"MetalGateStraightVerticalLFLowered"
+],
+"MetalGateStraightVerticalLFLowered": [
+"MetalGateStraightVerticalLF"
+],
+"MetalGateStraightVerticalLowered": [
+"MetalGateStraightVertical"
+],
+"MinerMale": [
+"stop",
+"move"
+],
+"MineralCrystal": [
+"PickupMinerals100"
+],
+"MissileTurret": [
+"BuildInProgress",
+"stop",
+"attack"
+],
+"Mohandar": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"ProgressRally"
+],
+"MonlythForceFieldStatue": [
+"ForceFieldBeam"
+],
+"Monolith": [
+"BuildInProgress",
+"attack"
+],
+"Moopy": [
+"stop",
+"attack",
+"move",
+"ProgressRally"
+],
+"Mothership": [
+"move",
+"attack",
+"stop",
+"TemporalField",
+"MassRecall",
+"MothershipCloak"
+],
+"MothershipCore": [
+"MothershipCoreMassRecall",
+"TemporalField",
+"MorphToMothership",
+"move",
+"stop",
+"attack",
+"MothershipCorePurifyNexus"
+],
+"MurlocMarine": [
+"stop",
+"move"
+],
+"Mutalisk": [
+"stop",
+"attack",
+"move"
+],
+"NaturalGas": [
+"PickupGas100"
+],
+"NaturalMinerals": [
+"PickupMinerals100"
+],
+"NaturalMineralsRed": [
+"PickupMinerals100"
+],
+"Nexus": [
+"BuildInProgress",
+"ChronoBoostEnergyCost",
+"que5Passive",
+"NexusTrain",
+"RallyNexus",
+"stopProtossBuilding",
+"NexusInvulnerability",
+"NexusTrainMothership",
+"NexusMassRecall",
+"EnergyRecharge"
+],
+"Nova": [
+"attack",
+"stop",
+"move",
+"NovaSnipe",
+"Domination",
+"ReleaseMinion",
+"HeroNuclearStrike"
+],
+"Nuke": [
+"move"
+],
+"NukeSiloNova": [
+"BuildInProgress",
+"que5",
+"HeroArmNuke"
+],
+"NydusCanal": [
+"Rally",
+"BuildinProgressNydusCanal",
+"NydusWormTransport",
+"stop"
+],
+"NydusCanalAttacker": [
+"BuildinProgressNydusCanal",
+"stop",
+"attack",
+"move"
+],
+"NydusCanalCreeper": [
+"BuildinProgressNydusCanal",
+"attack",
+"stop",
+"DigesterCreepSpray"
+],
+"NydusNetwork": [
+"stop",
+"Rally",
+"BuildInProgress",
+"NydusCanalTransport",
+"BuildNydusCanal"
+],
+"Obelisk": [
+"BuildInProgress"
+],
+"Observer": [
+"stop",
+"move",
+"",
+"ObserverMorphtoObserverSiege"
+],
+"ObserverSiegeMode": [
+"stop",
+"move",
+"ObserverSiegeMorphtoObserver",
+"ObserverMorphtoObserverSiege"
+],
+"Odin": [
+"stop",
+"attack",
+"move",
+"OdinBarrage",
+"OdinWreckage",
+"OdinNuclearStrike"
+],
+"Omegalisk": [
+"stop",
+"attack",
+"move",
+"BurrowOmegaliskDown"
+],
+"OmegaliskBurrowed": [
+"BurrowOmegaliskUp"
+],
+"Oracle": [
+"stop",
+"move",
+"OracleRevelation",
+"Warpable",
+"attack",
+"OracleWeapon",
+"OracleStasisTrapBuild"
+],
+"OracleStasisTrap": [
+"OracleStasisTrapActivate",
+"BuildInProgress"
+],
+"OrbitalCommand": [
+"BuildInProgress",
+"CalldownMULE",
+"SupplyDrop",
+"que5CancelToSelection",
+"RallyCommand",
+"CommandCenterTrain",
+"ScannerSweep",
+"OrbitalLiftOff"
+],
+"OrbitalCommandFlying": [
+"move",
+"stop",
+"OrbitalCommandLand"
+],
+"Overlord": [
+"stop",
+"OverlordTransport",
+"move",
+"MorphToOverseer",
+"GenerateCreep",
+"MorphToTransportOverlord"
+],
+"OverlordCocoon": [
+"MorphToOverseer",
+"move"
+],
+"OverlordGenerateCreepKeybind": [
+"GenerateCreep"
+],
+"OverlordTransport": [
+"stop",
+"OverlordTransport",
+"move",
+"MorphToOverseer",
+"GenerateCreep"
+],
+"Overseer": [
+"stop",
+"move",
+"SpawnChangeling",
+"Contaminate",
+"OverseerMorphtoOverseerSiegeMode"
+],
+"OverseerSiegeMode": [
+"stop",
+"move",
+"SpawnChangeling",
+"Contaminate",
+"OverseerSiegeModeMorphtoOverseer"
+],
+"PalletGas": [
+"PickupGas100"
+],
+"PalletMinerals": [
+"PickupMinerals100"
+],
+"ParasiticBombRelayDummy": [
+"ViperParasiticBombRelay",
+"ParasiticBombRelayDodge"
+],
+"PerditionTurret": [
+"BuildInProgress",
+"attack",
+"PerditionTurretBurrow"
+],
+"PerditionTurretUnderground": [
+"BuildInProgress",
+"PerditionTurretUnburrow"
+],
+"Phoenix": [
+"stop",
+"attack",
+"move",
+"GravitonBeam",
+""
+],
+"PhotonCannon": [
+"BuildInProgress",
+"stop",
+"attack"
+],
+"PickupChronoRiftCharge": [
+"Pickup"
+],
+"PickupChronoRiftDevice": [
+"Pickup"
+],
+"PickupEnergy100": [
+"PickupEnergy100"
+],
+"PickupEnergy25": [
+"PickupEnergy25"
+],
+"PickupEnergy50": [
+"PickupEnergy50"
+],
+"PickupEnergyFull": [
+"PickupEnergyFull"
+],
+"PickupGrenades": [
+"Pickup"
+],
+"PickupHealth100": [
+"PickupHealth100"
+],
+"PickupHealth25": [
+"PickupHealth25"
+],
+"PickupHealth50": [
+"PickupHealth50"
+],
+"PickupHealthFull": [
+"PickupHealthFull"
+],
+"PickupManaRecharge": [
+"Pickup"
+],
+"PickupMines": [
+"Pickup"
+],
+"PickupPalletGas": [
+"PickupPalletGas"
+],
+"PickupPalletMinerals": [
+"PickupPalletMinerals"
+],
+"PickupPlasmaGun": [
+"Pickup"
+],
+"PickupPlasmaRounds": [
+"Pickup"
+],
+"PickupRestorationCharge": [
+"Pickup"
+],
+"PickupScrapSalvage1x1": [
+"PickupScrapSmall"
+],
+"PickupScrapSalvage2x2": [
+"PickupScrapMedium"
+],
+"PickupScrapSalvage3x3": [
+"PickupScrapLarge"
+],
+"PlanetaryFortress": [
+"BuildInProgress",
+"stop",
+"attack",
+"RallyCommand",
+"CommandCenterTrain",
+"que5PassiveCancelToSelection",
+"CommandCenterTransport"
+],
+"PlatformConnector": [
+"SoulChannel"
+],
+"PointDefenseDrone": [
+"attack",
+"stop"
+],
+"PortCity_Bridge_UnitE10": [
+"PortCity_Bridge_UnitE10Out"
+],
+"PortCity_Bridge_UnitE10Out": [
+"PortCity_Bridge_UnitE10"
+],
+"PortCity_Bridge_UnitE12": [
+"PortCity_Bridge_UnitE12Out"
+],
+"PortCity_Bridge_UnitE12Out": [
+"PortCity_Bridge_UnitE12"
+],
+"PortCity_Bridge_UnitE8": [
+"PortCity_Bridge_UnitE8Out"
+],
+"PortCity_Bridge_UnitE8Out": [
+"PortCity_Bridge_UnitE8"
+],
+"PortCity_Bridge_UnitN10": [
+"PortCity_Bridge_UnitN10Out"
+],
+"PortCity_Bridge_UnitN10Out": [
+"PortCity_Bridge_UnitN10"
+],
+"PortCity_Bridge_UnitN12": [
+"PortCity_Bridge_UnitN12Out"
+],
+"PortCity_Bridge_UnitN12Out": [
+"PortCity_Bridge_UnitN12"
+],
+"PortCity_Bridge_UnitN8": [
+"PortCity_Bridge_UnitN8Out"
+],
+"PortCity_Bridge_UnitN8Out": [
+"PortCity_Bridge_UnitN8"
+],
+"PortCity_Bridge_UnitNE10": [
+"PortCity_Bridge_UnitNE10Out"
+],
+"PortCity_Bridge_UnitNE10Out": [
+"PortCity_Bridge_UnitNE10"
+],
+"PortCity_Bridge_UnitNE12": [
+"PortCity_Bridge_UnitNE12Out"
+],
+"PortCity_Bridge_UnitNE12Out": [
+"PortCity_Bridge_UnitNE12"
+],
+"PortCity_Bridge_UnitNE8": [
+"PortCity_Bridge_UnitNE8Out"
+],
+"PortCity_Bridge_UnitNE8Out": [
+"PortCity_Bridge_UnitNE8"
+],
+"PortCity_Bridge_UnitNW10": [
+"PortCity_Bridge_UnitNW10Out"
+],
+"PortCity_Bridge_UnitNW10Out": [
+"PortCity_Bridge_UnitNW10"
+],
+"PortCity_Bridge_UnitNW12": [
+"PortCity_Bridge_UnitNW12Out"
+],
+"PortCity_Bridge_UnitNW12Out": [
+"PortCity_Bridge_UnitNW12"
+],
+"PortCity_Bridge_UnitNW8": [
+"PortCity_Bridge_UnitNW8Out"
+],
+"PortCity_Bridge_UnitNW8Out": [
+"PortCity_Bridge_UnitNW8"
+],
+"PortCity_Bridge_UnitS10": [
+"PortCity_Bridge_UnitS10Out"
+],
+"PortCity_Bridge_UnitS10Out": [
+"PortCity_Bridge_UnitS10"
+],
+"PortCity_Bridge_UnitS12": [
+"PortCity_Bridge_UnitS12Out"
+],
+"PortCity_Bridge_UnitS12Out": [
+"PortCity_Bridge_UnitS12"
+],
+"PortCity_Bridge_UnitS8": [
+"PortCity_Bridge_UnitS8Out"
+],
+"PortCity_Bridge_UnitS8Out": [
+"PortCity_Bridge_UnitS8"
+],
+"PortCity_Bridge_UnitSE10": [
+"PortCity_Bridge_UnitSE10Out"
+],
+"PortCity_Bridge_UnitSE10Out": [
+"PortCity_Bridge_UnitSE10"
+],
+"PortCity_Bridge_UnitSE12": [
+"PortCity_Bridge_UnitSE12Out"
+],
+"PortCity_Bridge_UnitSE12Out": [
+"PortCity_Bridge_UnitSE12"
+],
+"PortCity_Bridge_UnitSE8": [
+"PortCity_Bridge_UnitSE8Out"
+],
+"PortCity_Bridge_UnitSE8Out": [
+"PortCity_Bridge_UnitSE8"
+],
+"PortCity_Bridge_UnitSW10": [
+"PortCity_Bridge_UnitSW10Out"
+],
+"PortCity_Bridge_UnitSW10Out": [
+"PortCity_Bridge_UnitSW10"
+],
+"PortCity_Bridge_UnitSW12": [
+"PortCity_Bridge_UnitSW12Out"
+],
+"PortCity_Bridge_UnitSW12Out": [
+"PortCity_Bridge_UnitSW12"
+],
+"PortCity_Bridge_UnitSW8": [
+"PortCity_Bridge_UnitSW8Out"
+],
+"PortCity_Bridge_UnitSW8Out": [
+"PortCity_Bridge_UnitSW8"
+],
+"PortCity_Bridge_UnitW10": [
+"PortCity_Bridge_UnitW10Out"
+],
+"PortCity_Bridge_UnitW10Out": [
+"PortCity_Bridge_UnitW10"
+],
+"PortCity_Bridge_UnitW12": [
+"PortCity_Bridge_UnitW12Out"
+],
+"PortCity_Bridge_UnitW12Out": [
+"PortCity_Bridge_UnitW12"
+],
+"PortCity_Bridge_UnitW8": [
+"PortCity_Bridge_UnitW8Out"
+],
+"PortCity_Bridge_UnitW8Out": [
+"PortCity_Bridge_UnitW8"
+],
+"PortJunker": [
+"stop",
+"move",
+"Rally"
+],
+"Predator": [
+"attack",
+"move",
+"stop"
+],
+"PreserverA": [
+"move",
+"stop"
+],
+"PreserverB": [
+"move",
+"stop"
+],
+"PreserverBase": [
+"move",
+"stop"
+],
+"PreserverC": [
+"move",
+"stop"
+],
+"PreserverPrison": [
+"SoulChannel"
+],
+"PrisonZealot": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"ProgressRally",
+"Charge"
+],
+"PrisonerCivilian": [
+"stop",
+"move"
+],
+"PrisonerSpectre": [
+"stop",
+"move"
+],
+"Probe": [
+"stop",
+"attack",
+"move",
+"ProtossBuild",
+"ProbeHarvest",
+"SprayProtoss",
+"WorkerStopIdleAbilityVespene"
+],
+"ProtossPsiElements": [
+"Pickup"
+],
+"ProtossRelic": [
+"Pickup"
+],
+"ProtossSnakeSegmentDemo": [
+"stop",
+"move"
+],
+"PsiDisruptor": [
+"BuildInProgress"
+],
+"Purifier": [
+"move",
+"attack",
+"stop",
+"PurifierPlanetCracker",
+"PurifierTogglePower",
+"VortexPurifier"
+],
+"Pygalisk": [
+"stop",
+"attack",
+"move",
+"BurrowUltraliskDown"
+],
+"Pylon": [
+"BuildInProgress",
+"PurifyMorphPylon"
+],
+"PylonOvercharged": [
+"BuildInProgress",
+"PurifyMorphPylon",
+"PurifyMorphPylonBack",
+"attackProtossBuilding",
+"stopProtossBuilding"
+],
+"Queen": [
+"stop",
+"attack",
+"move",
+"QueenBuild",
+"BurrowQueenDown",
+"SpawnLarva",
+"Transfusion"
+],
+"QueenBurrowed": [
+"stop",
+"BurrowQueenUp"
+],
+"QueenMP": [
+"stop",
+"attack",
+"move",
+"QueenMPEnsnare",
+"QueenMPSpawnBroodlings",
+"QueenMPInfestCommandCenter"
+],
+"Ravager": [
+"stop",
+"attack",
+"move",
+"BurrowRavagerDown",
+"RavagerCorrosiveBile"
+],
+"RavagerBurrowed": [
+"BurrowRavagerUp"
+],
+"RavagerCocoon": [
+"Rally",
+"MorphToRavager"
+],
+"Raven": [
+"stop",
+"move",
+"RavenScramblerMissile",
+"RavenShredderMissile",
+"BuildAutoTurret"
+],
+"RavenRepairDrone": [
+"stop",
+"move",
+"RavenRepairDroneHeal"
+],
+"Raynor": [
+"stop",
+"TheMorosDevice",
+"ExperimentalPlasmaGun",
+"attack",
+"move",
+"RaynorC4",
+"TossGrenade"
+],
+"Raynor01": [
+"stop",
+"attack",
+"move"
+],
+"RaynorCommando": [
+"stop",
+"attack",
+"move",
+"RaynorSnipe"
+],
+"Reactor": [
+"BuildInProgress",
+"BarracksReactorMorph",
+"FactoryReactorMorph",
+"StarportReactorMorph"
+],
+"Reaper": [
+"stop",
+"attack",
+"move",
+"KD8Charge"
+],
+"ReaperPlacement": [
+"ReaperPlacementMorph"
+],
+"RedstoneLavaCritter": [
+"stop",
+"move",
+"RedstoneLavaCritterBurrow"
+],
+"RedstoneLavaCritterBurrowed": [
+"stop",
+"move",
+"RedstoneLavaCritterUnburrow"
+],
+"RedstoneLavaCritterInjured": [
+"stop",
+"move",
+"RedstoneLavaCritterInjuredBurrow"
+],
+"RedstoneLavaCritterInjuredBurrowed": [
+"stop",
+"move",
+"RedstoneLavaCritterInjuredUnburrow"
+],
+"Refinery": [
+"BuildInProgress"
+],
+"RefineryRich": [
+"BuildInProgress"
+],
+"RenegadeMissileTurret": [
+"BuildInProgress",
+"stop",
+"attack"
+],
+"Replicant": [
+"stop",
+"attack",
+"move",
+"Warpable"
+],
+"ReptileCrate": [
+"stop",
+"move"
+],
+"RipFieldGenerator": [
+"BuildInProgress",
+"ObjectiveBuildingRebuild"
+],
+"RipFieldGeneratorSmall": [
+"BuildInProgress",
+"ObjectiveBuildingRebuild"
+],
+"Roach": [
+"stop",
+"attack",
+"move",
+"BurrowRoachDown",
+"MorphToRavager"
+],
+"RoachBurrowed": [
+"BurrowRoachUp",
+"stop",
+"move",
+"attack"
+],
+"RoachWarren": [
+"RoachWarrenResearch",
+"BuildInProgress",
+"que5"
+],
+"RoboticsBay": [
+"BuildInProgress",
+"RoboticsBayResearch",
+"que5"
+],
+"RoboticsFacility": [
+"BuildInProgress",
+"que5",
+"RoboticsFacilityTrain",
+"Rally",
+""
+],
+"SCV": [
+"stop",
+"attack",
+"move",
+"Repair",
+"SCVHarvest",
+"TerranBuild",
+"SprayTerran",
+"WorkerStopIdleAbilityVespene"
+],
+"SMAdjutant": [
+"stop",
+"move"
+],
+"SMAdjutantHologram": [
+"stop",
+"move"
+],
+"SMAnnabelle": [
+"stop",
+"move"
+],
+"SMArcturusHologram": [
+"stop",
+"move"
+],
+"SMArcturusMengsk": [
+"stop",
+"move"
+],
+"SMBanshee": [
+"stop",
+"move"
+],
+"SMBountyHunter": [
+"stop",
+"move"
+],
+"SMBralik": [
+"stop",
+"move"
+],
+"SMCAMERA": [
+"stop",
+"move"
+],
+"SMCHARACTER": [
+"stop",
+"move"
+],
+"SMCade": [
+"stop",
+"move"
+],
+"SMCameraBridge": [
+"stop",
+"move"
+],
+"SMCameraTerran01": [
+"stop",
+"move"
+],
+"SMCameraTerran02A": [
+"stop",
+"move"
+],
+"SMCameraTerran02B": [
+"stop",
+"move"
+],
+"SMCameraTerran03": [
+"stop",
+"move"
+],
+"SMCameraTerran04": [
+"stop",
+"move"
+],
+"SMCameraTerran04A": [
+"stop",
+"move"
+],
+"SMCameraTerran04B": [
+"stop",
+"move"
+],
+"SMCameraTerran05": [
+"stop",
+"move"
+],
+"SMCameraTerran06A": [
+"stop",
+"move"
+],
+"SMCameraTerran06B": [
+"stop",
+"move"
+],
+"SMCameraTerran06C": [
+"stop",
+"move"
+],
+"SMCameraTerran07": [
+"stop",
+"move"
+],
+"SMCameraTerran08": [
+"stop",
+"move"
+],
+"SMCameraTerran09": [
+"stop",
+"move"
+],
+"SMCameraTerran10": [
+"stop",
+"move"
+],
+"SMCameraTerran11": [
+"stop",
+"move"
+],
+"SMCameraTerran12": [
+"stop",
+"move"
+],
+"SMCameraTerran13": [
+"stop",
+"move"
+],
+"SMCameraTerran14": [
+"stop",
+"move"
+],
+"SMCameraTerran15": [
+"stop",
+"move"
+],
+"SMCameraTerran16": [
+"stop",
+"move"
+],
+"SMCameraTerran17": [
+"stop",
+"move"
+],
+"SMCameraTerran20": [
+"stop",
+"move"
+],
+"SMCivilian": [
+"stop",
+"move"
+],
+"SMCooper": [
+"stop",
+"move"
+],
+"SMDonnyVermillion": [
+"stop",
+"move"
+],
+"SMDonnyVermillionDeath": [
+"stop",
+"move"
+],
+"SMDropship": [
+"stop",
+"move"
+],
+"SMDropshipBlue": [
+"stop",
+"move"
+],
+"SMEarl": [
+"stop",
+"move"
+],
+"SMFirebat": [
+"stop",
+"move"
+],
+"SMFirstOfficer": [
+"stop",
+"move"
+],
+"SMGenericMaleGreaseMonkey01": [
+"stop",
+"move"
+],
+"SMGenericMaleGreaseMonkey02": [
+"stop",
+"move"
+],
+"SMGenericMaleOfficer01": [
+"stop",
+"move"
+],
+"SMGenericMaleOfficer02": [
+"stop",
+"move"
+],
+"SMHall": [
+"stop",
+"move"
+],
+"SMHill": [
+"stop",
+"move"
+],
+"SMHydralisk": [
+"stop",
+"move"
+],
+"SMHydraliskDead": [
+"stop",
+"move"
+],
+"SMHyperionArmorer": [
+"stop",
+"move"
+],
+"SMHyperionArmoryStage1SwannCameras": [
+"stop",
+"move"
+],
+"SMHyperionArmoryViking": [
+"stop",
+"move"
+],
+"SMHyperionBridgeStage1HansonCameras": [
+"stop",
+"move"
+],
+"SMHyperionBridgeStage1HornerCameras": [
+"stop",
+"move"
+],
+"SMHyperionBridgeStage1ToshCameras": [
+"stop",
+"move"
+],
+"SMHyperionBridgeStage1TychusCameras": [
+"stop",
+"move"
+],
+"SMHyperionBridgeTRaynor03BriefingCamera": [
+"stop",
+"move"
+],
+"SMHyperionCantinaToshCameras": [
+"stop",
+"move"
+],
+"SMHyperionCantinaTychusCameras": [
+"stop",
+"move"
+],
+"SMHyperionCantinaYbarraCameras": [
+"stop",
+"move"
+],
+"SMHyperionLabAdjutantCameras": [
+"stop",
+"move"
+],
+"SMHyperionLabCowinCameras": [
+"stop",
+"move"
+],
+"SMHyperionLabHansonCameras": [
+"stop",
+"move"
+],
+"SMKachinsky": [
+"stop",
+"move"
+],
+"SMKateLockwell": [
+"stop",
+"move"
+],
+"SMKerriganPhoto": [
+"stop",
+"move"
+],
+"SMLabAssistant": [
+"stop",
+"move"
+],
+"SMLeeKeno": [
+"stop",
+"move"
+],
+"SMMarSaraBarTychusCameras": [
+"stop",
+"move"
+],
+"SMMarauder": [
+"stop",
+"move"
+],
+"SMMarine01": [
+"stop",
+"move"
+],
+"SMMarine02": [
+"stop",
+"move"
+],
+"SMMarine02AOD": [
+"stop",
+"move"
+],
+"SMMarine03": [
+"stop",
+"move"
+],
+"SMMarine04": [
+"stop",
+"move"
+],
+"SMMikeLiberty": [
+"stop",
+"move"
+],
+"SMMutalisk": [
+"stop",
+"move"
+],
+"SMNova": [
+"stop",
+"move"
+],
+"SMRaynorCommander": [
+"stop",
+"move"
+],
+"SMRaynorMarine": [
+"stop",
+"move"
+],
+"SMStetmann": [
+"stop",
+"move"
+],
+"SMTestCamera": [
+"stop",
+"move"
+],
+"SMUNNCamera": [
+"stop",
+"move"
+],
+"SMValerianMengsk": [
+"stop",
+"move"
+],
+"SMViking": [
+"stop",
+"move"
+],
+"SMYbarra": [
+"stop",
+"move"
+],
+"SMZeratul": [
+"stop",
+"move"
+],
+"SMZergedHanson": [
+"stop",
+"move"
+],
+"SMZergling": [
+"stop",
+"move"
+],
+"SS_BackgroundSpace": [
+"move",
+"stop"
+],
+"SS_BackgroundSpace00": [
+"move",
+"stop"
+],
+"SS_BackgroundSpace01": [
+"move",
+"stop"
+],
+"SS_BackgroundSpace02": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceLarge": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceProt00": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceProt01": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceProt02": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceProt03": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceProt04": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceProtossLarge": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceTerran00": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceTerran01": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceTerran02": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceTerranLarge": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceZerg00": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceZerg01": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceZerg02": [
+"move",
+"stop"
+],
+"SS_BackgroundSpaceZergLarge": [
+"move",
+"stop"
+],
+"SS_BackgroundZerg01": [
+"move",
+"stop"
+],
+"SS_Battlecruiser": [
+"move",
+"stop",
+"SS_BattlecruiserMissileAttack",
+"SS_BattlecruiserHunterSeekerAttack"
+],
+"SS_Carrier": [
+"move",
+"stop",
+"SS_CarrierSpawnInterceptor"
+],
+"SS_CarrierBoss": [
+"move",
+"stop",
+"SS_CarrierSpawnInterceptor",
+"SS_CarrierBossAttackTarget",
+"SS_CarrierBossAttackLaunch"
+],
+"SS_Corruptor": [
+"move",
+"stop",
+"SS_CorruptorAttack"
+],
+"SS_Fighter": [
+"SS_FighterShooting",
+"SS_FighterBomb"
+],
+"SS_Interceptor": [
+"move",
+"stop",
+"SS_InterceptorAttack"
+],
+"SS_Leviathan": [
+"move",
+"stop",
+"SS_LeviathanSpawnBombs",
+"SS_LeviathanTentacleAttackL1",
+"SS_LeviathanTentacleAttackL2",
+"SS_LeviathanTentacleAttackR1",
+"SS_LeviathanTentacleAttackR2",
+"SS_LeviathanTentacleAttackL1NoDelay",
+"SS_LeviathanTentacleAttackL2NoDelay",
+"SS_LeviathanTentacleAttackR1NoDelay",
+"SS_LeviathanTentacleAttackR2NoDelay"
+],
+"SS_LeviathanBomb": [
+"move",
+"stop"
+],
+"SS_LightningProjectorFaceLeft": [
+"move",
+"stop",
+"SS_LightningProjectorToggle"
+],
+"SS_LightningProjectorFaceRight": [
+"move",
+"stop",
+"SS_LightningProjectorToggle"
+],
+"SS_Phoenix": [
+"move",
+"stop",
+"SS_PhoenixShooting"
+],
+"SS_PowerupBomb": [
+"PickupArcade",
+"move",
+"stop",
+"SS_PowerupMorphToSideMissiles"
+],
+"SS_PowerupHealth": [
+"PickupArcade",
+"move",
+"stop",
+"SS_PowerupMorphToStrongerMissiles"
+],
+"SS_PowerupSideMissiles": [
+"PickupArcade",
+"move",
+"stop",
+"SS_PowerupMorphToHealth"
+],
+"SS_PowerupStrongerMissiles": [
+"PickupArcade",
+"move",
+"stop",
+"SS_PowerupMorphToBomb"
+],
+"SS_ScienceVessel": [
+"move",
+"stop",
+"SS_ScienceVesselAttack",
+"SS_ScienceVesselTeleport"
+],
+"SS_Scourge": [
+"move",
+"stop"
+],
+"SS_Scout": [
+"move",
+"stop",
+"SS_ScoutAttack"
+],
+"SS_SwarmGuardian": [
+"move",
+"stop",
+"SS_SwarmGuardianAttack"
+],
+"SS_TerraTron": [
+"move",
+"stop",
+"attack",
+"SS_TerraTronBeamAttack",
+"SS_TerraTronSawAttack"
+],
+"SS_TerraTronBeamTarget": [
+"move",
+"stop"
+],
+"SS_TerraTronMissileSpinner": [
+"move",
+"stop"
+],
+"SS_TerraTronSaw": [
+"move",
+"stop"
+],
+"SS_Wraith": [
+"move",
+"stop",
+"SS_WraithAttack"
+],
+"Scantipede": [
+"stop",
+"move"
+],
+"ScienceVessel": [
+"stop",
+"move",
+"Irradiate",
+"NanoRepair"
+],
+"Scientist": [
+"stop",
+"move"
+],
+"ScopeTest": [
+"stop",
+"attack",
+"move"
+],
+"Scourge": [
+"move",
+"attack",
+"stop"
+],
+"ScourgeMP": [
+"stop",
+"attack",
+"move"
+],
+"Scout": [
+"stop",
+"attack",
+"move",
+"Warpable"
+],
+"ScoutMP": [
+"stop",
+"attack",
+"move",
+"Warpable"
+],
+"ScrapHuge": [
+"Pickup"
+],
+"ScrapSalvage1x1": [
+"Pickup"
+],
+"ScrapSalvage2x2": [
+"Pickup"
+],
+"ScrapSalvage3x3": [
+"Pickup"
+],
+"SecurityGateDiagonalBLUR": [
+"SecurityGateDiagonalBLURLowered"
+],
+"SecurityGateDiagonalBLURLowered": [
+"SecurityGateDiagonalBLUR"
+],
+"SecurityGateDiagonalULBR": [
+"SecurityGateDiagonalULBRLowered"
+],
+"SecurityGateDiagonalULBRLowered": [
+"SecurityGateDiagonalULBR"
+],
+"SecurityGateStraightHorizontal": [
+"SecurityGateStraightHorizontalLowered"
+],
+"SecurityGateStraightHorizontalBF": [
+"SecurityGateStraightHorizontalBFLowered"
+],
+"SecurityGateStraightHorizontalBFLowered": [
+"SecurityGateStraightHorizontalBF"
+],
+"SecurityGateStraightHorizontalLowered": [
+"SecurityGateStraightHorizontal"
+],
+"SecurityGateStraightVertical": [
+"SecurityGateStraightVerticalLowered"
+],
+"SecurityGateStraightVerticalLF": [
+"SecurityGateStraightVerticalLFLowered"
+],
+"SecurityGateStraightVerticalLFLowered": [
+"SecurityGateStraightVerticalLF"
+],
+"SecurityGateStraightVerticalLowered": [
+"SecurityGateStraightVertical"
+],
+"SeekerMissile": [
+"move",
+"SeekerDummyChannel"
+],
+"Selendis": [
+"stop",
+"attack",
+"move",
+"SelendisHangar",
+"HangarQueue5",
+"Warpable",
+"ProgressRally"
+],
+"SelendisInterceptor": [
+"stop",
+"attack",
+"move"
+],
+"SensorTower": [
+"BuildInProgress",
+"SalvageEffect"
+],
+"Sentry": [
+"attack",
+"stop",
+"move",
+"Warpable",
+"ForceField",
+"GuardianShield",
+"ProgressRally",
+"BuildInProgress",
+"HallucinationArchon",
+"HallucinationColossus",
+"HallucinationHighTemplar",
+"HallucinationImmortal",
+"HallucinationPhoenix",
+"HallucinationProbe",
+"HallucinationStalker",
+"HallucinationVoidRay",
+"HallucinationWarpPrism",
+"HallucinationZealot",
+"HallucinationOracle",
+"HallucinationDisruptor",
+"HallucinationAdept"
+],
+"SentryGun": [
+"BuildInProgress",
+"stop",
+"attack",
+"SentryGunBurrow"
+],
+"SentryGunUnderground": [
+"BuildInProgress",
+"stop",
+"SentryGunUnburrow"
+],
+"ShakurasLightBridgeNE10": [
+"ShakurasLightBridgeNE10Out"
+],
+"ShakurasLightBridgeNE10Out": [
+"ShakurasLightBridgeNE10"
+],
+"ShakurasLightBridgeNE12": [
+"ShakurasLightBridgeNE12Out"
+],
+"ShakurasLightBridgeNE12Out": [
+"ShakurasLightBridgeNE12"
+],
+"ShakurasLightBridgeNE8": [
+"ShakurasLightBridgeNE8Out"
+],
+"ShakurasLightBridgeNE8Out": [
+"ShakurasLightBridgeNE8"
+],
+"ShakurasLightBridgeNW10": [
+"ShakurasLightBridgeNW10Out"
+],
+"ShakurasLightBridgeNW10Out": [
+"ShakurasLightBridgeNW10"
+],
+"ShakurasLightBridgeNW12": [
+"ShakurasLightBridgeNW12Out"
+],
+"ShakurasLightBridgeNW12Out": [
+"ShakurasLightBridgeNW12"
+],
+"ShakurasLightBridgeNW8": [
+"ShakurasLightBridgeNW8Out"
+],
+"ShakurasLightBridgeNW8Out": [
+"ShakurasLightBridgeNW8"
+],
+"Sheep": [
+"stop",
+"move",
+"attack",
+"HerdInteract"
+],
+"ShieldBattery": [
+"BuildInProgress",
+"ShieldBatteryRechargeEx5",
+""
+],
+"SiegeBreaker": [
+"stop",
+"attack",
+"move",
+"SiegeBreakerSiege"
+],
+"SiegeBreakerSieged": [
+"stop",
+"attack",
+"SiegeBreakerUnsiege"
+],
+"SiegeTank": [
+"stop",
+"attack",
+"move",
+"SiegeMode"
+],
+"SiegeTankSieged": [
+"stop",
+"attack",
+"Unsiege"
+],
+"SlaynElemental": [
+"stop",
+"attack",
+"move",
+"SlaynElementalGrab"
+],
+"SlaynSwarmHostSpawnFlyer": [
+"stop",
+"move"
+],
+"SnowRefinery_Terran_ExtendingBridgeNEShort8": [
+"SnowRefinery_Terran_ExtendingBridgeNEShort8Out"
+],
+"SnowRefinery_Terran_ExtendingBridgeNEShort8Out": [
+"SnowRefinery_Terran_ExtendingBridgeNEShort8"
+],
+"SnowRefinery_Terran_ExtendingBridgeNWShort8": [
+"SnowRefinery_Terran_ExtendingBridgeNWShort8Out"
+],
+"SnowRefinery_Terran_ExtendingBridgeNWShort8Out": [
+"SnowRefinery_Terran_ExtendingBridgeNWShort8"
+],
+"SpaceDiablo": [
+"stop",
+"move"
+],
+"SpacePlatformCliffDoor0": [
+"CliffDoorOpen0"
+],
+"SpacePlatformCliffDoor1": [
+"CliffDoorOpen1"
+],
+"SpacePlatformCliffDoorOpen0": [
+"CliffDoorClose0"
+],
+"SpacePlatformCliffDoorOpen1": [
+"CliffDoorClose1"
+],
+"SpacePlatformVentsUnit": [
+"InfestedVentSpawnMutalisk",
+"InfestedVentSpawnCorruptor",
+"InfestedVentSpawnBroodLord"
+],
+"SpartanCompany": [
+"stop",
+"attack",
+"move"
+],
+"SpawningPool": [
+"BuildInProgress",
+"que5",
+"SpawningPoolResearch"
+],
+"SpecialOpsDropship": [
+"stop",
+"move",
+"SpecOpsDropshipTransport"
+],
+"Spectre": [
+"attack",
+"move",
+"stop",
+"RogueGhostCloak",
+"SpectreNuke",
+"UltrasonicPulse",
+"Obliterate",
+"SpectreHoldFire",
+"SpectreWeaponsFree"
+],
+"SpectreNuke": [
+"move"
+],
+"SpiderMine": [
+"VultureSpiderMineBurrow",
+"stop",
+"attack",
+"move"
+],
+"SpiderMineBurrowed": [
+"VultureSpiderMineUnburrow"
+],
+"SpineCrawler": [
+"BuildInProgress",
+"stop",
+"attack",
+"SpineCrawlerUproot"
+],
+"SpineCrawlerUprooted": [
+"stop",
+"move",
+"SpineCrawlerRoot"
+],
+"Spire": [
+"BuildInProgress",
+"que5CancelToSelection",
+"UpgradeToGreaterSpire",
+"SpireResearch"
+],
+"SporeCannon": [
+"stop",
+"attack"
+],
+"SporeCrawler": [
+"BuildInProgress",
+"stop",
+"attack",
+"SporeCrawlerUproot"
+],
+"SporeCrawlerUprooted": [
+"stop",
+"move",
+"SporeCrawlerRoot"
+],
+"Stalker": [
+"stop",
+"move",
+"attack",
+"Warpable",
+"ProgressRally",
+"Blink"
+],
+"Stargate": [
+"BuildInProgress",
+"que5",
+"Rally",
+"StargateTrain"
+],
+"Starport": [
+"BuildInProgress",
+"que5",
+"StarportTrain",
+"StarportAddOns",
+"Rally",
+"StarportLiftOff"
+],
+"StarportFlying": [
+"StarportAddOns",
+"StarportLand",
+"move",
+"stop"
+],
+"StarportReactor": [
+"BuildInProgress",
+"BarracksReactorMorph",
+"FactoryReactorMorph",
+"ReactorMorph"
+],
+"StarportTechLab": [
+"BuildInProgress",
+"que5Addon",
+"BarracksTechLabMorph",
+"FactoryTechLabMorph",
+"TechLabMorph",
+"StarportTechLabResearch"
+],
+"StarportTechReactor": [
+"BuildInProgress",
+"que5Addon",
+"BarracksTechReactorMorph",
+"FactoryTechReactorMorph",
+"TechReactorMorph",
+"StarportTechLabResearch"
+],
+"Stetmann": [
+"stop",
+"move",
+"BonesHeal"
+],
+"StoneZealot": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"ProgressRally"
+],
+"SuperWarpGate": [
+"BuildInProgress",
+"SuperWarpGateTrain"
+],
+"SupplyDepot": [
+"BuildInProgress",
+"SupplyDepotLower"
+],
+"SupplyDepotDrop": [
+"BuildinProgressNonCancellable",
+"DropToSupplyDepot"
+],
+"SupplyDepotLowered": [
+"BuildInProgress",
+"SupplyDepotRaise"
+],
+"Swann": [
+"stop",
+"attack",
+"move",
+"DutchPlaceTurret"
+],
+"SwarmHostBurrowedMP": [
+"MorphToSwarmHostMP",
+"",
+"",
+"",
+"move",
+"SpawnLocustsTargeted"
+],
+"SwarmHostMP": [
+"stop",
+"move",
+"MorphToSwarmHostBurrowedMP",
+"SpawnLocustsTargeted"
+],
+"Swarmling": [
+"stop",
+"attack",
+"move"
+],
+"TalDarimMothership": [
+"move",
+"attack",
+"stop",
+"WormholeTransit",
+"TalDarimVortex"
+],
+"TankerTruck": [
+"stop",
+"move"
+],
+"TarsonisEngine": [
+"stop",
+"move",
+"attack"
+],
+"TarsonisEngineFast": [
+"stop",
+"move",
+"attack"
+],
+"Tarsonis_DoorE": [
+"Tarsonis_DoorELowered"
+],
+"Tarsonis_DoorELowered": [
+"Tarsonis_DoorE"
+],
+"Tarsonis_DoorN": [
+"Tarsonis_DoorNLowered"
+],
+"Tarsonis_DoorNE": [
+"Tarsonis_DoorNELowered"
+],
+"Tarsonis_DoorNELowered": [
+"Tarsonis_DoorNE"
+],
+"Tarsonis_DoorNLowered": [
+"Tarsonis_DoorN"
+],
+"Tarsonis_DoorNW": [
+"Tarsonis_DoorNWLowered"
+],
+"Tarsonis_DoorNWLowered": [
+"Tarsonis_DoorNW"
+],
+"Tassadar": [
+"stop",
+"move",
+"PsiStorm",
+"Warpable",
+"Feedback",
+"ProgressRally",
+"BuildInProgress"
+],
+"TaurenOuthouse": [
+"TaurenOuthouseLiftoff",
+"TaurenOuthouseTransport"
+],
+"TaurenSpaceMarine": [
+"stop",
+"attack",
+"move",
+"TaurenStimpack"
+],
+"TechLab": [
+"BuildInProgress",
+"que5Addon",
+"BarracksTechLabMorph",
+"FactoryTechLabMorph",
+"StarportTechLabMorph"
+],
+"TechReactor": [
+"BuildInProgress",
+"que5Addon",
+"BarracksTechReactorMorph",
+"FactoryTechReactorMorph",
+"StarportTechReactorMorph"
+],
+"Tempest": [
+"stop",
+"attack",
+"move",
+"Warpable",
+""
+],
+"TemplarArchive": [
+"BuildInProgress",
+"que5",
+"TemplarArchivesResearch"
+],
+"TerranBuggy": [
+"stop",
+"move"
+],
+"TerrazineNode": [
+"ChangeShrineTerran",
+"ChangeShrineProtoss"
+],
+"TerrazineTank": [
+"BuildInProgress"
+],
+"TestHero": [
+"stop",
+"attack",
+"move",
+"TestInventory",
+"TestLeveledSpell",
+"TestLearn",
+"TestRevive",
+"TestHeroGrab",
+"TestHeroThrow",
+"TestHeroDebugMissileAbility",
+"TestHeroDebugTrackingAbility"
+],
+"TestShop": [
+"que5",
+"Rally",
+"TestInteract",
+"TestPawn",
+"TestRevive",
+"TestSell"
+],
+"TestZerg": [
+"attack",
+"move",
+"stop",
+"TestZerg"
+],
+"Thor": [
+"stop",
+"attack",
+"move",
+"ThorAPMode"
+],
+"ThorAP": [
+"stop",
+"attack",
+"move",
+"ThorNormalMode"
+],
+"ThorWreckage": [
+"ThorReborn",
+"",
+"",
+""
+],
+"ThornLizard": [
+"stop",
+"move"
+],
+"Tosh": [
+"move",
+"stop",
+"attack",
+"Consumption",
+"HeroNuclearStrike",
+"MindBlast",
+"VoodooShield"
+],
+"TowerMine": [
+"move"
+],
+"TransportOverlordCocoon": [
+"MorphToTransportOverlord",
+"move"
+],
+"TransportTruck": [
+"stop",
+"move",
+"Rally",
+"TransportTruckTransport"
+],
+"TruckFlatbedUnit": [
+"stop",
+"move"
+],
+"TruckSemiUnit": [
+"stop",
+"move"
+],
+"TruckUtilityUnit": [
+"stop",
+"move"
+],
+"TwilightCouncil": [
+"BuildInProgress",
+"que5",
+"TwilightCouncilResearch"
+],
+"TychusChaingun": [
+"stop",
+"attack",
+"move"
+],
+"TychusCommando": [
+"stop",
+"attack",
+"move",
+"BonesTossGrenade"
+],
+"Ultralisk": [
+"stop",
+"attack",
+"move",
+"BurrowUltraliskDown",
+"UltraliskWeaponCooldown"
+],
+"UltraliskBurrowed": [
+"BurrowUltraliskUp"
+],
+"UltraliskCavern": [
+"BuildInProgress",
+"que5",
+"UltraliskCavernResearch"
+],
+"UrsadakCalf": [
+"stop",
+"move"
+],
+"UrsadakFemale": [
+"stop",
+"move"
+],
+"UrsadakFemaleExotic": [
+"stop",
+"move"
+],
+"UrsadakMale": [
+"stop",
+"move"
+],
+"UrsadakMaleExotic": [
+"stop",
+"move"
+],
+"Ursadon": [
+"stop",
+"move"
+],
+"Ursula": [
+"stop",
+"move"
+],
+"Urun": [
+"stop",
+"attack",
+"move",
+"GravitonBeam",
+"Warpable",
+"ProgressRally"
+],
+"UtilityBot": [
+"stop",
+"move"
+],
+"VikingAssault": [
+"stop",
+"attack",
+"move",
+"FighterMode"
+],
+"VikingFighter": [
+"stop",
+"attack",
+"move",
+"AssaultMode"
+],
+"Viper": [
+"stop",
+"move",
+"ViperConsumeStructure",
+"BlindingCloud",
+"Yoink",
+"ParasiticBomb"
+],
+"Virophage": [
+"stop",
+"BuildInProgress",
+"attack",
+"que5"
+],
+"VoidMPImmortalReviveCorpse": [
+"VoidMPImmortalReviveRebuild",
+"que1",
+"Rally"
+],
+"VoidRay": [
+"stop",
+"attack",
+"move",
+"",
+"VoidRaySwarmDamageBoost",
+"VoidRaySwarmDamageBoostCancel"
+],
+"VoidSeeker": [
+"stop",
+"VoidSeekerTransport",
+"attack",
+"move",
+"PsytrousOxide",
+"VoidSeekerDock",
+"VoidSeekerPhaseMineBlast"
+],
+"Vulture": [
+"stop",
+"attack",
+"move",
+"VultureSpiderMines",
+"MakeVultureSpiderMines",
+"VultureQueue3"
+],
+"WallOfFire": [
+"move"
+],
+"WarHound": [
+"stop",
+"attack",
+"move",
+"TornadoMissile"
+],
+"WarPig": [
+"stop",
+"attack",
+"move",
+"Stimpack"
+],
+"Warbot": [
+"stop",
+"attack",
+"move"
+],
+"WarpGate": [
+"BuildInProgress",
+"WarpGateTrain",
+"MorphBackToGateway"
+],
+"WarpPrism": [
+"stop",
+"move",
+"PhasingMode",
+"WarpPrismTransport",
+"Warpable"
+],
+"WarpPrismPhasing": [
+"TransportMode",
+"WarpPrismTransport",
+"AttackWarpPrism",
+"stop"
+],
+"WidowMine": [
+"WidowMineBurrow",
+"stop",
+"move",
+"WidowMineAttack"
+],
+"WidowMineBurrowed": [
+"WidowMineUnburrow",
+"WidowMineAttack"
+],
+"Wraith": [
+"stop",
+"attack",
+"move",
+"WraithCloak"
+],
+"XelNagaHealingShrine": [
+"XelNagaHealingShrine"
+],
+"XelNagaTempleDoor": [
+"TempleDoorDown"
+],
+"XelNagaTempleDoorBurrowed": [
+"TempleDoorUp"
+],
+"XelNagaTempleDoorURDL": [
+"TempleDoorDownURDL"
+],
+"XelNagaTempleDoorURDLBurrowed": [
+"TempleDoorUpURDL"
+],
+"XelNagaTower": [
+"TowerCapture"
+],
+"XelNagaWorldshipVault": [
+"stop",
+"PsiShock"
+],
+"XelNaga_Caverns_DoorE": [
+"XelNaga_Caverns_DoorEOpened"
+],
+"XelNaga_Caverns_DoorEOpened": [
+"XelNaga_Caverns_DoorE"
+],
+"XelNaga_Caverns_DoorN": [
+"XelNaga_Caverns_DoorNOpened"
+],
+"XelNaga_Caverns_DoorNE": [
+"XelNaga_Caverns_DoorNEOpened"
+],
+"XelNaga_Caverns_DoorNEOpened": [
+"XelNaga_Caverns_DoorNE"
+],
+"XelNaga_Caverns_DoorNOpened": [
+"XelNaga_Caverns_DoorN"
+],
+"XelNaga_Caverns_DoorNW": [
+"XelNaga_Caverns_DoorNWOpened"
+],
+"XelNaga_Caverns_DoorNWOpened": [
+"XelNaga_Caverns_DoorNW"
+],
+"XelNaga_Caverns_DoorS": [
+"XelNaga_Caverns_DoorSOpened"
+],
+"XelNaga_Caverns_DoorSE": [
+"XelNaga_Caverns_DoorSEOpened"
+],
+"XelNaga_Caverns_DoorSEOpened": [
+"XelNaga_Caverns_DoorSE"
+],
+"XelNaga_Caverns_DoorSOpened": [
+"XelNaga_Caverns_DoorS"
+],
+"XelNaga_Caverns_DoorSW": [
+"XelNaga_Caverns_DoorSWOpened"
+],
+"XelNaga_Caverns_DoorSWOpened": [
+"XelNaga_Caverns_DoorSW"
+],
+"XelNaga_Caverns_DoorW": [
+"XelNaga_Caverns_DoorWOpened"
+],
+"XelNaga_Caverns_DoorWOpened": [
+"XelNaga_Caverns_DoorW"
+],
+"XelNaga_Caverns_Floating_BridgeH10": [
+"XelNaga_Caverns_Floating_BridgeH10Out"
+],
+"XelNaga_Caverns_Floating_BridgeH10Out": [
+"XelNaga_Caverns_Floating_BridgeH10"
+],
+"XelNaga_Caverns_Floating_BridgeH12": [
+"XelNaga_Caverns_Floating_BridgeH12Out"
+],
+"XelNaga_Caverns_Floating_BridgeH12Out": [
+"XelNaga_Caverns_Floating_BridgeH12"
+],
+"XelNaga_Caverns_Floating_BridgeH8": [
+"XelNaga_Caverns_Floating_BridgeH8Out"
+],
+"XelNaga_Caverns_Floating_BridgeH8Out": [
+"XelNaga_Caverns_Floating_BridgeH8"
+],
+"XelNaga_Caverns_Floating_BridgeNE10": [
+"XelNaga_Caverns_Floating_BridgeNE10Out"
+],
+"XelNaga_Caverns_Floating_BridgeNE10Out": [
+"XelNaga_Caverns_Floating_BridgeNE10"
+],
+"XelNaga_Caverns_Floating_BridgeNE12": [
+"XelNaga_Caverns_Floating_BridgeNE12Out"
+],
+"XelNaga_Caverns_Floating_BridgeNE12Out": [
+"XelNaga_Caverns_Floating_BridgeNE12"
+],
+"XelNaga_Caverns_Floating_BridgeNE8": [
+"XelNaga_Caverns_Floating_BridgeNE8Out"
+],
+"XelNaga_Caverns_Floating_BridgeNE8Out": [
+"XelNaga_Caverns_Floating_BridgeNE8"
+],
+"XelNaga_Caverns_Floating_BridgeNW10": [
+"XelNaga_Caverns_Floating_BridgeNW10Out"
+],
+"XelNaga_Caverns_Floating_BridgeNW10Out": [
+"XelNaga_Caverns_Floating_BridgeNW10"
+],
+"XelNaga_Caverns_Floating_BridgeNW12": [
+"XelNaga_Caverns_Floating_BridgeNW12Out"
+],
+"XelNaga_Caverns_Floating_BridgeNW12Out": [
+"XelNaga_Caverns_Floating_BridgeNW12"
+],
+"XelNaga_Caverns_Floating_BridgeNW8": [
+"XelNaga_Caverns_Floating_BridgeNW8Out"
+],
+"XelNaga_Caverns_Floating_BridgeNW8Out": [
+"XelNaga_Caverns_Floating_BridgeNW8"
+],
+"XelNaga_Caverns_Floating_BridgeV10": [
+"XelNaga_Caverns_Floating_BridgeV10Out"
+],
+"XelNaga_Caverns_Floating_BridgeV10Out": [
+"XelNaga_Caverns_Floating_BridgeV10"
+],
+"XelNaga_Caverns_Floating_BridgeV12": [
+"XelNaga_Caverns_Floating_BridgeV12Out"
+],
+"XelNaga_Caverns_Floating_BridgeV12Out": [
+"XelNaga_Caverns_Floating_BridgeV12"
+],
+"XelNaga_Caverns_Floating_BridgeV8": [
+"XelNaga_Caverns_Floating_BridgeV8Out"
+],
+"XelNaga_Caverns_Floating_BridgeV8Out": [
+"XelNaga_Caverns_Floating_BridgeV8"
+],
+"Zealot": [
+"stop",
+"attack",
+"move",
+"Warpable",
+"ProgressRally",
+"Charge"
+],
+"Zeratul": [
+"stop",
+"attack",
+"move",
+"ZeratulBlink",
+"ZeratulStun"
+],
+"Zergling": [
+"stop",
+"attack",
+"move",
+"que1",
+"BurrowZerglingDown",
+"MorphToBaneling"
+],
+"ZerglingBurrowed": [
+"BurrowZerglingUp"
+],
+"ZhakulDasLibraryUnit": [
+"LibraryDown"
+],
+"ZhakulDasLibraryUnitBurrowed": [
+"LibraryUp"
+],
+"ZhakulDasLightBridge": [
+"LightBridgeOff"
+],
+"ZhakulDasLightBridgeOff": [
+"LightBridgeOn"
+],
+"ZhakulDasLightBridgeOffTopRight": [
+"LightBridgeOnTopRight"
+],
+"ZhakulDasLightBridgeTopRight": [
+"LightBridgeOffTopRight"
+]
+}
+}

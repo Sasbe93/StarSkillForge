@@ -1,0 +1,5 @@
+numpy>=1.26
+pillow>=10
+mpyq>=0.2.5
+soundfile>=0.12
+kokoro-onnx>=0.4
