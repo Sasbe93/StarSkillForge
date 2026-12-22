@@ -476,6 +476,9 @@ def main():
             m = mutations(d)[name][1]; m()
             if name.startswith('WARN: '):
                 res = K.REGISTRY[chk]['fn'](K.Ctx(d)); ok(any(st == 'WARN' for st, _ in res) and not any(st == 'FAIL' for st, _ in res), 'check %s warns on "%s"' % (chk, name))
+                if chk == 'main_base_resources':
+                    open(os.path.join(os.path.dirname(d), 'Design_Brief.md'), 'a', encoding='utf-8').write('\nMAIN_BASE_RESOURCES: heavy gas economy supports an air-focused tech mission\n')
+                    res_ok = K.REGISTRY[chk]['fn'](K.Ctx(d)); ok(not any(st in ('WARN', 'FAIL') for st, _ in res_ok), 'check main_base_resources passes when MAIN_BASE_RESOURCES is documented')
             else:
                 f, why = fails(d, chk); ok(f, 'check %s fails on "%s"' % (chk, name))
             stray = os.path.join(tmp, 'mut', 'Design_Brief.md')   # a mutation may write a brief beside its map; never leak it into the next one

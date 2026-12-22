@@ -1,4 +1,4 @@
-"""Design-coherence checks for StarCraft II maps (GEN-COH-01, MIS-COH-01, MIS-COH-02).
+"""Design-coherence checks for StarCraft II maps (GEN-COH-01, GEN-COH-02, MIS-COH-01, MIS-COH-02).
 
 Imported by checks.py so run_all.py and deliver.py run them automatically.
 Note: unexplained invulnerable targets are already checked by invulnerable_cue (MIS-INVULN-01) in checks_units.py.
@@ -220,3 +220,59 @@ def dead_pauses(c):
     if not out:
         out.append(P(f'{sites} post-objective wait site(s) checked, no silent dead pauses'))
     return out
+
+HALLS = {'CommandCenter', 'OrbitalCommand', 'PlanetaryFortress', 'Hatchery', 'Lair', 'Hive', 'Nexus'}
+MAIN_BASE_RADIUS = 18.0
+MAIN_BASE_GEYSER_THRESHOLD = 3
+_WORD_RE = re.compile(r"[A-Za-z][\w'-]+")
+
+
+def _brief_reason(c, tag):
+    for fname in ('Design_Brief.md', 'Design_Note.md'):
+        t = c.text(fname) or ''
+        m = re.search(r'^\s*' + re.escape(tag) + r':\s*(.*)$', t, re.M)
+        if m:
+            why = m.group(1).strip()
+            if '<' not in why and len(_WORD_RE.findall(why)) >= 4:
+                return why
+    return None
+
+
+@check('main_base_resources', ['GEN-COH-02'], 'structural')
+def main_base_resources(c):
+    """WARN (never FAIL) when the player's main base has 3+ vespene geysers (incl. Rich) without MAIN_BASE_RESOURCES."""
+    units = list(c.units)
+    anchors = [u for u in units if u['type'] == 'StartLocation' and str(u.get('player')) == '1']
+    if not anchors:
+        anchors = [u for u in units if u['type'] in HALLS and str(u.get('player')) == '1']
+    if not anchors:
+        anchors = [u for u in units if u['type'] == 'StartLocation'][:1]
+    if not anchors:
+        return [P('no player start location or main town hall found')]
+
+    ax, ay = anchors[0]['x'], anchors[0]['y']
+    geysers = [
+        u for u in units
+        if GEYSER_RE.match(u['type']) and math.hypot(u['x'] - ax, u['y'] - ay) <= MAIN_BASE_RADIUS
+    ]
+    gas_blds = [
+        u for u in units
+        if u['type'] in GAS_BLD and math.hypot(u['x'] - ax, u['y'] - ay) <= MAIN_BASE_RADIUS
+    ]
+    # Deduplicate gas buildings sitting on top of a geyser (within 1.5 cells)
+    sites = [(u['x'], u['y'], u['type']) for u in geysers]
+    for g in gas_blds:
+        if not any(math.hypot(g['x'] - sx, g['y'] - sy) <= 1.5 for sx, sy, _ in sites):
+            sites.append((g['x'], g['y'], g['type']))
+
+    if len(sites) >= MAIN_BASE_GEYSER_THRESHOLD:
+        why = _brief_reason(c, 'MAIN_BASE_RESOURCES')
+        coords = ', '.join(f"{t}({x:.0f},{y:.0f})" for x, y, t in sites)
+        if why:
+            return [P(f'{len(sites)} vespene geysers in main base within {MAIN_BASE_RADIUS:.0f} cells justified (MAIN_BASE_RESOURCES: {why})')]
+        return [W(
+            f'main_base_resources: player main base at ({ax:.0f},{ay:.0f}) has {len(sites)} vespene geysers '
+            f'within {MAIN_BASE_RADIUS:.0f} cells (threshold {MAIN_BASE_GEYSER_THRESHOLD}+): {coords} '
+            f"(add 'MAIN_BASE_RESOURCES: <reason>' in Design_Brief.md if intentional)"
+        )]
+    return [P(f'{len(sites)} vespene geyser(s) in main base within {MAIN_BASE_RADIUS:.0f} cells (threshold {MAIN_BASE_GEYSER_THRESHOLD}+)')]

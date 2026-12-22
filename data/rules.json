@@ -1144,6 +1144,11 @@
         "colocated_placements"
       ]
     },
+    "GEN-COH-02": {
+      "checks": [
+        "main_base_resources"
+      ]
+    },
     "MIS-COH-01": {
       "checks": [
         "enemy_answers"

@@ -30,6 +30,7 @@ SYSTEM_VALUE: <system or key building> :: <decision it creates> :: <concrete ben
 RESCUE_BUDGET: <total rescuable unit count> :: <total value> :: <why that many (or 0 :: none :: reason)>
 CHOICE_INTEGRITY: <claimed choice or twist> :: <bypassable? yes/no and how> :: <intended? dialogue and objectives agree?>
 MAIN_BASE_RESERVE: <total minerals+gas number> :: <breakdown per field/geyser and why that number>
+MAIN_BASE_RESOURCES: <only when the player's main base intentionally has 3+ vespene geysers (incl. Rich): reason in 4+ words; else leave out>
 
 ## Story delivery, mechanics and enemy AI (missions)
 STORY_PLAN: <intro cinematic: shots, scripted action, lines; reactions during play; outro, in short>
