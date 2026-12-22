@@ -9,5 +9,6 @@
   maps; without it the library writes a plain MPQ v1 archive.
 - Blizzard ladder maps for measuring (optional, local only): s2client-proto map packs into `external/maps/`.
 
-If a dependency is missing the tools stop and say what to install. They never fall back to text-only dialogue or
+If a dependency is missing, install it yourself using the sources above (`python3 tools/sc2/fetch_external.py`);
+ask the user only if something is truly impossible without them. The tools never fall back to text-only dialogue or
 flat terrain.

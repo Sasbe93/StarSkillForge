@@ -4,7 +4,7 @@ Skills, rules, measured knowledge, a map-writing library and delivery checks tha
 **StarCraft II** maps (campaign missions and ladder maps) to a human playtester's quality bar.
 Sister projects: VibeWarForge (Warcraft III) and VibeBroodForge (StarCraft: Brood War).
 
-**Agents: start with [`AGENTS.md`](AGENTS.md).**
+**Agents: start with [`AGENTS.md`](AGENTS.md)** (setup-only copy-paste prompt for new agents: [`START_PROMPT.md`](START_PROMPT.md)).
 
 | Path | Contents |
 |---|---|

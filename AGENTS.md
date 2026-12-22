@@ -1,7 +1,7 @@
 # AGENTS.md - start here
 
 You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) using **VibeStarForge** to build
-StarCraft II maps: campaign missions (`.SC2Map`) and ladder (melee) maps. This file is the only full instruction
+StarCraft II maps: campaign missions (`.SC2Map`) and ladder (melee) maps. For a ready-to-paste setup-only prompt for a new agent, see [`START_PROMPT.md`](START_PROMPT.md). This file is the only full instruction
 file. `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/vibestarforge.mdc` and `.github/copilot-instructions.md` only point
 here. Open the repository root as your workspace and run every command from it.
 
@@ -50,7 +50,9 @@ here. Open the repository root as your workspace and run every command from it.
 - Never commit Blizzard or third-party maps, mods or extracted data. `external/` and `output/` are git-ignored; only
   measured numbers, own renders and own text go into the repository (`tools/checks/check_repo_clean.py`).
 - Never ship text-only dialogue, a flat single-level map, a map without a difficulty choice, or enemy bases without
-  an AI that gathers.
+  an AI that gathers. If a required tool or data set is missing, install it yourself (`DEPENDENCIES.md`,
+  `external/README.md`, `python3 tools/sc2/fetch_external.py`), and ask the user only if something is truly
+  impossible without them.
 - Never put mission logic only into `MapScript.galaxy`: the editor regenerates it from `Triggers` on save. The
   library stores logic as editor-visible trigger elements.
 - Never deliver an example, an old map or a map someone else made as your result.
