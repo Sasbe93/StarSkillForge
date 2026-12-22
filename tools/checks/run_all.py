@@ -21,12 +21,21 @@ def run(map_path, scopes=('map', 'delivery', 'repo')):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('map'); ap.add_argument('--map-only', action='store_true'); ap.add_argument('--json')
+    ap.add_argument('--emit-reports', action='store_true', help='Emit sanitized feedback reports for FAIL rows into feedback/inbox/')
+    ap.add_argument('--report-inbox', default='feedback/inbox', help='Override feedback inbox directory')
     a = ap.parse_args()
     rows = run(a.map, ('map',) if a.map_only else ('map', 'delivery', 'repo'))
     for r in rows: print('%-4s %-20s [%s] %s' % (r['status'], r['check'], r['level'], r['msg']))
     nf = sum(r['status'] == 'FAIL' for r in rows); nw = sum(r['status'] == 'WARN' for r in rows)
     print('\n%d FAIL, %d WARN, %d PASS. Structural/static passes do not prove the map works in the editor or in game.' % (nf, nw, len(rows) - nf - nw))
     if a.json: json.dump(rows, open(a.json, 'w'), indent=1)
+    if a.emit_reports and nf:
+        try:
+            _fb = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'feedback')
+            if _fb not in sys.path: sys.path.insert(0, _fb)
+            import report as FB_R
+            FB_R.emit_from_failures([(r['check'], r['msg']) for r in rows if r['status'] == 'FAIL'], inbox=a.report_inbox, severity='error')
+        except Exception: pass
     sys.exit(1 if nf or not rows else 0)
 
 if __name__ == '__main__': main()

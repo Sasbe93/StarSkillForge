@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VibeStarForge Feedback Report",
+  "description": "Sanitized structured error or playtest-feedback finding emitted into feedback/inbox/ for review and optional submission to the forge repository.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_type",
+    "forge",
+    "game",
+    "check_id",
+    "severity",
+    "normalized_message",
+    "signature",
+    "root_cause",
+    "fix_applied",
+    "pattern",
+    "timestamp",
+    "consent_state"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "report_type": {
+      "type": "string",
+      "enum": [
+        "error-report",
+        "playtest-feedback"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "",
+        "fun",
+        "difficulty",
+        "pacing",
+        "balance",
+        "clarity",
+        "broken",
+        "other"
+      ],
+      "description": "Optional feedback category used for playtest-feedback reports."
+    },
+    "forge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forge_version": {
+      "type": "string"
+    },
+    "game": {
+      "type": "string",
+      "enum": [
+        "wc3",
+        "bw",
+        "sc2"
+      ]
+    },
+    "check_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "map-does-not-start",
+        "blocker",
+        "error",
+        "warn"
+      ]
+    },
+    "normalized_message": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "root_cause": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "fix_applied": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "pattern": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "consent_state": {
+      "type": "string",
+      "enum": [
+        "always",
+        "ask",
+        "no",
+        "pending"
+      ]
+    },
+    "credit": {
+      "type": "string",
+      "maxLength": 64
+    }
+  }
+}

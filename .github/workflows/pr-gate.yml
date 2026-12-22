@@ -1,0 +1,48 @@
+name: PR Gate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Guard against weakening checks, fixtures, or thresholds
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          LABELS_JSON: ${{ toJson(github.event.pull_request.labels.*.name) }}
+        run: |
+          EXTRA=""
+          if echo "$LABELS_JSON" | grep -qE '"(forge-lesson|quality-feedback|ready-for-fix)"'; then
+            EXTRA="--require-lesson-fixture"
+          fi
+          python3 tools/feedback/guard_no_weakening.py --base "origin/$BASE_REF" $EXTRA
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Run selftests
+        run: |
+          python3 tools/selftest.py
+          python3 tools/selftest_examples.py
+          python3 tools/selftest_safety.py
+          python3 tools/feedback/selftest_feedback.py
+          python3 tools/gen_tools_overview.py --check

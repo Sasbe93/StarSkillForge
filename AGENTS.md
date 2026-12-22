@@ -63,3 +63,50 @@ measurable -> a check with a good and a bad fixture, registered in `data/rules.j
 `docs/lessons.md`. Then run `python3 tools/selftest.py` (must exit 0) and commit in English.
 Then re-check the good examples (`python3 tools/selftest_examples.py`): a good example that the new rule or check
 fails moves to the bad examples with the reason and is replaced by a better one.
+
+## Error feedback loop (mandatory when an error occurred)
+Whenever any check failed or the player reported an error (for example, an editor compile error or a map that fails to start), handle the feedback step **right after the error is fixed** (while the benefit is concrete). See `docs/feedback-loop.md` and `docs/feedback-report.schema.json`.
+1. Write one structured JSON report per finding into `feedback/inbox/` (git-ignored):
+   `python3 tools/feedback/report.py add --check-id <id-or-player-report> --severity <map-does-not-start|blocker|error|warn> --message "<msg>" --root-cause "<cause>" --fix "<fix>" --pattern "<generic sentence>"`
+   (Check runners also support opt-in emission: `python3 tools/checks/run_all.py output/<name>/<name>.SC2Map --emit-reports`.)
+2. Sanitize and review the exact text that would leave the workspace with `tools/feedback/sanitize.py` / `python3 tools/feedback/report.py show <report.json>`.
+3. Read `feedback/consent.json` (`python3 tools/feedback/report.py consent`).
+   - If `no`: keep reports local only and do not submit.
+   - If `ask` or `unset`: show the user the exact sanitized report text and ask with this fixed template (no dark patterns, honest wording):
+     ```text
+     An error occurred in this session (<short error label>). It cost roughly <time/effort> to diagnose and fix.
+     With your report, the next user of VibeStarForge can get an automatic check or warning before hitting it.
+
+     Exact report that would be sent (sanitized — no maps, paths, usernames, emails, or game data):
+     ---
+     <exact output of report.py show>
+     ---
+
+     May I submit this sanitized report as a GitHub issue to Sasbe93/VibeStarForge?
+     - Yes (recommended) — submit this report now
+     - No — keep it local only
+     - Always allow — submit sanitized reports automatically in future sessions (saved in feedback/consent.json; you can change it any time)
+
+     Optional: share a GitHub username if you want credit in CHANGELOG.md when this becomes a fix.
+     ```
+   - If `always`, or the user answered Yes / Always allow: submit via `python3 tools/feedback/submit.py <report.json>` (add `--approved-once` for a single Yes; if `gh` is unavailable it prints a prefilled GitHub issue URL). If the user chose Always allow, save it with `python3 tools/feedback/report.py consent --set always`.
+4. **Never submit without consent.** Never bypass sanitization.
+5. **A session report is not complete** until this step is done (or it explicitly notes that no errors occurred).
+
+## Playtest quality feedback (only after the user played a map)
+**Never ask if the user did not say they played or tested a map.** Only after a playthrough reported by the user, capture generic design lessons (fun, too hard/easy, confusing, broken, pacing, balance — e.g. "first wave arrived before the player could build defenses"), never map names, story, or personal data.
+1. Write a sanitized report: `python3 tools/feedback/report.py add --report-type playtest-feedback --category <fun|difficulty|pacing|balance|clarity|broken|other> --severity <map-does-not-start|blocker|error|warn> --message "<summary>" --pattern "<generic design lesson>"` (review exact text with `report.py show`).
+2. Check `playtest_consent` in `feedback/consent.json` (kept separate from error-report `consent`). If `no`, keep local only. If `ask` or `unset`, show the exact sanitized report and ask with this fixed template:
+   ```text
+   Thanks for playtesting. With your sanitized feedback, the next map built with VibeStarForge can avoid this issue or keep what worked.
+   Exact report that would be sent (sanitized — no map names, story, personal data, paths, or game files):
+   ---
+   <exact output of report.py show>
+   ---
+   May I submit this as a `quality-feedback` GitHub issue to Sasbe93/VibeStarForge?
+   - Yes (recommended) — submit this report now
+   - No — keep it local only
+   - Always allow — save `playtest_consent: "always"` in feedback/consent.json (reversible any time)
+   Optional: share a GitHub username for CHANGELOG.md credit.
+   ```
+3. If `always`, or user answered Yes / Always allow, run `python3 tools/feedback/submit.py <report.json>` (`--approved-once` for a single Yes; save Always allow via `report.py consent --scope playtest --set always`). **Never submit without consent.**

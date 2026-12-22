@@ -34,5 +34,9 @@ Do not execute any build task yet — setup only. I will give you the actual tas
 6. On this first setup, ask me once who should test maps in game, and record my answer in the repository (AGENTS.md "Feedback" notes or the project's settings) so later sessions follow it without asking again:
    a) You (the agent) test the maps yourself. If your own machine cannot run the game, you may need access to my computer for that; say so clearly and ask before using it.
    b) I (the player) test the maps myself and send you the results (replays, logs, screenshots).
-7. Report back briefly what was installed and confirm that the selftests are green.
+7. On this first setup, ask me once whether sanitized error reports and playtest quality feedback may be submitted to VibeStarForge in the future — covering (1) error reports (`--scope error`) and (2) playtest quality feedback (`--scope playtest`, asked only after I say I played a map) — and save my choices separately in `feedback/consent.json` (`python3 tools/feedback/report.py consent --scope error|playtest|all --set always|ask|no`) so later sessions follow them without asking again. Only sanitized patterns or generic design lessons are ever sent — never maps, story details, names, paths, emails, or game files — and you can change either choice at any time:
+   a) Yes, always (recommended)
+   b) Ask me each time
+   c) No
+8. Report back briefly what was installed and confirm that the selftests are green.
 ```

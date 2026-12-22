@@ -25,3 +25,6 @@ docs/terrain/img/
 
 # Own mods stay local (never published)
 mods/*/
+
+# local error-feedback inbox and consent choice (docs/feedback-loop.md)
+/feedback/

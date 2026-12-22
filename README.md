@@ -23,3 +23,6 @@ The tools run without StarCraft II. That also means nothing here proves a map wo
 "Proof levels" in `docs/quality-system.md`.
 
 No Blizzard files are included. StarCraft II is a trademark of Blizzard Entertainment. MIT license.
+
+## Error feedback loop
+Sanitized, consent-gated error reports and playtest quality feedback flow from checks and user-reported playthroughs back into rules, checks, and regression fixtures (with manual maintainer merges): see [`docs/feedback-loop.md`](docs/feedback-loop.md), [`docs/fix-agent-prompt.md`](docs/fix-agent-prompt.md), and `tools/feedback/`.

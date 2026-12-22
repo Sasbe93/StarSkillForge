@@ -1,0 +1,108 @@
+name: Forge Lesson Triage
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'forge-lesson') ||
+      contains(github.event.issue.labels.*.name, 'quality-feedback') ||
+      startsWith(github.event.issue.title, '[forge-lesson]') ||
+      startsWith(github.event.issue.title, '[quality-feedback]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deduplicate by signature and apply labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+            const title = issue.title || '';
+            const existingLabels = (issue.labels || []).map(l => l.name);
+
+            const isQuality = existingLabels.includes('quality-feedback') || title.startsWith('[quality-feedback]');
+            const typeLabel = isQuality ? 'quality-feedback' : 'forge-lesson';
+
+            function parseSection(heading) {
+              const re = new RegExp('###\\s+' + heading + '\\s*\\n+([^#\\n][^#]*?)(?=\\n###\\s|$)', 'i');
+              const m = body.match(re);
+              return m ? m[1].trim() : '';
+            }
+
+            const sigMatch = parseSection('Signature').match(/\b([0-9a-f]{16})\b/i)
+              || title.match(/\(([0-9a-f]{16})\)/i);
+            const sig = sigMatch ? sigMatch[1].toLowerCase() : '';
+
+            const rawSev = parseSection('Severity').toLowerCase();
+            const allowedSev = new Set(['map-does-not-start', 'blocker', 'error', 'warn']);
+            const sev = allowedSev.has(rawSev) ? rawSev : 'error';
+
+            const allowedCats = new Set(['fun', 'difficulty', 'pacing', 'balance', 'clarity', 'broken', 'other']);
+            const rawCat = parseSection('Category').toLowerCase();
+            const cat = isQuality && allowedCats.has(rawCat) ? rawCat : '';
+
+            const { owner, repo } = context.repo;
+            const keepLabels = existingLabels.filter(
+              n => !n.startsWith('count:') && !n.startsWith('severity:') && !n.startsWith('category:')
+            );
+            const desired = new Set([...keepLabels, typeLabel, 'severity:' + sev]);
+            if (cat) desired.add('category:' + cat);
+
+            let dupIssues = [];
+            if (sig) {
+              const allIssues = await github.paginate(github.rest.issues.listForRepo, {
+                owner,
+                repo,
+                state: 'all',
+                labels: typeLabel,
+                per_page: 100,
+              });
+              dupIssues = allIssues.filter(other => {
+                if (other.number === issue.number || other.pull_request) return false;
+                const t = (other.body || '') + '\n' + (other.title || '');
+                return t.toLowerCase().includes(sig);
+              });
+            }
+
+            const count = dupIssues.length + 1;
+            desired.add('count:' + count);
+
+            const highSev = sev === 'map-does-not-start' || sev === 'blocker';
+            const ready = count >= 2 || highSev;
+            if (ready) desired.add('ready-for-fix');
+
+            await github.rest.issues.setLabels({
+              owner,
+              repo,
+              issue_number: issue.number,
+              labels: [...desired],
+            });
+
+            if (context.payload.action === 'opened') {
+              const lines = [];
+              lines.push('Issue type: `' + typeLabel + '`' + (cat ? ' | category: `' + cat + '`' : '') + '.');
+              if (sig) {
+                lines.push('Parsed signature: `' + sig + '` (occurrences: **' + count + '**).');
+              } else {
+                lines.push('Could not parse a 16-char hex signature. Please add the Signature from tools/feedback/report.py.');
+              }
+              if (dupIssues.length > 0) {
+                const refs = dupIssues.map(d => '#' + d.number).join(', ');
+                lines.push('Related `' + typeLabel + '` issues with the same signature: ' + refs + '.');
+              }
+              if (ready) {
+                const reason = highSev ? ('severity is `' + sev + '`') : ('occurrence count is ' + count + ' (>= 2)');
+                lines.push('Labeled **ready-for-fix** (' + reason + '). Maintainer can trigger a coding agent using `docs/fix-agent-prompt.md`. No auto-merge.');
+              }
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: issue.number,
+                body: lines.join('\n\n'),
+              });
+            }
