@@ -78,3 +78,6 @@ Working lesson: when the user still sees a rendering bug after a "fix", compare 
 - **Think through every player unit before building a detection feature.** Hollin Reach v1 alarms fired on transformed
   Changelings and through walls on plain range. List the player's units and abilities (Burrow, Changeling, cloak,
   Spawn Broodling, Transfusion, air units) and decide for each how the sensor treats it, before writing the runtime.
+
+## Design coherence lesson
+Technical checks can pass while a mission still feels incoherent: overlapping resources or structures, enemy air or cloaked units with no reachable counter, silent >20 s waits after objective completion, and unexamined choices or non-obvious mechanics. Checks `colocated_placements`, `enemy_answers`, and `dead_pauses`, brief lines (`SYSTEM_VALUE`, `RESCUE_BUDGET`, `CHOICE_INTEGRITY`, `MAIN_BASE_RESERVE`), and self-review questions 11-14 enforce these before delivery.

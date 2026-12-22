@@ -125,3 +125,8 @@ Numbers from 13 Blizzard no-base missions (derived values only): docs/knowledge/
   speaker unit must have a talking stock portrait (data/portrait_talk.json; custom units through their parent).
 - **MIS-CUSTOM-06** (custom_power, playtest feedback): a custom building cloned from a power-using Protoss structure must not
   show "Unpowered": remove its PowerUser behaviour, or declare power_reason and explain it in the brief.
+## Design coherence
+- **GEN-COH-01** No overlapping resources, non-addon structures, or stacked same-owner units (a gas building on top of a geyser is expected). Document deliberate overlaps with `COLOCATED_OK: <reason>`. FAIL (`colocated_placements`).
+- **MIS-COH-01** Hostile air or innately cloaked/burrowed units require a reachable player answer (anti-air or detection via units, tech buildings, or `UnitCreate`). Document deliberate exceptions with `ENEMY_ANSWER_OK: <reason>`. FAIL (`enemy_answers`).
+- **MIS-COH-02** Completing an objective must not be followed by a `Wait` or `TimerStart` longer than 20 s without immediate player feedback in the same function. Document deliberate waits with `DEAD_PAUSE_OK: <reason>`. FAIL (`dead_pauses`).
+- **MIS-COH-03** Every mission brief states `SYSTEM_VALUE`, `RESCUE_BUDGET`, `CHOICE_INTEGRITY`, and `MAIN_BASE_RESERVE` with concrete values, and self-review questions 11-14 cover faction logic, survive/lock reasons, the first 60 s after each phase transition, and signalling of non-obvious mechanics. FAIL (`design_brief`, `self_review`).

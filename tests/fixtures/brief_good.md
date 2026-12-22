@@ -16,6 +16,10 @@ PREVIOUS_MAPS: none (first map)
 MAIN_PATTERN: hold
 SIDE_PATTERN: none
 VARIETY: first map of the fixture set, a hold mission on an Agria basin; previous main patterns: none
+SYSTEM_VALUE: Sensor watch post :: protect the flank post vs fall back to the basin :: keeps early radar warning on the central ramps :: raiders hit the basin with less reaction time
+RESCUE_BUDGET: 0 :: none :: fixture hold mission with no rescuable units
+CHOICE_INTEGRITY: Hold the basin vs break the raider main :: bypassable? yes, knocking out the command center ends early around 10:00 :: intended; dialogue accepts breaking the raiders or holding out
+MAIN_BASE_RESERVE: 14000 :: 8 mineral patches (9000 minerals) and 2 vespene geysers (5000 gas) :: sustains steady Protoss defenders for 15 minutes
 START_SETUP: a nexus with 12 probes on the north-west plateau
 BASES: player main, enemy main, two free expansions on the flanks
 TERRAIN_PLAN: three cliff levels, four ramps, a central hill and two high rocks

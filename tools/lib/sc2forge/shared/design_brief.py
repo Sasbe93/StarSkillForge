@@ -5,6 +5,10 @@ Required lines (templates/Design_Note_template.md):
   POWER_BUDGET: <player start force and income> :: <enemy force, bases and income> :: <why the enemy is a challenge>
   FIRST_CONTACT: <time> :: <what the first fight is> :: objective <earliest time the first main objective can be done>
   VARIETY: <what is new compared with the previous mission> :: <mission type, start, tileset or mechanic that differs>
+  SYSTEM_VALUE: <system or key building> :: <decision> :: <benefit> :: <if ignored>
+  RESCUE_BUDGET: <total count> :: <total value> :: <why that many>
+  CHOICE_INTEGRITY: <choice or twist> :: <bypassable? yes/no and how> :: <intended? dialogue/quest match?>
+  MAIN_BASE_RESERVE: <total resource number> :: <breakdown and why that number>
 FAIL when a line is missing, still holds a template placeholder ('<...>'), has fewer than 4 words of its own, or when
 the first contact comes at or after the earliest objective completion (the player finishes the objective without a
 fight). A deliberate late first contact needs 'FIRST_CONTACT_LATE_OK: <reason of 4+ words>'.
@@ -17,6 +21,10 @@ LINES = {
     'POWER_BUDGET': 'player start force and income vs enemy force, bases and income',
     'FIRST_CONTACT': 'time of the first fight and the earliest objective completion',
     'VARIETY': 'what is new compared with the previous mission',
+    'SYSTEM_VALUE': 'per offered system/key building: decision, concrete benefit, and cost of ignoring it',
+    'RESCUE_BUDGET': 'total rescuable unit count, total value, and why that many (or 0 :: none :: reason)',
+    'CHOICE_INTEGRITY': 'per twist or claimed choice: whether it is bypassable and whether dialogue/quest agree',
+    'MAIN_BASE_RESERVE': 'explicit total main-base resource reserve number and why that number',
 }
 TIME = re.compile(r'(\d+):(\d\d)\b|(\d+(?:\.\d+)?)\s*(s|sec|seconds|min|minutes)\b', re.I)
 
@@ -42,6 +50,12 @@ def problems(text):
         if len(re.findall(r"[A-Za-z][\w'-]+", v)) < 4: P.append(f'design brief {k} is too thin (4+ words): {v[:80]!r}')
     d = line(text, 'TARGET_DURATION')
     if d and not re.search(r'\d', d): P.append('design brief TARGET_DURATION has no number of minutes')
+    rb = line(text, 'RESCUE_BUDGET')
+    if rb and not re.search(r'\d', rb.split('::')[0]):
+        P.append('design brief RESCUE_BUDGET must start with an explicit total count number')
+    mb = line(text, 'MAIN_BASE_RESERVE')
+    if mb and not re.search(r'\d', mb.split('::')[0]):
+        P.append('design brief MAIN_BASE_RESERVE must start with an explicit total resource number')
     fc = line(text, 'FIRST_CONTACT')
     if fc and not re.search(r'<', fc):
         parts = [p.strip() for p in fc.split('::')]

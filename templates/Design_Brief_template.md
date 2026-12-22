@@ -26,6 +26,10 @@ PREVIOUS_MAPS: <the previous two maps of this campaign or project, or "none (fir
 MAIN_PATTERN: <e.g. hold, escort, destroy base, reach, collect, defend points, infiltration>
 SIDE_PATTERN: <e.g. rescue, capture, secret, ally, none>
 VARIETY: <how this map differs from the previous two in main and side pattern and layout>
+SYSTEM_VALUE: <system or key building> :: <decision it creates> :: <concrete benefit> :: <what happens if ignored>
+RESCUE_BUDGET: <total rescuable unit count> :: <total value> :: <why that many (or 0 :: none :: reason)>
+CHOICE_INTEGRITY: <claimed choice or twist> :: <bypassable? yes/no and how> :: <intended? dialogue and objectives agree?>
+MAIN_BASE_RESERVE: <total minerals+gas number> :: <breakdown per field/geyser and why that number>
 
 ## Story delivery, mechanics and enemy AI (missions)
 STORY_PLAN: <intro cinematic: shots, scripted action, lines; reactions during play; outro, in short>

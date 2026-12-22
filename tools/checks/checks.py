@@ -535,7 +535,7 @@ def self_review(c):
     t = c.text('Self_Review.md')
     if t is None: return [F('Self_Review.md missing (templates/Self_Review_template.md)')]
     answers = re.findall(r'^\s*A:\s*(.*)$', t, re.M); out = []
-    if len(answers) < 10: return [F('self-review answers %d of 10 questions' % len(answers))]
+    if len(answers) < 14: return [F('self-review answers %d of 14 questions' % len(answers))]
     short = [i + 1 for i, a in enumerate(answers) if len(a.strip()) < 25]
     if short: out.append(F('answers too short or empty: questions %s' % short))
     adm = [(i + 1, ADMIT.search(a).group(0)) for i, a in enumerate(answers) if ADMIT.search(a)]
@@ -2063,3 +2063,4 @@ import checks_place  # noqa: E402,F401
 import checks_tech  # noqa: E402,F401
 import checks_safety  # noqa: E402,F401
 import checks_waves  # noqa: E402,F401
+import checks_coherence  # noqa: E402,F401

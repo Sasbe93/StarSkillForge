@@ -16,3 +16,5 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Difficulty levels are planned with concrete wave sizes per level; the hardest level is winnable.
 - [ ] Things that exist in the world are pre-placed; only arrivals are spawned, from a visible source.
 - [ ] The prompt is logged in the provenance record before the first build.
+- [ ] Design brief includes concrete `SYSTEM_VALUE`, `RESCUE_BUDGET`, `CHOICE_INTEGRITY`, and `MAIN_BASE_RESERVE` lines (`design_brief`).
+- [ ] Enemy air and cloaked/burrowed classes have reachable player answers, and no resources or structures overlap.

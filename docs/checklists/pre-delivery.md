@@ -15,3 +15,5 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 - [ ] I cannot open the SC2 Editor here: `TEST_IN_EDITOR.txt` in the ZIP tells the user what to check, and my report says so.
 - [ ] `output/<name>/Self_Review.md` answers every question with concrete names, places and times of this map, and admits no shortcut.
 - [ ] My report says honestly what was not tested in game.
+- [ ] `colocated_placements`, `enemy_answers`, and `dead_pauses` pass.
+- [ ] Self-review questions 11-14 answer faction logic, survive/lock reasons, the first 60 s after each phase transition, and signalling of non-obvious mechanics.

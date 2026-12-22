@@ -23,3 +23,11 @@ A:
 A:
 10. What was NOT tested in the editor or in game, and what must the user test?
 A:
+11. Why does each faction do what the mechanics demand, and where in game does the player learn it?
+A:
+12. Why must key targets survive, why is any target invulnerable or locked, and where in game does the player learn each?
+A:
+13. For every phase transition or completed objective set: what does the player see and hear in the next 60 seconds (proving no silent dead pause)?
+A:
+14. Which non-obvious mechanics exist (zone-stay, channelling, escorting, conditional drops or caps), and what concrete in-game effect, timer, or line teaches each?
+A:

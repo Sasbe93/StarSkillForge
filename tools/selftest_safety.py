@@ -35,6 +35,9 @@ def mutations(c, sub, rewrite):
             {'name': 'Fixture plateau', 'kind': 'disc', 'center': [48.0, 48.0], 'r': 6, 'src_walk': 10}))),
         'portrait stands still while the line plays (playtest feedback)': ('speaker_talk_anim', lambda: sub(S, 'vsf_PortraitTalk(vsf_sayPortrait, true);', '')),
         'speaker unit without a talking portrait': ('speaker_talk_anim', man(lines('unit', 'VSF_NoTalkingPortrait'))),
+        'stacked mineral fields at the same coordinates': ('colocated_placements', lambda: rewrite(os.path.join(c, 'Objects'), lambda t: t.replace('</PlacedObjects>', '<ObjectUnit Id="99990" UnitType="MineralField" Position="10,10,0"/><ObjectUnit Id="99991" UnitType="MineralField" Position="10.2,10,0"/></PlacedObjects>'))),
+        'hostile Mutalisk with no reachable player anti-air': ('enemy_answers', lambda: rewrite(os.path.join(c, 'Objects'), lambda t: t.replace('UnitType="Nexus"', 'UnitType="Zealot"').replace('</PlacedObjects>', '<ObjectUnit Id="99992" Player="2" UnitType="Mutalisk" Position="30,30,0"/></PlacedObjects>'))),
+        'objective completed followed by silent 35 s Wait': ('dead_pauses', lambda: rewrite(S, lambda t: t + '\nvoid vsf_DeadPauseFixture() { ObjectiveSetState(1, c_objectiveStateCompleted); Wait(35.0, c_timeGame); }\n')),
         'Dark Shrine clone left Unpowered (Long Dusk rift gate, playtest feedback)': ('custom_power', man(lambda d: d.setdefault('custom', []).append(
             {'kind': 'unit', 'id': 'VSF_FixtureShrine', 'parent': 'DarkShrine', 'removed_behaviors': [], 'stats': 'life, armour, weapons, speed, cost, abilities'}))),
     }

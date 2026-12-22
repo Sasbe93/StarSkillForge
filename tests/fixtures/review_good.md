@@ -19,3 +19,11 @@ A: All 40 resource units sit inside the playable area; the four ramps connect ev
 A: No exception lines were claimed for this fixture map in the brief or the script.
 10.
 A: Not tested in the editor or game: cliff meshes, ramp walking, the dialog layout and the voice volume; the user must test all four.
+11.
+A: Fixture Guard protects the basin's farming harvest because the colony needs the gas and grain; Fixture Speaker says so in line F01 at second 0.
+12.
+A: The Fixture Guard nexus must survive to anchor the garrison (stated in the Survive objective); no enemy building is invulnerable on this fixture map.
+13.
+A: Immediately after Survive completes at 15:00, GameOver triggers after the 2 second victory check with no silent wait or unannounced timer.
+14.
+A: No hidden zone-stay or cap mechanic exists on this fixture map; the timed hold uses the visible countdown window and ramp markers.
