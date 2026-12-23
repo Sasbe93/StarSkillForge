@@ -5,7 +5,7 @@
 Paste this short prompt into a new AI agent when setting up VibeStarForge for the first time. The agent reads the full setup instructions below from the repository itself, so you do not need to copy them. Give your actual map, mission, or campaign request afterwards.
 
 ```text
-Set yourself up to work with VibeStarForge: clone https://github.com/Sasbe93/VibeStarForge, then read START_PROMPT.md in the repository root and follow its section "Full setup instructions" exactly, step by step. Setup only, no build task yet; I will give you the actual task afterwards.
+Set yourself up to work with VibeStarForge: clone https://github.com/Sasbe93/VibeStarForge, then read START_PROMPT.md in the repository root and follow its section "Full setup instructions" exactly, step by step.
 ```
 
 ## Full setup instructions
@@ -14,7 +14,6 @@ These are the complete setup steps. The agent follows them after the quick-start
 
 ```text
 Set yourself up to work with VibeStarForge: https://github.com/Sasbe93/VibeStarForge
-Do not execute any build task yet — setup only. I will give you the actual task afterwards.
 
 1. Clone the repository and always work from the repository root.
 2. Read AGENTS.md completely. It is the binding entry point. Then read everything AGENTS.md requires before building (docs/checklists/pre-build.md, docs/quality-system.md, docs/quality-bar.md, docs/lessons.md, docs/rules/, docs/api.md, docs/format/README.md, and for ladder maps docs/ladder-map-design.md and docs/terrain/).
