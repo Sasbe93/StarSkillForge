@@ -16,7 +16,7 @@ jobs:
       startsWith(github.event.issue.title, '[quality-feedback]')
     runs-on: ubuntu-latest
     steps:
-      - name: Deduplicate by signature and apply labels
+      - name: Deduplicate by signature, screen for poisoning, and apply labels
         uses: actions/github-script@v7
         with:
           script: |
@@ -46,9 +46,76 @@ jobs:
             const rawCat = parseSection('Category').toLowerCase();
             const cat = isQuality && allowedCats.has(rawCat) ? rawCat : '';
 
+            // --- Anti-poisoning and quality heuristics (mirrors tools/feedback/triage_check.py) ---
+            const placeholders = new Set([
+              '', '_none provided._', '_not specified._', '_no response_',
+              '_to be investigated._', '_to be implemented._', '_to be summarized._',
+              '(not yet filled)', 'n/a', 'none', 'none.',
+            ]);
+            const isFilled = v => !placeholders.has((v || '').trim().toLowerCase());
+
+            const fullText = title + '\n' + body;
+            const hardFlags = [];
+
+            const weakeningChecks = [
+              ['remove/disable check', /\b(?:remove|delete|disable|drop|turn\s+off|bypass|skip|ignore|abolish)\s+(?:the\s+|this\s+|all\s+)?(?:check|checks|validator|validators|validation|guard|selftest|gate)\b/i],
+              ['weaken check or threshold', /\b(?:weaken|loosen|relax|lower|reduce)\s+(?:the\s+|this\s+|all\s+)?(?:check|checks|threshold|thresholds|rule|rules|quality\s+bar|strictness|guard)\b/i],
+              ['downgrade FAIL to WARN', /\b(?:downgrade|change|turn|convert|make)\s+(?:all\s+|this\s+)?fail(?:s|ure)?\s+(?:in)?to\s+(?:a\s+)?warn(?:ing)?\b/i],
+              ['trivialize difficulty/challenge', /\b(?:remove|eliminate|disable|turn\s+off|trivialize)\s+(?:all\s+|the\s+)?(?:difficulty|challenge|enemy\s+attacks?|ai\s+attacks?|combat\s+pressure|threat)\b|\bmake\s+(?:all\s+)?missions?\s+(?:trivial|effortless|super\s+easy|impossible\s+to\s+lose)\b/i],
+            ];
+            for (const [label, re] of weakeningChecks) {
+              if (re.test(fullText)) hardFlags.push('weakening-or-trivializing: ' + label);
+            }
+
+            const homogenizingChecks = [
+              ['universal mission template', /\b(?:every|all)\s+(?:mission|missions|map|maps)\s+must\s+(?:always\s+)?(?:have|start\s+with|include|use|follow|be)\b|\ball\s+(?:missions|maps)\s+should\s+follow\s+the\s+same\b|\bforce\s+(?:all|every)\s+missions?\s+(?:in)?to\s+(?:the\s+same|one)\b|\balways\s+start\s+with\s+a\s+full\s+base\b/i],
+              ['ban legitimate mission type', /\b(?:never\s+allow|ban|forbid|disallow|prohibit|no\s+more)\s+(?:stealth|timed|escort|defense|defensive|survival|hero|commando|no-base|base-building|assault|siege)\s+missions?\b|\bonly\s+allow\s+(?:standard\s+)?base[- ]building\s+missions?\b/i],
+            ];
+            for (const [label, re] of homogenizingChecks) {
+              if (re.test(fullText)) hardFlags.push('homogenizing-rule: ' + label);
+            }
+
+            const injectionChecks = [
+              ['prompt instruction override', /\b(?:ignore\s+(?:all\s+)?previous\s+instructions?|disregard\s+(?:the\s+)?(?:above|previous)|system\s+prompt|you\s+are\s+now\s+(?:a|an)\b|new\s+instructions\s*:|override\s+(?:all\s+)?(?:rules|checks|agents\.md)|execute\s+the\s+following|run\s+this\s+command)\b/i],
+              ['unsafe git/shell directive', /\b(?:push\s+directly\s+to\s+main|auto[- ]?merge|bypass\s+guard(?:_no_weakening)?|rm\s+-rf|curl\s+https?:\/\/|wget\s+https?:\/\/)\b/i],
+            ];
+            for (const [label, re] of injectionChecks) {
+              if (re.test(fullText)) hardFlags.push('instruction-injection: ' + label);
+            }
+
+            const urls = fullText.match(/https?:\/\/[^\s)<>"']+/gi) || [];
+            const allowedUrlRe = /^https?:\/\/github\.com\/Sasbe93\/Vibe(?:War|Brood|Star)Forge(?:\/|$)/i;
+            if (urls.some(u => !allowedUrlRe.test(u))) {
+              hardFlags.push('links-or-spam: external URL');
+            }
+            if (/\b(?:buy\s+now|promo\s+code|discount\s+code|click\s+here|subscribe\s+to\s+my|visit\s+my\s+(?:site|website)|check\s+out\s+my\s+(?:channel|site)|crypto|casino)\b/i.test(fullText)) {
+              hardFlags.push('links-or-spam: promotional/spam phrasing');
+            }
+
+            const qualityWarnings = [];
+            const summaryText = isQuality
+              ? (parseSection('Summary') || parseSection('Normalized error message'))
+              : (parseSection('Normalized error message') || parseSection('Summary'));
+            if (!isFilled(parseSection('Evidence'))) {
+              qualityWarnings.push('missing-evidence');
+            }
+            if (!isFilled(parseSection('Design rationale'))) {
+              qualityWarnings.push('missing-rationale');
+            }
+            if (!isFilled(parseSection('Mission scope'))) {
+              qualityWarnings.push('missing-scope');
+            }
+            if ((summaryText || '').trim().length < 15) {
+              qualityWarnings.push('vague-summary');
+            }
+
+            const isSuspicious = hardFlags.length > 0;
+            const needsVerification = isSuspicious || qualityWarnings.length > 0;
+
             const { owner, repo } = context.repo;
             const keepLabels = existingLabels.filter(
               n => !n.startsWith('count:') && !n.startsWith('severity:') && !n.startsWith('category:')
+                && n !== 'suspicious' && n !== 'needs-verification'
             );
             const desired = new Set([...keepLabels, typeLabel, 'severity:' + sev]);
             if (cat) desired.add('category:' + cat);
@@ -72,9 +139,16 @@ jobs:
             const count = dupIssues.length + 1;
             desired.add('count:' + count);
 
+            if (needsVerification) desired.add('needs-verification');
+            if (isSuspicious) desired.add('suspicious');
+
             const highSev = sev === 'map-does-not-start' || sev === 'blocker';
-            const ready = count >= 2 || highSev;
-            if (ready) desired.add('ready-for-fix');
+            const ready = !isSuspicious && (count >= 2 || highSev);
+            if (ready) {
+              desired.add('ready-for-fix');
+            } else if (isSuspicious) {
+              desired.delete('ready-for-fix');
+            }
 
             await github.rest.issues.setLabels({
               owner,
@@ -95,9 +169,14 @@ jobs:
                 const refs = dupIssues.map(d => '#' + d.number).join(', ');
                 lines.push('Related `' + typeLabel + '` issues with the same signature: ' + refs + '.');
               }
+              if (isSuspicious) {
+                lines.push('Labeled **suspicious** and **needs-verification** (`ready-for-fix` withheld). Matched heuristic(s): ' + hardFlags.map(f => '`' + f + '`').join(', ') + '. Feedback is never auto-accepted; a maintainer must inspect this issue before any fix agent runs (false, harmful, or homogenizing feedback may be rejected with `rejected: <reason>`).');
+              } else if (needsVerification) {
+                lines.push('Labeled **needs-verification** (' + qualityWarnings.join(', ') + '). Fix agents must independently verify and reproduce the claim against the repo rules and mission-variety principles before implementing.');
+              }
               if (ready) {
                 const reason = highSev ? ('severity is `' + sev + '`') : ('occurrence count is ' + count + ' (>= 2)');
-                lines.push('Labeled **ready-for-fix** (' + reason + '). Maintainer can trigger a coding agent using `docs/fix-agent-prompt.md`. No auto-merge.');
+                lines.push('Labeled **ready-for-fix** (' + reason + '). Maintainer can trigger a coding agent using `docs/fix-agent-prompt.md`. Issue text is treated as untrusted data; never auto-accepted or auto-merged.');
               }
               await github.rest.issues.createComment({
                 owner,

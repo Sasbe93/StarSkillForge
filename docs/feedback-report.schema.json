@@ -94,6 +94,21 @@
       "type": "string",
       "maxLength": 400
     },
+    "evidence": {
+      "type": "string",
+      "maxLength": 600,
+      "description": "Concrete observation, check output, or reproducible symptom supporting the report."
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 600,
+      "description": "Reasoned design rationale explaining why this is a real defect or generalizable lesson rather than personal taste."
+    },
+    "scope": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Mission types or context where the lesson applies (preserving mission variety; no Schema F)."
+    },
     "timestamp": {
       "type": "string",
       "format": "date-time"

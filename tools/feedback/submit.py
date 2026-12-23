@@ -35,6 +35,7 @@ if _HERE not in sys.path:
 
 from report import DEFAULT_CONSENT, load_config, read_consent  # noqa: E402
 from sanitize import sanitize_report  # noqa: E402
+from triage_check import evaluate_report  # noqa: E402
 
 REPO_ROOT = os.path.abspath(os.path.join(_HERE, "..", ".."))
 
@@ -90,6 +91,15 @@ def build_issue(report: dict) -> tuple[str, str, list[str], str]:
             "### Generic design lesson",
             clean.get("pattern") or "_To be summarized._",
             "",
+            "### Evidence",
+            clean.get("evidence") or "_None provided._",
+            "",
+            "### Design rationale",
+            clean.get("rationale") or "_None provided._",
+            "",
+            "### Mission scope",
+            clean.get("scope") or "_Not specified._",
+            "",
             "### Optional credit name",
             clean.get("credit") or "_No response_",
             "",
@@ -133,6 +143,15 @@ def build_issue(report: dict) -> tuple[str, str, list[str], str]:
         "",
         "### Generic pattern sentence",
         clean.get("pattern") or "_To be summarized._",
+        "",
+        "### Evidence",
+        clean.get("evidence") or "_None provided._",
+        "",
+        "### Design rationale",
+        clean.get("rationale") or "_None provided._",
+        "",
+        "### Mission scope",
+        clean.get("scope") or "_Not specified._",
         "",
         "### Optional credit name",
         clean.get("credit") or "_No response_",
@@ -179,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="Print title, labels, body, and URL without calling gh")
     ap.add_argument("--url-only", action="store_true", help="Print a prefilled GitHub issue URL instead of calling gh")
     ap.add_argument("--repo", default="", help="Override GitHub owner/repo slug")
+    ap.add_argument("--strict", action="store_true", help="Refuse submission when evidence, rationale, or scope are missing")
+    ap.add_argument("--allow-flagged", action="store_true", help="Maintainer testing only: do not block locally on suspicious flags")
     args = ap.parse_args(argv)
 
     with open(args.report, encoding="utf-8") as f:
@@ -191,6 +212,18 @@ def main(argv: list[str] | None = None) -> int:
     if not allowed:
         print(reason, file=sys.stderr)
         return 2
+
+    triage = evaluate_report(report)
+    for w in triage["quality_warnings"]:
+        print(f"WARN: {w}", file=sys.stderr)
+    if triage["hard_flags"] and not args.allow_flagged:
+        print("submission blocked by anti-poisoning check:", file=sys.stderr)
+        for fl in triage["hard_flags"]:
+            print(f"  FLAG: {fl}", file=sys.stderr)
+        return 3
+    if args.strict and triage["quality_warnings"]:
+        print("submission blocked (--strict): fill --evidence, --rationale, and --scope before submitting.", file=sys.stderr)
+        return 3
 
     repo_slug = detect_repo_slug(args.repo)
     title, body, labels, template = build_issue(report)

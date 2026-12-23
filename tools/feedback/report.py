@@ -30,6 +30,7 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 from sanitize import normalize_for_signature, sanitize_report, sanitize_text  # noqa: E402
+from triage_check import evaluate_report  # noqa: E402
 
 SCHEMA_VERSION = "1.0"
 REPORT_TYPES = ("error-report", "playtest-feedback")
@@ -137,6 +138,9 @@ def make_report(
     timestamp: str | None = None,
     report_type: str = "error-report",
     category: str = "",
+    evidence: str = "",
+    rationale: str = "",
+    scope: str = "",
 ) -> dict:
     if severity not in SEVERITIES:
         raise ValueError(f"severity must be one of {SEVERITIES}, got {severity!r}")
@@ -150,8 +154,8 @@ def make_report(
 
     cfg = load_config()
     consent_rec = read_consent_record(consent_file)
-    scope = "playtest" if report_type == "playtest-feedback" else "error"
-    c_state = consent_state or (consent_rec["playtest_consent"] if scope == "playtest" else consent_rec["consent"])
+    consent_scope = "playtest" if report_type == "playtest-feedback" else "error"
+    c_state = consent_state or (consent_rec["playtest_consent"] if consent_scope == "playtest" else consent_rec["consent"])
     if c_state == "unset":
         c_state = "pending"
 
@@ -175,6 +179,9 @@ def make_report(
         "root_cause": sanitize_text(root_cause, extra_terms=extra_terms, max_len=600),
         "fix_applied": sanitize_text(fix_applied, extra_terms=extra_terms, max_len=600),
         "pattern": sanitize_text(pattern, extra_terms=extra_terms, max_len=400),
+        "evidence": sanitize_text(evidence, extra_terms=extra_terms, max_len=600),
+        "rationale": sanitize_text(rationale, extra_terms=extra_terms, max_len=600),
+        "scope": sanitize_text(scope, extra_terms=extra_terms, max_len=200),
         "timestamp": timestamp or utc_now_iso(),
         "consent_state": c_state,
         "credit": sanitize_text(chosen_credit, extra_terms=extra_terms, max_len=64) if chosen_credit else "",
@@ -230,6 +237,11 @@ def format_report(report: dict) -> str:
             f"Fix applied: {clean.get('fix_applied', '') or '(not yet filled)'}",
             f"Generic pattern sentence: {clean.get('pattern', '') or '(not yet filled)'}",
         ]
+    lines += [
+        f"Evidence: {clean.get('evidence', '') or '(not yet filled)'}",
+        f"Design rationale: {clean.get('rationale', '') or '(not yet filled)'}",
+        f"Mission scope: {clean.get('scope', '') or '(not yet filled)'}",
+    ]
     if clean.get("credit"):
         lines.append(f"Credit name: {clean['credit']}")
     return "\n".join(lines)
@@ -273,6 +285,9 @@ def main(argv: list[str] | None = None) -> int:
     p_add.add_argument("--root-cause", default="", help="Short root cause description")
     p_add.add_argument("--fix", default="", help="Fix applied")
     p_add.add_argument("--pattern", default="", help="Generic pattern sentence / generic design lesson")
+    p_add.add_argument("--evidence", default="", help="Concrete observation, check output, or reproducible symptom")
+    p_add.add_argument("--rationale", default="", help="Why this is a real defect/lesson rather than personal taste")
+    p_add.add_argument("--scope", default="", help="Mission types/context where this applies (avoid Schema F)")
     p_add.add_argument("--credit", default="", help="Optional GitHub handle for CHANGELOG credit")
     p_add.add_argument("--redact", default="", help="Comma-separated custom terms to strip")
     p_add.add_argument("--inbox", default=DEFAULT_INBOX)
@@ -306,11 +321,21 @@ def main(argv: list[str] | None = None) -> int:
             consent_file=args.consent_file,
             report_type=args.report_type,
             category=args.category,
+            evidence=args.evidence,
+            rationale=args.rationale,
+            scope=args.scope,
         )
         out = write_report(rep, inbox=args.inbox)
         print(f"wrote {out}")
         print("---")
         print(format_report(rep))
+        check = evaluate_report(rep)
+        if check["hard_flags"] or check["quality_warnings"]:
+            print("---")
+            for fl in check["hard_flags"]:
+                print(f"FLAG (suspicious): {fl}")
+            for w in check["quality_warnings"]:
+                print(f"WARN (quality): {w}")
         return 0
     if args.cmd == "show":
         with open(args.report, encoding="utf-8") as f:

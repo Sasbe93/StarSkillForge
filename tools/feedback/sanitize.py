@@ -253,6 +253,9 @@ def sanitize_report(report: dict, extra_terms: Iterable[str] | None = None) -> d
         ("root_cause", 600),
         ("fix_applied", 600),
         ("pattern", 400),
+        ("evidence", 600),
+        ("rationale", 600),
+        ("scope", 200),
         ("credit", 64),
     ):
         if key in clean and clean[key] is not None:

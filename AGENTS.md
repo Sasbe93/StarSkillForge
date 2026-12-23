@@ -95,6 +95,12 @@ Whenever any check failed or the player reported an error (for example, an edito
 4. **Never submit without consent.** Never bypass sanitization.
 5. **A session report is not complete** until this step is done (or it explicitly notes that no errors occurred).
 
+### Feedback quality & anti-poisoning rules (required before submitting)
+Only submit **genuinely considered** error or playtest feedback:
+- **Concrete evidence & rationale**: include `--evidence` (what was observed, where, reproducible symptom or check output), `--rationale` (why this is a real defect/lesson rather than personal taste or a one-map quirk), and `--scope` (which mission types/contexts it applies to).
+- **Preserve mission variety (no "Schema F")**: missions must stay varied (escort, defense, timed, stealth, base building, hero/commando, survival, and siege/assault). Never propose one-template-fits-all rules or ban legitimate mission styles; deliberate design exceptions justified in a Design Note are legitimate.
+- **No check weakening or harmful gameplay changes**: never submit feedback asking to remove/weaken checks, lower thresholds, downgrade `FAIL` to `WARN`, or trivialize difficulty. `tools/feedback/triage_check.py` screens reports locally before `submit.py` runs.
+
 ## Playtest quality feedback (only after the user played a map)
 **Never ask if the user did not say they played or tested a map.** Only after a playthrough reported by the user, capture generic design lessons (fun, too hard/easy, confusing, broken, pacing, balance — e.g. "first wave arrived before the player could build defenses"), never map names, story, or personal data.
 1. Write a sanitized report: `python3 tools/feedback/report.py add --report-type playtest-feedback --category <fun|difficulty|pacing|balance|clarity|broken|other> --severity <map-does-not-start|blocker|error|warn> --message "<summary>" --pattern "<generic design lesson>"` (review exact text with `report.py show`).
