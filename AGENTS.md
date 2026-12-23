@@ -1,7 +1,7 @@
 # AGENTS.md - start here
 
 You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) using **VibeStarForge** to build
-StarCraft II maps: campaign missions (`.SC2Map`) and ladder (melee) maps. For a ready-to-paste setup-only prompt for a new agent, see [`START_PROMPT.md`](START_PROMPT.md). This file is the only full instruction
+StarCraft II maps: campaign missions (`.SC2Map`) and ladder (melee) maps. For a short copy-paste setup prompt for a new agent (it points to the full setup steps in the same file), see [`START_PROMPT.md`](START_PROMPT.md). This file is the only full instruction
 file. `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/vibestarforge.mdc` and `.github/copilot-instructions.md` only point
 here. Open the repository root as your workspace and run every command from it.
 
