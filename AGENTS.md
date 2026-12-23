@@ -96,7 +96,7 @@ Whenever any check failed or the player reported an error (for example, an edito
 
      Optional: share a GitHub username if you want credit in CHANGELOG.md when this becomes a fix.
      ```
-   - If `always`, or the user answered Yes / Always allow: submit via `python3 tools/feedback/submit.py <report.json>` (add `--approved-once` for a single Yes; if `gh` is unavailable it prints a prefilled GitHub issue URL). If the user chose Always allow, save it with `python3 tools/feedback/report.py consent --set always`.
+   - If `always`, or the user answered Yes / Always allow: check open issues first so nothing is filed twice — `python3 tools/feedback/submit.py <report.json>` does this automatically (exact signature match posts a sanitized occurrence comment on the existing open issue instead of creating a duplicate; similar open issues pause and require `--comment-on <N>` or `--distinct "<one-line reason>"`; add `--approved-once` for a single Yes; if `gh` is unavailable it prints a prefilled URL or comment text). If the user chose Always allow, save it with `python3 tools/feedback/report.py consent --set always`.
 4. **Never submit without consent.** Never bypass sanitization.
 5. **A session report is not complete** until this step is done (or it explicitly notes that no errors occurred).
 
@@ -122,4 +122,4 @@ Only submit **genuinely considered** error or playtest feedback:
    - Always allow — save `playtest_consent: "always"` in feedback/consent.json (reversible any time)
    Optional: share a GitHub username for CHANGELOG.md credit.
    ```
-3. If `always`, or user answered Yes / Always allow, run `python3 tools/feedback/submit.py <report.json>` (`--approved-once` for a single Yes; save Always allow via `report.py consent --scope playtest --set always`). **Never submit without consent.**
+3. If `always`, or user answered Yes / Always allow, run `python3 tools/feedback/submit.py <report.json>` (`--approved-once` for a single Yes; save Always allow via `report.py consent --scope playtest --set always`). It checks open `quality-feedback` issues first and comments on an existing match (`--comment-on <N>`) instead of filing duplicates (or requires `--distinct "<reason>"` if similar candidates exist). **Never submit without consent.**

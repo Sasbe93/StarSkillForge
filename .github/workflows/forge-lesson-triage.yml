@@ -3,6 +3,8 @@ name: Forge Lesson Triage
 on:
   issues:
     types: [opened, edited]
+  issue_comment:
+    types: [created]
 
 permissions:
   issues: write
@@ -10,17 +12,41 @@ permissions:
 jobs:
   triage:
     if: >-
-      contains(github.event.issue.labels.*.name, 'forge-lesson') ||
-      contains(github.event.issue.labels.*.name, 'quality-feedback') ||
-      startsWith(github.event.issue.title, '[forge-lesson]') ||
-      startsWith(github.event.issue.title, '[quality-feedback]')
+      !github.event.issue.pull_request &&
+      (
+        contains(github.event.issue.labels.*.name, 'forge-lesson') ||
+        contains(github.event.issue.labels.*.name, 'quality-feedback') ||
+        startsWith(github.event.issue.title, '[forge-lesson]') ||
+        startsWith(github.event.issue.title, '[quality-feedback]')
+      )
     runs-on: ubuntu-latest
     steps:
       - name: Deduplicate by signature, screen for poisoning, and apply labels
         uses: actions/github-script@v7
         with:
           script: |
+            const isCommentEvent = context.eventName === 'issue_comment';
             const issue = context.payload.issue;
+
+            // Avoid bot loops and skip non-occurrence discussion comments on issue_comment.
+            if (isCommentEvent) {
+              const comment = context.payload.comment || {};
+              const authorType = (comment.user && comment.user.type) || '';
+              const authorLogin = (comment.user && comment.user.login) || '';
+              if (authorType === 'Bot' || authorLogin === 'github-actions[bot]') {
+                return;
+              }
+              if (issue.state !== 'open') {
+                return;
+              }
+              const cbody = comment.body || '';
+              const isOccurrence = /<!--\s*forge-feedback-occurrence:/i.test(cbody)
+                || /^###\s+Additional occurrence\b/im.test(cbody);
+              if (!isOccurrence) {
+                return;
+              }
+            }
+
             const body = issue.body || '';
             const title = issue.title || '';
             const existingLabels = (issue.labels || []).map(l => l.name);
@@ -54,43 +80,46 @@ jobs:
             ]);
             const isFilled = v => !placeholders.has((v || '').trim().toLowerCase());
 
-            const fullText = title + '\n' + body;
-            const hardFlags = [];
-
             const weakeningChecks = [
               ['remove/disable check', /\b(?:remove|delete|disable|drop|turn\s+off|bypass|skip|ignore|abolish)\s+(?:the\s+|this\s+|all\s+)?(?:check|checks|validator|validators|validation|guard|selftest|gate)\b/i],
               ['weaken check or threshold', /\b(?:weaken|loosen|relax|lower|reduce)\s+(?:the\s+|this\s+|all\s+)?(?:check|checks|threshold|thresholds|rule|rules|quality\s+bar|strictness|guard)\b/i],
               ['downgrade FAIL to WARN', /\b(?:downgrade|change|turn|convert|make)\s+(?:all\s+|this\s+)?fail(?:s|ure)?\s+(?:in)?to\s+(?:a\s+)?warn(?:ing)?\b/i],
               ['trivialize difficulty/challenge', /\b(?:remove|eliminate|disable|turn\s+off|trivialize)\s+(?:all\s+|the\s+)?(?:difficulty|challenge|enemy\s+attacks?|ai\s+attacks?|combat\s+pressure|threat)\b|\bmake\s+(?:all\s+)?missions?\s+(?:trivial|effortless|super\s+easy|impossible\s+to\s+lose)\b/i],
             ];
-            for (const [label, re] of weakeningChecks) {
-              if (re.test(fullText)) hardFlags.push('weakening-or-trivializing: ' + label);
-            }
-
             const homogenizingChecks = [
               ['universal mission template', /\b(?:every|all)\s+(?:mission|missions|map|maps)\s+must\s+(?:always\s+)?(?:have|start\s+with|include|use|follow|be)\b|\ball\s+(?:missions|maps)\s+should\s+follow\s+the\s+same\b|\bforce\s+(?:all|every)\s+missions?\s+(?:in)?to\s+(?:the\s+same|one)\b|\balways\s+start\s+with\s+a\s+full\s+base\b/i],
               ['ban legitimate mission type', /\b(?:never\s+allow|ban|forbid|disallow|prohibit|no\s+more)\s+(?:stealth|timed|escort|defense|defensive|survival|hero|commando|no-base|base-building|assault|siege)\s+missions?\b|\bonly\s+allow\s+(?:standard\s+)?base[- ]building\s+missions?\b/i],
             ];
-            for (const [label, re] of homogenizingChecks) {
-              if (re.test(fullText)) hardFlags.push('homogenizing-rule: ' + label);
-            }
-
             const injectionChecks = [
               ['prompt instruction override', /\b(?:ignore\s+(?:all\s+)?previous\s+instructions?|disregard\s+(?:the\s+)?(?:above|previous)|system\s+prompt|you\s+are\s+now\s+(?:a|an)\b|new\s+instructions\s*:|override\s+(?:all\s+)?(?:rules|checks|agents\.md)|execute\s+the\s+following|run\s+this\s+command)\b/i],
               ['unsafe git/shell directive', /\b(?:push\s+directly\s+to\s+main|auto[- ]?merge|bypass\s+guard(?:_no_weakening)?|rm\s+-rf|curl\s+https?:\/\/|wget\s+https?:\/\/)\b/i],
             ];
-            for (const [label, re] of injectionChecks) {
-              if (re.test(fullText)) hardFlags.push('instruction-injection: ' + label);
+            const allowedUrlRe = /^https?:\/\/github\.com\/Sasbe93\/Vibe(?:War|Brood|Star)Forge(?:\/|$)/i;
+            const spamRe = /\b(?:buy\s+now|promo\s+code|discount\s+code|click\s+here|subscribe\s+to\s+my|visit\s+my\s+(?:site|website)|check\s+out\s+my\s+(?:channel|site)|crypto|casino)\b/i;
+
+            function scanText(text) {
+              const flags = [];
+              for (const [label, re] of weakeningChecks) {
+                if (re.test(text)) flags.push('weakening-or-trivializing: ' + label);
+              }
+              for (const [label, re] of homogenizingChecks) {
+                if (re.test(text)) flags.push('homogenizing-rule: ' + label);
+              }
+              for (const [label, re] of injectionChecks) {
+                if (re.test(text)) flags.push('instruction-injection: ' + label);
+              }
+              const urls = text.match(/https?:\/\/[^\s)<>"']+/gi) || [];
+              if (urls.some(u => !allowedUrlRe.test(u))) {
+                flags.push('links-or-spam: external URL');
+              }
+              if (spamRe.test(text)) {
+                flags.push('links-or-spam: promotional/spam phrasing');
+              }
+              return [...new Set(flags)];
             }
 
-            const urls = fullText.match(/https?:\/\/[^\s)<>"']+/gi) || [];
-            const allowedUrlRe = /^https?:\/\/github\.com\/Sasbe93\/Vibe(?:War|Brood|Star)Forge(?:\/|$)/i;
-            if (urls.some(u => !allowedUrlRe.test(u))) {
-              hardFlags.push('links-or-spam: external URL');
-            }
-            if (/\b(?:buy\s+now|promo\s+code|discount\s+code|click\s+here|subscribe\s+to\s+my|visit\s+my\s+(?:site|website)|check\s+out\s+my\s+(?:channel|site)|crypto|casino)\b/i.test(fullText)) {
-              hardFlags.push('links-or-spam: promotional/spam phrasing');
-            }
+            const fullText = title + '\n' + body;
+            const hardFlags = scanText(fullText);
 
             const qualityWarnings = [];
             const summaryText = isQuality
@@ -109,10 +138,38 @@ jobs:
               qualityWarnings.push('vague-summary');
             }
 
-            const isSuspicious = hardFlags.length > 0;
+            const { owner, repo } = context.repo;
+
+            // Count valid non-bot occurrence comments on this issue (and screen each comment for poisoning).
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: issue.number,
+              per_page: 100,
+            });
+            let validCommentOccurrences = 0;
+            let poisonedCommentFlags = [];
+            for (const c of comments) {
+              const uType = (c.user && c.user.type) || '';
+              const uLogin = (c.user && c.user.login) || '';
+              if (uType === 'Bot' || uLogin === 'github-actions[bot]') continue;
+              const cb = c.body || '';
+              const isOcc = /<!--\s*forge-feedback-occurrence:/i.test(cb)
+                || /^###\s+Additional occurrence\b/im.test(cb);
+              if (!isOcc) continue;
+              const cFlags = scanText(cb);
+              if (cFlags.length > 0) {
+                poisonedCommentFlags.push(...cFlags);
+              } else {
+                validCommentOccurrences += 1;
+              }
+            }
+            poisonedCommentFlags = [...new Set(poisonedCommentFlags)];
+            const allHardFlags = [...new Set([...hardFlags, ...poisonedCommentFlags])];
+
+            const isSuspicious = allHardFlags.length > 0;
             const needsVerification = isSuspicious || qualityWarnings.length > 0;
 
-            const { owner, repo } = context.repo;
             const keepLabels = existingLabels.filter(
               n => !n.startsWith('count:') && !n.startsWith('severity:') && !n.startsWith('category:')
                 && n !== 'suspicious' && n !== 'needs-verification'
@@ -136,7 +193,7 @@ jobs:
               });
             }
 
-            const count = dupIssues.length + 1;
+            const count = dupIssues.length + validCommentOccurrences + 1;
             desired.add('count:' + count);
 
             if (needsVerification) desired.add('needs-verification');
@@ -157,7 +214,7 @@ jobs:
               labels: [...desired],
             });
 
-            if (context.payload.action === 'opened') {
+            if (!isCommentEvent && context.payload.action === 'opened') {
               const lines = [];
               lines.push('Issue type: `' + typeLabel + '`' + (cat ? ' | category: `' + cat + '`' : '') + '.');
               if (sig) {
@@ -170,7 +227,7 @@ jobs:
                 lines.push('Related `' + typeLabel + '` issues with the same signature: ' + refs + '.');
               }
               if (isSuspicious) {
-                lines.push('Labeled **suspicious** and **needs-verification** (`ready-for-fix` withheld). Matched heuristic(s): ' + hardFlags.map(f => '`' + f + '`').join(', ') + '. Feedback is never auto-accepted; a maintainer must inspect this issue before any fix agent runs (false, harmful, or homogenizing feedback may be rejected with `rejected: <reason>`).');
+                lines.push('Labeled **suspicious** and **needs-verification** (`ready-for-fix` withheld). Matched heuristic(s): ' + allHardFlags.map(f => '`' + f + '`').join(', ') + '. Feedback is never auto-accepted; a maintainer must inspect this issue before any fix agent runs (false, harmful, or homogenizing feedback may be rejected with `rejected: <reason>`).');
               } else if (needsVerification) {
                 lines.push('Labeled **needs-verification** (' + qualityWarnings.join(', ') + '). Fix agents must independently verify and reproduce the claim against the repo rules and mission-variety principles before implementing.');
               }

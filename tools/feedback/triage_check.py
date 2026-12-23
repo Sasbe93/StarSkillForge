@@ -236,6 +236,18 @@ def evaluate_issue_text(title: str, body: str, is_quality: bool = False) -> dict
     return res
 
 
+def evaluate_comment_text(text: str) -> dict:
+    """Screen a follow-up occurrence comment or --distinct reason for poisoning signals."""
+    hard_flags = _scan_text(text or "")
+    suspicious = len(hard_flags) > 0
+    return {
+        "suspicious": suspicious,
+        "needs_verification": suspicious,
+        "hard_flags": hard_flags,
+        "labels": ["needs-verification", "suspicious"] if suspicious else [],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Check a feedback report JSON for quality and poisoning signals.")
     ap.add_argument("report", help="Path to feedback report JSON")
