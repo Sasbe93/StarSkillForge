@@ -2,11 +2,15 @@
 
 **Asked to set up VibeStarForge?** If the user asks you to set up or install this repository (or this is your first session with it), first follow every step in [`START_PROMPT.md`](START_PROMPT.md), section "Full setup instructions", in order, and report back when done.
 
-Skills, rules, measured knowledge, a map-writing library and delivery checks that let AI agents build
-**StarCraft II** maps (campaign missions and ladder maps) to a human playtester's quality bar.
-Sister projects: VibeWarForge (Warcraft III) and VibeBroodForge (StarCraft: Brood War).
+**VibeStarForge** is an **agentic AI toolkit and AI framework for StarCraft II modding**. It equips AI coding agents
+(Claude Code, Cursor, Codex, Copilot, Gemini, and others) with skills, design rules, measured terrain/format knowledge,
+a map-writing library (`sc2forge`), Galaxy/map checkers, and a delivery gate to build and verify custom maps
+(`.SC2Map`), campaign missions, ladder/melee maps, and custom data/mods for the **StarCraft II Galaxy Editor**.
+Sister projects: [VibeWarForge](https://github.com/Sasbe93/VibeWarForge) (Warcraft III) and [VibeBroodForge](https://github.com/Sasbe93/VibeBroodForge) (StarCraft: Brood War).
 
 **Agents: start with [`AGENTS.md`](AGENTS.md)** (short copy-paste setup prompt for new agents, pointing to the full setup steps: [`START_PROMPT.md`](START_PROMPT.md)).
+
+**Keep the forge up to date:** agents should run `git pull --ff-only` at the start of every session and before each new map, mission or campaign task, read new `CHANGELOG.md` entries and changed rules/docs if anything updated, re-run setup/preflight if `DEPENDENCIES.md` changed, and stop and tell the user if local changes block the pull (never discard local user work).
 
 | Path | Contents |
 |---|---|

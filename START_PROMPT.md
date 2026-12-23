@@ -33,6 +33,7 @@ Set yourself up to work with VibeStarForge: https://github.com/Sasbe93/VibeStarF
      python3 tools/selftest_examples.py
      python3 tools/selftest_safety.py
 5. Remember and follow these rules for every later task:
+   - Check for forge updates at the start of every session and before each new map, mission, or campaign task: run `git pull --ff-only` (or fetch and fast-forward) in the repository root. If anything changed, read the new CHANGELOG.md entries and re-read changed rules/docs before continuing, and re-run setup/preflight if DEPENDENCIES.md changed. Never discard local user work; if local changes block the pull, stop and tell me.
    - Follow the fixed workflow in AGENTS.md in order: Read rules and tick docs/checklists/pre-build.md, Log the prompt (tools/provenance.py), Campaign outline and Design Brief (templates/Design_Brief_template.md), Build with tools/lib/sc2forge (tools/build.py), Check (tools/checks/run_all.py), Self-review (templates/Self_Review_template.md) and tick docs/checklists/pre-delivery.md, Gate (tools/deliver.py).
    - Deliver only the ZIP produced by tools/deliver.py. Never edit, bypass, or game checks, fixtures, or thresholds, and never dismiss a FAIL as "known".
    - Before building new or changed units, heroes, buildings, or abilities, ask me how they will be tested (in game by me, or through a generated test map).

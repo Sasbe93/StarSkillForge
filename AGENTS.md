@@ -8,8 +8,13 @@ file. `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/vibestarforge.mdc` and `.github/c
 here. Open the repository root as your workspace and run every command from it.
 
 ## Mandatory workflow (every map, in this order)
-0. **Once per checkout:** `python3 tools/sc2/fetch_external.py` (Galaxy checker and trigger definitions into the
-   git-ignored `external/`), then `python3 tools/selftest.py` must exit 0.
+0. **Check for forge updates & setup:** at the start of every session and before each new map, mission or campaign task,
+   run `git pull --ff-only` (or `git fetch` and fast-forward) in the repository root. If anything changed, read the new
+   `CHANGELOG.md` entries and re-read any changed rules or docs before continuing; re-run setup/preflight if
+   `DEPENDENCIES.md` changed. Never discard local user work — if uncommitted or local changes block the pull, stop and
+   tell the user. Once per checkout (and whenever `DEPENDENCIES.md` changes), run
+   `python3 tools/sc2/fetch_external.py` (Galaxy checker and trigger definitions into the git-ignored `external/`), then
+   `python3 tools/selftest.py` must exit 0.
 1. **Read:** this file, `docs/checklists/pre-build.md` (tick every line), `docs/quality-system.md`, `docs/quality-bar.md`, `docs/lessons.md`, the rules for your task
    (`docs/rules/missions.md` or `docs/rules/ladder-maps.md`, plus `docs/rules/general.md`,
    `docs/rules/campaign-general.md` and `docs/rules/sc2-campaign.md`), `docs/api.md`, and
