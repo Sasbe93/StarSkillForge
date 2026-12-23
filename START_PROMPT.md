@@ -2,15 +2,15 @@
 
 ## Quick start (copy and paste this)
 
-Paste this short prompt into a new AI agent when setting up VibeStarForge for the first time. The agent reads the full setup instructions below from the repository itself, so you do not need to copy them. Give your actual map, mission, or campaign request afterwards.
+Paste this short prompt into a new AI agent when setting up VibeStarForge for the first time. The repository's README.md and AGENTS.md tell the agent to follow the full setup instructions below, so you do not need to copy them. Give your actual map, mission, or campaign request afterwards.
 
 ```text
-Set yourself up to work with VibeStarForge: clone https://github.com/Sasbe93/VibeStarForge, then read START_PROMPT.md in the repository root and follow its section "Full setup instructions" exactly, step by step.
+Set up VibeStarForge for me: https://github.com/Sasbe93/VibeStarForge
 ```
 
 ## Full setup instructions
 
-These are the complete setup steps. The agent follows them after the quick-start prompt above. You can also paste the block below directly if your agent cannot read files from the repository before setup.
+These are the complete setup steps. The agent finds and follows them on its own after the quick-start prompt above. You can also paste the block below directly if your agent cannot read files from the repository before setup.
 
 ```text
 Set yourself up to work with VibeStarForge: https://github.com/Sasbe93/VibeStarForge
