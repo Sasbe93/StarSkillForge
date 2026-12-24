@@ -1,5 +1,5 @@
 {
-  "_comment": "Size-reference proxies for three StarCraft II stock units. Only the numbers come from game data; the shapes are own simplified low-poly reference creatures built from primitives, not the stock models, and contain no model, mesh or texture data.",
+  "_comment": "Size-reference proxies for three StarCraft II stock units. Only the numbers come from game data; the images are own simple 2D side-view illustrations of reference creatures (PNG with transparency), not the stock models, and contain no model, mesh or texture data.",
   "units_world": "world units (1 unit = 1 map cell edge); model scale already applied to heights and selection radii",
   "selection_note": "selection_radius_x_scale is approx., not verified in game",
   "measuring_bar_step": 0.25,
@@ -7,38 +7,38 @@
     {
       "id": "Zergling",
       "label": "Zergling",
-      "shape": "zergling_like",
+      "shape": "sprite_2d_side_view",
       "shape_note": "small, low, forward-leaning six-legged critter with raised scythe blades on the back and a small jawed head (own simplified creation; width and length are decorative, not measured)",
       "height": 0.554,
       "radius": 0.375,
       "inner_radius": null,
       "selection_radius_x_scale": 0.34,
       "model_scale": 0.77,
-      "obj": "tools/sc2model/size_proxies/zergling_proxy.obj"
+      "png": "tools/sc2model/size_proxies/zergling_ref.png"
     },
     {
       "id": "Hydralisk",
       "label": "Hydralisk",
-      "shape": "hydralisk_like",
+      "shape": "sprite_2d_side_view",
       "shape_note": "upright serpentine body rising from a coiled tail, broad hood with spines, two forward scythe arms (own simplified creation; width and length are decorative, not measured)",
       "height": 1.358,
       "radius": 0.625,
       "inner_radius": 0.375,
       "selection_radius_x_scale": 0.428,
       "model_scale": 0.75,
-      "obj": "tools/sc2model/size_proxies/hydralisk_proxy.obj"
+      "png": "tools/sc2model/size_proxies/hydralisk_ref.png"
     },
     {
       "id": "Ultralisk",
       "label": "Ultralisk",
-      "shape": "ultralisk_like",
+      "shape": "sprite_2d_side_view",
       "shape_note": "huge bulky beast on thick legs, low-slung armoured back plates, two large curved sickle tusks sweeping forward (own simplified creation; width and length are decorative, not measured)",
       "height": 2.318,
       "radius": 1,
       "inner_radius": 0.75,
       "selection_radius_x_scale": 1,
       "model_scale": 0.85,
-      "obj": "tools/sc2model/size_proxies/ultralisk_proxy.obj"
+      "png": "tools/sc2model/size_proxies/ultralisk_ref.png"
     }
   ],
   "fields": {

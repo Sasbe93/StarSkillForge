@@ -85,10 +85,11 @@ material's diffuse bitmap is searched next to the model; without one the model i
 ## size_proxies.py
 
 ```
-python3 tools/sc2model/size_proxies.py sheet --out /tmp/size_sheet.png [--three-quarter] [--model new_unit.obj --model-name "New unit"]
+python3 tools/sc2model/size_proxies.py sheet --out /tmp/size_sheet.png [--light] [--model new_unit.obj --model-name "New unit"]
 python3 tools/sc2model/size_proxies.py check
 ```
 
 Renders a side-view size sheet with simplified reference creatures in the sizes of Zergling, Hydralisk and Ultralisk (own
-low-poly creations with the stock heights and radii); `--three-quarter` adds a small three-quarter row. A new model can be placed on the far right. Plain Python, Pillow only for PNG output.
+2D illustrations with transparency, `size_proxies/*_ref.png`, drawn at the stock heights, with the stock radii); `--light`
+uses a light background. A new model can be placed on the far right. Plain Python, Pillow only for PNG output.
 Details: `docs/knowledge/sc2-unit-size-proxies.md`.
