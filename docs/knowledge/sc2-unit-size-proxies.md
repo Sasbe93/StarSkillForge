@@ -9,7 +9,7 @@ data: only the numbers below come from game data. The width of each silhouette i
 |---|---|---|---|---|---|---|
 | Zergling | Zergling-sized reference creature: small, low six-legged critter with two raised scythe blades on the back and a small jawed head | 0.554 | 0.375 | - | ~0.340 | 0.77 |
 | Hydralisk | Hydralisk-sized reference creature: upright serpentine body with a long tail stretched open backwards along the ground, horned hooded head, two forward scythe arms | 1.358 | 0.625 | 0.375 | ~0.428 | 0.75 |
-| Ultralisk | Ultralisk-sized reference creature, a mammoth stand-in: woolly mammoth in side view, shaggy body on four legs, domed head, trunk and two curved tusks sweeping forward | 2.318 | 1.0 | 0.75 | ~1.000 | 0.85 |
+| Ultralisk | Ultralisk-sized reference creature, a Zerg-like armoured mammoth stand-in: heavy mammoth-like quadruped in side view with a trunk-like snout, chitinous segmented carapace plates and spiky ridges over the back, two large curved blade-like tusks sweeping forward and up, thick armoured legs | 2.318 | 1.0 | 0.75 | ~1.000 | 0.85 |
 
 - **Height**: top of the stock model above ground z = 0 in Stand, in world units, model scale applied. Each sprite is
   scaled so that its visible height (top of the visible pixels to the lowest foot) is exactly this height, with the
