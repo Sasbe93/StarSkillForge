@@ -29,6 +29,11 @@ The ten parts of an exportable agent and where they live in this repository:
 | `format/README.md` and the other files in `format/` | What the SC2 Editor expects in a map archive (components, terrain, objects, triggers, editor invisibility) |
 | `custom-content-notes.md` | Custom units, abilities and models: partly implemented API and checks, planned parts (editor loading unverified) |
 
+## Setup
+| File | Topic |
+|---|---|
+| `install-options.md` | Installation mode (complete or specific), question list, recorded choices in `feedback/forge-install.json` |
+
 ## Process and quality
 | File | Topic |
 |---|---|
