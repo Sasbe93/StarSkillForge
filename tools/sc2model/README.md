@@ -90,6 +90,6 @@ python3 tools/sc2model/size_proxies.py check
 ```
 
 Renders a side-view size sheet with simplified reference creatures in the sizes of Zergling, Hydralisk and Ultralisk (own
-2D illustrations with transparency, `size_proxies/*_ref.png`, drawn at the stock heights, with the stock radii); `--light`
+2D single-colour silhouettes with transparency, `size_proxies/*_ref.png`, drawn at the stock heights, with the stock radii); `--light`
 uses a light background. A new model can be placed on the far right. Plain Python, Pillow only for PNG output.
 Details: `docs/knowledge/sc2-unit-size-proxies.md`.

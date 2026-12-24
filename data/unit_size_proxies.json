@@ -1,5 +1,5 @@
 {
-  "_comment": "Size-reference proxies for three StarCraft II stock units. Only the numbers come from game data; the images are own simple 2D side-view illustrations of reference creatures (PNG with transparency), not the stock models, and contain no model, mesh or texture data.",
+  "_comment": "Size-reference proxies for three StarCraft II stock units. Only the numbers come from game data; the images are own simple single-colour 2D side-view silhouettes of reference creatures (PNG with transparency), not the stock models, and contain no model, mesh or texture data.",
   "units_world": "world units (1 unit = 1 map cell edge); model scale already applied to heights and selection radii",
   "selection_note": "selection_radius_x_scale is approx., not verified in game",
   "measuring_bar_step": 0.25,

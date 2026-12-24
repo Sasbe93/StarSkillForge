@@ -1,9 +1,9 @@
 # Unit size proxies (Zergling-sized, Hydralisk-sized, Ultralisk-sized reference creatures)
 
 Size references for size sheets of new StarCraft II unit models, so the stock models do not have to be extracted
-again. The proxies are **own simple 2D side-view illustrations** of reference creatures (PNG with transparency,
+again. The proxies are **own simple 2D side-view silhouettes** of reference creatures (PNG with transparency,
 profile facing right). They are simplified look-alikes, not the stock models, and contain no model, mesh or texture
-data: only the numbers below come from game data. The width of each illustration is decorative.
+data: only the numbers below come from game data. The width of each silhouette is decorative.
 
 | Proxy | Reference creature | Height | Radius | InnerRadius | Selection radius x scale | Model scale |
 |---|---|---|---|---|---|---|

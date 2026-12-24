@@ -5,7 +5,7 @@
         [--model-scale S] [--model-radius R] [--model-selection S] [--px-per-unit 220] [--light]
   python3 tools/sc2model/size_proxies.py check            # committed sprites and data file are consistent
 
-The proxies are own 2D side-view illustrations (PNG with alpha) in tools/sc2model/size_proxies/, drawn at the stock
+The proxies are own 2D side-view silhouettes (single-colour PNG with alpha) in tools/sc2model/size_proxies/, drawn at the stock
 heights and with the stock radii from data/unit_size_proxies.json. They are not the stock models and contain no model
 data. Plain Python only (Pillow for PNG output); no Blender.
 The new model, if given, is drawn as a shaded side view (front -Y on the left); the sprites face right.
@@ -263,7 +263,7 @@ def render_sheet(out, model=None, model_name='New model', model_scale=1.0, model
     d = ImageDraw.Draw(img)
     fT, fH, fN = _font(26, True), _font(20), _font(24, True)
     d.text((margin_l, 24), 'Unit size references: simplified reference creatures (side view, one shared scale)', font=fT, fill=FG)
-    d.text((margin_l, 64), 'Heights in world units from ground z = 0. Own simplified illustrations, not the stock models.', font=fH, fill=MUT)
+    d.text((margin_l, 64), 'Heights in world units from ground z = 0. Own simplified silhouettes, not the stock models.', font=fH, fill=MUT)
     d.text((margin_l, 94), 'Selection radius: approx., not verified in game. Radius = UnitData Radius.', font=fH, fill=MUT)
     # measuring bar
     bx = margin_l + 60
