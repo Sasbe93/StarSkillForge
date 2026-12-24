@@ -1,15 +1,15 @@
-# Unit size proxies (Zergling-sized, Hydralisk-sized, Ultralisk-sized reference creatures)
+# Unit size proxies (Zergling, Hydralisk, Ultralisk)
 
 Size references for size sheets of new StarCraft II unit models, so the stock models do not have to be extracted
-again. The proxies are **own simple 2D side-view silhouettes** of reference creatures (PNG with transparency,
-profile facing right). They are simplified look-alikes, not the stock models, and contain no model, mesh or texture
-data: only the numbers below come from game data. The width of each silhouette is decorative.
+again. The proxies are **simplified 2D side-view silhouettes traced from the stock models** in their Stand pose, minimally
+altered (slight outline smoothing and a 2 % height stretch before rescaling to the stock height), as single-colour PNG
+with transparency, profile facing right. They contain no model, mesh or texture data.
 
-| Proxy | Reference creature | Height | Radius | InnerRadius | Selection radius x scale | Model scale |
+| Proxy | Silhouette | Height | Radius | InnerRadius | Selection radius x scale | Model scale |
 |---|---|---|---|---|---|---|
-| Zergling | Zergling-sized reference creature: small, low six-legged critter with two raised scythe blades on the back and a small jawed head | 0.554 | 0.375 | - | ~0.340 | 0.77 |
-| Hydralisk | Hydralisk-sized reference creature: upright serpentine body with a long tail stretched open backwards along the ground, horned hooded head, two forward scythe arms | 1.358 | 0.625 | 0.375 | ~0.428 | 0.75 |
-| Ultralisk | Ultralisk-sized reference creature, a Zerg-like armoured mammoth stand-in: heavy mammoth-like quadruped in side view with a trunk-like snout, chitinous segmented carapace plates and spiky ridges over the back, two large curved blade-like tusks sweeping forward and up, thick armoured legs | 2.318 | 1.0 | 0.75 | ~1.000 | 0.85 |
+| Zergling | Zergling: simplified silhouette traced from the stock model, minimally altered | 0.554 | 0.375 | - | ~0.340 | 0.77 |
+| Hydralisk | Hydralisk: simplified silhouette traced from the stock model, minimally altered | 1.358 | 0.625 | 0.375 | ~0.428 | 0.75 |
+| Ultralisk | Ultralisk: simplified silhouette traced from the stock model, minimally altered | 2.318 | 1.0 | 0.75 | ~1.000 | 0.85 |
 
 - **Height**: top of the stock model above ground z = 0 in Stand, in world units, model scale applied. Each sprite is
   scaled so that its visible height (top of the visible pixels to the lowest foot) is exactly this height, with the
@@ -29,7 +29,7 @@ data: only the numbers below come from game data. The width of each silhouette i
 ## Placing a new model beside the proxies
 1. **Same ground line**: put the new model with its feet on z = 0, like the sprites. Use its Stand pose.
 2. **Same scale**: apply the new model's intended model scale (actor or `CModel` scale) so all heights are in world units.
-3. **Order**: Zergling-sized, Hydralisk-sized, Ultralisk-sized reference creature, and the **new model on the far right**.
+3. **Order**: Zergling, Hydralisk, Ultralisk silhouettes, and the **new model on the far right**.
 4. **Measuring bar** beside them with marks every **0.25** world units (whole units labelled).
 5. **Selection ellipse** on the ground under each item (width = 2 x selection radius), and the selection circle and
    `Radius` of the new unit must match its chosen size. Mark selection values "approx., not verified in game".

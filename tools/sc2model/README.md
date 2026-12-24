@@ -19,7 +19,7 @@ Blender themselves. All checks are static: they do not replace a test in StarCra
 | `m3_inspect.py` | Python | lists model contents and checks the load/save round trip |
 | `facing_check.py` | Python | facing (-Y forward) and visibility check |
 | `preview_video.py` | Blender + ffmpeg | preview video with every sequence once |
-| `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with simplified Zergling-sized, Hydralisk-sized and Ultralisk-sized reference creatures (`docs/knowledge/sc2-unit-size-proxies.md`) |
+| `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with simplified Zergling, Hydralisk and Ultralisk silhouettes (`docs/knowledge/sc2-unit-size-proxies.md`) |
 
 ## make_sample.py
 
@@ -89,7 +89,7 @@ python3 tools/sc2model/size_proxies.py sheet --out /tmp/size_sheet.png [--light]
 python3 tools/sc2model/size_proxies.py check
 ```
 
-Renders a side-view size sheet with simplified reference creatures in the sizes of Zergling, Hydralisk and Ultralisk (own
-2D single-colour silhouettes with transparency, `size_proxies/*_ref.png`, drawn at the stock heights, with the stock radii); `--light`
+Renders a side-view size sheet with simplified silhouettes of Zergling, Hydralisk and Ultralisk (traced from the stock
+models, minimally altered; 2D single-colour silhouettes with transparency, `size_proxies/*_ref.png`, drawn at the stock heights, with the stock radii); `--light`
 uses a light background. A new model can be placed on the far right. Plain Python, Pillow only for PNG output.
 Details: `docs/knowledge/sc2-unit-size-proxies.md`.
