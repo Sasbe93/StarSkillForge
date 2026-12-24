@@ -56,3 +56,12 @@ To try the tools without any asset, generate a small sample with `tools/sc2model
 - Team colour lost because the material uses alpha blend/test.
 - Missing `Ref_Head`: the static facing test cannot run (warning); check side views.
 - Left/right inverted limb or wing motion that looks fine from one side: compare front and three-quarter views.
+
+## Reference-video recreation (`GEN-MODELREF-01`..`07`)
+When recreating a model, portrait, or animation from a reference video, follow `docs/knowledge/sc2-m3-animation-design.md` section 10:
+- Compare the **full timeline frame by frame**, including the **idle start** (rest posture, jaw/mouth gap, appendages, hanging fluids) — never only sparse peaks.
+- Replace rigid static fluid meshes with **living simulated fluids** baked to `.m3` bone TRS keyframes; drive dual-anchor strands from the **actual moving jaw/surface anchors** (stretch, volume-conserving thinning, catenary sag, swing, tear-off into falling drops, snap splatter, collapse/re-form on closing).
+- Respect baked-sim `.m3` limits (bone budget, root-parented unit segments, viscous damping against snap Z-kinks, smooth tubes without dumbbell joints, per-sequence bounds, round-trip texture checks).
+- Separate **wet glossy film** zones from **matte/dry** zones with exact UV/geometry masks (no uniform plastic shine).
+- Review **full-timeline contact sheets** yourself, then deliver a **side-by-side MP4** + standalone preview MP4 (both `libx264`, `yuv420p`, `+faststart`, decode-checked) + focused compare JPGs (idle start, articulated parts, fluids, wet/dry surfaces).
+- State explicitly when only Blender-rendered (not tested in SC2) and include an **honest remaining-gaps list**.

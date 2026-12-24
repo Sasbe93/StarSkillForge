@@ -1164,6 +1164,27 @@
         "design_brief",
         "self_review"
       ]
+    },
+    "GEN-MODELREF-01": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-02": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-03": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-04": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-05": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-06": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-07": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
     }
   }
 }

@@ -73,3 +73,67 @@ Practical rules and pitfalls distilled from building and validating custom StarC
 - **Always self-review every animation frame by frame** on orthographic **side, front, and 3/4** contact sheets before rendering a preview video. Front/3/4 views immediately reveal inverted left/right arm or wing rotation signs that look plausible from a single side angle.
 - **Final preview video** must be rendered from the **re-imported `.m3`** (not the source `.blend`), showing one model in one player colour (at most one colour switch), playing each animation once with a top caption, encoded with `libx264`, `yuv420p`, `+faststart`.
 - Always verify the encoded MP4 decodes cleanly (`ffmpeg -v error -i out.mp4 -f null -`) and visually inspect extracted frames from the encoded MP4 before delivering.
+
+## 10. Reference-Video Recreation Standard (`GEN-MODELREF-01`..`07`)
+
+When recreating a model, portrait, or animation from a reference video, follow this generic quality bar before delivery.
+Static checks and Blender renders remain **pre-engine evidence**, never in-game proof.
+
+### 10.1 Full-timeline comparison including idle start (`GEN-MODELREF-01`)
+- Compare the **entire reference timeline frame by frame**, starting from **frame 0 (idle start)** — never inspect only
+  marked peaks or sparse key timestamps.
+- Match the idle start posture explicitly: resting mouth/jaw gap, secondary appendage separation, gaze, breathing sway,
+  and already-present hanging fluids or particles.
+- Remodel articulated side parts (mandibles, fins, flaps, jaw plates) directly against reference frames for silhouette,
+  thickness, serration/membrane translucency, spread angle, and timing.
+
+### 10.2 Living simulated fluids reacting to moving geometry (`GEN-MODELREF-02`)
+- Never ship rigid, static bars or frozen meshes to represent saliva, slime, blood, water, or strands.
+- Use a physical simulation (for example Verlet chains, cloth, softbody, or equivalent) baked to bone/vertex animation.
+- **Anchor fluids directly to the moving surfaces they connect**: dual-anchor strands spanning articulated jaws, beaks,
+  or limbs must be driven by the **actual animated world-space anchor positions** every frame:
+  - stretch smoothly as the gape widens;
+  - thin out with approximate volume conservation (`r ~ 1 / sqrt(length_ratio)`);
+  - sag in a catenary curve inversely proportional to tension and swing with head/body inertia;
+  - tear off above a break threshold into quivering recoiling stubs plus falling teardrop beads under gravity;
+  - trigger small spray/splatter bursts on rapid closing snaps;
+  - collapse and re-form cleanly when the surfaces close again.
+- Review dynamic opening, peak gape, closing snap, and idle hang phases **frame by frame** against the reference.
+
+### 10.3 Baked-simulation `.m3` limits and solver stability (`GEN-MODELREF-03`)
+- StarCraft II `.m3` has no runtime cloth or softbody solver; bake simulated strands and droplets into standard bone
+  TRS keyframes.
+- Track the **bone budget** and prefer **root-parented unit-segment bones** oriented along local `+Z`: computing
+  `M_pose = M_arm^-1 * M_target * M_rest` yields exact world-space segment placement, orientation, length (`scale.z`),
+  and radius (`scale.x/y`) with zero parent-chain shear.
+- Keep intermediate strand segments smoothly cylindrical (reserve teardrop flare only for the free tip) so chains never
+  read as rigid, bone-shaped, or dumbbell-jointed segments.
+- Clamp per-step Verlet velocity and apply gentle viscous alignment (vertical plumb relaxation on hanging strands,
+  catenary relaxation on bridged strands) so rapid closing snaps never introduce Z-fold kinks or zigzag jumps.
+- Verify diffuse/normal/specular/alpha texture layers survive M3 re-import, recompute tight per-sequence bounding
+  spheres covering dynamic drips and sprays, and keep the delivery archive within the target size budget.
+
+### 10.4 Wet vs matte/dry material zones (`GEN-MODELREF-04`)
+- Paint and mask **material zones intentionally** using geometry- or UV-derived masks: glossy liquid film (clearcoat,
+  high specular, lower roughness, subtle scattered wet beads/drops) on wet carapace, brow, or membrane zones, paired
+  with **matte, dry roughness** and zero clearcoat on dry plates or undersides.
+- Avoid uniform plastic sheen across the entire mesh and check for flat specular blowout on low-poly facets.
+
+### 10.5 Contact-sheet self-review (`GEN-MODELREF-05`)
+- Generate matched **reference-vs-recreation contact sheets** covering the full timeline (idle start, early motion,
+  opening/gape phases, fluid/snap peaks, closed holds, and peak silhouette/roar frames).
+- Visually inspect every sheet yourself, log concrete defects per region, fix them, and re-render before packaging.
+
+### 10.6 Side-by-side MP4 delivery and focused compares (`GEN-MODELREF-06`)
+- Render deliverables from the **re-imported `.m3`** (not the source `.blend`).
+- Deliver alongside the validated asset ZIP:
+  1. A timing-synced **side-by-side MP4** (reference vs recreation, `libx264`, `yuv420p`, `+faststart`).
+  2. A standalone **preview MP4** (`libx264`, `yuv420p`, `+faststart`).
+  3. Decode-check both MP4s with `ffmpeg -v error -i <file> -f null -` and inspect extracted frames.
+  4. Focused comparison **JPG stills** covering idle start, articulated side parts, dynamic fluids, and wet/dry surfaces.
+
+### 10.7 Honest gap list and verification scope (`GEN-MODELREF-07`)
+- State clearly whether the asset is **Blender-rendered only** and **not yet tested in StarCraft II**.
+- Include an **honest remaining-gaps list** distinguishing resolved defects from real topology, shading, lighting,
+  or engine constraints (such as low-poly highlight facets, simplified fluid silhouettes, or baked vs real-time lighting).
+- Never claim a recreation is "identical" or "in-game verified" without evidence from both full-timeline review and SC2.
