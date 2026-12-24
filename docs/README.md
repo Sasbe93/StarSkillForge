@@ -7,6 +7,7 @@ The ten parts of an exportable agent and where they live in this repository:
 |---|---|
 | System prompt (role, identity, rules, goals) | `AGENTS.md`; pointers `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/vibestarforge.mdc`, `.github/copilot-instructions.md` |
 | Instructions | `AGENTS.md` (mandatory workflow), `docs/checklists/pre-build.md`, `docs/checklists/pre-delivery.md` |
+| Forge info | `forge-info.md` (rough capability overview; shown when the user writes the forge info command, see `AGENTS.md`) |
 | Skills | `skills/` (`skills/README.md` lists them) |
 | Workflows | `docs/workflows.md` |
 | Knowledge base | this page: the guides below, `data/`, `templates/`, `campaigns/` |
@@ -25,7 +26,7 @@ The ten parts of an exportable agent and where they live in this repository:
 | `ladder-map-design.md` | Ladder and melee map design |
 | `terrain/measurements.md`, `terrain/base-layout.md` | Measured terrain and base numbers from Blizzard ladder maps |
 | `format/README.md` and the other files in `format/` | What the SC2 Editor expects in a map archive (components, terrain, objects, triggers, editor invisibility) |
-| `custom-content-notes.md` | Planned custom units, abilities and models: API, files, checks (unverified) |
+| `custom-content-notes.md` | Custom units, abilities and models: partly implemented API and checks, planned parts (editor loading unverified) |
 
 ## Process and quality
 | File | Topic |

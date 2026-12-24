@@ -10,6 +10,8 @@ Sister projects: [VibeWarForge](https://github.com/Sasbe93/VibeWarForge) (Warcra
 
 **Agents: start with [`AGENTS.md`](AGENTS.md)** (short copy-paste setup prompt for new agents, pointing to the full setup steps: [`START_PROMPT.md`](START_PROMPT.md)).
 
+**What can this forge do?** Write `#vibestarforgeinfo` to your agent to get a rough overview of its capabilities ([`docs/forge-info.md`](docs/forge-info.md)).
+
 **Keep the forge up to date:** agents should run `git pull --ff-only` at the start of every session and before each new map, mission or campaign task, read new `CHANGELOG.md` entries and changed rules/docs if anything updated, re-run setup/preflight if `DEPENDENCIES.md` changed, and stop and tell the user if local changes block the pull (never discard local user work).
 
 | Path | Contents |

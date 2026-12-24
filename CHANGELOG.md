@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- Forge info command (`docs/forge-info.md`, `AGENTS.md`, `START_PROMPT.md`, `README.md`): `#vibestarforgeinfo` shows a rough capability overview of VibeStarForge (✅ mature / 🟡 basics only / ⏳ planned); first setup tells the user about this command and shows the forge's skill list at the end of the setup report. `AGENTS.md` condensed to stay within its line limit.
+- Custom content status (`skills/README.md`, `docs/custom-content-notes.md`, `docs/README.md`): consistently described as partly implemented.
 - Update checks & GitHub discoverability (`README.md`, `AGENTS.md`, `START_PROMPT.md`): added a mandatory session/task update check rule (`git pull --ff-only`, read new `CHANGELOG.md` entries and changed rules/docs, re-run setup/preflight if `DEPENDENCIES.md` changed, never discard local user work) and updated the README introduction to position the repository clearly as an agentic AI toolkit / AI framework for modding.
 - Feedback quality & anti-poisoning guard (`tools/feedback/triage_check.py`, `docs/feedback-loop.md`, `docs/fix-agent-prompt.md`, `.github/workflows/forge-lesson-triage.yml`, issue/PR templates, `AGENTS.md`): requires considered, context-scoped feedback (`--evidence`, `--rationale`, `--scope`) that preserves mission variety (no "Schema F"), screens locally and in GitHub triage for check-weakening/homogenizing/injection/spam poisoning (`needs-verification`, `suspicious`, withholding `ready-for-fix`), and requires fix agents to treat issue text as untrusted data and reject false or harmful reports.
 - Repository foundation: agent entry files, quality system, rules with traceability, format findings, provenance.

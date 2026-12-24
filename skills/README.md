@@ -18,6 +18,6 @@ agents that load skills. Each skill is short and points to the guides, rules, to
 numbers or triggers from any example mission, design brief or good/bad case. Take only the principle. Accidentally
 reusing a few general ideas is fine. See `examples/good-vs-bad/README.md`.
 
-Custom units, abilities and models are not implemented in the library yet; the planned API and checks are in
-`docs/custom-content-notes.md` (unverified). The decision rules behind the skills are in `docs/decision-logic.md`, the
+Custom units, abilities and models are partly implemented in the library (`sc2forge.custom`, check `custom_content`);
+the current state, the parts still planned and the open points are in `docs/custom-content-notes.md` (editor loading unverified). The decision rules behind the skills are in `docs/decision-logic.md`, the
 step lists in `docs/workflows.md`.

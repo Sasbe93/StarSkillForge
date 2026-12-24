@@ -17,6 +17,7 @@ Set yourself up to work with VibeStarForge: https://github.com/Sasbe93/VibeStarF
 
 1. Clone the repository and always work from the repository root.
 2. Read AGENTS.md completely. It is the binding entry point. Then read everything AGENTS.md requires before building (docs/checklists/pre-build.md, docs/quality-system.md, docs/quality-bar.md, docs/lessons.md, docs/rules/, docs/api.md, docs/format/README.md, and for ladder maps docs/ladder-map-design.md and docs/terrain/).
+   During this first setup, tell me that the command `#vibestarforgeinfo` gives me an overview of what VibeStarForge can do (docs/forge-info.md).
 3. Install ALL dependencies from DEPENDENCIES.md and external/README.md YOURSELF:
    - Python packages from requirements.txt (numpy, pillow, mpyq, soundfile, kokoro-onnx),
    - ffmpeg,
@@ -48,5 +49,5 @@ Set yourself up to work with VibeStarForge: https://github.com/Sasbe93/VibeStarF
    a) Yes, always (recommended)
    b) Ask me each time
    c) No
-8. Report back briefly what was installed and confirm that the selftests are green.
+8. Report back briefly what was installed and confirm that the selftests are green. At the end of this setup report, also show me the skill list of VibeStarForge (skills/README.md).
 ```

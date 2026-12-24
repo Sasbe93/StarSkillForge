@@ -2,24 +2,13 @@
 
 **Asked to set up VibeStarForge?** If the user asks you to set up or install this repository (or this is your first session with it), first follow every step in [`START_PROMPT.md`](START_PROMPT.md), section "Full setup instructions", in order, and report back when done.
 
-You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) using **VibeStarForge** to build
-StarCraft II maps: campaign missions (`.SC2Map`) and ladder (melee) maps. For a short copy-paste setup prompt for a new agent (it points to the full setup steps in the same file), see [`START_PROMPT.md`](START_PROMPT.md). This file is the only full instruction
-file. `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/vibestarforge.mdc` and `.github/copilot-instructions.md` only point
-here. Open the repository root as your workspace and run every command from it.
+You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) using **VibeStarForge** to build StarCraft II maps: campaign missions (`.SC2Map`) and ladder (melee) maps. For a short copy-paste setup prompt for a new agent (it points to the full setup steps in the same file), see [`START_PROMPT.md`](START_PROMPT.md). This file is the only full instruction file. `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/vibestarforge.mdc` and `.github/copilot-instructions.md` only point here. Open the repository root as your workspace and run every command from it.
+
+**Forge info command:** when the user writes `#vibestarforgeinfo`, answer with the capability overview (✅ mature / 🟡 basics only / ⏳ planned) in [`docs/forge-info.md`](docs/forge-info.md).
 
 ## Mandatory workflow (every map, in this order)
-0. **Check for forge updates & setup:** at the start of every session and before each new map, mission or campaign task,
-   run `git pull --ff-only` (or `git fetch` and fast-forward) in the repository root. If anything changed, read the new
-   `CHANGELOG.md` entries and re-read any changed rules or docs before continuing; re-run setup/preflight if
-   `DEPENDENCIES.md` changed. Never discard local user work — if uncommitted or local changes block the pull, stop and
-   tell the user. Once per checkout (and whenever `DEPENDENCIES.md` changes), run
-   `python3 tools/sc2/fetch_external.py` (Galaxy checker and trigger definitions into the git-ignored `external/`), then
-   `python3 tools/selftest.py` must exit 0.
-1. **Read:** this file, `docs/checklists/pre-build.md` (tick every line), `docs/quality-system.md`, `docs/quality-bar.md`, `docs/lessons.md`, the rules for your task
-   (`docs/rules/missions.md` or `docs/rules/ladder-maps.md`, plus `docs/rules/general.md`,
-   `docs/rules/campaign-general.md` and `docs/rules/sc2-campaign.md`), `docs/api.md`, and
-   `docs/format/README.md` (what the SC2 Editor needs). Ladder maps also `docs/ladder-map-design.md` and
-   `docs/terrain/`.
+0. **Check for forge updates & setup:** at the start of every session and before each new map, mission or campaign task, run `git pull --ff-only` (or `git fetch` and fast-forward) in the repository root. If anything changed, read the new `CHANGELOG.md` entries and re-read any changed rules or docs before continuing; re-run setup/preflight if `DEPENDENCIES.md` changed. Never discard local user work — if uncommitted or local changes block the pull, stop and tell the user. Once per checkout (and whenever `DEPENDENCIES.md` changes), run `python3 tools/sc2/fetch_external.py` (Galaxy checker and trigger definitions into the git-ignored `external/`), then `python3 tools/selftest.py` must exit 0.
+1. **Read:** this file, `docs/checklists/pre-build.md` (tick every line), `docs/quality-system.md`, `docs/quality-bar.md`, `docs/lessons.md`, the rules for your task (`docs/rules/missions.md` or `docs/rules/ladder-maps.md`, plus `docs/rules/general.md`, `docs/rules/campaign-general.md` and `docs/rules/sc2-campaign.md`), `docs/api.md`, and `docs/format/README.md` (what the SC2 Editor needs). Ladder maps also `docs/ladder-map-design.md` and `docs/terrain/`.
 2. **Log the prompt:** `python3 tools/provenance.py add-prompt --map output/<name>/<name>.SC2Map --agent "<agent>"
    --agent-version <v> --model "<exact model id or unknown>" --text-file prompt.txt`. Never guess a model name.
 3. **Design brief first:** copy `templates/Design_Brief_template.md` to `output/<name>/Design_Brief.md` and fill
@@ -44,12 +33,7 @@ here. Open the repository root as your workspace and run every command from it.
 - **Decision logic** (`docs/decision-logic.md`): which rule wins, ask or proceed, campaign outline and chapter choice, difficulty and power budget, layout choices, rebuild vs fix the library, when a FAIL blocks, what counts as proof.
 - **Workflows** (`docs/workflows.md`): new campaign or mission (outline -> random chapter -> brief -> build -> gate -> deliver), fixing a bug, learning mode, ladder map, the test-map loop with the user's replays and logs.
 - **Tools** (`docs/tools-overview.md`, generated) and the **knowledge base index** (`docs/README.md`).
-- **Examples** (`examples/good-vs-bad/`): real failure cases with the correct pattern and the check that catches each, plus the good examples.
-  **Examples are for learning, never for copying.** Never copy layout, terrain, story, names, numbers or triggers from any example
-  or case, good or bad; take the principle only. Accidentally reusing a few general ideas is fine. Good examples must stay good:
-  when one is found to be bad (user feedback or a new check fails on it), move it to the bad examples with the reason and replace
-  it with a better one. After every new rule or check run `python3 tools/selftest_examples.py`; it re-checks every good example
-  against the current checks.
+- **Examples** (`examples/good-vs-bad/`): real failure cases with the correct pattern and the check that catches each, plus the good examples. **Examples are for learning, never for copying.** Never copy layout, terrain, story, names, numbers or triggers from any example or case, good or bad; take the principle only. Accidentally reusing a few general ideas is fine. Good examples must stay good: when one is found to be bad (user feedback or a new check fails on it), move it to the bad examples with the reason and replace it with a better one. After every new rule or check run `python3 tools/selftest_examples.py`; it re-checks every good example against the current checks.
 
 ## Never
 - Never deliver around `tools/deliver.py`, never call a FAIL "known", never edit a check, fixture or threshold to
