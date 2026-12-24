@@ -9,6 +9,7 @@ description: Use when the user asks to model, build or animate a new StarCraft I
 
 Wiring an imported model into a map (actors, model links, imports folder): see `skills/sc2-custom-models/SKILL.md`.
 Detailed animation rules and pitfalls: `docs/knowledge/sc2-m3-animation-design.md`. Tool usage: `tools/sc2model/README.md`.
+Unit size references: generic size proxies for Zergling, Hydralisk and Ultralisk in `docs/knowledge/sc2-unit-size-proxies.md`.
 
 > Static checks and Blender renders are **not** in-game proof. Final verification is loading the `.m3` in the StarCraft II Editor and testing in game.
 

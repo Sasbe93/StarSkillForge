@@ -19,6 +19,7 @@ Blender themselves. All checks are static: they do not replace a test in StarCra
 | `m3_inspect.py` | Python | lists model contents and checks the load/save round trip |
 | `facing_check.py` | Python | facing (-Y forward) and visibility check |
 | `preview_video.py` | Blender + ffmpeg | preview video with every sequence once |
+| `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with generic Zergling/Hydralisk/Ultralisk size proxies (`docs/knowledge/sc2-unit-size-proxies.md`) |
 
 ## make_sample.py
 
@@ -80,3 +81,14 @@ Imports the `.m3` with m3studio and renders it with Workbench from the front (-Y
 animation group is played once in file order with its name as a caption. The diffuse texture is `--diffuse`, otherwise the
 material's diffuse bitmap is searched next to the model; without one the model is grey. Encodes H.264
 (`libx264`, `yuv420p`, `+faststart`) and decode-checks the MP4 with ffmpeg. Prints `PREVIEW OK` or `PREVIEW FAIL`.
+
+## size_proxies.py
+
+```
+python3 tools/sc2model/size_proxies.py sheet --out /tmp/size_sheet.png [--model new_unit.obj --model-name "New unit"]
+python3 tools/sc2model/size_proxies.py check
+```
+
+Renders a side-view size sheet with generic size proxies for Zergling, Hydralisk and Ultralisk (abstract shapes with the
+stock heights and radii) and, optionally, a new model on the far right. Plain Python, Pillow only for PNG output.
+Details: `docs/knowledge/sc2-unit-size-proxies.md`.
