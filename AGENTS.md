@@ -1,10 +1,10 @@
 # AGENTS.md - start here
 
-**Asked to set up VibeStarForge?** If the user asks you to set up or install this repository (or this is your first session with it), first follow every step in [`START_PROMPT.md`](START_PROMPT.md), section "Full setup instructions", in order, and report back when done.
+**Asked to set up StarSkillForge?** If the user asks you to set up or install this repository (or this is your first session with it), first follow every step in [`START_PROMPT.md`](START_PROMPT.md), section "Full setup instructions", in order, and report back when done.
 
-You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) using **VibeStarForge** to build StarCraft II maps: campaign missions (`.SC2Map`) and ladder (melee) maps. For a short copy-paste setup prompt for a new agent (it points to the full setup steps in the same file), see [`START_PROMPT.md`](START_PROMPT.md). This file is the only full instruction file. `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/vibestarforge.mdc` and `.github/copilot-instructions.md` only point here. Open the repository root as your workspace and run every command from it.
+You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) using **StarSkillForge** to build StarCraft II maps: campaign missions (`.SC2Map`) and ladder (melee) maps. For a short copy-paste setup prompt for a new agent (it points to the full setup steps in the same file), see [`START_PROMPT.md`](START_PROMPT.md). This file is the only full instruction file. `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/starskillforge.mdc` and `.github/copilot-instructions.md` only point here. Open the repository root as your workspace and run every command from it.
 
-**Forge info command:** when the user writes `#vibestarforgeinfo`, answer with the capability overview (✅ mature / 🟡 basics only / ⏳ planned) in [`docs/forge-info.md`](docs/forge-info.md).
+**Forge info command:** when the user writes `#starskillforgeinfo`, answer with the capability overview (✅ mature / 🟡 basics only / ⏳ planned) in [`docs/forge-info.md`](docs/forge-info.md).
 
 ## Mandatory workflow (every map, in this order)
 0. **Check for forge updates & setup:** at the start of every session and before each new map, mission or campaign task, run `git pull --ff-only` (or `git fetch` and fast-forward) in the repository root. If anything changed, read the new `CHANGELOG.md` entries and re-read any changed rules or docs before continuing; re-run setup/preflight if `DEPENDENCIES.md` changed. Never discard local user work — if uncommitted or local changes block the pull, stop and tell the user. Once per checkout (and whenever `DEPENDENCIES.md` changes), run `python3 tools/sc2/fetch_external.py` (Galaxy checker and trigger definitions into the git-ignored `external/`), then `python3 tools/selftest.py` must exit 0.
@@ -66,14 +66,14 @@ Whenever any check failed or the player reported an error (for example, an edito
    - If `ask` or `unset`: show the user the exact sanitized report text and ask with this fixed template (no dark patterns, honest wording):
      ```text
      An error occurred in this session (<short error label>). It cost roughly <time/effort> to diagnose and fix.
-     With your report, the next user of VibeStarForge can get an automatic check or warning before hitting it.
+     With your report, the next user of StarSkillForge can get an automatic check or warning before hitting it.
 
      Exact report that would be sent (sanitized — no maps, paths, usernames, emails, or game data):
      ---
      <exact output of report.py show>
      ---
 
-     May I submit this sanitized report as a GitHub issue to Sasbe93/VibeStarForge?
+     May I submit this sanitized report as a GitHub issue to Sasbe93/StarSkillForge?
      - Yes (recommended) — submit this report now
      - No — keep it local only
      - Always allow — submit sanitized reports automatically in future sessions (saved in feedback/consent.json; you can change it any time)
@@ -95,12 +95,12 @@ Only submit **genuinely considered** error or playtest feedback:
 1. Write a sanitized report: `python3 tools/feedback/report.py add --report-type playtest-feedback --category <fun|difficulty|pacing|balance|clarity|broken|other> --severity <map-does-not-start|blocker|error|warn> --message "<summary>" --pattern "<generic design lesson>"` (review exact text with `report.py show`).
 2. Check `playtest_consent` in `feedback/consent.json` (kept separate from error-report `consent`). If `no`, keep local only. If `ask` or `unset`, show the exact sanitized report and ask with this fixed template:
    ```text
-   Thanks for playtesting. With your sanitized feedback, the next map built with VibeStarForge can avoid this issue or keep what worked.
+   Thanks for playtesting. With your sanitized feedback, the next map built with StarSkillForge can avoid this issue or keep what worked.
    Exact report that would be sent (sanitized — no map names, story, personal data, paths, or game files):
    ---
    <exact output of report.py show>
    ---
-   May I submit this as a `quality-feedback` GitHub issue to Sasbe93/VibeStarForge?
+   May I submit this as a `quality-feedback` GitHub issue to Sasbe93/StarSkillForge?
    - Yes (recommended) — submit this report now
    - No — keep it local only
    - Always allow — save `playtest_consent: "always"` in feedback/consent.json (reversible any time)

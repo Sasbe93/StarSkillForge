@@ -2,7 +2,7 @@
 import os, re, json, sys
 
 def mutations(c, sub, rewrite):
-    O = os.path.join(c, 'Objects'); MF = os.path.join(c, 'VibeStarForge', 'manifest.json')
+    O = os.path.join(c, 'Objects'); MF = os.path.join(c, 'StarSkillForge', 'manifest.json')
     obj = lambda rows: sub(O, '</PlacedObjects>', ''.join(rows) + '</PlacedObjects>')
     def brief(txt): open(os.path.join(os.path.dirname(os.path.abspath(c)), 'Design_Brief.md'), 'w', encoding='utf-8').write(txt)
     def unrestricted():

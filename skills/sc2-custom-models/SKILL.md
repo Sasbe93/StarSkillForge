@@ -1,11 +1,11 @@
 ---
 name: sc2-custom-models
-description: Use when giving a StarCraft II unit, building, doodad or effect a custom look in VibeStarForge - editor-composed models (actor attachments, attach sites, scaling, tint, model swaps, particle add-ons, death/birth animations, portrait), importing assets (.m3/.m3a/.dds, paths, size limits, licensing/credits), validating that models resolve (no empty-bounds errors), and deciding between composing and importing.
+description: Use when giving a StarCraft II unit, building, doodad or effect a custom look in StarSkillForge - editor-composed models (actor attachments, attach sites, scaling, tint, model swaps, particle add-ons, death/birth animations, portrait), importing assets (.m3/.m3a/.dds, paths, size limits, licensing/credits), validating that models resolve (no empty-bounds errors), and deciding between composing and importing.
 ---
 
 > **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
 
-# StarCraft II: custom models (composed and imported) (VibeStarForge)
+# StarCraft II: custom models (composed and imported) (StarSkillForge)
 
 Content rules for units and abilities: see `sc2-new-content`. File-level work: see `sc2-editor`.
 
@@ -85,7 +85,7 @@ Proof level: from Blizzard GameData (read locally) and public editor guides. Not
 ## 6. Validation
 - The editor reports `CActorDoodad[<id>] Model produces empty (zero) bounds`. In Kessel's Rest the cause was hand-placed `SmokeStack_*` actors: their `CModel` points at particle-only `Assets\Effects\Neutral\SmokeStack_*\*.m3` files, and no Blizzard ladder or campaign map places them. Rule: only use doodad types Blizzard maps place (`tools/lib/sc2forge/data/blizzard_doodads.json`, `BLOCKED_DOODADS`, check `doodad_types` GEN-DOOD-01). **Heuristic (unverified):** an effect-only model (under `Assets\Effects\`, no mesh) used as a doodad or as a unit's main model gives empty bounds.
 - Model resolution: every `Model value=` path exists in the stock data or in the map's imports; every `CActorModel`/`CActorUnit` `Model` link resolves to a `CModel`.
-- Missing Desc: the message `UI: Failed to locate specified Desc [PremiumIcon]` was traced to Blizzard's lobby layouts, most likely from the game client, not from a VibeStarForge map (check `ui_layout_refs`). Do not attribute it to custom models without evidence.
+- Missing Desc: the message `UI: Failed to locate specified Desc [PremiumIcon]` was traced to Blizzard's lobby layouts, most likely from the game client, not from a StarSkillForge map (check `ui_layout_refs`). Do not attribute it to custom models without evidence.
 - Archive: imported files must be inside the MPQ with the exact path and case used by the data. `(listfile)` must list them.
 
 ## 7. Checks (static, the library should implement)
@@ -120,7 +120,7 @@ Proof level: static only; the visual result needs the editor and in-game view by
 - Exceeding the 20 MB map limit with large textures/sounds.
 
 ## 9. Data editor essentials for the visual chain (learned from The Molt, 2026-12-09)
-Details: VibeStarForge `docs/knowledge/sc2-data-editor-units.md`.
+Details: StarSkillForge `docs/knowledge/sc2-data-editor-units.md`.
 - A unit actor exists only if its own events create it. The templates do that with `UnitBirth.##unitName##` and the related events (slots 0-5; buildings also 74-82). On a clone parented on a stock actor, these arrive already resolved to the STOCK unit and must be re-pointed by index (Blizzard: CarrierInterceptorDummy). Otherwise you get the fallback sphere, two unit actors in one scope, and stock units with the clone's look.
 - Model, portrait, wireframe, icons, sounds and death art stay the stock actor's when the clone's actor is parented on it. That is the safe default; override only what changes.
 - Attachments: the unit actor sends `ActorCreation -> Create <attachment>`, and the attachment (`ModelAddition`, Host `_Selectable`) has `ActorOrphan -> Destroy`. Do not let attachments create themselves on `UnitBirth`.

@@ -1,5 +1,5 @@
 name: Quality feedback (sanitized playtest lesson)
-description: Share a sanitized, well-evidenced playtest design lesson to improve VibeStarForge.
+description: Share a sanitized, well-evidenced playtest design lesson to improve StarSkillForge.
 title: "[quality-feedback] "
 labels: ["quality-feedback"]
 body:
@@ -15,7 +15,7 @@ body:
     attributes:
       label: Forge
       options:
-        - VibeStarForge
+        - StarSkillForge
     validations:
       required: true
 

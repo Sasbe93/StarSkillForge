@@ -1,6 +1,6 @@
 # Workflows
 
-Step-by-step workflows for VibeStarForge. `AGENTS.md` is the mandatory entry point and wins on any difference; decisions
+Step-by-step workflows for StarSkillForge. `AGENTS.md` is the mandatory entry point and wins on any difference; decisions
 inside a step are in `docs/decision-logic.md`; the tools are listed in `docs/tools-overview.md`.
 
 > **Examples are for learning, never for copying.** No workflow step permits copying layout, terrain, story, names, numbers

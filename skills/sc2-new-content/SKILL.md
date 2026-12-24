@@ -1,14 +1,14 @@
 ---
 name: sc2-new-content
-description: Use when designing or building NEW StarCraft II units, buildings, heroes, abilities, weapons, behaviors, upgrades or requirements for VibeStarForge missions - role fit, data chain (unit, actor, model, button, strings), readable tooltips, icons, hotkeys, balance vs campaign position, tech availability per chapter, and no silent ability or upgrade gains.
+description: Use when designing or building NEW StarCraft II units, buildings, heroes, abilities, weapons, behaviors, upgrades or requirements for StarSkillForge missions - role fit, data chain (unit, actor, model, button, strings), readable tooltips, icons, hotkeys, balance vs campaign position, tech availability per chapter, and no silent ability or upgrade gains.
 ---
 
 > **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
 
-# StarCraft II: new units, buildings, heroes and abilities (VibeStarForge)
+# StarCraft II: new units, buildings, heroes and abilities (StarSkillForge)
 
 Visuals and models: see `sc2-custom-models`. Map and mission design: see `sc2-campaign-maps`. Technical file work: see `sc2-editor`.
-The repository (VibeStarForge `AGENTS.md`, `docs/rules/*.md`, `docs/api.md`) is the source of truth; this skill adds the content rules.
+The repository (StarSkillForge `AGENTS.md`, `docs/rules/*.md`, `docs/api.md`) is the source of truth; this skill adds the content rules.
 
 Proof level: every statement about engine behaviour here is from Blizzard GameData (Liberty/Swarm campaign and mod data read locally) or public editor guides. It is NOT tested in the SC2 Editor or in game. Items marked **(unverified)** were not confirmed.
 
@@ -147,7 +147,7 @@ Proof level: static only. Function, visuals, selection and balance need a real e
 Examples in the repository show structure only. Never copy content, ids or numbers from examples; a few accidental similar ideas are fine. A good example that turns out bad is moved to the bad examples with the reason.
 
 ## 13. Data editor essentials (learned from The Molt, 2026-12-09)
-Details: VibeStarForge `docs/knowledge/sc2-data-editor-units.md`.
+Details: StarSkillForge `docs/knowledge/sc2-data-editor-units.md`.
 - A child of a CONCRETE stock entry inherits its template tokens already resolved (`##id##`, `##unitName##`). Blizzard proves it: `CActorUnit CarrierInterceptorDummy parent="Carrier"` re-points `On index 0-5`; `CUnit BattlecruiserHelios` sets its own `Name`.
 - Therefore every clone sets its own `Name`, `Description`, `LeaderAlias`, `HotkeyAlias`, `SelectAlias`, `SubgroupAlias` and `ReviveType`. Otherwise Venn shows as "Queen" and a revive brings back a stock Queen.
 - The clone's actor re-points every inherited own-unit event slot (`UnitBirth/UnitRevive/UnitConstruction.<stock>` -> the clone; `tools/lib/sc2forge/data/unit_actor_events.json`). Without that the game prints "Unable to create unit actor. Creating fallback sphere unit." and "More than one CActorUnit persisting in the same unit scope", and stock units of the parent type get the clone's look (giant Ultralisk Cavern and Queen).

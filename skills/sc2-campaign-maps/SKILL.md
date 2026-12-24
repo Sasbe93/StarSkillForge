@@ -1,15 +1,15 @@
 ---
 name: sc2-campaign-maps
-description: Use when planning, building, fixing or delivering StarCraft II campaign missions (.SC2Map) with VibeStarForge - design brief, terrain, bases, AI, difficulty dialog, voiced transmissions, waves, objectives and the deliver.py gate.
+description: Use when planning, building, fixing or delivering StarCraft II campaign missions (.SC2Map) with StarSkillForge - design brief, terrain, bases, AI, difficulty dialog, voiced transmissions, waves, objectives and the deliver.py gate.
 ---
 
 > **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
 
-# SC2 campaign missions (VibeStarForge)
+# SC2 campaign missions (StarSkillForge)
 
 The repository is the source of truth. This skill only routes you there.
 
-1. Open the VibeStarForge checkout and read `AGENTS.md` completely. Follow its numbered workflow. Do not skip steps.
+1. Open the StarSkillForge checkout and read `AGENTS.md` completely. Follow its numbered workflow. Do not skip steps.
 2. Once per checkout: `python3 tools/sc2/fetch_external.py`, then `python3 tools/selftest.py` must exit 0.
 3. Tick `docs/checklists/pre-build.md`. Rules: `docs/rules/missions.md`, `docs/rules/general.md`,
    `docs/rules/campaign-general.md`, `docs/rules/sc2-campaign.md`. Bar: `docs/quality-bar.md`.

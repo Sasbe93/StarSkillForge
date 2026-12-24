@@ -80,7 +80,7 @@ def detect_repo_slug(override: str = "") -> str:
             return m.group(1)
     except Exception:
         pass
-    return load_config().get("repo", "Sasbe93/VibeWarForge")
+    return load_config().get("repo", "Sasbe93/WarSkillForge")
 
 
 def _parse_section(body: str, heading: str) -> str:

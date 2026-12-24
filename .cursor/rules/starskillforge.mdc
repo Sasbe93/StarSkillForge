@@ -1,5 +1,5 @@
 ---
-description: VibeStarForge - StarCraft II map building. Always read AGENTS.md first.
+description: StarSkillForge - StarCraft II map building. Always read AGENTS.md first.
 alwaysApply: true
 ---
 Read `AGENTS.md` at the repository root before any StarCraft II map, mission or campaign work and follow its

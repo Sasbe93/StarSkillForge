@@ -1,5 +1,5 @@
 //==================================================================================================
-// VibeStarForge runtime (custom script element; survives editor saves as part of the Triggers file)
+// StarSkillForge runtime (custom script element; survives editor saves as part of the Triggers file)
 //==================================================================================================
 // Forward declarations
 unit vsf_NearestMineral (point p);

@@ -1,6 +1,6 @@
 # Error feedback loop
 
-Errors caught by checks or reported by players can flow back into VibeStarForge as stronger rules, sharper checks, and regression fixtures — sanitized locally, screened for quality and poisoning, submitted only with explicit consent, verified independently, and merged manually by the maintainer.
+Errors caught by checks or reported by players can flow back into StarSkillForge as stronger rules, sharper checks, and regression fixtures — sanitized locally, screened for quality and poisoning, submitted only with explicit consent, verified independently, and merged manually by the maintainer.
 
 ## Quality bar for submitting feedback (no Schema F, no low-effort reports)
 
@@ -71,7 +71,7 @@ Machine-readable schema: [`docs/feedback-report.schema.json`](feedback-report.sc
 | `schema_version` | Fixed `"1.0"` |
 | `report_type` | `"error-report"` or `"playtest-feedback"` |
 | `category` | Optional playtest category (`fun`, `difficulty`, `pacing`, `balance`, `clarity`, `broken`, `other`, or `""`) |
-| `forge` | Forge name (`VibeStarForge`) |
+| `forge` | Forge name (`StarSkillForge`) |
 | `forge_version` | Value read from `VERSION` |
 | `game` | `"sc2"` (StarCraft II) |
 | `check_id` | Check name/id or `"player-report"` |

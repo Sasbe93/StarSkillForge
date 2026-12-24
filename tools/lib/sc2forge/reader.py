@@ -45,6 +45,18 @@ def read_folder(path):
             p = os.path.join(root, f); out[os.path.relpath(p, path).replace('/', '\\')] = open(p, 'rb').read()
     return out
 
+FORGE_DIRS = ('StarSkillForge\\', 'VibeStarForge\\')   # current folder inside maps/mods; the second is the folder written before the rename
+
+def forge_file(files, name):
+    """Content of <forge folder>\\<name> inside a map or mod, from the current or the pre-rename folder; None if absent."""
+    for d in FORGE_DIRS:
+        if d + name in files: return files[d + name]
+    return None
+
+def has_forge_file(files, name):
+    """True if <forge folder>\\<name> exists inside a map or mod (current or pre-rename folder)."""
+    return any(d + name in files for d in FORGE_DIRS)
+
 def read_map(path):
     files = read_folder(path) if os.path.isdir(path) else read_archive(path)
     return Map(files, path)

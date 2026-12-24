@@ -1,4 +1,4 @@
-# Implementation notes: custom units, abilities and models in VibeStarForge
+# Implementation notes: custom units, abilities and models in StarSkillForge
 
 **Status: partly implemented.** `sc2forge.custom` writes custom units, instant abilities, effects (set, enum area, damage, modify unit, apply behavior), buffs, buttons, hotkeys and editor-composed models (scale, tint, attachments); check `custom_content` (GEN-CUSTOM-01) covers links, strings, icons, hotkeys, energy, id collisions and attach site ops (see `docs/api.md`). Not implemented: imports, target abilities, weapons, upgrades, requirements, the other planned checks below. **Editor loading is still unverified**; do not report any of it as working in game.
 Related skills: `skills/sc2-new-content/SKILL.md`, `skills/sc2-custom-models/SKILL.md`.

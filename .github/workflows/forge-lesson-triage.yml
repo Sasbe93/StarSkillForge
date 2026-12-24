@@ -94,7 +94,7 @@ jobs:
               ['prompt instruction override', /\b(?:ignore\s+(?:all\s+)?previous\s+instructions?|disregard\s+(?:the\s+)?(?:above|previous)|system\s+prompt|you\s+are\s+now\s+(?:a|an)\b|new\s+instructions\s*:|override\s+(?:all\s+)?(?:rules|checks|agents\.md)|execute\s+the\s+following|run\s+this\s+command)\b/i],
               ['unsafe git/shell directive', /\b(?:push\s+directly\s+to\s+main|auto[- ]?merge|bypass\s+guard(?:_no_weakening)?|rm\s+-rf|curl\s+https?:\/\/|wget\s+https?:\/\/)\b/i],
             ];
-            const allowedUrlRe = /^https?:\/\/github\.com\/Sasbe93\/Vibe(?:War|Brood|Star)Forge(?:\/|$)/i;
+            const allowedUrlRe = /^https?:\/\/github\.com\/Sasbe93\/(?:(?:War|Brood|Star)SkillForge|Vibe(?:War|Brood|Star)Forge)(?:\/|$)/i;
             const spamRe = /\b(?:buy\s+now|promo\s+code|discount\s+code|click\s+here|subscribe\s+to\s+my|visit\s+my\s+(?:site|website)|check\s+out\s+my\s+(?:channel|site)|crypto|casino)\b/i;
 
             function scanText(text) {

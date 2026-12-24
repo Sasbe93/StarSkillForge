@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "VibeStarForge Feedback Report",
+  "title": "StarSkillForge Feedback Report",
   "description": "Sanitized structured error or playtest-feedback finding emitted into feedback/inbox/ for review and optional submission to the forge repository.",
   "type": "object",
   "required": [

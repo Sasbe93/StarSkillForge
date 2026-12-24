@@ -1,11 +1,11 @@
 ---
 name: sc2-editor
-description: Use for technical StarCraft II map file work with VibeStarForge - SC2Map MPQ container, component files, MapInfo, t3 terrain files, Triggers/Galaxy, sounds and why something is invisible or lost in the SC2 Editor.
+description: Use for technical StarCraft II map file work with StarSkillForge - SC2Map MPQ container, component files, MapInfo, t3 terrain files, Triggers/Galaxy, sounds and why something is invisible or lost in the SC2 Editor.
 ---
 
 > **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
 
-# SC2 Editor technical work (VibeStarForge)
+# SC2 Editor technical work (StarSkillForge)
 
 - Start with `docs/format/README.md` (what the editor needs), then `components.md`, `terrain.md`, `objects.md`,
   `triggers.md` and `editor-invisibility.md` in `docs/format/`.

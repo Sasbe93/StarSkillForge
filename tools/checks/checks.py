@@ -1,4 +1,4 @@
-"""All VibeStarForge checks. Each check is registered with its rule ids and proof level and returns a list of
+"""All StarSkillForge checks. Each check is registered with its rule ids and proof level and returns a list of
 (status, message) with status PASS, WARN or FAIL. A crashing check counts as FAIL (run_all.py).
 
 Proof levels (docs/quality-system.md): structural = compares archive content with editor-saved Blizzard maps;
@@ -34,7 +34,7 @@ class Ctx:
     def __init__(self, map_path):
         self.path = map_path; self.dir = os.path.dirname(os.path.abspath(map_path))
         self.map = reader.read_map(map_path); self.files = self.map.files
-        mf = self.files.get('VibeStarForge\\manifest.json'); self.manifest = json.loads(mf) if mf else {}
+        mf = reader.forge_file(self.files, 'manifest.json'); self.manifest = json.loads(mf) if mf else {}
         self.kind = self.manifest.get('kind') or ('mission' if b'vsf_MissionInit' in self.files.get('MapScript.galaxy', b'') else 'ladder')
         self.script = self.files.get('MapScript.galaxy', b'').decode('utf-8', 'replace')
         self.mi = self.map.mapinfo()
@@ -140,7 +140,7 @@ def galaxy_script(c):
     script = c.script
     mod = c.manifest.get('mod') or {}
     if mod.get('library') and mod.get('library_src'):
-        # a map on a VibeStarForge mod includes the mod's TriggerLib; the checker cannot open the .SC2Mod, so the
+        # a map on a StarSkillForge mod includes the mod's TriggerLib; the checker cannot open the .SC2Mod, so the
         # library source from the repo is inlined (and checked together with the map code)
         inc = 'include "%s"' % mod['library']; src = os.path.join(ROOT, mod['library_src'])
         if inc in script:
@@ -1206,7 +1206,7 @@ def voice_delivery(c):
     subs = re.findall(r'vsf_Say\("[^"]+",\s*"[^"]+",\s*StringToText\("[^"]*"\),\s*StringToText\("([^"]*)"\)', c.script)
     mk = [t[:40] for t in subs if re.search(r'\*|\(\d+(\.\d+)?\)|\[emotion', t)]
     if mk: out.append(F('subtitles show delivery markup: %s' % mk[:2]))
-    if 'VibeStarForge\\Dialogue_Script.md' not in c.files: out.append(F('dialogue script (VibeStarForge/Dialogue_Script.md) missing'))
+    if not reader.has_forge_file(c.files, 'Dialogue_Script.md'): out.append(F('dialogue script (StarSkillForge/Dialogue_Script.md) missing'))
     return out or [P('%d lines with delivery notes and portraits; subtitles clean; dialogue script included' % len(lines))]
 
 from sc2forge.mission import BUILD_FOOT   # structure footprints (cells), shared with MapProject.decorate
@@ -1495,7 +1495,7 @@ def morph_form_of(cat, u):
     return None
 
 def embedded_overrides(c):
-    """Stock entries a VibeStarForge mod EMBEDDED in this map overrides on purpose (manifest mod.embedded, each entry
+    """Stock entries a StarSkillForge mod EMBEDDED in this map overrides on purpose (manifest mod.embedded, each entry
     preceded by '<!-- override: reason -->' as the mod writes it; the mod itself passes tools/checks/check_mod.py
     GEN-MOD-02). Only these are taken out of the custom-catalog checks, and custom_content still requires each to be
     an existing stock id with a stated reason. {(family, id): reason}."""

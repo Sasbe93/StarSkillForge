@@ -176,7 +176,7 @@ def map_deps(c):
     for m in re.finditer(rb'<Value>([^<]+)</Value>', c.files.get('DocumentInfo', b'')):
         v = m.group(1); b = re.match(rb'(bnet:[^/<]+)/', v)
         if b: out.append(b.group(1))
-        elif v.startswith(b'file:Mods/'): out.append(v)        # a local mod (VibeStarForge .SC2Mod in the Mods folder)
+        elif v.startswith(b'file:Mods/'): out.append(v)        # a local mod (StarSkillForge .SC2Mod in the Mods folder)
     return out
 def local_mod_delivery(map_path, mod_file):
     """(True, where) when Mods/<mod_file> sits beside the map's folder or one level up AND a README.md in that delivery
@@ -195,17 +195,17 @@ def stack_of(deps):
     d = set(x.decode() if isinstance(x, bytes) else x for x in deps); S = stacks()['stacks']; mp = set(S['multiplayer'])
     loc = {x for x in d if x.startswith('file:Mods/')}
     if loc:
-        # a local VibeStarForge mod sits ON TOP of the complete multiplayer stack (it is written against Void Multi)
+        # a local StarSkillForge mod sits ON TOP of the complete multiplayer stack (it is written against Void Multi)
         return 'vsf_local_mod' if len(loc) == 1 and (d - loc) == mp else None
-    if any(x.startswith('bnet:VibeStarForge') for x in d):
-        return 'vsf_mod' if {x for x in d if not x.startswith('bnet:VibeStarForge')} <= mp - {'bnet:Void Multi (Mod)'} else None
+    if any(x.startswith(('bnet:StarSkillForge', 'bnet:VibeStarForge')) for x in d):
+        return 'vsf_mod' if {x for x in d if not x.startswith(('bnet:StarSkillForge', 'bnet:VibeStarForge'))} <= mp - {'bnet:Void Multi (Mod)'} else None
     if any('(Campaign)' in x for x in d):
         return next((k for k, v in S.items() if k != 'multiplayer' and d <= set(v)), None)
     return 'multiplayer' if d <= mp else None
 @check('dependency_stack', ['GEN-DEPS-02'], 'static')
 def dependency_stack(c):
     """Exactly one dependency stack per map (multiplayer = Liberty/Swarm/Void/Void Multi; one campaign stack as in
-    Blizzard's own maps, e.g. traynor01: Liberty (Mod), Liberty (Campaign), Liberty Story (Campaign); or a VibeStarForge
+    Blizzard's own maps, e.g. traynor01: Liberty (Mod), Liberty (Campaign), Liberty Story (Campaign); or a StarSkillForge
     mod). Mixing a campaign layer with Void Multi gave The Molt 'Too many CAbilAttack/CAbilMove abilities for
     BattlecruiserHelios(Morph)'. Units used that only a campaign layer defines (e.g. Hercules) must be cloned into the
     map's data, not pulled in by a second stack."""

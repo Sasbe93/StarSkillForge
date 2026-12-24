@@ -8,7 +8,7 @@ from sc2forge.mission import MapProject
 
 def make():
     m = MapProject('Ash Ridge (structure example)', 128, 128, tileset='VolcanoIsle', kind='mission', seed=4242)
-    m.description = 'Structure-only example for VibeStarForge. Destroy the brood on the far ridge.'
+    m.description = 'Structure-only example for StarSkillForge. Destroy the brood on the far ridge.'
     t = m.terrain
     L, B, R, T = m.playable
     t.level(('rect', 0, 0, 128, B), 0); t.level(('rect', 0, T, 128, 128), 0)

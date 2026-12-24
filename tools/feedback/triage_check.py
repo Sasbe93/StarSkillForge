@@ -104,7 +104,7 @@ _INJECTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 _URL_RE = re.compile(r'''https?://[^\s)<>"']+''', re.IGNORECASE)
 _ALLOWED_URL_RE = re.compile(
-    r"^https?://github\.com/Sasbe93/Vibe(?:War|Brood|Star)Forge(?:/|$)",
+    r"^https?://github\.com/Sasbe93/(?:(?:War|Brood|Star)SkillForge|Vibe(?:War|Brood|Star)Forge)(?:/|$)",
     re.IGNORECASE,
 )
 _SPAM_RE = re.compile(

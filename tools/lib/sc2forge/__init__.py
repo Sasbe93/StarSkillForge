@@ -1,1 +1,1 @@
-"""sc2forge - VibeStarForge library for writing editor-valid StarCraft II maps. See docs/api.md."""
+"""sc2forge - StarSkillForge library for writing editor-valid StarCraft II maps. See docs/api.md."""

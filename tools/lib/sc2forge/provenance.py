@@ -1,11 +1,11 @@
-"""Provenance record for VibeStarForge maps (docs/provenance.md).
+"""Provenance record for StarSkillForge maps (docs/provenance.md).
 
 The ledger is a sidecar `<map>.provenance.json` (git-ignored). The builder embeds the same record in the map as
-`VibeStarForge\\provenance.json`. Human edits (map changed outside our tools) are kept in a separate list.
+`StarSkillForge\\provenance.json`. Human edits (map changed outside our tools) are kept in a separate list.
 """
 import os, json, hashlib, datetime, re
 
-FORMAT = 'vibestarforge-provenance/1'
+FORMAT = 'starskillforge-provenance/1'
 PLACEHOLDER_MODELS = {'', 'model', 'ai', 'llm', 'gpt', 'claude', 'gemini', 'grok', 'copilot', 'cursor', 'best',
                       'latest', 'default', 'auto', 'n/a', 'na', 'none', 'tbd', '?', 'unknown-model', 'the model',
                       'some model', 'my model', 'assistant'}
@@ -68,7 +68,7 @@ def check_human_edit(map_path, record=False):
     last = rec['builds'][-1].get('map_sha256'); cur = file_hash(map_path)
     if last and cur != last and not any(h.get('map_sha256') == cur for h in rec['human_edits']):
         if record:
-            rec['human_edits'].append({'time': now(), 'map_sha256': cur, 'summary': 'map changed outside VibeStarForge tools'})
+            rec['human_edits'].append({'time': now(), 'map_sha256': cur, 'summary': 'map changed outside StarSkillForge tools'})
             save(map_path, rec)
         return cur
     return None

@@ -1,13 +1,13 @@
 # Quality system
 
-VibeStarForge is the third forge after VibeWarForge (Warcraft III) and VibeBroodForge (Brood War). Agents using the
+StarSkillForge is the third forge after WarSkillForge (Warcraft III) and BroodSkillForge (Brood War). Agents using the
 first two still delivered maps below the bar. This file lists every known cause and how this repository handles it
 from day one. Each handling is enforced by a file or check named here; `tools/selftest.py` verifies that the
 enforcement itself works.
 
-| # | Cause seen in the other forges | Handling in VibeStarForge | Enforced by |
+| # | Cause seen in the other forges | Handling in StarSkillForge | Enforced by |
 |---|---|---|---|
-| 1 | Agents never found or never read the entry file | One short `AGENTS.md` at the root with a numbered mandatory workflow; `CLAUDE.md` and `GEMINI.md` import it; `.cursor/rules/vibestarforge.mdc` (alwaysApply) and `.github/copilot-instructions.md` point to it. Pointer files hold no rules. | `tools/selftest.py` (agent setup test) |
+| 1 | Agents never found or never read the entry file | One short `AGENTS.md` at the root with a numbered mandatory workflow; `CLAUDE.md` and `GEMINI.md` import it; `.cursor/rules/starskillforge.mdc` (alwaysApply) and `.github/copilot-instructions.md` point to it. Pointer files hold no rules. | `tools/selftest.py` (agent setup test) |
 | 2 | A check runner exited 0 although checks failed | Every runner (`tools/checks/run_all.py`, `tools/deliver.py`, `tools/selftest.py`) exits 1 on any FAIL or crash; a crash of a check counts as FAIL. `tools/deliver.py` is the only delivery path; it packs the ZIP only with 0 FAIL. | `tools/selftest.py` runs the runner on a known-bad map and requires exit code 1, and on a known-good map and requires 0 |
 | 3 | Agents copied a weak or failing example | Every file in `examples/` is marked "structure only - do not copy design" in its header, there are several examples that differ in genre, layout and tileset, and each example must pass all checks itself. The gate refuses a map whose layout or text matches an example. | `tools/selftest.py` (examples pass), check `not_example` |
 | 4 | Rules lived only in private agent memory or only inside a check | Every rule is written in `docs/rules/*.md` with an id; `data/rules.json` maps each id to its check or marks it `manual` with a reason. A documented rule without a check or `manual` marking fails; a check not linked to a rule fails. | check `rules_traceability` (repository scope: `tools/checks/check_repo_clean.py`, the gate and `tools/selftest.py`) |

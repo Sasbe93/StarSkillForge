@@ -2,10 +2,10 @@
 
 ## Quick start (copy and paste this)
 
-Paste this short prompt into a new AI agent when setting up VibeStarForge for the first time. The repository's README.md and AGENTS.md tell the agent to follow the full setup instructions below, so you do not need to copy them. Give your actual map, mission, or campaign request afterwards.
+Paste this short prompt into a new AI agent when setting up StarSkillForge for the first time. The repository's README.md and AGENTS.md tell the agent to follow the full setup instructions below, so you do not need to copy them. Give your actual map, mission, or campaign request afterwards.
 
 ```text
-Set up VibeStarForge for me: https://github.com/Sasbe93/VibeStarForge
+Set up StarSkillForge for me: https://github.com/Sasbe93/StarSkillForge
 ```
 
 ## Full setup instructions
@@ -13,11 +13,11 @@ Set up VibeStarForge for me: https://github.com/Sasbe93/VibeStarForge
 These are the complete setup steps. The agent finds and follows them on its own after the quick-start prompt above. You can also paste the block below directly if your agent cannot read files from the repository before setup.
 
 ```text
-Set yourself up to work with VibeStarForge: https://github.com/Sasbe93/VibeStarForge
+Set yourself up to work with StarSkillForge: https://github.com/Sasbe93/StarSkillForge
 
 1. Clone the repository and always work from the repository root.
 2. Read AGENTS.md completely. It is the binding entry point. Then read everything AGENTS.md requires before building (docs/checklists/pre-build.md, docs/quality-system.md, docs/quality-bar.md, docs/lessons.md, docs/rules/, docs/api.md, docs/format/README.md, and for ladder maps docs/ladder-map-design.md and docs/terrain/).
-   During this first setup, tell me that the command `#vibestarforgeinfo` gives me an overview of what VibeStarForge can do (docs/forge-info.md).
+   During this first setup, tell me that the command `#starskillforgeinfo` gives me an overview of what StarSkillForge can do (docs/forge-info.md).
 3. Install ALL dependencies from DEPENDENCIES.md and external/README.md YOURSELF:
    - Python packages from requirements.txt (numpy, pillow, mpyq, soundfile, kokoro-onnx),
    - ffmpeg,
@@ -45,9 +45,9 @@ Set yourself up to work with VibeStarForge: https://github.com/Sasbe93/VibeStarF
 6. On this first setup, ask me once who should test maps in game, and record my answer in the repository (AGENTS.md "Feedback" notes or the project's settings) so later sessions follow it without asking again:
    a) You (the agent) test the maps yourself. If your own machine cannot run the game, you may need access to my computer for that; say so clearly and ask before using it.
    b) I (the player) test the maps myself and send you the results (replays, logs, screenshots).
-7. On this first setup, ask me once whether sanitized error reports and playtest quality feedback may be submitted to VibeStarForge in the future — covering (1) error reports (`--scope error`) and (2) playtest quality feedback (`--scope playtest`, asked only after I say I played a map) — and save my choices separately in `feedback/consent.json` (`python3 tools/feedback/report.py consent --scope error|playtest|all --set always|ask|no`) so later sessions follow them without asking again. Only sanitized patterns or generic design lessons are ever sent — never maps, story details, names, paths, emails, or game files — and you can change either choice at any time:
+7. On this first setup, ask me once whether sanitized error reports and playtest quality feedback may be submitted to StarSkillForge in the future — covering (1) error reports (`--scope error`) and (2) playtest quality feedback (`--scope playtest`, asked only after I say I played a map) — and save my choices separately in `feedback/consent.json` (`python3 tools/feedback/report.py consent --scope error|playtest|all --set always|ask|no`) so later sessions follow them without asking again. Only sanitized patterns or generic design lessons are ever sent — never maps, story details, names, paths, emails, or game files — and you can change either choice at any time:
    a) Yes, always (recommended)
    b) Ask me each time
    c) No
-8. Report back briefly what was installed and confirm that the selftests are green. At the end of this setup report, also show me the skill list of VibeStarForge (skills/README.md).
+8. Report back briefly what was installed and confirm that the selftests are green. At the end of this setup report, also show me the skill list of StarSkillForge (skills/README.md).
 ```

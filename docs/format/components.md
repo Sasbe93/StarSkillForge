@@ -46,7 +46,7 @@ list derived from the objects.
   dependency order) was wrong: the message came back with the corrected order. `PremiumIcon` exists only in Blizzard's
   own lobby layouts in core.sc2mod (Glue: LobbyListTemplates, CustomGamesTemplates, ScreenBattleLobby,
   BattleMapProfilePremiumPanel; e.g. the animation template `PremiumIconPulseTemplate` names a frame `PremiumIcon`
-  that is not inside the template). VibeStarForge maps ship no SC2Layout file and hook no UI frame (check
+  that is not inside the template). StarSkillForge maps ship no SC2Layout file and hook no UI frame (check
   `ui_layout_refs`), so the message most likely comes from the game client, not from the map. Not proven: the owner
   can confirm by starting a new empty map from the editor (File > New, Test Document); if the same red line appears,
   it is the client's and harmless.

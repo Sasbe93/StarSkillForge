@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Log prompts and read the provenance record of VibeStarForge maps (docs/provenance.md).
+"""Log prompts and read the provenance record of StarSkillForge maps (docs/provenance.md).
 
   python3 tools/provenance.py add-prompt --map output/X/X.SC2Map --agent "Claude Code" --agent-version 2.1 \
       --model claude-opus-4-1 --text-file prompt.txt       (--redact keeps only a hash of the text)

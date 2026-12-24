@@ -1,4 +1,4 @@
-"""A VibeStarForge mod (.SC2Mod): custom game data, strings, imported assets and a Galaxy library that maps include.
+"""A StarSkillForge mod (.SC2Mod): custom game data, strings, imported assets and a Galaxy library that maps include.
 
 Layout written (same containers as editor-saved maps; see docs/format/components.md):
   ComponentList.SC2Components (gada, text), DocumentHeader, DocumentInfo (dependencies = the mod's ONE stack),
@@ -50,10 +50,10 @@ class ModProject:
         if self.custom.hotkeys: f['enUS.SC2Data\\LocalizedData\\GameHotkeys.txt'] = components.strings_txt(self.custom.hotkeys)
         for n, src in self.galaxy.items(): f['Base.SC2Data\\TriggerLibs\\%s.galaxy' % n] = src.encode('utf-8')
         f.update(self.assets)
-        man = dict(tool='VibeStarForge', kind='mod', name=self.name, file=self.file_name, prefix=self.custom.prefix,
+        man = dict(tool='StarSkillForge', kind='mod', name=self.name, file=self.file_name, prefix=self.custom.prefix,
                    stack=self.stack_name, deps=self.deps, custom=self.custom.meta, libraries=sorted(self.galaxy),
                    assets={k: hashlib.sha1(v).hexdigest()[:12] for k, v in self.assets.items()}, meta=self.meta)
-        f['VibeStarForge\\manifest.json'] = json.dumps(man, indent=1).encode()
+        f['StarSkillForge\\manifest.json'] = json.dumps(man, indent=1).encode()
         return f
 
     def build(self, out_path, write_components=True):

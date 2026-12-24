@@ -71,7 +71,7 @@ def _mission_mut(c, name):
     """Mission layout mutations: rubble in the player main; a 5-cell gap across the main route (both measured by lanes)."""
     import struct, numpy as np
     from sc2forge import lanes, reader
-    O = os.path.join(c, 'Objects'); man = json.load(open(os.path.join(c, 'VibeStarForge', 'manifest.json')))
+    O = os.path.join(c, 'Objects'); man = json.load(open(os.path.join(c, 'StarSkillForge', 'manifest.json')))
     ps = sorted(man['players'], key=lambda p: p['id']); s1 = next(p['start'] for p in ps if p['control'] == 'user')
     if name == 'rubble':
         from scipy import ndimage as ndi
@@ -137,10 +137,10 @@ def _base_mutations(c):
         d[32:32 + W * H] = f.tobytes(); open(p2, 'wb').write(bytes(d))
     def vur_layer():
         import struct
-        w, h = json.load(open(os.path.join(c, 'VibeStarForge', 'manifest.json')))['size']
+        w, h = json.load(open(os.path.join(c, 'StarSkillForge', 'manifest.json')))['size']
         open(os.path.join(c, 'CellAttribute_Vur'), 'wb').write(struct.pack('<I', 0x8000) + b'\xff' * (w * h))
     def doodad_on_hall():
-        hx, hy = json.load(open(os.path.join(c, 'VibeStarForge', 'manifest.json')))['bases'][1]['hall']
+        hx, hy = json.load(open(os.path.join(c, 'StarSkillForge', 'manifest.json')))['bases'][1]['hall']
         sub(O, '</PlacedObjects>', '    <ObjectDoodad Id="123456790" Position="%.1f,%.1f,0" Type="RockSmall"/>\n</PlacedObjects>' % (hx + 1.0, hy - 1.0))
     def reverse_deps():
         p = os.path.join(c, 'DocumentInfo'); t = open(p).read(); v = re.findall(r'\s*<Value>bnet:[^<]*</Value>', t)
@@ -174,7 +174,7 @@ def _base_mutations(c):
         'ramp cells flagged beyond the side pieces (Kessel\'s Rest)': ('ramp_cell_flags', ramp_cells_all_flagged),
         '64 block texture sets': ('terrain_tables', lambda: sub(os.path.join(c, 't3Terrain.xml'), re.search(r'<blockTextureSetList num="\d+">', open(os.path.join(c, 't3Terrain.xml')).read()).group(0), '<blockTextureSetList num="64">')),
         'reversed dependencies': ('dependencies', reverse_deps),
-        'inhibitor zone on a hall spot': ('special_objects_clear', lambda: sub(O, '</PlacedObjects>', '    <ObjectUnit Id="123456791" Position="%.1f,%.1f,0" UnitType="InhibitorZoneMedium"/>\n</PlacedObjects>' % tuple(json.load(open(os.path.join(c, 'VibeStarForge', 'manifest.json')))['bases'][1]['hall']))),
+        'inhibitor zone on a hall spot': ('special_objects_clear', lambda: sub(O, '</PlacedObjects>', '    <ObjectUnit Id="123456791" Position="%.1f,%.1f,0" UnitType="InhibitorZoneMedium"/>\n</PlacedObjects>' % tuple(json.load(open(os.path.join(c, 'StarSkillForge', 'manifest.json')))['bases'][1]['hall']))),
         'guessed texture name': ('terrain_ids_verified', lambda: rewrite(os.path.join(c, 't3Terrain.xml'), lambda t: re.sub(r'(<texture i="1" name=")[^"]+"', r'\1ShakurasHextiles"', t))),
         'no starting minerals': ('start_resources', lambda: sub(S, 'c_playerPropMinerals, c_playerPropOperSetTo', 'c_playerPropTerrazine, c_playerPropOperSetTo')),
         'doodad on a hall spot': ('base_spots_clear', doodad_on_hall),
@@ -202,10 +202,10 @@ def _base_mutations(c):
         'guessed doodad id': ('object_ids', lambda: sub(O, '</PlacedObjects>', '    <ObjectDoodad Id="123456792" Position="40,40,0" Type="MarSaraRockGuessed"/>\n</PlacedObjects>')),
         'guessed upgrade id': ('tech_ids', lambda: sub(S, '"WarpGateResearch"', '"WarpGateResearchGuess"', 99)),
         'missing alliance pair': ('teams', lambda: rewrite(S, lambda t: re.sub(r'\n\s*vsf_Team\(1, 3, false\);', '', t))),
-        'scripted player as computer slot': ('teams', lambda: rewrite(os.path.join(c, 'VibeStarForge', 'manifest.json'), _computer_slot)),
+        'scripted player as computer slot': ('teams', lambda: rewrite(os.path.join(c, 'StarSkillForge', 'manifest.json'), _computer_slot)),
         'markup in subtitle': ('voice_delivery', lambda: sub(S, 'StringToText("This fixture line', 'StringToText("*This* fixture line', 99)),
-        'line without delivery note': ('voice_delivery', lambda: sub(os.path.join(c, 'VibeStarForge', 'manifest.json'), '"delivery": "emotion: calm, pace: steady"', '"delivery": ""')),
-        'barracks on the enemy town hall': ('building_placement', lambda: sub(O, '</PlacedObjects>', '    <ObjectUnit Id="123456793" Position="%.1f,%.1f,0" UnitType="Barracks" Player="2"/>\n</PlacedObjects>' % tuple(json.load(open(os.path.join(c, 'VibeStarForge', 'manifest.json')))['bases'][1]['hall']))),
+        'line without delivery note': ('voice_delivery', lambda: sub(os.path.join(c, 'StarSkillForge', 'manifest.json'), '"delivery": "emotion: calm, pace: steady"', '"delivery": ""')),
+        'barracks on the enemy town hall': ('building_placement', lambda: sub(O, '</PlacedObjects>', '    <ObjectUnit Id="123456793" Position="%.1f,%.1f,0" UnitType="Barracks" Player="2"/>\n</PlacedObjects>' % tuple(json.load(open(os.path.join(c, 'StarSkillForge', 'manifest.json')))['bases'][1]['hall']))),
         'rocks in the player main': ('mission_mains', lambda: _mission_mut(c, 'rubble')),
         'route narrowed to 5 cells': ('mission_routes', lambda: _mission_mut(c, 'narrow')),
         'counter never updated': ('live_counters', lambda: sub(S, '    vsf_CounterSet(0, 1);\n', '    // vsf_CounterSet(0, 1);\n')),
@@ -216,7 +216,7 @@ def _base_mutations(c):
         'ice crystal formation on walkable ground (Hollin Reach v1, a word the old list missed)': ('walkthrough_rocks', lambda: sub(O, '</PlacedObjects>', '    <ObjectDoodad Id="123456796" Position="66.5,30.5,0" Scale="1.0,1.0,1.0" Type="IceWorldAmbientCrystals"/>\n</PlacedObjects>')),
         'rock without footprint on walkable ground (Kessel\'s Rest)': ('walkthrough_rocks', lambda: sub(O, '</PlacedObjects>', '    <ObjectDoodad Id="123456795" Position="66.5,30.5,0" Scale="1.4,1.4,1.4" Type="Rock_Cliff_Chunks"/>\n</PlacedObjects>')),
         'same two doodads sprinkled everywhere (Kessel\'s Rest)': ('doodad_variety', lambda: rewrite(O, lambda t: re.sub(r'(<ObjectDoodad[^>]*Type=")[^"]*"', lambda m, k=iter(range(10**6)): m.group(1) + ('MarSaraCrack' if next(k) % 2 else 'MarSaraDirtPileSmall') + '"', t))),
-        'enemy hall boxed in by rocks (Kessel\'s Rest)': ('enemy_base_space', lambda: sub(O, '</PlacedObjects>', ''.join('    <ObjectDoodad Id="%d" Position="%.1f,%.1f,0" Type="RockLarge"/>\n' % (123458000 + k, hx + dx, hy + dy) for k, (dx, dy) in enumerate((dx, dy) for dx in range(-12, 13, 2) for dy in range(-12, 13, 2) if abs(dx) > 4 or abs(dy) > 4) for hx, hy in [tuple(json.load(open(os.path.join(c, 'VibeStarForge', 'manifest.json')))['bases'][1]['hall'])]) + '</PlacedObjects>')),
+        'enemy hall boxed in by rocks (Kessel\'s Rest)': ('enemy_base_space', lambda: sub(O, '</PlacedObjects>', ''.join('    <ObjectDoodad Id="%d" Position="%.1f,%.1f,0" Type="RockLarge"/>\n' % (123458000 + k, hx + dx, hy + dy) for k, (dx, dy) in enumerate((dx, dy) for dx in range(-12, 13, 2) for dy in range(-12, 13, 2) if abs(dx) > 4 or abs(dy) > 4) for hx, hy in [tuple(json.load(open(os.path.join(c, 'StarSkillForge', 'manifest.json')))['bases'][1]['hall'])]) + '</PlacedObjects>')),
         'whole drop under one dropship (Kessel\'s Rest)': ('drop_loads', lambda: sub(S, 'int cap = vsf_ShipCap(ship);', 'int cap = 99;')),
         'army-sized drop call (Kessel\'s Rest)': ('drop_loads', lambda: sub(S, 'void vsf_MissionStart () {', 'void vsf_MissionStart () {\n    vsf_Drop(2, "Medivac", Point(70.0, 20.0), Point(30.0, 30.0), Point(22.0, 22.0), "Marine", 30, "Marauder", 12, "SiegeTank", 4, "Thor", 2);')),
         'silent upgrade reward (Kessel\'s Rest)': ('side_quests', lambda: sub(S, 'void vsf_MissionStart () {', 'bool vsf_OnReward (bool testConds, bool runActions) {\n    TechTreeUpgradeAddLevel(1, "TerranInfantryWeaponsLevel1", 1);\n    return true;\n}\nvoid vsf_MissionStart () {')),
@@ -256,13 +256,13 @@ def _base_mutations(c):
         'revive whose expiry revives nothing': ('revive_timers', lambda: sub(S, 'vsf_ReviveNow(0);', 'vsf_Ping(Point(26.0, 62.0), 1.0);')),
         'revive never watched': ('revive_timers', lambda: rewrite(S, lambda t: re.sub(r'\n\s*vsf_ReviveWatch\(0,[^;]*;', '', t))),
         'revive runtime that creates no unit': ('revive_timers', lambda: sub(S, 'UnitCreate(1, vsf_rvType[i]', 'UnitGroupEmpty(1, vsf_rvType[i]')),
-        'revive point outside the playable area': ('revive_timers', lambda: rewrite(os.path.join(c, 'VibeStarForge', 'manifest.json'), lambda t: t.replace('62.0\n', '2.0\n', 1))),
+        'revive point outside the playable area': ('revive_timers', lambda: rewrite(os.path.join(c, 'StarSkillForge', 'manifest.json'), lambda t: t.replace('62.0\n', '2.0\n', 1))),
         'tint channel above 255': ('actor_messages', lambda: sub(S, ', 200, 120, 255);', ', 200, 120, 300);')),
         'tint helper that sends no actor message': ('actor_messages', lambda: sub(S, 'ActorScopeSend(ActorScopeFromUnit(u),', 'TextExpressionSetToken("x", "y",')),
         'malformed tint in custom actor data': ('actor_messages', lambda: sub(os.path.join(c, 'Base.SC2Data', 'GameData', 'ActorData.xml'), 'SetTintColor 120,200,255', 'SetTintColor 120;200')),
         'drop cargo unit of unknown size': ('drop_loads', lambda: sub(S, 'void vsf_MissionStart () {', 'void vsf_MissionStart () {\n    vsf_Drop(2, "Medivac", Point(70.0, 20.0), Point(30.0, 30.0), Point(22.0, 22.0), "Marine", 2, "Banshee", 1, "Marine", 0, "Marine", 0);')),
         'refinery placed off any geyser': ('building_placement', lambda: sub(O, '</PlacedObjects>', '    <ObjectUnit Id="123456794" Position="30.5,60.5,0" UnitType="Refinery" Player="2"/>\n</PlacedObjects>')),
-        'hydralisk den on the enemy town hall': ('building_placement', lambda: sub(O, '</PlacedObjects>', '    <ObjectUnit Id="123456795" Position="%.1f,%.1f,0" UnitType="HydraliskDen" Player="2"/>\n</PlacedObjects>' % tuple(json.load(open(os.path.join(c, 'VibeStarForge', 'manifest.json')))['bases'][1]['hall']))),
+        'hydralisk den on the enemy town hall': ('building_placement', lambda: sub(O, '</PlacedObjects>', '    <ObjectUnit Id="123456795" Position="%.1f,%.1f,0" UnitType="HydraliskDen" Player="2"/>\n</PlacedObjects>' % tuple(json.load(open(os.path.join(c, 'StarSkillForge', 'manifest.json')))['bases'][1]['hall']))),
         'overseers ignored as supply': ('start_supply', lambda: sub(O, '</PlacedObjects>', ''.join('    <ObjectUnit Id="%d" Position="30,6%d,0" UnitType="Overseer" Player="1"/>\n' % (900010 + i, i) for i in range(3)) + '</PlacedObjects>')),
         'too much start supply': ('start_supply', lambda: sub(O, '</PlacedObjects>', ''.join('    <ObjectUnit Id="%d" Position="30,6%d,0" UnitType="Pylon" Player="1"/>\n' % (900000 + i, i) for i in range(3)) + '</PlacedObjects>')),
     }
@@ -289,7 +289,7 @@ def _nobase_mutations(c):
         'no computer player and a short MIS-AI-01_OK': ('ai_players', lambda: (_no_computer(c), brief('MIS-AI-01_OK: scripted\n'))),
     }
 def _stray_cut(c):
-    p = os.path.join(c, 'VibeStarForge', 'manifest.json'); d = json.load(open(p))
+    p = os.path.join(c, 'StarSkillForge', 'manifest.json'); d = json.load(open(p))
     cm = [x for x in d.get('cinematics', []) if x.get('role') == 'intro'][0]
     cm['shot_list'] = [[40, 40, 1.0, 2.0, 0], [90, 90, 0.4, 0.4, 1], [41, 41, 0.4, 2.0, 1]]
     json.dump(d, open(p, 'w'))
@@ -309,13 +309,13 @@ def _alarm_runtime(c, drop):
     code = stealth.GALAXY; assert drop in code; code = code.replace(drop, '')
     code += 'bool vsf_OnAlarmT (bool testConds, bool runActions) {\n    vsf_CounterSet(0, 1);\n    vsf_Ping(vsf_alPoint, 4.0);\n    return true;\n}\n'
     rewrite(os.path.join(c, 'MapScript.galaxy'), lambda t: t + code)
-    p = os.path.join(c, 'VibeStarForge', 'manifest.json'); d = json.load(open(p))
+    p = os.path.join(c, 'StarSkillForge', 'manifest.json'); d = json.load(open(p))
     d['alarm'] = dict(target=1, sensors=1, watchers=0, detectors=0, on_alarm='vsf_OnAlarmT', on_call='', cap='3',
                       consequence='the logs burn when the third alarm sounds', radii=[])
     json.dump(d, open(p, 'w'))
 
 def _add_alarm(c):
-    p = os.path.join(c, 'VibeStarForge', 'manifest.json'); d = json.load(open(p))
+    p = os.path.join(c, 'StarSkillForge', 'manifest.json'); d = json.load(open(p))
     d['alarm'] = dict(target=1, sensors=1, watchers=0, detectors=0, on_alarm='vsf_OnAlarmMissing', on_call='', cap='3',
                       consequence='the logs burn when the third alarm sounds', radii=[8.0])
     json.dump(d, open(p, 'w'))
@@ -339,7 +339,7 @@ def _terrain_arrays(c):
 
 def _story_edge_mutations(c):
     S = os.path.join(c, 'MapScript.galaxy'); O = os.path.join(c, 'Objects')
-    man = os.path.join(c, 'VibeStarForge', 'manifest.json')
+    man = os.path.join(c, 'StarSkillForge', 'manifest.json')
     def playable():
         from sc2forge import reader
         return [int(v) for v in reader.read_map(c).mapinfo()['playable']]
@@ -459,7 +459,7 @@ def main():
     ok(len(ag.splitlines()) <= 120, 'AGENTS.md is short (%d lines)' % len(ag.splitlines()))
     for k in ('tools/deliver.py', 'tools/checks/run_all.py', 'Design_Brief', 'Self_Review', 'provenance', 'docs/checklists'):
         ok(k in ag, 'AGENTS.md names %s' % k)
-    for p in ('CLAUDE.md', 'GEMINI.md', '.cursor/rules/vibestarforge.mdc', '.github/copilot-instructions.md'):
+    for p in ('CLAUDE.md', 'GEMINI.md', '.cursor/rules/starskillforge.mdc', '.github/copilot-instructions.md'):
         f = os.path.join(ROOT, p); ok(os.path.exists(f) and 'AGENTS.md' in open(f).read(), '%s points to AGENTS.md' % p)
     tmp = tempfile.mkdtemp(prefix='vsf_selftest_')
     try:

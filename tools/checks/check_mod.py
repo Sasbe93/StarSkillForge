@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static checks for a VibeStarForge mod (.SC2Mod archive or its _components folder). Exit 1 on any FAIL.
+"""Static checks for a StarSkillForge mod (.SC2Mod archive or its _components folder). Exit 1 on any FAIL.
 
   python3 tools/checks/check_mod.py output/<mod>/<Mod>.SC2Mod
 
@@ -76,7 +76,7 @@ def mod_plugins():
 def run(path):
     files = load(path); out = []
     F = lambda m: out.append(('FAIL', m)); P = lambda m: out.append(('PASS', m)); W = lambda m: out.append(('WARN', m))
-    man = json.loads(files.get('VibeStarForge\\manifest.json', b'{}') or b'{}'); prefix = man.get('prefix') or default_prefix(files)
+    man = json.loads(reader.forge_file(files, 'manifest.json') or b'{}'); prefix = man.get('prefix') or default_prefix(files)
     # ---- XML
     ents = {}; overrides = []; bad = []
     for n, b in files.items():
@@ -396,7 +396,7 @@ def run_map(mod_path, map_path):
     delivered = 'file:Mods/%s' % mod in deps
     src = mf if delivered else mfiles; where = 'mod' if delivered else 'map'
     ib = []; nm = 0
-    prefix = json.loads(mf.get('VibeStarForge\\manifest.json', b'{}') or b'{}').get('prefix') or default_prefix(mf)
+    prefix = json.loads(reader.forge_file(mf, 'manifest.json') or b'{}').get('prefix') or default_prefix(mf)
     mels = [el for n, b in src.items() if n.startswith('Base.SC2Data\\GameData\\') and n.endswith('.xml') for el in ET.fromstring(b) if isinstance(el.tag, str)]
     mdata = '\n'.join(ET.tostring(el).decode() for el in mels if el.tag.startswith('CActor'))
     norm = lambda v: (v or '').replace('/', '\\').lower()
@@ -429,7 +429,7 @@ def run_map(mod_path, map_path):
         tl_cleanup()
     # GEN-MOD-25 (v5, playtest feedback): mod test maps give full vision from start without cheats, have NO -spoiler command
     # (that belongs only to mission test maps), and write a Bank log with the path displayed on screen; normal maps keep normal fog and no test aids.
-    mman = json.loads((m.files.get('VibeStarForge\\manifest.json') or b'{}').decode('utf-8', 'replace'))
+    mman = json.loads((reader.forge_file(m.files, 'manifest.json') or b'{}').decode('utf-8', 'replace'))
     is_normal = (mman.get('map_mode') == 'normal')
     vb = []
     if is_normal:

@@ -13,7 +13,7 @@ TEST = """HOW TO TEST {name} (the build box cannot run StarCraft II; these steps
 1. Copy {name}.SC2Map into Documents/StarCraft II/Maps/ and open it in the StarCraft II Editor.
    Report: does the terrain show cliffs and ramps, are units, doodads and resources visible, any error dialogs?
 2. Open the Trigger editor (F6). You should see the trigger "Map Initialization" and the custom script
-   "VibeStarForge Runtime". Save the map once (Ctrl+S) and test it again (Ctrl+F9) - logic must survive the save.
+   "StarSkillForge Runtime". Save the map once (Ctrl+S) and test it again (Ctrl+F9) - logic must survive the save.
 3. Test document (Ctrl+F9): pick each difficulty once. The AI must start gathering within seconds.
 4. Listen: every transmission must be voiced with portrait and subtitle, lines one after another.
 5. Play to the end on Normal; note time to first contact, time to victory, anything that breaks.

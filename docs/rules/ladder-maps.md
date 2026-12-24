@@ -2,7 +2,7 @@
 
 - **LAD-SIZE-01** Map size and playable area inside the measured ladder band (`docs/terrain/measurements.md`).
 - **LAD-SYM-01** Rotational or mirror symmetry of start locations, resources, ramps and towers (tolerance 1 cell).
-- **LAD-TECH-01** Ranked / ladder maps use the full standard tech: no denied unit, structure, ability or upgrade and no start upgrade levels (`ranked_full_tech`). A mod test map that embeds a VibeStarForge gameplay mod (manifest `mod.embedded`) is judged without the mod's own library block (between its embed markers): the mod's role tech rules are its design; tech calls in the map's own code still FAIL.
+- **LAD-TECH-01** Ranked / ladder maps use the full standard tech: no denied unit, structure, ability or upgrade and no start upgrade levels (`ranked_full_tech`). A mod test map that embeds a StarSkillForge gameplay mod (manifest `mod.embedded`) is judged without the mod's own library block (between its embed markers): the mod's role tech rules are its design; tech calls in the map's own code still FAIL.
 - **LAD-BASE-01** Each start has a main on high ground with one main ramp, a natural with a defensible choke and a third further out; base counts in the measured band.
 - **LAD-DIST-01** Ground rush distance (main to main) inside the measured band.
 - **LAD-FEAT-01** Watchtowers and destructible rocks placed on decision points; counts in the measured band.

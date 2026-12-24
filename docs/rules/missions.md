@@ -32,7 +32,7 @@
 
 ## Voice, briefing, story
 - **MIS-VOICE-01** Every subtitle line has a voice file (not silent, not a tone, not a duplicate, long enough for the text), attached to the transmission with a portrait.
-- **MIS-VOICE-03** Every voiced line has a delivery note (emotion, pace) and a type-based portrait; delivery markup (`*stress*`, `(0.3)` pauses) stays out of the subtitle; the dialogue script ships in the map (`VibeStarForge/Dialogue_Script.md`). `MapProject.say(..., delivery=)`.
+- **MIS-VOICE-03** Every voiced line has a delivery note (emotion, pace) and a type-based portrait; delivery markup (`*stress*`, `(0.3)` pauses) stays out of the subtitle; the dialogue script ships in the map (`StarSkillForge/Dialogue_Script.md`). `MapProject.say(..., delivery=)`.
 - **MIS-VOICE-02** Lines never overlap; each waits for the previous one. Each line is a transmission with the speaker's portrait (`PortraitGetGame()`), a fixed duration that covers its audio, and a short gap after it.
 - **MIS-BRIEF-01** The mission opens with a voiced briefing that shows the situation and creates the objectives.
 - **MIS-STORY-01** Characters have traits, goals, flaws or conflict shown through dialogue and choices; a campaign has a recurring antagonist.

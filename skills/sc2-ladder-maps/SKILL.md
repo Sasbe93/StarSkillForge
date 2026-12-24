@@ -1,13 +1,13 @@
 ---
 name: sc2-ladder-maps
-description: Use when designing or building StarCraft II ladder/melee maps with VibeStarForge - symmetric layout, measured ladder numbers (rush distance, bases, ramps, doodad density), standard base layouts and the deliver.py gate.
+description: Use when designing or building StarCraft II ladder/melee maps with StarSkillForge - symmetric layout, measured ladder numbers (rush distance, bases, ramps, doodad density), standard base layouts and the deliver.py gate.
 ---
 
 > **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
 
-# SC2 ladder maps (VibeStarForge)
+# SC2 ladder maps (StarSkillForge)
 
-1. Read `AGENTS.md` in the VibeStarForge checkout and follow its workflow (fetch_external, selftest, checklists, provenance, brief, build, check, self-review, deliver).
+1. Read `AGENTS.md` in the StarSkillForge checkout and follow its workflow (fetch_external, selftest, checklists, provenance, brief, build, check, self-review, deliver).
 2. Also read `docs/rules/ladder-maps.md`, `docs/ladder-map-design.md`, `docs/terrain/measurements.md`,
    `docs/terrain/base-layout.md` and `data/ladder_measurements.json`. These are measured from real ladder maps, but
    the maps themselves are never in the repository. Keep any local study copies in git-ignored `external/`.

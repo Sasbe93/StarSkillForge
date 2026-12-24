@@ -7,7 +7,7 @@ import os, re, json
 NB = 'the squad has no base and nothing to build because the whole mission is a raid through the enemy research site'
 
 def _start_at(c, x, y):
-    p = os.path.join(c, 'VibeStarForge', 'manifest.json'); d = json.load(open(p))
+    p = os.path.join(c, 'StarSkillForge', 'manifest.json'); d = json.load(open(p))
     d['players'][0]['start'] = [x, y]; json.dump(d, open(p, 'w'))
 
 def _tunnels(c, width=4):
@@ -35,7 +35,7 @@ def mutations(c, sub, rewrite):
     S = os.path.join(c, 'MapScript.galaxy')
     typ = lambda t, extra='': brief('NO_BASE: %s\nMISSION_TYPE: %s\n%s' % (NB, t, extra))
     def alarm():
-        p = os.path.join(c, 'VibeStarForge', 'manifest.json'); d = json.load(open(p))
+        p = os.path.join(c, 'StarSkillForge', 'manifest.json'); d = json.load(open(p))
         d['alarm'] = dict(target=1, sensors=1, watchers=0, detectors=0, on_alarm='', on_call='', cap='3', consequence='x', radii=[8.0])
         json.dump(d, open(p, 'w'))
     def marines(n):

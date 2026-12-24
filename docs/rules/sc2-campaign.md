@@ -63,10 +63,10 @@ table is `data/rules.json`; the `rules_traceability` check (`python3 tools/check
 - **Verify:** Manual.
 - **Enforcement:** automated - checks: `geyser_clearance`
 
-## Carried over from VibeBroodForge (Brood War missions), adapted to StarCraft II
+## Carried over from BroodSkillForge (Brood War missions), adapted to StarCraft II
 
-Source: VibeBroodForge `docs/rules/bw-missions.md` (34 Brood War rules). The 58 game-independent `GEN-*` rules of
-VibeBroodForge `docs/rules/general.md` were already imported into `docs/rules/campaign-general.md`. Each rule below
+Source: BroodSkillForge `docs/rules/bw-missions.md` (34 Brood War rules). The 58 game-independent `GEN-*` rules of
+BroodSkillForge `docs/rules/general.md` were already imported into `docs/rules/campaign-general.md`. Each rule below
 keeps its Brood War origin in brackets; where a StarCraft II rule already says the same, the existing rule is named.
 
 ### SC2-FROM-BW-LEGAL-PLACEMENT: Buildings, resources and units stand on legal ground

@@ -1,5 +1,5 @@
 """Pathing measurements shared by checks and build scripts (approximation: walkable = analysis.walkable, i.e. all
-four vertices on a walkable level and height spread <= 0.9; VibeStarForge maps paint no pathing layer, so for them
+four vertices on a walkable level and height spread <= 0.9; StarSkillForge maps paint no pathing layer, so for them
 this IS the ground pathing apart from doodad footprints).
 
 * ramp_clusters: walkable cells whose corner heights differ by more than 0.3 (slopes), 8-connected; width = 2 x the
@@ -12,7 +12,7 @@ import numpy as np
 from scipy import ndimage as ndi
 from . import analysis as A
 
-# measured width of a VibeStarForge ramp per rampList w (tools/lib/sc2forge/terrain.py carve; see docs/format/terrain.md)
+# measured width of a StarSkillForge ramp per rampList w (tools/lib/sc2forge/terrain.py carve; see docs/format/terrain.md)
 LIBRARY_RAMP_WIDTH = {1.414: 4.0, 2.828: 6.0, 4.243: 6.32}
 MINERAL_WALL = ('MineralField450', 'MineralField10')
 

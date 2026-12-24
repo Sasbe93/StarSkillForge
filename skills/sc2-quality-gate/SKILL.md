@@ -1,9 +1,9 @@
 ---
 name: sc2-quality-gate
-description: Use before delivering any StarCraft II map built with VibeStarForge - self-review, the delivery gate, rule traceability, provenance record and the honest report of proof levels.
+description: Use before delivering any StarCraft II map built with StarSkillForge - self-review, the delivery gate, rule traceability, provenance record and the honest report of proof levels.
 ---
 
-# Quality gate and delivery (VibeStarForge)
+# Quality gate and delivery (StarSkillForge)
 
 Files: `docs/quality-system.md`, `docs/quality-bar.md`, `docs/checklists/pre-build.md`, `docs/checklists/pre-delivery.md`, `docs/review-prompt.md`, `docs/provenance.md`.
 

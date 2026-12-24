@@ -534,7 +534,7 @@ def test_pre_filing_dedup() -> None:
                 "number": 17,
                 "title": f"[forge-lesson] check_visibility: Old summary ({rep['signature']})",
                 "body": f"### Check ID\ncheck_visibility\n\n### Signature\n{rep['signature']}\n",
-                "url": "https://github.com/Sasbe93/VibeWarForge/issues/17",
+                "url": "https://github.com/Sasbe93/WarSkillForge/issues/17",
                 "labels": ["forge-lesson", "severity:error"],
             }
         ]
@@ -566,7 +566,7 @@ def test_pre_filing_dedup() -> None:
                     "### Normalized error message\nVisibility check missed black-mask layer hiding terrain.\n\n"
                     "### Generic pattern sentence\nInspect every fog and black-mask layer hiding the map.\n"
                 ),
-                "url": "https://github.com/Sasbe93/VibeWarForge/issues/23",
+                "url": "https://github.com/Sasbe93/WarSkillForge/issues/23",
                 "labels": ["forge-lesson", "severity:error"],
             }
         ]
@@ -647,14 +647,14 @@ def test_pre_filing_dedup() -> None:
                 "number": 31,
                 "title": "[forge-lesson] check_visibility: Audio voiceover emotion tag contained comma (aaaa1111bbbb2222)",
                 "body": "### Check ID\ncheck_visibility\n\n### Signature\naaaa1111bbbb2222\n\n### Normalized error message\nVoiceover emotion tags cannot contain commas.\n",
-                "url": "https://github.com/Sasbe93/VibeWarForge/issues/31",
+                "url": "https://github.com/Sasbe93/WarSkillForge/issues/31",
                 "labels": ["forge-lesson", "severity:error"],
             },
             {
                 "number": 32,
                 "title": "[forge-lesson] check_other: Visibility check missed black-mask layer covering terrain (cccc3333dddd4444)",
                 "body": "### Check ID\ncheck_other\n\n### Signature\ncccc3333dddd4444\n\n### Normalized error message\nVisibility check missed black-mask layer covering terrain.\n",
-                "url": "https://github.com/Sasbe93/VibeWarForge/issues/32",
+                "url": "https://github.com/Sasbe93/WarSkillForge/issues/32",
                 "labels": ["forge-lesson", "severity:error"],
             },
         ]
@@ -690,7 +690,7 @@ def test_pre_filing_dedup() -> None:
                 "number": 41,
                 "title": "[quality-feedback] pacing: First enemy wave arrived before defensive towers finished (9999888877776666)",
                 "body": "### Category\npacing\n\n### Signature\n9999888877776666\n\n### Summary\nFirst enemy wave arrived before basic defensive towers finished building.\n",
-                "url": "https://github.com/Sasbe93/VibeWarForge/issues/41",
+                "url": "https://github.com/Sasbe93/WarSkillForge/issues/41",
                 "labels": ["quality-feedback", "category:pacing", "severity:error"],
             }
         ]

@@ -1,4 +1,4 @@
-# VibeStarForge API
+# StarSkillForge API
 
 All maps are built with `tools/lib/sc2forge`. A build script defines `make()` returning a project; build it with
 `python3 tools/build.py output/<name>/build_<name>.py output/<name>/<name>.SC2Map` (records the build in the
@@ -85,7 +85,7 @@ archive files.
 - `m.scripted(pid, race, name, team=2, color=2)`: enemy player without AI (relay owners, static guards, scripted drops). MapInfo control is neutral, so `MeleeInitAI` runs the melee AI only for `m.computer` players; `vsf_SetupTeams` sets every pair allied (same team, shared vision) or hostile at map init. Check `teams` (MIS-TEAM-01).
 - `m.tech(player, deny_units=[...], deny_upgrades=[...], add_levels={id: n})`: tech restrictions and start upgrades (`vsf_TechInit`). Ids must exist in `data/sc2_ids.json`; check `tech_ids` (MIS-TECH-01).
 - `m.unit(..., life=1500, invulnerable=True)`: life or invulnerability set at map init through `UnitFromId(id)`; the returned id is the placed object id.
-- `m.say(id, portrait_unit, speaker, text, voice, delivery='emotion: ..., pace: ...')`: `*stress*` and `(0.3)` pauses in `text` are delivery markup; subtitles and TTS get clean words; `VibeStarForge/Dialogue_Script.md` lists every line with portrait and delivery. Check `voice_delivery` (MIS-VOICE-03).
+- `m.say(id, portrait_unit, speaker, text, voice, delivery='emotion: ..., pace: ...')`: `*stress*` and `(0.3)` pauses in `text` are delivery markup; subtitles and TTS get clean words; `StarSkillForge/Dialogue_Script.md` lists every line with portrait and delivery. Check `voice_delivery` (MIS-VOICE-03).
 - Every placed unit/doodad type must exist in the dependency catalogs (`data/sc2_ids.json`, rebuilt by `tools/scan_catalog_ids.py`); check `object_ids` (GEN-IDS-01).
 
 ## Mission helpers (runtime, MOD-25 batch 3)

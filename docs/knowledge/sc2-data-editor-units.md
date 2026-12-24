@@ -1,4 +1,4 @@
-# SC2 data editor: how custom units really work (VibeStarForge)
+# SC2 data editor: how custom units really work (StarSkillForge)
 
 Source: Blizzard GameData read locally (current multiplayer mods; Liberty campaign data, older copy), 60 Blizzard
 campaign maps (Objects), and the in-game errors in The Molt (2026-12-09). Names and derived facts only. Proof level:

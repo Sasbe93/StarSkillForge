@@ -2,7 +2,7 @@
 
 Give this prompt to a second agent or a human together with the delivery ZIP. The reviewer must not have built the map.
 
-> You review a StarCraft II map built with VibeStarForge. Inputs: `<name>.SC2Map`, `<name>_topdown.png`,
+> You review a StarCraft II map built with StarSkillForge. Inputs: `<name>.SC2Map`, `<name>_topdown.png`,
 > `Design_Brief.md`, `Self_Review.md`, `checks_report.json`, `<name>.provenance.json`.
 > 1. Read `docs/quality-bar.md`, `docs/rules/` (all files) and `docs/checklists/pre-delivery.md`.
 > 2. From the brief: is the enemy clearly stronger than the player (POWER_BUDGET)? Does the first fight come before

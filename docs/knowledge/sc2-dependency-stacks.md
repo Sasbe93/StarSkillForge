@@ -1,4 +1,4 @@
-# SC2 dependency stacks (VibeStarForge, GEN-DEPS-02)
+# SC2 dependency stacks (StarSkillForge, GEN-DEPS-02)
 
 Names only; from Blizzard map files read locally and public knowledge. Items marked (unverified) were not confirmed.
 
@@ -9,7 +9,7 @@ Names only; from Blizzard map files read locally and public knowledge. Items mar
 | Liberty campaign | Liberty (Mod), Liberty (Campaign), Liberty Story (Campaign) - Blizzard's traynor01 | WoL campaign units (Hercules, Odin, Hyperion, mercenaries ...; 949 unit ids not in the multiplayer mods), campaign data and story UI; WoL-era base units (no Swarm/Void units) |
 | Swarm / Void campaign | the campaign plus its story layer on the earlier mods (unverified exact lists) | HotS / LotV campaign units and UI (705 / 769 unit ids not in the multiplayer mods) |
 | War Chest / Co-op (Allied Commanders) | own mods (unverified) | commander units; not used by the library |
-| VibeStarForge custom mod | one .SC2Mod on top of the base mods (not built yet) | our own cloned units, shared across a campaign |
+| StarSkillForge custom mod | one .SC2Mod on top of the base mods (not built yet) | our own cloned units, shared across a campaign |
 Community campaigns (e.g. large fan campaigns) usually ship their own mod or use one Blizzard campaign stack (unverified per campaign).
 
 ## Known conflicts

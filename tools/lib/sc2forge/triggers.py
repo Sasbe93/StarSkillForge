@@ -18,11 +18,11 @@ def build(custom_code, map_name, seed=7, init_call='vsf_MissionInit();'):
            '    <Element Type="FunctionCall" Id="%s">\n        <FunctionDef Type="FunctionDef" Library="Ntve" Id="00000123"/>\n'
            '        <ScriptCode>\n            %s\n        </ScriptCode>\n    </Element>\n</TriggerData>\n') % (
         cs, tr, cs, code, tr, ev, ac, ev, ac, escape(init_call))
-    strings = {'CustomScript/Name/%s' % cs: 'VibeStarForge Runtime', 'Trigger/Name/%s' % tr: 'Map Initialization'}
+    strings = {'CustomScript/Name/%s' % cs: 'StarSkillForge Runtime', 'Trigger/Name/%s' % tr: 'Map Initialization'}
     script = ('//' + '=' * 98 + '\n// \n// Generated Map Script\n// \n// Name:   %s\n// \n//' + '=' * 98 + '\n'
               'include "TriggerLibs/NativeLib"\n\n'
               '//' + '-' * 98 + '\n// Library Initialization\n//' + '-' * 98 + '\nvoid InitLibs () {\n    libNtve_InitLib();\n}\n\n'
-              '//' + '-' * 98 + '\n// Custom Script: VibeStarForge Runtime\n//' + '-' * 98 + '\n%s\n\n'
+              '//' + '-' * 98 + '\n// Custom Script: StarSkillForge Runtime\n//' + '-' * 98 + '\n%s\n\n'
               'void InitCustomScript () {\n}\n\n'
               '//' + '-' * 98 + '\n// Trigger: Map Initialization\n//' + '-' * 98 + '\ntrigger gt_MapInitialization;\n\n'
               'bool gt_MapInitialization_Func (bool testConds, bool runActions) {\n    // Actions\n    if (!runActions) {\n        return true;\n    }\n\n'

@@ -275,7 +275,7 @@ class MapProject:
         'liberty_campaign' (Blizzard's WoL campaign stack). Never add a second stack for one missing unit: mixing the
         Liberty campaign with Void Multi gave The Molt 'Too many CAbilAttack abilities for BattlecruiserHeliosMorph'.
         A unit missing from the stack is cloned into the map's own data (custom_unit on a unit of this stack)."""
-        if name not in self.STACKS: raise ValueError('unknown stack %s (supported: %s; a VibeStarForge mod is not built yet)' % (name, sorted(self.STACKS)))
+        if name not in self.STACKS: raise ValueError('unknown stack %s (supported: %s; a StarSkillForge mod is not built yet)' % (name, sorted(self.STACKS)))
         self.deps = list(self.STACKS[name]); self.stack_name = name; self.custom.stack = name
 
     def hercules(self):
@@ -995,7 +995,7 @@ class MapProject:
             files['Base.SC2Data\\GameData\\SoundData.xml'] = voice.sound_data_xml(snd)
         from . import render
         files['Minimap.tga'] = components.tga(render.minimap_array(self.terrain, self.units, 256, self.playable))
-        manifest = dict(tool='VibeStarForge', kind=self.kind, title=self.title, size=[W, H], playable=list(self.playable),
+        manifest = dict(tool='StarSkillForge', kind=self.kind, title=self.title, size=[W, H], playable=list(self.playable),
                         tileset=self.terrain.tileset, players=list(self.players.values()), lines=self.lines,
                         difficulty=self.difficulty, tiers={k: list(v) for k, v in (getattr(self, 'tier', None) or {}).items()}, ramps=len(self.terrain.ramps), cliff_cells=self.terrain.cliff_cell_count,
                         bases=self.bases, start_resources=self.start_resources, time_of_day=self.time_of_day,
@@ -1009,8 +1009,8 @@ class MapProject:
                         water=(dict(type=self.terrain.water['type'], height=self.terrain.water['height'], rects=self.terrain.water_rects()) if self.terrain.water else None),
                         naval=getattr(self, 'naval', None), mod=getattr(self, 'mod_info', None),
                         speakers=list(self.speakers.values()), safety=self.safety, wave_paths=self.wave_paths, remake=self.remake, wave_budget=self.wave_budget)
-        if self.lines: files['VibeStarForge\\Dialogue_Script.md'] = self.dialogue_script().encode()
-        files['VibeStarForge\\manifest.json'] = json.dumps(manifest, indent=1).encode()
+        if self.lines: files['StarSkillForge\\Dialogue_Script.md'] = self.dialogue_script().encode()
+        files['StarSkillForge\\manifest.json'] = json.dumps(manifest, indent=1).encode()
         kind = mpq.write(out_path, files)
         if write_components:
             cdir = out_path[:-len('.SC2Map')] + '_components'

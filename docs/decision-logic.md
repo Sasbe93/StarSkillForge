@@ -1,6 +1,6 @@
 # Decision logic
 
-How an agent working with VibeStarForge decides, in tables and trees. Everything here is derived from `AGENTS.md`,
+How an agent working with StarSkillForge decides, in tables and trees. Everything here is derived from `AGENTS.md`,
 `docs/rules/`, `docs/lessons.md`, the checklists and the gate; where a decision is a rule, the rule ID is named.
 If this page and `AGENTS.md` ever disagree, `AGENTS.md` wins and this page is stale: fix it.
 
@@ -66,7 +66,7 @@ catalogues are examples to inspire, never a limit: invent beyond them. Example o
 | Where does pressure come from? | Visible sources (a base, a drop pad, a wave origin), varied composition and timing, lasting until victory can fire (`MIS-WAVE-01`). |
 | How big is a drop? | Only what the ships can hold: a Medivac carries 8 cargo slots, a Hercules 30; when a big drop fits the design a Hercules carries it, never as a must-include and never in the chapter right after another drop mission (`MIS-DROP-01`, `MIS-VAR-03`, `drop_loads`, `mechanic_variety`). |
 | Which tech is available? | Restrict the tech tree to the chapter and grow it over the campaign (`MIS-TECH-01`, `GEN-TECH-GROWS`). |
-| Which dependency stack? | Exactly one (`TECH_STACK`, `GEN-DEPS-02`, check `dependency_stack`): multiplayer, one campaign stack, or a VibeStarForge mod. A unit the stack lacks is cloned into the map data, never pulled in by a second stack (docs/knowledge/sc2-dependency-stacks.md). |
+| Which dependency stack? | Exactly one (`TECH_STACK`, `GEN-DEPS-02`, check `dependency_stack`): multiplayer, one campaign stack, or a StarSkillForge mod. A unit the stack lacks is cloned into the map data, never pulled in by a second stack (docs/knowledge/sc2-dependency-stacks.md). |
 | How big is the start army, how does it stand? | Small like Blizzard (`MIS-START-03`, at most 26 supply without `START_FORCES_WHY`) and in loose groups (`MIS-PLACE-02`, `placement.place_group`). |
 | A stealth or infiltration mission? | Alarm network with true rings, Calling labels, detectors, announced consequence and a live counter (`MIS-ALARM-01/02`, `docs/knowledge/sc2-stealth-missions.md`); no base only with `NO_BASE:` and a reason (`MIS-NOBASE-01`); unreachable wall mass painted no-pathing (`GEN-TER-12`). |
 | A hero, infiltration or cave mission without a base? | Declare `MISSION_TYPE: hero\|infiltration\|cave` plus `NO_BASE:` in the brief, then build to the Blizzard hero numbers: organic outline, 50 % corridor and 59 % wall-near ground, ramps w 1.4-2.8 on caves, enemy supply at least 9 times the start supply, vision reveals and pings for objectives, alarm lights or cameras instead of sight rings, 42+ doodad types (`MIS-HERO-01..09`, docs/knowledge/sc2-hero-missions.md). |

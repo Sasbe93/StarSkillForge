@@ -1,5 +1,5 @@
 name: Forge lesson (sanitized error report)
-description: Report a sanitized, well-evidenced error pattern to improve VibeStarForge checks and rules.
+description: Report a sanitized, well-evidenced error pattern to improve StarSkillForge checks and rules.
 title: "[forge-lesson] "
 labels: ["forge-lesson"]
 body:
@@ -15,7 +15,7 @@ body:
     attributes:
       label: Forge
       options:
-        - VibeStarForge
+        - StarSkillForge
     validations:
       required: true
 

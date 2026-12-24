@@ -1,9 +1,9 @@
 ---
 name: sc2-feedback-and-learning
-description: Use when the user reports a problem or gives playtest feedback on a StarCraft II map built with VibeStarForge, or says "learning mode" - classify feedback, fix the root cause in the repository, do not rebuild delivered maps unless asked, re-check good examples.
+description: Use when the user reports a problem or gives playtest feedback on a StarCraft II map built with StarSkillForge, or says "learning mode" - classify feedback, fix the root cause in the repository, do not rebuild delivered maps unless asked, re-check good examples.
 ---
 
-# Feedback and learning mode (VibeStarForge)
+# Feedback and learning mode (StarSkillForge)
 
 Files: `AGENTS.md` ("Feedback"), `docs/lessons.md`, `docs/decision-logic.md`, `docs/workflows.md`, `examples/good-vs-bad/README.md`.
 

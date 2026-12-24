@@ -16,7 +16,7 @@ KOKORO_FILES = ('kokoro-v1.0.onnx', 'voices-v1.0.bin')
 def _download(url, dest):
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     tmp = dest + '.part'
-    req = urllib.request.Request(url, headers={'User-Agent': 'VibeStarForge-fetch-external/1.0'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'StarSkillForge-fetch-external/1.0'})
     with urllib.request.urlopen(req, timeout=120) as resp, open(tmp, 'wb') as out:
         shutil.copyfileobj(resp, out)
     os.replace(tmp, dest)
@@ -39,7 +39,7 @@ def _fetch_kokoro():
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Fetch external dependencies for VibeStarForge.')
+    ap = argparse.ArgumentParser(description='Fetch external dependencies for StarSkillForge.')
     ap.add_argument('--no-voice', action='store_true', help='Skip downloading the ~350 MB Kokoro TTS model files')
     args = ap.parse_args()
 

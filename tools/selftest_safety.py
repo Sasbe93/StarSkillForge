@@ -3,7 +3,7 @@ import re
 import json, os
 
 def mutations(c, sub, rewrite):
-    S = os.path.join(c, 'MapScript.galaxy'); MF = os.path.join(c, 'VibeStarForge', 'manifest.json')
+    S = os.path.join(c, 'MapScript.galaxy'); MF = os.path.join(c, 'StarSkillForge', 'manifest.json')
     def man(fn):
         def go():
             d = json.load(open(MF)); fn(d); json.dump(d, open(MF, 'w'))

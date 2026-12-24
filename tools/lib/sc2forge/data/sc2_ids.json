@@ -1,5 +1,5 @@
 {
- "note": "Catalog ids (names only) of the mods a VibeStarForge map depends on (Core, Liberty, LibertyMulti, Swarm, SwarmMulti, Void, VoidMulti): CUnit*, CUpgrade*, CAbil*, CActorDoodad* ids. Scanned locally with tools/scan_catalog_ids.py; no Blizzard data beyond the id strings.",
+ "note": "Catalog ids (names only) of the mods a StarSkillForge map depends on (Core, Liberty, LibertyMulti, Swarm, SwarmMulti, Void, VoidMulti): CUnit*, CUpgrade*, CAbil*, CActorDoodad* ids. Scanned locally with tools/scan_catalog_ids.py; no Blizzard data beyond the id strings.",
  "units": [
   "ATALaserBatteryLMWeapon",
   "ATSLaserBatteryLMWeapon",

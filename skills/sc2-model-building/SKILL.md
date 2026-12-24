@@ -5,7 +5,7 @@ description: Use when the user asks to model, build or animate a new StarCraft I
 
 > **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
 
-# StarCraft II: building an .m3 model (VibeStarForge)
+# StarCraft II: building an .m3 model (StarSkillForge)
 
 Wiring an imported model into a map (actors, model links, imports folder): see `skills/sc2-custom-models/SKILL.md`.
 Detailed animation rules and pitfalls: `docs/knowledge/sc2-m3-animation-design.md`. Tool usage: `tools/sc2model/README.md`.
