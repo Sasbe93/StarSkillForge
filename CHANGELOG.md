@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- Arcade / custom-game guidance: new `docs/funmap-patterns.md` with optional design patterns per Arcade type and technical notes (data editor, dialogs, banks, leaderboards, lobby variants), drawn from public guides and Arcade genre listings, not play sessions; options, not templates; sources listed. Listed in `docs/README.md` (the knowledge base index named in `AGENTS.md`).
 - Repository renamed from VibeStarForge to StarSkillForge: repository name, links, the info command (`#starskillforgeinfo`) and the Cursor rule file (`.cursor/rules/starskillforge.mdc`). Maps and mods built under the old name (folder `VibeStarForge\` inside the archive) are still read.
 - Forge info restructured (`docs/forge-info.md`): two clearly separated parts, AI-assisted (you make the creative decisions, the agent helps) first, then Vibecode (the agent itself becomes creative); capabilities that work both ways are listed in both parts, worded to fit each part. Maturity marks unchanged.
 - Forge info command (`docs/forge-info.md`, `AGENTS.md`, `START_PROMPT.md`, `README.md`): `#starskillforgeinfo` shows a rough capability overview of StarSkillForge (✅ mature / 🟡 basics only / ⏳ planned); first setup tells the user about this command and shows the forge's skill list at the end of the setup report. `AGENTS.md` condensed to stay within its line limit.

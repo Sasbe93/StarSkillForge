@@ -24,6 +24,7 @@ The ten parts of an exportable agent and where they live in this repository:
 |---|---|
 | `api.md` | High-level library API (`MapProject`, `LadderProject`) |
 | `ladder-map-design.md` | Ladder and melee map design |
+| `funmap-patterns.md` | Optional Arcade / custom-game design patterns per type, with sources |
 | `terrain/measurements.md`, `terrain/base-layout.md` | Measured terrain and base numbers from Blizzard ladder maps |
 | `format/README.md` and the other files in `format/` | What the SC2 Editor expects in a map archive (components, terrain, objects, triggers, editor invisibility) |
 | `custom-content-notes.md` | Custom units, abilities and models: partly implemented API and checks, planned parts (editor loading unverified) |
