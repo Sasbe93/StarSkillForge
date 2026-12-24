@@ -11,6 +11,7 @@ agents that load skills. Each skill is short and points to the guides, rules, to
 | [`sc2-ladder-maps`](sc2-ladder-maps/SKILL.md) | designing or building ladder/melee maps |
 | [`sc2-new-content`](sc2-new-content/SKILL.md) | designing or building new units, buildings, heroes, abilities, upgrades |
 | [`sc2-custom-models`](sc2-custom-models/SKILL.md) | giving a unit, building or doodad a custom look (composed or imported model) |
+| [`sc2-model-building`](sc2-model-building/SKILL.md) | building or animating a new `.m3` model (image to 3D, Blender, m3studio export, bounds, checks, preview video) |
 | [`sc2-quality-gate`](sc2-quality-gate/SKILL.md) | self-review, the delivery gate, provenance and honest reporting |
 | [`sc2-feedback-and-learning`](sc2-feedback-and-learning/SKILL.md) | handling playtest feedback, learning mode, keeping examples current |
 

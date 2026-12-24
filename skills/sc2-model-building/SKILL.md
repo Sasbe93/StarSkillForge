@@ -1,0 +1,57 @@
+---
+name: sc2-model-building
+description: Use when the user asks to model, build or animate a new StarCraft II .m3 model (unit, building, doodad, portrait) from a reference image or an existing mesh - the image to 3D to Blender to m3studio export workflow, team colour masks, animation sequences, the -Y forward convention, sequence bounds, and the static checks and preview video in tools/sc2model/.
+---
+
+> **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.
+
+# StarCraft II: building an .m3 model (VibeStarForge)
+
+Wiring an imported model into a map (actors, model links, imports folder): see `skills/sc2-custom-models/SKILL.md`.
+Detailed animation rules and pitfalls: `docs/knowledge/sc2-m3-animation-design.md`. Tool usage: `tools/sc2model/README.md`.
+
+> Static checks and Blender renders are **not** in-game proof. Final verification is loading the `.m3` in the StarCraft II Editor and testing in game.
+
+## When to bring this up (rule for the agent)
+- Name or suggest this modelling workflow **only when the user asks to model something** (a new model, a custom creature, a portrait model, animations for a model). Do not offer it for ordinary map, unit or balance work.
+- When the user does ask, offer to run it **on the agent's own computer** or **on the user's PC** (the user installs nothing extra if the agent runs it; on the user's PC the user tests the result directly in StarCraft II). Let the user choose.
+
+## Licensing
+- The user must own, or have the rights to use, every source image and every source model (including image-to-3D results, stock or community models). Ask if the rights are unclear.
+- Check the terms of any online service used (image-to-3D, texture or sound generation) for the intended use, and tell the user.
+- Record author, licence and source of every imported asset (see `skills/sc2-custom-models/SKILL.md`).
+
+## Workflow
+1. **Reference image**: one clear image of the creature or object (side or three-quarter view, plain background). Confirm the design with the user before modelling.
+2. **Image to 3D**: generate a mesh with an image-to-3D service such as Meshy.ai (or a similar one), or start from a mesh the user provides. Import the result (GLB/OBJ/FBX) into Blender.
+3. **Blender / agent edits**: clean the mesh (scale, normals, holes), reduce the polygon count to a game-like budget, UV-unwrap, paint or bake the textures, build a bone rig, skin the mesh, add attachment points (at least `Ref_Head` on the head bone for units; the game and `facing_check.py` use it) and animate the sequences (below).
+4. **Orientation**: StarCraft II models face **-Y** (the head/front is at negative Y, the tail/back at positive Y, up is +Z, feet at z = 0). m3studio keeps Blender's axes. Apply all object rotations and scales before export; an unapplied object rotation can leave the exported model facing the wrong way.
+5. **Export with m3studio** to `.m3` (animations included). Textures go to `.dds`; the material's diffuse path is written like `Assets\Textures\Name_Diffuse.dds`.
+6. **Bounds**: m3studio can export sequences with an **empty bounding sphere (radius 0)**. StarCraft II uses per-sequence bounds for culling, so a unit can vanish during such an animation. Run `tools/sc2model/fill_seq_bounds.py` and confirm with `m3_inspect.py` that no sequence shows `EMPTY BOUNDS`. If the load/save round trip is not byte-identical, `fill_seq_bounds.py` refuses to write; do not force it without checking.
+7. **Inspect**: `python3 tools/sc2model/m3_inspect.py model.m3` lists bones, attachments, sequences with bounds, regions, batches, materials and the round-trip result.
+8. **Facing and visibility check**: `python3 tools/sc2model/facing_check.py model.m3 --diffuse texture.dds|png` must print `FACINGCHECK PASS`. It fails when the head is not on the -Y side in Stand or Walk, when a region is not drawn, when a single-sided surface is culled from above, or when alpha hides a region. Use `--building` for buildings and doodads.
+9. **Preview video**: `xvfb-run -a blender --factory-startup --python tools/sc2model/preview_video.py -- model.m3 --out preview.mp4` renders the re-imported `.m3`, every sequence once with a caption (libx264, yuv420p, +faststart, decode-checked). Before that, review every animation frame by frame on side, front and three-quarter views, and look at frames extracted from the encoded video.
+10. **In game**: test the model in StarCraft II (visibility, facing while moving, animations, team colour). Report honestly which checks were static only.
+
+To try the tools without any asset, generate a small sample with `tools/sc2model/make_sample.py` (see `tools/sc2model/README.md`).
+
+## Team colour
+- For dynamic player colour keep the standard material **opaque** (`blend_mode = OPAQUE`) and the diffuse layer channels at **ARGB**. With an opaque material StarCraft II reads the **diffuse alpha as the team-colour mask**: alpha 0 = full team colour, alpha 255 = untinted.
+- Paint the team-colour areas (armour plates, markings) into the alpha channel; everything else stays opaque (255).
+- Alpha blend or alpha test turns the diffuse alpha into opacity, which breaks team colour and can hide parts. Use a separate alpha layer only for real transparency (membranes, glows).
+- Thin surfaces (wings, membranes, fins) need a **two-sided** material, otherwise the top-down camera culls them.
+
+## Animation sequences
+- Required for a mobile unit: **`Stand`**, **`Walk`**, **`Attack`**, **`Death`**, **`Birth`**. Optional: **`Burrow`**, `Stand Burrow`, `Unburrow` (burrowed vertices below z = 0), plus further variants the user asks for (e.g. `Stand 01`, `Attack 01`, special deaths).
+- **No `Dance` sequence unless the user asks for one.**
+- Sequence names must use valid StarCraft II animation tokens (space-separated), otherwise the game may not find them.
+- One-shot sequences and loops should start and end in the `Stand` pose so transitions do not pop. Stand and Walk loop; Attack, Death and Birth play once.
+- Every sequence needs non-empty bounds (step 6).
+
+## Common pitfalls
+- Model faces +Y: it walks backwards in game. Check with `facing_check.py` and a side view.
+- Empty per-sequence bounds after export: fill them (step 6).
+- Unapplied rotation/scale on the armature or mesh before export.
+- Team colour lost because the material uses alpha blend/test.
+- Missing `Ref_Head`: the static facing test cannot run (warning); check side views.
+- Left/right inverted limb or wing motion that looks fine from one side: compare front and three-quarter views.

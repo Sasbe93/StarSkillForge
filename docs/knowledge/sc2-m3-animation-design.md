@@ -9,7 +9,7 @@ Practical rules and pitfalls distilled from building and validating custom StarC
 ## 1. Coordinate System & Facing Convention
 
 - **Forward is `-Y`** in SC2 M3 space (`Ref_Head.y < 0`, tail/back `y > 0`, left is `+X`, right is `-X`, up is `+Z`, feet rest at `z = 0.0`).
-- Always verify facing both statically (`facing_check.py`) and visually on ortho side/front/3/4 sheets. A model facing `+Y` will walk backwards in-game.
+- Always verify facing both statically (`tools/sc2model/facing_check.py`) and visually on ortho side/front/3/4 sheets. A model facing `+Y` will walk backwards in-game.
 - Keep thin surfaces (such as Zerg wing membranes) **two-sided** (`TWO_SIDED` material flag) so top-down SC2 cameras never backface-cull them.
 
 ## 2. Dynamic Team Colour & Disintegrate Alpha Fade
@@ -65,7 +65,7 @@ Practical rules and pitfalls distilled from building and validating custom StarC
   1. Raw `M3SectionList.load` -> `save` byte-identity check.
   2. All expected sequences present with non-zero bounding sphere volume and radius.
   3. `layer_diff.color_channels == 1` (`ARGB`) and expected `Assets\Textures\...` paths.
-  4. `facing_check.py` passes with 0 FAIL (forward `-Y`, visible from above, no alpha-hidden regions).
+  4. `tools/sc2model/facing_check.py` passes with 0 FAIL (forward `-Y`, visible from above, no alpha-hidden regions).
   5. Re-import round-trip into a clean Blender scene succeeds (verify bone count, vertex/tri count, attachment points, cameras, and burrowed `max_z < 0`).
 
 ## 9. Frame-by-Frame Self-Review & Preview Video Standards
