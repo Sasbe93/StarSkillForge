@@ -1,5 +1,5 @@
 {
-  "_comment": "Generic size-reference proxies for three StarCraft II stock units. Only the numbers come from game data; the shapes are abstract primitives invented for this file and contain no model, mesh or texture data.",
+  "_comment": "Size-reference proxies for three StarCraft II stock units. Only the numbers come from game data; the shapes are own simplified low-poly reference creatures built from primitives, not the stock models, and contain no model, mesh or texture data.",
   "units_world": "world units (1 unit = 1 map cell edge); model scale already applied to heights and selection radii",
   "selection_note": "selection_radius_x_scale is approx., not verified in game",
   "measuring_bar_step": 0.25,
@@ -7,43 +7,37 @@
     {
       "id": "Zergling",
       "label": "Zergling",
-      "shape": "low_capsule",
-      "shape_note": "low, long horizontal capsule (generic small low unit); width and depth are decorative, not measured",
+      "shape": "zergling_like",
+      "shape_note": "small, low, forward-leaning six-legged critter with raised scythe blades on the back and a small jawed head (own simplified creation; width and length are decorative, not measured)",
       "height": 0.554,
       "radius": 0.375,
       "inner_radius": null,
       "selection_radius_x_scale": 0.34,
       "model_scale": 0.77,
-      "proxy_width": 0.75,
-      "proxy_length": 1.1,
       "obj": "tools/sc2model/size_proxies/zergling_proxy.obj"
     },
     {
       "id": "Hydralisk",
       "label": "Hydralisk",
-      "shape": "upright_capsule",
-      "shape_note": "tall upright capsule (generic tall unit); width and depth are decorative, not measured",
+      "shape": "hydralisk_like",
+      "shape_note": "upright serpentine body rising from a coiled tail, broad hood with spines, two forward scythe arms (own simplified creation; width and length are decorative, not measured)",
       "height": 1.358,
       "radius": 0.625,
       "inner_radius": 0.375,
       "selection_radius_x_scale": 0.428,
       "model_scale": 0.75,
-      "proxy_width": 0.7,
-      "proxy_length": 0.7,
       "obj": "tools/sc2model/size_proxies/hydralisk_proxy.obj"
     },
     {
       "id": "Ultralisk",
       "label": "Ultralisk",
-      "shape": "wide_mound",
-      "shape_note": "large wide mound, half ellipsoid (generic large unit); width and depth are decorative, not measured",
+      "shape": "ultralisk_like",
+      "shape_note": "huge bulky beast on thick legs, low-slung armoured back plates, two large curved sickle tusks sweeping forward (own simplified creation; width and length are decorative, not measured)",
       "height": 2.318,
       "radius": 1,
       "inner_radius": 0.75,
       "selection_radius_x_scale": 1,
       "model_scale": 0.85,
-      "proxy_width": 2.4,
-      "proxy_length": 2.2,
       "obj": "tools/sc2model/size_proxies/ultralisk_proxy.obj"
     }
   ],
@@ -52,8 +46,6 @@
     "radius": "UnitData Radius (collision radius)",
     "inner_radius": "UnitData InnerRadius, null when the unit has none",
     "selection_radius_x_scale": "actor SelectionRadius times model scale, approx., not verified in game",
-    "model_scale": "model scale of the stock unit actor",
-    "proxy_width": "side-to-side extent (X) of the abstract proxy shape, decorative only",
-    "proxy_length": "front-to-back extent (Y) of the abstract proxy shape, decorative only"
+    "model_scale": "model scale of the stock unit actor"
   }
 }

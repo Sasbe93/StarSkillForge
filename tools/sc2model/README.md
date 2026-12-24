@@ -19,7 +19,7 @@ Blender themselves. All checks are static: they do not replace a test in StarCra
 | `m3_inspect.py` | Python | lists model contents and checks the load/save round trip |
 | `facing_check.py` | Python | facing (-Y forward) and visibility check |
 | `preview_video.py` | Blender + ffmpeg | preview video with every sequence once |
-| `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with generic Zergling/Hydralisk/Ultralisk size proxies (`docs/knowledge/sc2-unit-size-proxies.md`) |
+| `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with simplified Zergling-sized, Hydralisk-sized and Ultralisk-sized reference creatures (`docs/knowledge/sc2-unit-size-proxies.md`) |
 
 ## make_sample.py
 
@@ -85,10 +85,10 @@ material's diffuse bitmap is searched next to the model; without one the model i
 ## size_proxies.py
 
 ```
-python3 tools/sc2model/size_proxies.py sheet --out /tmp/size_sheet.png [--model new_unit.obj --model-name "New unit"]
+python3 tools/sc2model/size_proxies.py sheet --out /tmp/size_sheet.png [--three-quarter] [--model new_unit.obj --model-name "New unit"]
 python3 tools/sc2model/size_proxies.py check
 ```
 
-Renders a side-view size sheet with generic size proxies for Zergling, Hydralisk and Ultralisk (abstract shapes with the
-stock heights and radii) and, optionally, a new model on the far right. Plain Python, Pillow only for PNG output.
+Renders a side-view size sheet with simplified reference creatures in the sizes of Zergling, Hydralisk and Ultralisk (own
+low-poly creations with the stock heights and radii); `--three-quarter` adds a small three-quarter row. A new model can be placed on the far right. Plain Python, Pillow only for PNG output.
 Details: `docs/knowledge/sc2-unit-size-proxies.md`.
