@@ -17,6 +17,9 @@ Unit size references: simplified Zergling, Hydralisk and Ultralisk silhouettes i
 - Name or suggest this modelling workflow **only when the user asks to model something** (a new model, a custom creature, a portrait model, animations for a model). Do not offer it for ordinary map, unit or balance work.
 - When the user does ask, offer to run it **on the agent's own computer** or **on the user's PC** (the user installs nothing extra if the agent runs it; on the user's PC the user tests the result directly in StarCraft II). Let the user choose.
 
+## Size budget (before building)
+- Before building a custom model for a map or mod, tell the user the Battle.net size limits, estimate the model's size with its textures and portrait, and say how many such models fit (`GEN-MODELSIZE-01`..`04`, `docs/knowledge/sc2-custom-model-size-budget.md`). Keep textures at the resolution the game camera needs, use DXT compression, share textures, drop unused sequences, and track the running size with `python3 tools/sc2model/check_size_budget.py <map or mod>`.
+
 ## Licensing
 - The user must own, or have the rights to use, every source image and every source model (including image-to-3D results, stock or community models). Ask if the rights are unclear.
 - Check the terms of any online service used (image-to-3D, texture or sound generation) for the intended use, and tell the user.

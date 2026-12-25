@@ -1185,6 +1185,18 @@
     },
     "GEN-MODELREF-07": {
       "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELSIZE-01": {
+      "manual": "informing the user of platform limits before custom models are added (docs/knowledge/sc2-custom-model-size-budget.md); manual because it is a conversation step before building"
+    },
+    "GEN-MODELSIZE-02": {
+      "manual": "size estimate per model and how many fit, told to the user before custom models are added (docs/knowledge/sc2-custom-model-size-budget.md); manual because the estimate depends on planned models"
+    },
+    "GEN-MODELSIZE-03": {
+      "manual": "running map/mod size tracked with tools/sc2model/check_size_budget.py (standalone warning tool, not part of the delivery gate); manual review of its output"
+    },
+    "GEN-MODELSIZE-04": {
+      "manual": "warning the user at the size threshold (tools/sc2model/check_size_budget.py prints WARN); manual because the warning goes to the user"
     }
   }
 }

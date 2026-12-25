@@ -63,7 +63,7 @@ Proof level: from Blizzard GameData (read locally) and public editor guides. Not
 - Allowed formats: models `.m3`; animation files `.m3a`; textures `.dds`; `.tga`; audio `.ogg`, `.wav`. `.png` and `.jpg` cannot be used in game (wiki).
 - Paths: keep the standard layout, e.g. `Assets\Units\<Faction>\<Name>\<Name>.m3`, textures in `Assets\Textures\`. A custom texture in the wrong folder gives a flat-coloured model (community threads).
 - Texture specs (SC2 Art Tools documentation): power-of-two sizes (128...2048). Diffuse DXT5 RGBA with alpha as team-colour mask; normal tangent-space BC3N/DXT5N; specular/emissive DXT1.
-- Size limits (Battle.net publishing, guides): 20 MB per map, 100 MB per mod. Prefer compressed textures and `.ogg` for audio.
+- Size budget (`GEN-MODELSIZE-01`..`04`, `docs/knowledge/sc2-custom-model-size-budget.md`): **before** adding custom or imported models, tell the user the Battle.net limits (up to 80 published maps or mods and about 300 MB total per account; no official current per-document limit, the historic limit was 20 MB per map; publishing problems were reported for single documents of about 30-100 MB), the estimated size per model with textures and portrait, and how many fit. Track the running size with `python3 tools/sc2model/check_size_budget.py <map or mod>` and warn at the budget (default 30 MB). Prefer compressed textures and `.ogg` for audio.
 - Tools for creating/exporting `.m3`: `Solstice245/m3studio` (Blender add-on, work-in-progress, Blender 4.5 LTS, not Blender 5.0). The old `SC2Mapster/m3addon` is obsolete.
 - A `CModel` refers to the imported `.m3` through `Model value="Assets\..."`. A unit actor refers to the `CModel`. The generator has to write all three, plus the file itself.
 - Preload: `Preload.xml` supports `<Asset path= Type="Image"/>`, `<Actor id/>`, `<Unit id/>`, `<Sound id/>`. **(unverified)** whether custom actors or imported assets must be listed there.
@@ -99,7 +99,7 @@ Proof level: from Blizzard GameData (read locally) and public editor guides. Not
 | `portrait_form` | the portrait model does not match the world model form |
 | `import_formats` | an imported file has a disallowed extension (`.png`, `.jpg`, ...) |
 | `import_paths` | an imported texture/model is not under the path the data references |
-| `import_budget` | imports exceed the size budget (default 20 MB map) |
+| `import_budget` | imports exceed the size budget (planned; meanwhile run `tools/sc2model/check_size_budget.py`, warning only, default 30 MB) |
 | `asset_license` | an imported asset has no `ASSET` line with licence/author/source |
 | `doodad_types` | (existing) blocked doodad types or types Blizzard maps never place |
 | `model_variety` | too many repeated identical doodads/models in one area (WARN) |
@@ -117,7 +117,7 @@ Proof level: static only; the visual result needs the editor and in-game view by
 - Repeating the same doodads and giant rock formations everywhere.
 - Visual rocks that are passable.
 - Importing assets without a licence record.
-- Exceeding the 20 MB map limit with large textures/sounds.
+- Exceeding the size budget with large textures, models, portraits or sounds without telling the user first.
 
 ## 9. Data editor essentials for the visual chain (learned from The Molt, 2026-12-09)
 Details: StarSkillForge `docs/knowledge/sc2-data-editor-units.md`.

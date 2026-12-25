@@ -20,6 +20,7 @@ Blender themselves. All checks are static: they do not replace a test in StarCra
 | `facing_check.py` | Python | facing (-Y forward) and visibility check |
 | `preview_video.py` | Blender + ffmpeg | preview video with every sequence once |
 | `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with simplified Zergling, Hydralisk and Ultralisk silhouettes (`docs/knowledge/sc2-unit-size-proxies.md`) |
+| `check_size_budget.py` | Python | archive size of a map or mod, largest imported files, warning above a configurable budget (default 30 MB) (`docs/knowledge/sc2-custom-model-size-budget.md`, `GEN-MODELSIZE-01`..`04`) |
 
 ## make_sample.py
 
