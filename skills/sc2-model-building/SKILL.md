@@ -68,3 +68,19 @@ When recreating a model, portrait, or animation from a reference video, follow `
 - Separate **wet glossy film** zones from **matte/dry** zones with exact UV/geometry masks (no uniform plastic shine).
 - Review **full-timeline contact sheets** yourself, then deliver a **side-by-side MP4** + standalone preview MP4 (both `libx264`, `yuv420p`, `+faststart`, decode-checked) + focused compare JPGs (idle start, articulated parts, fluids, wet/dry surfaces).
 - State explicitly when only Blender-rendered (not tested in SC2) and include an **honest remaining-gaps list**.
+
+
+## Quality standards for model previews and review
+- **Size first:** before building a unit model, ask how big it should be relative to comparable stock units. For Zerg, show a **2D size sheet** with the stock Zergling, Roach, Hydralisk and Ultralisk side by side, the new model on the far right, and a measuring bar with size marks beside it. Size proxies for Zergling, Hydralisk and Ultralisk: `docs/knowledge/sc2-unit-size-proxies.md`. After the size is chosen, make the **selection circle, footprint and radius** match that size.
+- **Preview video:** one model in **one player colour**, each animation once, rendered from the re-imported `.m3`. **No `Dance` animation unless the user asks for one.**
+- **Offer the user three preview layouts**, each with one sentence on relative time and token cost, and let the user choose:
+  1. **Orbiting camera:** fastest and cheapest.
+  2. **Simultaneous multi-view:** front, side, three-quarter and game camera side by side, each animation once; about 1.5-3x the render time, similar tokens; recommended for finding errors.
+  3. **Each animation once per direction:** about 4x the time and tokens.
+- **Send the preview video of every finished intermediate version**, not only of the final one.
+- **Self-review frame by frame** (side, front and three-quarter views) before delivery, and inspect frames extracted from the encoded video. The MP4 uses `libx264`, `yuv420p`, `+faststart` and is decode-checked (`ffmpeg -v error -i out.mp4 -f null -`).
+- **Recreating from a reference** (image or video): compare the **whole timeline frame by frame, including the idle start**, not only marked key times; compare shapes side by side with the reference. Details: `docs/knowledge/sc2-m3-animation-design.md` section 10.
+- **Organic details** such as drool, slime or strands must look alive (forming, stretching, dripping, tearing), never a rigid strand stuck to the model.
+- **Shape corrections:** when the user corrects a shape with a contrasting term (e.g. "X instead of O"), fix the fault **toward the normal shape**; do not exaggerate the opposite. Ask how strong the change should be before rebuilding.
+- **Checks:** never weaken or skip a check to make a model pass. Static checks and Blender renders are **not** in-game proof; say so in the delivery.
+- Building a new look from stock in-game models without importing files (kitbashing): see `skills/sc2-custom-models/SKILL.md`, section "Kitbashing from in-game models".

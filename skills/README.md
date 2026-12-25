@@ -13,6 +13,7 @@ agents that load skills. Each skill is short and points to the guides, rules, to
 | [`sc2-custom-models`](sc2-custom-models/SKILL.md) | giving a unit, building or doodad a custom look (composed or imported model) |
 | [`sc2-model-building`](sc2-model-building/SKILL.md) | building or animating a new `.m3` model (image to 3D, Blender, m3studio export, bounds, checks, preview video) |
 | [`sc2-quality-gate`](sc2-quality-gate/SKILL.md) | self-review, the delivery gate, provenance and honest reporting |
+| [`sc2-tech-tree-layout`](sc2-tech-tree-layout/SKILL.md) | drawing, laying out, reviewing or fixing a StarCraft II tech tree chart (tiers, placement, researches, badges, requirement edges, self-review checklist) |
 | [`sc2-feedback-and-learning`](sc2-feedback-and-learning/SKILL.md) | handling playtest feedback, learning mode, keeping examples current |
 
 **Rule for every skill: examples are for learning, never for copying.** Do not copy layout, terrain, story, names,

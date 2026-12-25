@@ -138,3 +138,34 @@ Every visual that marks a state change (a behaviour turning on or off: creep arm
 - Check: `tools/checks/check_mod.py` GEN-MOD-10 fails a behaviour-driven look change without an Off event, without a 0.5-1 s blend back, or with an onset attachment that is never destroyed.
 - Proof level: static. Whether `Behavior.<id>.On/Off` fire on validator enable/disable (not only on create/destroy) is unverified until seen in game.
 
+
+## Kitbashing from in-game models
+Building a new look **purely in the editor from stock models, with nothing imported**. This is part of modelling: a new creature or building can be assembled from parts of existing in-game models. Mechanics of attachments: section 2.
+
+### Before building
+- Present **2-3 concepts with images** (thumbnails of the candidate host and parts, or a rough composition render) and let the user choose before building the full version.
+- Ask the intended size (for units, with a size sheet beside stock units; see `skills/sc2-model-building/SKILL.md`) and make the selection circle, footprint and radius match it.
+
+### Composition
+- **Host model + attached stock models** on **named attach points** (Origin, Center, Head, Weapon, Weapon Left/Right, Hardpoint, Overhead, ...). Attachments go on attach points, **not on arbitrary bones**; if the host lacks the needed point, the part lands in the wrong place (or at 0,0,0).
+- Shape the result with **scale** (per axis), **rotation and local offsets**, **tint**, **model swaps** and **particle add-ons**. Keep the host at scale 1 where possible so children inherit no unintended distortion; otherwise account for inherited scale.
+- Keep the parts **inside the selection radius** (and the footprint for buildings), so the visible shape and the selection match.
+- Asymmetric stock parts cannot always be mirrored (negative scale can invert normals); check left/right silhouettes.
+- Reuse the **stock Build/Birth, Death and Portrait models** of a similar stock building or unit, and clean up attachments on death (`ActorOrphan -> Destroy`). If no fitting death model exists, say that the preview only fades out.
+
+### Animation
+- **Animation always comes from the host model.** Attached parts move **rigidly with their attach point**; they cannot play their own walk or attack cycle independently (they can play their own idle/loop such as breathing if the part has one).
+- Pick a host whose **animation set fits** the new unit or building: Stand, Walk, Attack, Death, Birth, and Burrow/Unburrow where needed. List the host's sequences and attach points before choosing.
+
+### Data checks
+- **Verify that every referenced stock model path exists in the current client.** Stock model data may point to newer variants (e.g. `*Ex1.m3`); a path that does not resolve gives a fallback model.
+- **Terrain-material doodads** (e.g. ground cracks) sample the **map terrain texture**, so their contrast against creep or ground is only visible in game; name this as an open point.
+- Check the composition in the editor and in game; Blender approximations of the composition are not in-game proof.
+
+### Cost
+- A kitbash adds only **a few KB of data** (actor, model and site-operation entries) and uses **no import budget**, because the models are already in the game.
+- **Runtime cost grows with the number of attached models per instance**: a few dozen instances are usually fine, hundreds at once may stutter on weaker machines (not measured; say so).
+
+### Review
+- Send a preview (images from several views including top-down and game camera, and a video of Birth/Stand/Work or Walk/Attack/Death where they exist) of every finished intermediate version, with a labelled parts sheet showing which stock model each part comes from.
+- Static checks are not proof; report honestly what was only checked statically.
