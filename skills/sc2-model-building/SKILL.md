@@ -83,4 +83,4 @@ When recreating a model, portrait, or animation from a reference video, follow `
 - **Organic details** such as drool, slime or strands must look alive (forming, stretching, dripping, tearing), never a rigid strand stuck to the model.
 - **Shape corrections:** when the user corrects a shape with a contrasting term (e.g. "X instead of O"), fix the fault **toward the normal shape**; do not exaggerate the opposite. Ask how strong the change should be before rebuilding.
 - **Checks:** never weaken or skip a check to make a model pass. Static checks and Blender renders are **not** in-game proof; say so in the delivery.
-- Building a new look from stock in-game models without importing files (kitbashing): see `skills/sc2-custom-models/SKILL.md`, section "Kitbashing from in-game models".
+- Building a new look from stock in-game models without importing files (kitbashing): see `skills/sc2-custom-models/SKILL.md`, section "Kitbashing from in-game models". Quality standard for composing without imports: `docs/knowledge/sc2-stock-composition.md` (`GEN-COMPOSE-01`..`09`).

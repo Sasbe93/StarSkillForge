@@ -169,3 +169,12 @@ Building a new look **purely in the editor from stock models, with nothing impor
 ### Review
 - Send a preview (images from several views including top-down and game camera, and a video of Birth/Stand/Work or Walk/Attack/Death where they exist) of every finished intermediate version, with a labelled parts sheet showing which stock model each part comes from.
 - Static checks are not proof; report honestly what was only checked statically.
+
+## Composing from stock models (no imports): quality standard
+Quality standard for looks built only in the editor from stock models: `docs/knowledge/sc2-stock-composition.md` (`GEN-COMPOSE-01`..`09` in `docs/rules/general.md`), with a pre-delivery checklist. In short:
+- Actor operations act on the **whole model**; single body parts cannot be enlarged or hidden without importing an edited model. Without imports, hide unwanted parts **below the terrain or inside/behind other parts**, attach wanted parts, or scale whole models. Hidden parts can show at cliff edges and ramps or be pushed out by animations, and shadow and selection bounds follow the whole model.
+- List the **host's animations and attach points** before choosing it; left/right attach points can have different rotations (rotate mirrored parts per side); parts on `Ref_Origin` can look detached in Walk, Attack or Burrow.
+- Measure the **true height** (bounds times scale, top above ground), use a size sheet with stock units, and match selection circle, radii and footprint; verify stock model paths (variant redirects); portraits do not inherit the world-model tint.
+- The result must read as a **new creature**, not a stock unit with parts glued on: silhouette new, seams hidden, parts grown in, spike directions consistent, fan-shaped spikes checked for a sail/wing look.
+- Buildings: compare with the most similar stock race building (one image) in construction, stand, death and decay; stock construction sequence; real stock death model; height, saturation, centre mass, material read, creep and organic ground.
+- Static checks and Blender renders are not editor or in-game proof.

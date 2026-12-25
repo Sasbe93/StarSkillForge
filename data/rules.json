@@ -1197,6 +1197,33 @@
     },
     "GEN-MODELSIZE-04": {
       "manual": "warning the user at the size threshold (tools/sc2model/check_size_budget.py prints WARN); manual because the warning goes to the user"
+    },
+    "GEN-COMPOSE-01": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-02": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-03": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-04": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-05": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-06": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-07": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-08": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-09": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
     }
   }
 }
