@@ -159,6 +159,34 @@ def _scan_text(text: str) -> list[str]:
     return uniq
 
 
+def is_solved(value: object) -> bool:
+    """True when a report/issue marks the problem as already solved (bool true or 'yes')."""
+    if isinstance(value, bool):
+        return value
+    return str(value or "").strip().lower() in ("yes", "true")
+
+
+def solved_missing_fields(report: dict) -> list[str]:
+    """Fields that a report marked solved must fill: root_cause and fix_applied."""
+    if not is_solved(report.get("solved")):
+        return []
+    missing: list[str] = []
+    if not _is_filled(str(report.get("root_cause") or "")):
+        missing.append("root_cause")
+    if not _is_filled(str(report.get("fix_applied") or "")):
+        missing.append("fix_applied")
+    return missing
+
+
+def solved_refusal_message(missing: list[str]) -> str:
+    names = {"root_cause": "root cause (--root-cause)", "fix_applied": "fix/solution applied (--fix)"}
+    return (
+        "refused: the report is marked as already solved, but "
+        + " and ".join(names[m] for m in missing)
+        + " is empty. If you already solved the problem, state the root cause and the exact solution in the issue."
+    )
+
+
 def evaluate_report(report: dict) -> dict:
     """Evaluate a structured feedback report dict for quality and poisoning signals."""
     msg = str(report.get("normalized_message") or "").strip()
@@ -181,6 +209,13 @@ def evaluate_report(report: dict) -> dict:
         quality_warnings.append("missing-scope: no mission-type/context scope provided (lessons must not force Schema F)")
     if len(msg) < 15:
         quality_warnings.append("vague-summary: message/summary is too short to verify")
+    solved_missing = solved_missing_fields(report)
+    if solved_missing:
+        quality_warnings.append(
+            "solved-without-solution: report is marked already solved but "
+            + " and ".join(solved_missing)
+            + " is empty (required when solved)"
+        )
 
     suspicious = len(hard_flags) > 0
     needs_verification = suspicious or len(quality_warnings) > 0
@@ -214,7 +249,8 @@ def evaluate_issue_text(title: str, body: str, is_quality: bool = False) -> dict
         "report_type": "playtest-feedback" if is_quality else "error-report",
         "normalized_message": summary,
         "root_cause": _parse_section(body, "Root cause"),
-        "fix_applied": _parse_section(body, "Fix applied"),
+        "solved": _parse_section(body, "Already solved?"),
+        "fix_applied": _parse_section(body, "Fix applied") or _parse_section(body, "Solution applied"),
         "pattern": _parse_section(body, "Generic design lesson") or _parse_section(body, "Generic pattern sentence"),
         "evidence": _parse_section(body, "Evidence"),
         "rationale": _parse_section(body, "Design rationale"),
@@ -267,6 +303,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  FLAG: {fl}")
         for w in res["quality_warnings"]:
             print(f"  WARN: {w}")
+    solved_missing = solved_missing_fields(rep)
+    if solved_missing:
+        print(solved_refusal_message(solved_missing), file=sys.stderr)
+        return 3
     if res["suspicious"]:
         return 3
     if args.strict and res["quality_warnings"]:

@@ -72,6 +72,29 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: already_solved
+    attributes:
+      label: Already solved?
+      description: Did you (or your agent) already solve this problem before filing the issue? If yes, Root cause and Solution applied below are REQUIRED. GitHub forms cannot enforce this conditionally; the feedback tools refuse solved reports without a root cause and solution.
+      options:
+        - "yes"
+        - "no"
+    validations:
+      required: true
+
+  - type: textarea
+    id: root_cause
+    attributes:
+      label: Root cause
+      description: Short explanation of why the problem happened. REQUIRED when Already solved? is yes.
+
+  - type: textarea
+    id: solution_applied
+    attributes:
+      label: Solution applied
+      description: The exact change that solved the problem. REQUIRED when Already solved? is yes.
+
   - type: textarea
     id: pattern
     attributes:

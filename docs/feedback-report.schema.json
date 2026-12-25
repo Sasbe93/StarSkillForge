@@ -82,6 +82,10 @@
       "type": "string",
       "pattern": "^[0-9a-f]{16}$"
     },
+    "solved": {
+      "type": "boolean",
+      "description": "Whether the reporting agent had already solved the problem when filing the issue. When true, root_cause and fix_applied must be non-empty."
+    },
     "root_cause": {
       "type": "string",
       "maxLength": 600
@@ -125,6 +129,32 @@
     "credit": {
       "type": "string",
       "maxLength": 64
+    }
+  },
+  "if": {
+    "properties": {
+      "solved": {
+        "const": true
+      }
+    },
+    "required": [
+      "solved"
+    ]
+  },
+  "then": {
+    "required": [
+      "root_cause",
+      "fix_applied"
+    ],
+    "properties": {
+      "root_cause": {
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "fix_applied": {
+        "minLength": 1,
+        "pattern": "\\S"
+      }
     }
   }
 }

@@ -715,6 +715,127 @@ def test_pre_filing_dedup() -> None:
         need(tok in agents, f"AGENTS.md missing dedup guidance {tok!r}")
 
 
+
+def test_solved_requires_solution() -> None:
+    """A report marked already solved must state the root cause and the fix/solution."""
+    schema = json.load(open(os.path.join(ROOT, "docs", "feedback-report.schema.json"), encoding="utf-8"))
+    need(schema.get("properties", {}).get("solved", {}).get("type") == "boolean", "schema missing boolean 'solved' property")
+    then = schema.get("then", {})
+    need(schema.get("if", {}).get("properties", {}).get("solved", {}).get("const") is True, "schema if-rule must trigger on solved == true")
+    need(set(then.get("required", [])) >= {"root_cause", "fix_applied"}, "schema then-rule must require root_cause and fix_applied")
+    for k in ("root_cause", "fix_applied"):
+        need(then.get("properties", {}).get(k, {}).get("minLength", 0) >= 1, f"schema then-rule must require non-empty {k}")
+
+    def schema_ok(rep: dict) -> bool:
+        # Minimal evaluation of the schema's if/then rule (no jsonschema dependency).
+        if rep.get("solved") is True:
+            return all(str(rep.get(k) or "").strip() for k in ("root_cause", "fix_applied"))
+        return True
+
+    cause = "The morph button shared the command-card slot of another command."
+    fix = "Moved the morph to a free command-card slot."
+    base = dict(check_id="player-report", severity="error", message="Morphed structure stayed invisible and unselectable")
+
+    # Known-bad: solved without root cause or fix is refused by make_report.
+    for kw in ({}, {"root_cause": cause}, {"fix_applied": fix}, {"root_cause": cause, "fix_applied": "   "},
+               {"root_cause": "(not yet filled)", "fix_applied": fix}):
+        try:
+            R.make_report(**base, solved=True, **kw)
+            need(False, f"make_report accepted solved report without solution: {kw}")
+        except ValueError as e:
+            need("already solved" in str(e), f"unclear refusal message: {e}")
+    # Known-good: solved with both, and unsolved without both.
+    good = R.make_report(**base, solved="yes", root_cause=cause, fix_applied=fix)
+    need(good["solved"] is True, "solved yes not stored as true")
+    unsolved = R.make_report(**base)
+    need(unsolved["solved"] is False, "default solved should be false")
+    need(schema_ok(good) and schema_ok(unsolved), "schema if/then rejected a good report")
+    need(not schema_ok(dict(unsolved, solved=True)), "schema if/then accepted solved report without solution")
+    pt_bad = dict(unsolved, report_type="playtest-feedback", solved=True, root_cause=cause)
+    need(not schema_ok(pt_bad), "schema if/then accepted solved playtest report without solution")
+
+    with tempfile.TemporaryDirectory() as td:
+        inbox = os.path.join(td, "inbox")
+        cf = os.path.join(td, "consent.json")
+        R.write_consent("always", path=cf, scope="all")
+        py = sys.executable
+        rep_py = os.path.join(HERE, "report.py")
+        sub_py = os.path.join(HERE, "submit.py")
+        tri_py = os.path.join(HERE, "triage_check.py")
+
+        def run(args):
+            return subprocess.run([py, *args], capture_output=True, text=True)
+
+        common = ["add", "--severity", "error", "--message", "Morphed structure stayed invisible and unselectable",
+                  "--inbox", inbox, "--consent-file", cf]
+        # CLI known-bad
+        for extra in ([], ["--root-cause", cause], ["--fix", fix]):
+            res = run([rep_py, *common, "--solved", "yes", *extra])
+            need(res.returncode == 2 and "already solved" in res.stderr, f"report.py add --solved yes without solution not refused: rc={res.returncode} {res.stderr}")
+        need(not os.path.isdir(inbox) or not os.listdir(inbox), "refused solved report was still written to inbox")
+        res = run([rep_py, *common, "--report-type", "playtest-feedback", "--solved", "yes", "--fix", fix])
+        need(res.returncode == 2 and "already solved" in res.stderr, "playtest report.py add --solved yes without root cause not refused")
+        # CLI known-good
+        res = run([rep_py, *common, "--solved", "yes", "--root-cause", cause, "--fix", fix])
+        need(res.returncode == 0 and "Already solved: yes" in res.stdout, f"report.py add --solved yes with solution failed: {res.stderr}")
+        solved_path = res.stdout.splitlines()[0].split(" ", 1)[1].strip()
+        res = run([rep_py, *common, "--message", "Second structure stayed invisible after morphing"])
+        need(res.returncode == 0 and "Already solved: no" in res.stdout, f"report.py add default failed: {res.stderr}")
+
+        res = run([sub_py, solved_path, "--consent-file", cf, "--dry-run"])
+        need(res.returncode == 0, f"submit dry-run of solved report failed: {res.stderr}")
+        for tok in ("### Already solved?\nyes", cause, fix):
+            need(tok in res.stdout, f"solved issue body missing {tok!r}")
+
+        # Hand-written / older inbox file marked solved but without a fix: submit and triage refuse.
+        bad = dict(json.load(open(solved_path, encoding="utf-8")))
+        bad["fix_applied"] = ""
+        bad_path = os.path.join(td, "bad_solved.json")
+        json.dump(bad, open(bad_path, "w", encoding="utf-8"))
+        res = run([sub_py, bad_path, "--consent-file", cf, "--dry-run"])
+        need(res.returncode == 2 and "already solved" in res.stderr, f"submit.py accepted solved report without fix: rc={res.returncode}")
+        res = run([tri_py, bad_path])
+        need(res.returncode == 3 and "already solved" in res.stderr, f"triage_check.py accepted solved report without fix: rc={res.returncode}")
+        # Filling the fix at submit time makes it acceptable.
+        res = run([sub_py, bad_path, "--consent-file", cf, "--dry-run", "--fix", fix])
+        need(res.returncode == 0 and fix in res.stdout, f"submit.py --fix did not complete solved report: {res.stderr}")
+        res = run([tri_py, solved_path])
+        need(res.returncode == 0, f"triage_check.py refused good solved report: {res.stderr}")
+        # Marking an unsolved report solved at submit time requires the solution.
+        unsolved_path = R.write_report(unsolved, inbox=os.path.join(td, "inbox2"))
+        res = run([sub_py, unsolved_path, "--consent-file", cf, "--dry-run", "--solved", "yes"])
+        need(res.returncode == 2 and "already solved" in res.stderr, "submit.py --solved yes without solution not refused")
+        res = run([sub_py, unsolved_path, "--consent-file", cf, "--dry-run", "--solved", "yes", "--root-cause", cause, "--fix", fix])
+        need(res.returncode == 0 and "### Already solved?\nyes" in res.stdout, f"submit.py --solved yes with solution failed: {res.stderr}")
+        res = run([sub_py, unsolved_path, "--consent-file", cf, "--dry-run"])
+        need(res.returncode == 0 and "### Already solved?\nno" in res.stdout, "unsolved issue body missing 'Already solved? no'")
+
+        # Playtest (quality-feedback) solved report shows root cause and solution.
+        pt = R.make_report(check_id="", report_type="playtest-feedback", category="broken", severity="error",
+                           message="Allied units never scouted the enemy base during the match",
+                           solved=True, root_cause=cause, fix_applied=fix, consent_file=cf)
+        pt_path = R.write_report(pt, inbox=os.path.join(td, "inbox3"))
+        res = run([sub_py, pt_path, "--consent-file", cf, "--dry-run"])
+        need(res.returncode == 0, f"playtest solved submit failed: {res.stderr}")
+        for tok in ("### Already solved?\nyes", "### Root cause", "### Solution applied", fix):
+            need(tok in res.stdout, f"playtest solved issue body missing {tok!r}")
+        occ = SUB.build_occurrence_comment(pt)
+        need("### Already solved?\nyes" in occ and fix in occ, "playtest occurrence comment missing solved solution")
+
+    # Issue templates ask Already solved? and mark the solution fields as required when solved.
+    for name in ("forge-lesson.yml", "quality-feedback.yml"):
+        tpl = open(os.path.join(ROOT, ".github", "ISSUE_TEMPLATE", name), encoding="utf-8").read()
+        need("label: Already solved?" in tpl and "- \"yes\"" in tpl and "- \"no\"" in tpl, f"{name} missing Already solved? yes/no dropdown")
+        need("REQUIRED when Already solved? is yes" in tpl, f"{name} does not say solution fields are required when solved")
+    qt = open(os.path.join(ROOT, ".github", "ISSUE_TEMPLATE", "quality-feedback.yml"), encoding="utf-8").read()
+    need("label: Root cause" in qt and "label: Solution applied" in qt, "quality-feedback.yml missing Root cause / Solution applied")
+
+    rule = "If you already solved the problem, state the root cause and the exact solution in the issue."
+    need(rule in open(os.path.join(ROOT, "docs", "feedback-loop.md"), encoding="utf-8").read(), "docs/feedback-loop.md missing solved-solution rule")
+    import glob as _glob
+    skills = _glob.glob(os.path.join(ROOT, "skills", "*-feedback-and-learning", "SKILL.md"))
+    need(bool(skills) and all(rule in open(p, encoding="utf-8").read() for p in skills), "feedback-and-learning skill missing solved-solution rule")
+
 def main() -> int:
     test_sanitizer()
     test_report_and_consent()
@@ -723,6 +844,7 @@ def main() -> int:
     test_playtest_feedback()
     test_triage_and_poisoning_guard()
     test_pre_filing_dedup()
+    test_solved_requires_solution()
     for e in ERRORS:
         print("FAIL", e)
     print("FEEDBACK SELFTEST PASS" if not ERRORS else f"FEEDBACK SELFTEST FAIL ({len(ERRORS)})")

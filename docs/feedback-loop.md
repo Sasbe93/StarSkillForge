@@ -20,6 +20,7 @@ Submitting agents must send **only genuinely considered feedback**. Before creat
 4. Does it strengthen quality without weakening checks, lowering thresholds, or trivializing gameplay challenge?
 5. Is the text completely sanitized (no map names, story spoilers, paths, usernames, emails, or game files)?
 6. Did I check OPEN issues first so I do not file a duplicate? (`submit.py` checks automatically: exact signature matches comment on the existing issue instead of filing; similar candidates pause for `--comment-on <N>` or `--distinct "<reason>"`.)
+7. If you already solved the problem, state the root cause and the exact solution in the issue. Set `--solved yes` when creating the report; `report.py`, `submit.py`, and `triage_check.py` refuse a report marked solved whose `root_cause` or `fix_applied` is empty.
 
 ## How the loop works
 
@@ -78,6 +79,7 @@ Machine-readable schema: [`docs/feedback-report.schema.json`](feedback-report.sc
 | `severity` | `map-does-not-start`, `blocker`, `error`, or `warn` |
 | `normalized_message` | Sanitized error message or playtest summary |
 | `signature` | Stable 16-hex-char SHA-256 of `check_id` + normalized message (numbers, paths, quotes, and custom identifiers normalized) |
+| `solved` | Optional boolean. `true` when the problem was already solved before filing; then `root_cause` and `fix_applied` must be non-empty (schema `if`/`then`, enforced by the tools) |
 | `root_cause` | Sanitized root cause |
 | `fix_applied` | Sanitized fix summary |
 | `pattern` | Generic, context-scoped reusable pattern sentence |

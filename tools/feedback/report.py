@@ -8,7 +8,7 @@ reviewed, consented to, and submitted to improve the forge.
 Usage:
   python3 tools/feedback/report.py add --check-id ID --severity SEV --message MSG
       [--report-type error-report|playtest-feedback] [--category CAT]
-      [--root-cause TEXT] [--fix TEXT] [--pattern TEXT] [--credit HANDLE]
+      [--solved yes|no] [--root-cause TEXT] [--fix TEXT] [--pattern TEXT] [--credit HANDLE]
       [--redact a,b] [--inbox feedback/inbox] [--consent-file feedback/consent.json]
   python3 tools/feedback/report.py show <report.json>
   python3 tools/feedback/report.py list [--inbox feedback/inbox]
@@ -30,7 +30,7 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 from sanitize import normalize_for_signature, sanitize_report, sanitize_text  # noqa: E402
-from triage_check import evaluate_report  # noqa: E402
+from triage_check import evaluate_report, is_solved, solved_missing_fields, solved_refusal_message  # noqa: E402
 
 SCHEMA_VERSION = "1.0"
 REPORT_TYPES = ("error-report", "playtest-feedback")
@@ -141,6 +141,7 @@ def make_report(
     evidence: str = "",
     rationale: str = "",
     scope: str = "",
+    solved: bool | str | None = None,
 ) -> dict:
     if severity not in SEVERITIES:
         raise ValueError(f"severity must be one of {SEVERITIES}, got {severity!r}")
@@ -176,6 +177,7 @@ def make_report(
         "severity": severity,
         "normalized_message": clean_msg,
         "signature": sig,
+        "solved": is_solved(solved),
         "root_cause": sanitize_text(root_cause, extra_terms=extra_terms, max_len=600),
         "fix_applied": sanitize_text(fix_applied, extra_terms=extra_terms, max_len=600),
         "pattern": sanitize_text(pattern, extra_terms=extra_terms, max_len=400),
@@ -186,6 +188,9 @@ def make_report(
         "consent_state": c_state,
         "credit": sanitize_text(chosen_credit, extra_terms=extra_terms, max_len=64) if chosen_credit else "",
     }
+    missing = solved_missing_fields(report)
+    if missing:
+        raise ValueError(solved_refusal_message(missing))
     return report
 
 
@@ -237,6 +242,12 @@ def format_report(report: dict) -> str:
             f"Fix applied: {clean.get('fix_applied', '') or '(not yet filled)'}",
             f"Generic pattern sentence: {clean.get('pattern', '') or '(not yet filled)'}",
         ]
+    lines.append(f"Already solved: {'yes' if is_solved(clean.get('solved')) else 'no'}")
+    if rtype == "playtest-feedback":
+        lines += [
+            f"Root cause: {clean.get('root_cause', '') or '(not yet filled)'}",
+            f"Solution applied: {clean.get('fix_applied', '') or '(not yet filled)'}",
+        ]
     lines += [
         f"Evidence: {clean.get('evidence', '') or '(not yet filled)'}",
         f"Design rationale: {clean.get('rationale', '') or '(not yet filled)'}",
@@ -282,6 +293,7 @@ def main(argv: list[str] | None = None) -> int:
     p_add.add_argument("--check-id", default="", help="Check id/name, 'player-report', or 'playtest-feedback'")
     p_add.add_argument("--severity", required=True, choices=SEVERITIES)
     p_add.add_argument("--message", required=True, help="Raw or normalized error message / playtest summary")
+    p_add.add_argument("--solved", default="no", choices=("yes", "no"), help="Already solved? 'yes' requires --root-cause and --fix (the exact solution)")
     p_add.add_argument("--root-cause", default="", help="Short root cause description")
     p_add.add_argument("--fix", default="", help="Fix applied")
     p_add.add_argument("--pattern", default="", help="Generic pattern sentence / generic design lesson")
@@ -309,22 +321,27 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "add":
         terms = [t.strip() for t in args.redact.split(",") if t.strip()]
         cid = args.check_id or ("playtest-feedback" if args.report_type == "playtest-feedback" else "player-report")
-        rep = make_report(
-            check_id=cid,
-            severity=args.severity,
-            message=args.message,
-            root_cause=args.root_cause,
-            fix_applied=args.fix,
-            pattern=args.pattern,
-            credit=args.credit,
-            extra_terms=terms,
-            consent_file=args.consent_file,
-            report_type=args.report_type,
-            category=args.category,
-            evidence=args.evidence,
-            rationale=args.rationale,
-            scope=args.scope,
-        )
+        try:
+            rep = make_report(
+                check_id=cid,
+                severity=args.severity,
+                message=args.message,
+                root_cause=args.root_cause,
+                fix_applied=args.fix,
+                pattern=args.pattern,
+                credit=args.credit,
+                extra_terms=terms,
+                consent_file=args.consent_file,
+                report_type=args.report_type,
+                category=args.category,
+                evidence=args.evidence,
+                rationale=args.rationale,
+                scope=args.scope,
+                solved=args.solved,
+            )
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
         out = write_report(rep, inbox=args.inbox)
         print(f"wrote {out}")
         print("---")

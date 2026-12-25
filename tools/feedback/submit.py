@@ -27,6 +27,7 @@ Usage:
   python3 tools/feedback/submit.py <report.json> [--approved-once] [--dry-run]
       [--url-only] [--repo owner/name] [--consent-file feedback/consent.json]
       [--comment-on N | --distinct "reason"] [--open-issues-json path]
+      [--solved yes|no] [--root-cause TEXT] [--fix TEXT]
 """
 from __future__ import annotations
 
@@ -48,7 +49,13 @@ if _HERE not in sys.path:
 
 from report import DEFAULT_CONSENT, load_config, read_consent  # noqa: E402
 from sanitize import sanitize_report, sanitize_text  # noqa: E402
-from triage_check import evaluate_comment_text, evaluate_report  # noqa: E402
+from triage_check import (  # noqa: E402
+    evaluate_comment_text,
+    evaluate_report,
+    is_solved,
+    solved_missing_fields,
+    solved_refusal_message,
+)
 
 REPO_ROOT = os.path.abspath(os.path.join(_HERE, "..", ".."))
 
@@ -329,6 +336,15 @@ def build_occurrence_comment(report: dict) -> str:
             "### Summary",
             clean.get("normalized_message") or "_None provided._",
             "",
+            "### Already solved?",
+            "yes" if is_solved(clean.get("solved")) else "no",
+            "",
+            "### Root cause",
+            clean.get("root_cause") or "_To be investigated._",
+            "",
+            "### Solution applied",
+            clean.get("fix_applied") or "_To be implemented._",
+            "",
             "### Generic design lesson",
             clean.get("pattern") or "_To be summarized._",
             "",
@@ -358,6 +374,9 @@ def build_occurrence_comment(report: dict) -> str:
         "",
         "### Normalized error message",
         clean.get("normalized_message") or "_None provided._",
+        "",
+        "### Already solved?",
+        "yes" if is_solved(clean.get("solved")) else "no",
         "",
         "### Root cause",
         clean.get("root_cause") or "_To be investigated._",
@@ -418,6 +437,15 @@ def build_issue(report: dict, distinct_reason: str = "") -> tuple[str, str, list
             "### Summary",
             clean.get("normalized_message") or "_None provided._",
             "",
+            "### Already solved?",
+            "yes" if is_solved(clean.get("solved")) else "no",
+            "",
+            "### Root cause",
+            clean.get("root_cause") or "_To be investigated._",
+            "",
+            "### Solution applied",
+            clean.get("fix_applied") or "_To be implemented._",
+            "",
             "### Generic design lesson",
             clean.get("pattern") or "_To be summarized._",
             "",
@@ -473,6 +501,9 @@ def build_issue(report: dict, distinct_reason: str = "") -> tuple[str, str, list
         "",
         "### Normalized error message",
         clean.get("normalized_message") or "_None provided._",
+        "",
+        "### Already solved?",
+        "yes" if is_solved(clean.get("solved")) else "no",
         "",
         "### Root cause",
         clean.get("root_cause") or "_To be investigated._",
@@ -600,6 +631,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--comment-on", type=int, default=0, metavar="N", help="Comment on existing open issue #N instead of filing a new issue")
     ap.add_argument("--distinct", default="", metavar="REASON", help="One-line reason why this report is distinct from similar open issues")
     ap.add_argument("--open-issues-json", default="", help="Optional path to a JSON list of open issues (for offline testing/mocking)")
+    ap.add_argument("--solved", default=None, choices=("yes", "no"), help="Already solved? 'yes' marks the report solved and requires a root cause and fix/solution")
+    ap.add_argument("--root-cause", default=None, help="Override/fill the report's root cause before submitting")
+    ap.add_argument("--fix", default=None, help="Override/fill the report's fix/solution applied before submitting")
     args = ap.parse_args(argv)
 
     if args.comment_on and args.distinct:
@@ -611,6 +645,20 @@ def main(argv: list[str] | None = None) -> int:
 
     with open(args.report, encoding="utf-8") as f:
         report = json.load(f)
+
+    if args.solved == "yes":
+        report["solved"] = True
+    elif args.solved == "no" and is_solved(report.get("solved")):
+        print("error: --solved no cannot clear a report that is marked as already solved.", file=sys.stderr)
+        sys.exit(2)
+    if args.root_cause is not None:
+        report["root_cause"] = sanitize_text(args.root_cause, max_len=600)
+    if args.fix is not None:
+        report["fix_applied"] = sanitize_text(args.fix, max_len=600)
+    solved_missing = solved_missing_fields(report)
+    if solved_missing:
+        print(solved_refusal_message(solved_missing), file=sys.stderr)
+        return 2
 
     rtype = report.get("report_type") or "error-report"
     scope = "playtest" if rtype == "playtest-feedback" else "error"
