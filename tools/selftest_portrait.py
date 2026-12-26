@@ -131,8 +131,8 @@ def build_good_portrait():
 
     bones = sl.add([SimpleNamespace(name=sl.add(list(f'Bone{i}\0'.encode('ascii')))) for i in range(60)])
     cams = sl.add([
-        SimpleNamespace(name=sl.add(list(b'CameraPortrait\0'))),
-        SimpleNamespace(name=sl.add(list(b'CameraAvatar\0'))),
+        SimpleNamespace(name=sl.add(list(b'CameraPortrait\0')), use_vertical_fov=1),
+        SimpleNamespace(name=sl.add(list(b'CameraAvatar\0')), use_vertical_fov=1),
     ])
 
     model = SimpleNamespace(
@@ -153,8 +153,9 @@ def _by_rule(rows, rule_id):
     return [(s, m) for s, r, m in rows if r == rule_id]
 
 
-def _write_real_portrait(io, path, sequences, materials):
-    """Write a real .m3 with io_m3: sequences [(name, flags)], materials [(name, blend_mode, diff_channels)]."""
+def _write_real_portrait(io, path, sequences, materials, cameras=()):
+    """Write a real .m3 with io_m3: sequences [(name, flags)], materials [(name, blend_mode, diff_channels)],
+    cameras [(name, use_vertical_fov)]."""
     sl = io.M3SectionList.new('SelftestPortrait', 23)
     model = sl.model
     seqs = sl.section_for_reference(model, 'sequences', version=1)
@@ -176,6 +177,12 @@ def _write_real_portrait(io, path, sequences, materials):
         lay.uv_tiling.null.y = 1.0
         lay.color_multiply.null = 1.0
         sl.section_for_reference(lay, 'color_bitmap').content_from_string('Assets/Textures/%s_Diffuse.dds' % name)
+    if cameras:
+        cams = sl.section_for_reference(model, 'cameras', version=3)
+        for name, vfov in cameras:
+            c = cams.content_add()
+            c.use_vertical_fov = vfov
+            sl.section_for_reference(c, 'name').content_from_string(name)
     sl.resolve()
     sl.save(path)
 
@@ -195,7 +202,12 @@ def real_file_tests(expect, m3studio=None):
         _write_real_portrait(io, bad, [('Stand', 0), ('Talk 01', 0x1), ('Talk 02', 0)],
                              [('Body', 0, 0), ('Skin', 0, 1), ('Eyes', 1, 1)])
         _write_real_portrait(io, good, [('Stand', 0), ('Talk 01', 0), ('Talk 02', 0)],
-                             [('Body', 0, 0), ('Skin', 0, 0), ('Eyes', 1, 1)])
+                             [('Body', 0, 0), ('Skin', 0, 0), ('Eyes', 1, 1)],
+                             cameras=[('CameraPortrait', 1), ('CameraAvatar', 1)])
+        cam_bad = os.path.join(tmp, 'SelftestCameraBad.m3')
+        _write_real_portrait(io, cam_bad, [('Stand', 0), ('Talk 01', 0)],
+                             [('Body', 0, 0), ('Skin', 0, 0)],
+                             cameras=[('Portrait', 0), ('Extra', 1)])
 
         sl = io.M3SectionList.load(bad)
         model = sl[sl[0][0].model][0]
@@ -224,6 +236,22 @@ def real_file_tests(expect, m3studio=None):
                len(r01) == 1 and r01[0][0] == 'PASS' and r01[0][1].startswith('3 sequence'), str(r01))
         expect('real .m3: RGB opaque diffuse and ARGB on alpha-blended material PASS (GEN-PORTRAIT-03)',
                len(r03) == 1 and r03[0][0] == 'PASS', str(r03))
+        r08 = _by_rule(rows, 'GEN-PORTRAIT-08')
+        expect('real .m3: stock-like cameras (CameraPortrait, CameraAvatar, vertical FOV) PASS (GEN-PORTRAIT-08)',
+               len(r08) == 1 and r08[0][0] == 'PASS', str(r08))
+        expect('real .m3: clean file has no FAIL at all',
+               not any(s == 'FAIL' for s, _, _ in rows), str([r for r in rows if r[0] == 'FAIL']))
+
+        sl = io.M3SectionList.load(cam_bad)
+        model = sl[sl[0][0].model][0]
+        rows = PC.check_portrait(sl, model, file_size=os.path.getsize(cam_bad))
+        r08 = _by_rule(rows, 'GEN-PORTRAIT-08')
+        expect('real .m3: single camera named Portrait FAIL (GEN-PORTRAIT-08 CameraPortrait missing)',
+               any(s == 'FAIL' and 'CameraPortrait' in msg for s, msg in r08), str(r08))
+        expect('real .m3: missing CameraAvatar WARN (GEN-PORTRAIT-08)',
+               any(s == 'WARN' and 'CameraAvatar' in msg for s, msg in r08), str(r08))
+        expect('real .m3: camera with use_vertical_fov=0 WARN (GEN-PORTRAIT-08)',
+               any(s == 'WARN' and "'Portrait'" in msg and 'use_vertical_fov=0' in msg for s, msg in r08), str(r08))
 
 
 def main(argv=None):
@@ -342,11 +370,35 @@ def main(argv=None):
     expect('mismatched track fend FAIL',
            any(s == 'FAIL' for s, _ in _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-07')))
 
-    # 9. GEN-PORTRAIT-08: missing CameraPortrait WARN.
+    # 9. GEN-PORTRAIT-08: missing CameraPortrait FAIL; missing CameraAvatar WARN; use_vertical_fov != 1 WARN.
     sl, m = build_good_portrait()
-    m.cameras = sl.add([SimpleNamespace(name=sl.add(list(b'CameraAvatar\0')))])
-    expect('missing CameraPortrait WARN',
-           any(s == 'WARN' for s, _ in _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-08')))
+    m.cameras = sl.add([SimpleNamespace(name=sl.add(list(b'CameraAvatar\0')), use_vertical_fov=1)])
+    r08 = _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-08')
+    expect('missing CameraPortrait FAIL', any(s == 'FAIL' and 'CameraPortrait' in msg for s, msg in r08), str(r08))
+
+    sl, m = build_good_portrait()
+    m.cameras = sl.add([SimpleNamespace(name=sl.add(list(b'Portrait\0')), use_vertical_fov=1)])
+    r08 = _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-08')
+    expect('camera named only Portrait: CameraPortrait FAIL and CameraAvatar WARN',
+           any(s == 'FAIL' and 'CameraPortrait' in msg for s, msg in r08)
+           and any(s == 'WARN' and 'CameraAvatar' in msg for s, msg in r08), str(r08))
+
+    sl, m = build_good_portrait()
+    m.cameras = sl.add([SimpleNamespace(name=sl.add(list(b'CameraPortrait\0')), use_vertical_fov=1)])
+    r08 = _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-08')
+    expect('missing CameraAvatar WARN',
+           any(s == 'WARN' and 'CameraAvatar' in msg for s, msg in r08)
+           and not any(s == 'FAIL' for s, _ in r08), str(r08))
+
+    sl, m = build_good_portrait()
+    sl[m.cameras][0].use_vertical_fov = 0
+    r08 = _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-08')
+    expect('use_vertical_fov=0 WARN',
+           any(s == 'WARN' and 'use_vertical_fov=0' in msg for s, msg in r08), str(r08))
+
+    sl, m = build_good_portrait()
+    r08 = _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-08')
+    expect('stock-like cameras PASS (GEN-PORTRAIT-08)', len(r08) == 1 and r08[0][0] == 'PASS', str(r08))
 
     # 10. GEN-PORTRAIT-09: over-budget bones/verts/bytes WARN.
     sl, m = build_good_portrait()

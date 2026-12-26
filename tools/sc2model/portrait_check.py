@@ -19,7 +19,8 @@ Checks rules GEN-PORTRAIT-01..09 from docs/knowledge/sc2-portrait-models.md:
      CHAR/section index, or a filled LAYR has zeroed copy fields (flags==0, uv_tiling==(0,0),
      color_multiply==0).
   07 Animation track end: FAIL when a matched STC_ SD* track has fend != SEQS.anim_ms_end.
-  08 CameraPortrait presence: WARN if missing.
+  08 Cameras: FAIL if no camera named CameraPortrait; WARN if no CameraAvatar; WARN if a camera has
+     use_vertical_fov != 1 (stock portrait cameras use vertical FOV).
   09 Complexity/size budget: WARN when bones, vertices, or file bytes exceed thresholds.
 
 Exit code: 0 = no FAIL (WARN allowed); 1 = any FAIL or load error; 2 = m3studio not found.
@@ -466,13 +467,29 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
 
     # GEN-PORTRAIT-08: CameraPortrait framing (portrait mode only).
     if not unit_mode:
-        cams = [T(getattr(c, 'name', '')) for c in _deref(sl, getattr(model, 'cameras', None))]
+        cam_objs = _deref(sl, getattr(model, 'cameras', None))
+        cams = [T(getattr(c, 'name', '')).strip() for c in cam_objs]
+        cam_issues = 0
         if 'CameraPortrait' in cams:
             rows.append(('PASS', 'GEN-PORTRAIT-08', f'CameraPortrait present (cameras: {", ".join(cams)})'))
         else:
-            rows.append(('WARN', 'GEN-PORTRAIT-08',
+            cam_issues += 1
+            rows.append(('FAIL', 'GEN-PORTRAIT-08',
                          f'no CameraPortrait camera found (cameras: {", ".join(cams) or "none"}); '
-                         'portrait framing uses CameraPortrait (stock also includes CameraAvatar); frame like stock portraits: head and upper torso visible, whole head silhouette inside the frame'))
+                         'stock portraits use a camera named CameraPortrait on a bone of the same name; '
+                         'frame like stock portraits: head and upper torso visible, whole head silhouette inside the frame'))
+        if 'CameraAvatar' not in cams:
+            cam_issues += 1
+            rows.append(('WARN', 'GEN-PORTRAIT-08',
+                         f'no CameraAvatar camera found (cameras: {", ".join(cams) or "none"}); '
+                         'stock portraits include CameraAvatar next to CameraPortrait'))
+        for c, cname in zip(cam_objs, cams):
+            vfov = getattr(c, 'use_vertical_fov', None)
+            if vfov is not None and int(vfov) != 1:
+                cam_issues += 1
+                rows.append(('WARN', 'GEN-PORTRAIT-08',
+                             f'camera {cname!r} has use_vertical_fov={int(vfov)}; stock portrait cameras use '
+                             'use_vertical_fov=1 (vertical FOV) for the tall in-game portrait frame (about 152:232)'))
 
     # GEN-PORTRAIT-09: Complexity and file-size budget (portrait mode only).
     if not unit_mode:

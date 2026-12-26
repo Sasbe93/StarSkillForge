@@ -75,9 +75,10 @@ Anti-pattern associated with fatal crashes on selection (strongly indicated by i
   - the head is **centred horizontally** in the **upper third or upper half** of the frame;
   - the **whole head silhouette** is inside the frame (nothing of the head is cut off at the top or sides);
   - the **background is still readable** and keeps its identity (recognisable scenery, not a flat gradient or a sliver behind a zoomed-in head).
-- Use a camera named `CameraPortrait`; stock portraits typically also include `CameraAvatar`.
+- Use cameras like stock portraits: a camera named `CameraPortrait` and a camera named `CameraAvatar`, each on a bone of the same name, both with `use_vertical_fov = 1` (vertical FOV). The in-game portrait frame is tall: the stock portrait static images are 152x232 (aspect about 152:232, about 0.655), so portrait previews and comparison renders use that aspect, not a square frame.
+- A custom portrait that had a single camera named `Portrait` (on a bone `PortraitCamera`) with `use_vertical_fov = 0`, and whose previews were rendered square, did not match this stock camera setup.
 - **Anti-pattern:** framing "tightly on head and jaw". A later fix pass that zoomed in this way produced an over-zoomed portrait: the head was cut off at the top and shifted off-centre, arms and chest were missing, and the background identity was lost. "Tighter" is not "better"; match the framing of the stock portrait and of the user's reference.
-- **Static check:** `portrait_check.py` emits `WARN` if no `CameraPortrait` camera is present. It cannot judge the framing; review a rendered frame of the portrait camera side by side with the stock portrait and the user's reference.
+- **Static check:** `portrait_check.py` emits `FAIL` if no camera named `CameraPortrait` is present, `WARN` if no `CameraAvatar` is present, and `WARN` for each camera with `use_vertical_fov != 1`. It cannot judge the framing; review a rendered frame of the portrait camera side by side with the stock portrait and the user's reference.
 
 ## 9. Complexity and size budget (`GEN-PORTRAIT-09`)
 
