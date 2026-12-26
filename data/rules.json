@@ -1269,6 +1269,9 @@
     },
     "GEN-MOD-18": {
       "manual": "checked by tools/checks/check_mod.py (GEN-MOD-18: CSound parents resolve to a mod or stock CSound; What, Yes and Attack as parents always FAIL; other unknown parents FAIL with --stock-data and WARN without it, custom unit actor SoundArray/DeathArray sound links resolve, referenced sound files exist with exact path case); a mod is not a map, so it is not a registered map check; its fixtures run in tools/selftest_mod.py, called by tools/selftest.py. Whether a unit should speak, and whether its test map carries the voice, are reviewed by hand with the pre-build and pre-delivery checklists"
+    },
+    "GEN-RESEARCH-01": {
+      "manual": "research before building an unfamiliar aspect: before working in an area not done before, research how it is done correctly (stock game files and data, editor and format docs, community references, concrete values), design an own comparison against the reference, write the findings as rules and checks before or while building, then build and state what is still untested (docs/rules/general.md, research before building an unfamiliar aspect); manual because it is a process step before building"
     }
   }
 }
