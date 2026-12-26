@@ -851,7 +851,7 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
             rows.append(('FAIL', 'GEN-PORTRAIT-08',
                          f'no CameraPortrait camera found (cameras: {", ".join(cams) or "none"}); '
                          'stock portraits use a camera named CameraPortrait on a bone of the same name; '
-                         'frame like stock portraits: head and upper torso visible, whole head silhouette inside the frame'))
+                         'frame like stock portraits: zoom in on the face so the head fills most of the tall frame, face readable in a slight half-profile, whole head silhouette inside the frame and centred'))
         if 'CameraAvatar' not in cams:
             cam_issues += 1
             rows.append(('WARN', 'GEN-PORTRAIT-08',
