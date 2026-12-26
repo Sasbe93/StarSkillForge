@@ -1,6 +1,6 @@
 # StarCraft II unit portrait models (quality standard)
 
-Rule ids: `GEN-PORTRAIT-01`..`11` (`docs/rules/general.md`). Skill: `skills/sc2-model-building/SKILL.md`, section "Portrait models". Checker: `tools/sc2model/portrait_check.py`.
+Rule ids: `GEN-PORTRAIT-01`..`12` (`docs/rules/general.md`). Skill: `skills/sc2-model-building/SKILL.md`, section "Portrait models". Checker: `tools/sc2model/portrait_check.py`.
 
 Applies when building, modifying, or validating an imported StarCraft II unit portrait model (`.m3`), its background quad, its portrait test map, or its visual comparison images.
 
@@ -95,6 +95,15 @@ When packaging a test map for portrait verification:
 - Comparison images for custom portraits, icons, and wireframes must show the **real stock reference** side by side (fetched as reference only — **never** embedded in shipped maps, mods, or public repositories). Never use a placeholder silhouette.
 - Look directly at the rendered comparison images and write an **honest quality verdict** comparing framing, lighting, contrast, material read, and silhouette against the stock reference before delivering.
 
+## 12. Portrait teeth and mouth detail (`GEN-PORTRAIT-12`)
+
+- Teeth must be **visibly anchored in a jaw or gum line**. Teeth that float inside the mouth cavity without a visible jaw/gum attachment look wrong.
+- Teeth are **arranged in rows**; stock unit portraits show dense upper and lower rows of teeth.
+- Teeth **brightness/value must match the mouth's lighting**. Small, isolated, bright triangles floating in a dark mouth read as foreign stickers rather than part of the creature.
+- Before delivery, inspect a **close-up crop of the mouth in several idle frames**, placed side by side with the same crop of the stock reference, and **name any mouth defect** explicitly in the quality verdict (for example floating, unanchored, too bright, too few, or not in rows).
+- A quality verdict must **explicitly cover every visible facial feature**: eyes, mouth/teeth, head silhouette, and framing centre. A verdict that only discusses global lighting and framing is incomplete.
+- **Manual review.** Teeth are usually part of the head/body or mouth mesh and share its material and diffuse texture (a stock reference portrait uses one material for body and teeth), so a material-name or material-emissive comparison cannot reliably detect floating or over-bright teeth. `portrait_check.py` does not check this rule; the close-up crop review is required.
+
 ---
 
 ## Using `tools/sc2model/portrait_check.py`
@@ -129,3 +138,4 @@ python3 tools/selftest_portrait.py
 - [ ] Bone count, vertex count, and file size are checked against stock range (~60 bones, ~2.2–2.6k verts, ~0.4–0.6 MB) and map size budget (`GEN-PORTRAIT-09`).
 - [ ] Test map has a loading/minimap preview image, no auto-select, one change per unit for crash isolation, no known-broken variants, and big visible labels (`GEN-PORTRAIT-10`).
 - [ ] Comparison images show real stock reference art (reference only, never embedded), and delivery includes an honest self-reviewed verdict and states that static checks are not in-game proof (`GEN-PORTRAIT-11`).
+- [ ] Teeth are visibly anchored in a jaw/gum line, arranged in rows, and match the mouth's brightness/lighting; a close-up mouth crop in several idle frames was compared side by side with the stock reference, any mouth defect is named, and the verdict explicitly covers eyes, mouth/teeth, head silhouette, and framing centre (manual review, `GEN-PORTRAIT-12`).

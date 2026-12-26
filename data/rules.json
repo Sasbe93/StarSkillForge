@@ -1257,6 +1257,9 @@
     },
     "GEN-PORTRAIT-11": {
       "manual": "portrait/icon/wireframe comparison images show real stock reference (reference only, never embedded) with honest self-review; manual review against docs/knowledge/sc2-portrait-models.md"
+    },
+    "GEN-PORTRAIT-12": {
+      "manual": "portrait teeth anchored in a jaw/gum line, arranged in rows, brightness matching the mouth lighting; close-up mouth crop review in several idle frames against the stock reference, mouth defects named, verdict covers every visible facial feature (docs/knowledge/sc2-portrait-models.md); manual review"
     }
   }
 }
