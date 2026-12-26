@@ -1247,7 +1247,7 @@
       "manual": "SD* animation track fend equals SEQS.anim_ms_end (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
     },
     "GEN-PORTRAIT-08": {
-      "manual": "portrait framing zoomed in on the face like stock unit portraits, for example the Hydralisk: the head fills most of the tall frame (about 152:232), the face (eyes, mouth or teeth) is readable in a slight half-profile so crests or horns do not hide it, a wide head-and-torso shot where the face is hidden is wrong, no over-cropping (whole head silhouette inside the frame and centred, background still readable around it), head's share of the frame measured against the stock render before delivery, and more head detail when the head is bigger on screen (texel density, eye glow, anchored teeth rows); CameraPortrait and CameraAvatar, each on a bone of the same name, with use_vertical_fov 1 (vertical FOV) like stock; portrait previews and comparison renders in the tall in-game aspect of about 152:232, not square; (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (FAIL if CameraPortrait is missing, WARN if CameraAvatar is missing, use_vertical_fov != 1, or a camera bone's rest-pose -Z axis (forward; stock camera bones use +X right, +Y up, -Z forward) points more than 45 degrees away from the model bounding centre and from Ref_Head), framing and preview aspect by visual review"
+      "manual": "portrait framing zoomed in on the face like stock unit portraits, for example the Hydralisk: the head fills most of the tall frame (about 152:232), the face (eyes, mouth or teeth) is readable in a slight half-profile so crests or horns do not hide it, a wide head-and-torso shot where the face is hidden is wrong, no over-cropping (whole head silhouette inside the frame and centred, background still readable around it), head's share of the frame measured against the stock render before delivery, and more head detail when the head is bigger on screen (texel density, eye glow, anchored teeth rows); CameraPortrait and CameraAvatar, each on a bone of the same name, with use_vertical_fov 1 (vertical FOV) like stock; portrait previews and comparison renders in the tall in-game aspect of about 152:232, not square; (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (FAIL if CameraPortrait is missing, WARN if CameraAvatar is missing, use_vertical_fov != 1, or a camera bone's rest-pose -Z axis (forward; stock camera bones use +X right, +Y up, -Z forward) points more than 45 degrees away from the model bounding centre and from Ref_Head, WARN for empty headroom above the head > 8% of the frame height (target <= 5%) or a top-corner empty square with a side >= 25% of the frame height, estimated from a rest-pose projection through CameraPortrait and only when that projection passes a plausibility check, otherwise INFO asking to measure on a render), framing, empty headroom and preview aspect by visual review on a tall-aspect render side by side with a stock portrait at the same aspect; the head reaches the top edge like stock portraits, with no large empty top corners Also check the eye line: in the tall frame the eyes sit at about 0.40-0.45 of the frame height, measured on the render."
     },
     "GEN-PORTRAIT-09": {
       "manual": "portrait bone/vertex/file-size budget vs stock reference (docs/knowledge/sc2-portrait-models.md); warned by standalone tools/sc2model/portrait_check.py and tracked with check_size_budget.py"
@@ -1293,6 +1293,30 @@
     },
     "GEN-PORTRAIT-20": {
       "manual": "portrait rest-pose vertices outside CameraPortrait [near, far] or behind it (> 10%) and portrait .dds textures larger than 1024x1024 or totalling more than 4 MB; warned in portrait mode by standalone tools/sc2model/portrait_check.py (missing textures skipped silently) (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-21": {
+      "manual": "Portrait normal maps need readable macro forms: large shapes (brow ridges, cheek plates, jaw, scales, scars) must read at portrait size, with a macro/micro detail ratio of at least 0.45 (stock Hydralisk portrait about 0.57). The detail must be isotropic, not stretched, and not flat noise without large forms. Manual review: compare the normal map and a render with the stock portrait; no automatic check (measuring the ratio needs the texture and a render)."
+    },
+    "GEN-PORTRAIT-22": {
+      "manual": "Wet organic skin uses an envi reflection layer plus an envi mask with Fresnel. Stock Hydralisk portrait: filled layer_envi (reflection), envi mask taken from the diffuse alpha, Fresnel exponent about 2.0, fresnel_min 0.1, fresnel max offset 0.9. Static check: portrait_check.py warns for each used opaque textured non-background, non-eye material without a filled layer_envi, without a filled layer_envi_mask, or whose envi mask and envi layer both have fresnel_type 0; INFO when the envi mask does not use the alpha channel."
+    },
+    "GEN-PORTRAIT-23": {
+      "manual": "Portrait material flag bits: 0x4 = unfogged, 0x8 = two_sided, 0x10 = unshaded. Stock Hydralisk portrait body material uses 0x4 (unfogged). Set these deliberately; an unshaded (0x10) body loses lighting and looks flat. Static check: portrait_check.py emits INFO listing unshaded non-background materials so the author confirms it is intended."
+    },
+    "GEN-PORTRAIT-24": {
+      "manual": "Glowing eyes are an additive (blend_mode 2) emissive layer, not an opaque dark bitmap. Stock Hydralisk portrait eyes: blend_mode 2, layer_emis1 with an emissive colour and no diffuse bitmap. Static check: portrait_check.py warns for a used material whose name contains 'eye' that is not additive and is not an opaque material with a textured emissive layer (opaque eyes with a textured emissive layer, as in another stock portrait, are accepted)."
+    },
+    "GEN-PORTRAIT-25": {
+      "manual": "Spend triangles and texture UV space on the head/bust, the focus of the portrait: the focus area should fill more than 80% of the UV space, and the head should hold most of the triangles. A portrait whose head is a small share of the triangles or of the UV space looks soft and low-detail in the zoomed face view. Manual review with a UV layout and triangle counts per region; no automatic check (the checker cannot tell which regions are the head)."
+    },
+    "GEN-PORTRAIT-26": {
+      "manual": "Avoid baked internal lights that flatten the portrait into one hue. Stock portraits use 0 internal LITE lights and a varied palette (for example dark chitin, warm bone, orange eyes). Static check: portrait_check.py warns when a portrait defines internal LITE lights (GEN-PORTRAIT-04 also warns); the palette variety is a visual review against the stock portrait."
+    },
+    "GEN-PORTRAIT-27": {
+      "manual": "Idle (Stand) loops last 3-6 s with clearly visible motion, not about 2 s with only 2-4 degrees of motion. Static check: portrait_check.py warns when a Stand sequence is shorter than 3 s and emits INFO when it is longer than 6 s; the amount of visible motion is a visual review of the preview video."
+    },
+    "GEN-PORTRAIT-28": {
+      "manual": "Engine limits for portrait looks: the StarCraft II portrait shader is Blinn-Phong style, with no PBR materials and no subsurface scattering. A realistic HDR look depends on the in-game lighting and environment reflection, so judge portrait materials in the game or in a render that matches it, and do not promise PBR or subsurface effects. Manual note; explain these limits before building a portrait look."
     }
   }
 }

@@ -246,7 +246,7 @@ def real_file_tests(expect, m3studio=None):
                len(r03) == 1 and r03[0][0] == 'PASS', str(r03))
         r08 = _by_rule(rows, 'GEN-PORTRAIT-08')
         expect('real .m3: stock-like cameras (CameraPortrait, CameraAvatar, vertical FOV) PASS (GEN-PORTRAIT-08)',
-               len(r08) == 1 and r08[0][0] == 'PASS', str(r08))
+               len([x for x in r08 if 'headroom' not in x[1]]) == 1 and [x for x in r08 if 'headroom' not in x[1]][0][0] == 'PASS', str(r08))
         expect('real .m3: clean file has no FAIL at all',
                not any(s == 'FAIL' for s, _, _ in rows), str([r for r in rows if r[0] == 'FAIL']))
 
@@ -373,7 +373,7 @@ def camera_direction_tests(expect, m3studio=None):
         rows = run(good)
         r08 = _by_rule(rows, 'GEN-PORTRAIT-08')
         expect('real .m3: stock camera axes (+X right, +Y up, -Z forward toward the model) no direction WARN',
-               not _direction_warns(rows) and len(r08) == 1 and r08[0][0] == 'PASS', str(r08))
+               not _direction_warns(rows) and len([x for x in r08 if 'headroom' not in x[1]]) == 1 and [x for x in r08 if 'headroom' not in x[1]][0][0] == 'PASS', str(r08))
 
         bad = os.path.join(tmp, 'SelftestCamImporterAxes.m3')
         _write_real_camera_portrait(io, bad, [('CameraPortrait', 'CameraPortrait', CAM_WORLD_IMPORTER_AXES),
@@ -536,6 +536,237 @@ def real_crash_black_tests(expect, m3studio=None):
                any(s == 'WARN' and 'total' in msg.lower() for s, msg in r20), str(r20))
 
 
+
+def _write_headroom_portrait(io, path, top_v, left_u=0.15, right_u=0.85, bottom_v=1.3, huge=False, fov=0.73):
+    """Synthetic real .m3: identity camera at the origin looking down -Z, one bone-0 skinned quad (or a
+    huge triangle) placed in camera space so its projected top edge is at frame height top_v."""
+    import math
+    sl = io.M3SectionList.new('SelftestHeadroom', 23)
+    model = sl.model
+    model.vertex_flags = 0x182007d
+    bs = sl.section_for_reference(model, 'bones', version=1)
+    rs = sl.section_for_reference(model, 'bone_rests', version=0)
+    for name in ('Root', 'CameraPortrait'):
+        b = bs.content_add()
+        b.parent = -1
+        sl.section_for_reference(b, 'name').content_from_string(name)
+        b.rotation.default.w = 1.0
+        b.scale.default.x = b.scale.default.y = b.scale.default.z = 1.0
+        rr = rs.content_add()
+        _set_mat(rr.matrix, IDENTITY4)
+    cs = sl.section_for_reference(model, 'cameras', version=3)
+    for name in ('CameraPortrait', 'CameraAvatar'):
+        c = cs.content_add()
+        c.bone = 1
+        c.use_vertical_fov = 1
+        c.field_of_view.default = fov
+        c.near_clip.default = 0.1
+        c.far_clip.default = 7.6
+        sl.section_for_reference(c, 'name').content_from_string(name)
+    sl.section_for_reference(model, 'bone_lookup', version=0).content_add(0)
+    mats = sl.section_for_reference(model, 'materials_standard', version=15)
+    mm = mats.content_add()
+    mm.flags = 0x80000000
+    sl.section_for_reference(mm, 'name').content_from_string('Body')
+    mr = sl.section_for_reference(model, 'material_references', version=0).content_add()
+    mr.type = 1
+    mr.material_index = 0
+    th = math.tan(fov / 2.0)
+    tw = th * 152.0 / 232.0
+    d = 2.0
+
+    def pt(u, v):
+        return ((2 * u - 1) * tw * d, (1 - 2 * v) * th * d, -d)
+
+    if huge:
+        verts = [pt(-3.0, top_v), pt(4.0, top_v), pt(0.5, 6.0)]
+        faces = [0, 1, 2]
+    else:
+        verts = [pt(left_u, top_v), pt(right_u, top_v), pt(right_u, bottom_v), pt(left_u, bottom_v)]
+        faces = [0, 1, 2, 0, 2, 3]
+    desc = io.M3StructureDescription.get_vertex_description(model.vertex_flags)
+    data = bytearray()
+    for x, y, z in verts:
+        v = desc.instance()
+        v.pos.x, v.pos.y, v.pos.z = x, y, z
+        v.weight0 = 255
+        v.lookup0 = 0
+        buf = bytearray(desc.size)
+        v.to_buffer(buf, 0)
+        data += buf
+    vs = sl.section_for_reference(model, 'vertices', version=0)
+    vs.content += list(data)
+    model.vertices.entries = len(data)
+    dv = sl.section_for_reference(model, 'divisions', version=2).content_add()
+    sl.section_for_reference(dv, 'faces', version=0).content += faces
+    rg = sl.section_for_reference(dv, 'regions', version=2).content_add()
+    rg.first_vertex_index = 0
+    rg.vertex_count = len(verts)
+    rg.first_face_index = 0
+    rg.face_count = len(faces)
+    rg.first_bone_lookup_index = 0
+    rg.bone_lookup_count = 1
+    bt = sl.section_for_reference(dv, 'batches', version=1).content_add()
+    bt.region_index = 0
+    bt.material_reference_index = 0
+    sl.resolve()
+    sl.save(path)
+
+
+def headroom_tests(expect, m3studio=None):
+    """GEN-PORTRAIT-08 headroom: synthetic real .m3 files only."""
+    try:
+        io = C.load_io_m3(m3studio)
+    except SystemExit:
+        expect('headroom tests: m3studio io_m3 available', False, 'm3studio not found')
+        return
+
+    def headroom_row(path):
+        sl = io.M3SectionList.load(path)
+        model = sl[sl[0][0].model][0]
+        return [x for x in PC.check_portrait(sl, model, model_path=path, io_m3=io)
+                if x[1] == 'GEN-PORTRAIT-08' and 'headroom' in x[2]]
+
+    with tempfile.TemporaryDirectory() as td:
+        cases = {
+            'low': dict(top_v=0.01),
+            'mid': dict(top_v=0.065),
+            'high': dict(top_v=0.20),
+            'corner': dict(top_v=0.0, left_u=0.0, right_u=0.45),
+            'huge': dict(top_v=0.0, huge=True),
+        }
+        got = {}
+        for name, kw in cases.items():
+            path = os.path.join(td, 'headroom_' + name + '.m3')
+            _write_headroom_portrait(io, path, **kw)
+            got[name] = headroom_row(path)
+        r = got['low']
+        expect('real .m3: head reaching the top edge (about 1% headroom) PASS (GEN-PORTRAIT-08 headroom)',
+               len(r) == 1 and r[0][0] == 'PASS' and 'headroom 0.' in r[0][2], str(r))
+        r = got['mid']
+        expect('real .m3: headroom between 5% and 8% PASS with target note (GEN-PORTRAIT-08 headroom)',
+               len(r) == 1 and r[0][0] == 'PASS' and 'above the 5% target' in r[0][2], str(r))
+        r = got['high']
+        expect('real .m3: about 20% empty headroom WARN (GEN-PORTRAIT-08 headroom)',
+               len(r) == 1 and r[0][0] == 'WARN' and 'empty headroom' in r[0][2], str(r))
+        r = got['corner']
+        expect('real .m3: head at top edge but large empty top-right corner WARN (GEN-PORTRAIT-08 headroom)',
+               len(r) == 1 and r[0][0] == 'WARN' and 'top-right corner' in r[0][2]
+               and 'empty headroom' not in r[0][2], str(r))
+        r = got['huge']
+        expect('real .m3: implausible projection (oversized triangle) INFO, no WARN (GEN-PORTRAIT-08 headroom)',
+               len(r) == 1 and r[0][0] == 'INFO' and 'not reliable' in r[0][2], str(r))
+    sl, m = build_good_portrait()
+    r = [x for x in _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-08') if 'headroom' in x[1]]
+    expect('fixture without geometry: headroom INFO asks to measure on a render',
+           len(r) == 1 and r[0][0] == 'INFO' and 'measure on a render' in r[0][1], str(r))
+
+
+
+def look_rule_tests(expect, m3studio=None):
+    """GEN-PORTRAIT-22, 23, 24, 26, 27: synthetic real .m3 files only."""
+    try:
+        io = C.load_io_m3(m3studio)
+    except SystemExit:
+        expect('look rule tests: m3studio io_m3 available', False, 'm3studio not found')
+        return
+
+    def build(path, mats, seqs=(('Stand', 4000),), lights=0):
+        sl = io.M3SectionList.new('SelftestLook', 23)
+        model = sl.model
+        sq = sl.section_for_reference(model, 'sequences', version=1)
+        for name, dur in seqs:
+            s = sq.content_add()
+            s.flags = 0
+            s.anim_ms_end = dur
+            _set_valid_bounds(s.bounding_sphere)
+            sl.section_for_reference(s, 'name').content_from_string(name)
+        ms = sl.section_for_reference(model, 'materials_standard', version=15)
+        for spec in mats:
+            mm = ms.content_add()
+            mm.flags = spec.get('flags', 0x80000004)
+            mm.blend_mode = spec.get('blend', 0)
+            sl.section_for_reference(mm, 'name').content_from_string(spec['name'])
+            for field, val in spec.get('layers', {}).items():
+                lay = sl.section_for_reference(mm, field, version=22).content_add()
+                lay.flags = 0xec
+                lay.uv_tiling.null.x = 1.0
+                lay.uv_tiling.null.y = 1.0
+                lay.color_multiply.null = 1.0
+                if val.get('bmp'):
+                    sl.section_for_reference(lay, 'color_bitmap').content_from_string(val['bmp'])
+                lay.color_channels = val.get('ch', 0)
+                if 'fresnel' in val:
+                    lay.fresnel_type = val['fresnel']
+                if 'color' in val:
+                    lay.color_value.default.r, lay.color_value.default.g, lay.color_value.default.b = val['color']
+        if lights:
+            ls = sl.section_for_reference(model, 'lights', version=7)
+            for i in range(lights):
+                ls.content_add()
+        sl.resolve()
+        sl.save(path)
+
+    def rows_for(path, rule):
+        sl = io.M3SectionList.load(path)
+        model = sl[sl[0][0].model][0]
+        return [(s, m) for s, r, m in PC.check_portrait(sl, model, model_path=path, io_m3=io) if r == rule]
+
+    D = 'Assets/Textures/Body_Diffuse.dds'
+    with tempfile.TemporaryDirectory() as td:
+        p = lambda n: os.path.join(td, n + '.m3')
+        # GEN-PORTRAIT-22
+        build(p('env_good'), [{'name': 'Body', 'layers': {'layer_diff': {'bmp': D}, 'layer_envi': {'bmp': 'Assets/Textures/Refl.dds'},
+                                                          'layer_envi_mask': {'bmp': D, 'ch': 2, 'fresnel': 1}}}])
+        r = rows_for(p('env_good'), 'GEN-PORTRAIT-22')
+        expect('real .m3: envi reflection + envi mask with Fresnel PASS (GEN-PORTRAIT-22)',
+               len(r) == 1 and r[0][0] == 'PASS', str(r))
+        build(p('env_none'), [{'name': 'Body', 'layers': {'layer_diff': {'bmp': D}}}])
+        r = rows_for(p('env_none'), 'GEN-PORTRAIT-22')
+        expect('real .m3: no envi reflection WARN (GEN-PORTRAIT-22)',
+               any(s == 'WARN' and 'no envi reflection' in m for s, m in r), str(r))
+        build(p('env_nomask'), [{'name': 'Body', 'layers': {'layer_diff': {'bmp': D}, 'layer_envi': {'bmp': 'Assets/Textures/Refl.dds'}}}])
+        r = rows_for(p('env_nomask'), 'GEN-PORTRAIT-22')
+        expect('real .m3: envi reflection without envi mask WARN (GEN-PORTRAIT-22)',
+               any(s == 'WARN' and 'no envi mask' in m for s, m in r), str(r))
+        build(p('env_nofres'), [{'name': 'Body', 'layers': {'layer_diff': {'bmp': D}, 'layer_envi': {'bmp': 'Assets/Textures/Refl.dds'},
+                                                            'layer_envi_mask': {'bmp': D, 'ch': 2, 'fresnel': 0}}}])
+        r = rows_for(p('env_nofres'), 'GEN-PORTRAIT-22')
+        expect('real .m3: envi mask without Fresnel WARN (GEN-PORTRAIT-22)',
+               any(s == 'WARN' and 'fresnel_type 0' in m for s, m in r), str(r))
+        # GEN-PORTRAIT-23
+        build(p('unshaded'), [{'name': 'Body', 'flags': 0x80000014, 'layers': {'layer_diff': {'bmp': D}}}])
+        r = rows_for(p('unshaded'), 'GEN-PORTRAIT-23')
+        expect('real .m3: unshaded non-background material INFO listing flag meanings (GEN-PORTRAIT-23)',
+               len(r) == 1 and r[0][0] == 'INFO' and '0x4 unfogged, 0x8 two_sided, 0x10 unshaded' in r[0][1], str(r))
+        # GEN-PORTRAIT-24
+        build(p('eye_good'), [{'name': 'Eyes', 'blend': 2, 'layers': {'layer_emis1': {'color': (255, 119, 0)}}}])
+        r = rows_for(p('eye_good'), 'GEN-PORTRAIT-24')
+        expect('real .m3: additive eye with emissive colour PASS (GEN-PORTRAIT-24)',
+               len(r) == 1 and r[0][0] == 'PASS', str(r))
+        build(p('eye_bad'), [{'name': 'Eye', 'blend': 0, 'layers': {'layer_diff': {'bmp': 'Assets/Textures/Eye.dds'}}}])
+        r = rows_for(p('eye_bad'), 'GEN-PORTRAIT-24')
+        expect('real .m3: opaque eye without emissive WARN (GEN-PORTRAIT-24)',
+               any(s == 'WARN' and "'Eye'" in m for s, m in r), str(r))
+        # GEN-PORTRAIT-26
+        build(p('lights'), [{'name': 'Body', 'layers': {'layer_diff': {'bmp': D}}}], lights=2)
+        r = rows_for(p('lights'), 'GEN-PORTRAIT-26')
+        expect('real .m3: 2 internal lights WARN (GEN-PORTRAIT-26)',
+               len(r) == 1 and r[0][0] == 'WARN' and '2 internal LITE' in r[0][1], str(r))
+        r = rows_for(p('env_good'), 'GEN-PORTRAIT-26')
+        expect('real .m3: 0 internal lights PASS (GEN-PORTRAIT-26)', len(r) == 1 and r[0][0] == 'PASS', str(r))
+        # GEN-PORTRAIT-27
+        build(p('idle_short'), [{'name': 'Body', 'layers': {'layer_diff': {'bmp': D}}}], seqs=(('Stand', 2000),))
+        r = rows_for(p('idle_short'), 'GEN-PORTRAIT-27')
+        expect('real .m3: 2 s idle loop WARN (GEN-PORTRAIT-27)',
+               any(s == 'WARN' and '2.00 s' in m for s, m in r), str(r))
+        build(p('idle_ok'), [{'name': 'Body', 'layers': {'layer_diff': {'bmp': D}}}], seqs=(('Stand', 4000), ('Stand 01', 8500)))
+        r = rows_for(p('idle_ok'), 'GEN-PORTRAIT-27')
+        expect('real .m3: 4 s idle PASS and 8.5 s idle INFO (GEN-PORTRAIT-27)',
+               any(s == 'PASS' for s, m in r) and any(s == 'INFO' and '8.50 s' in m for s, m in r)
+               and not any(s == 'WARN' for s, m in r), str(r))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     C.add_m3studio_arg(ap)
@@ -551,7 +782,7 @@ def main(argv=None):
     sl, m = build_good_portrait()
     rows = PC.check_portrait(sl, m, file_size=500_000)
     expect('good portrait has no FAIL/WARN',
-           all(s == 'PASS' for s, _, _ in rows),
+           all(s == 'PASS' or s == 'INFO' or r in ('GEN-PORTRAIT-22', 'GEN-PORTRAIT-27') for s, r, m in rows),
            str([x for x in rows if x[0] != 'PASS']))
 
     # 2. GEN-PORTRAIT-01: non-looping Stand 01 fails in portrait mode and --unit mode.
@@ -680,7 +911,8 @@ def main(argv=None):
 
     sl, m = build_good_portrait()
     r08 = _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-08')
-    expect('stock-like cameras PASS (GEN-PORTRAIT-08)', len(r08) == 1 and r08[0][0] == 'PASS', str(r08))
+    r08_cam = [x for x in r08 if 'headroom' not in x[1]]
+    expect('stock-like cameras PASS (GEN-PORTRAIT-08)', len(r08_cam) == 1 and r08_cam[0][0] == 'PASS', str(r08))
 
     # 10. GEN-PORTRAIT-09: over-budget bones/verts/bytes WARN.
     sl, m = build_good_portrait()
@@ -693,6 +925,8 @@ def main(argv=None):
     real_file_tests(expect, a.m3studio)
     camera_direction_tests(expect, a.m3studio)
     real_crash_black_tests(expect, a.m3studio)
+    headroom_tests(expect, a.m3studio)
+    look_rule_tests(expect, a.m3studio)
 
     if failures:
         print(f'\nSELFTEST PORTRAIT FAILED ({len(failures)} failures)')

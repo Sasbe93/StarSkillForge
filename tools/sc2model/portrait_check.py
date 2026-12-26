@@ -23,7 +23,13 @@ Checks rules GEN-PORTRAIT-01..09 and 15..20 from docs/knowledge/sc2-portrait-mod
      use_vertical_fov != 1 (stock portrait cameras use vertical FOV); WARN if the rest-pose -Z axis
      (forward) of a CameraPortrait/CameraAvatar bone, or of the camera bone of a portrait without a
      camera named CameraPortrait, points more than 45 deg away from the model bounding centre and from
-     Ref_Head (stock portrait camera bones use +X right, +Y up, -Z forward).
+     Ref_Head (stock portrait camera bones use +X right, +Y up, -Z forward). Headroom: the rest-pose
+     subject (standard materials that are not background) is skinned and projected through
+     CameraPortrait into the tall 152:232 frame and rasterised; WARN when the empty space above the
+     topmost subject pixel is > 8% of the frame height (target <= 5%) or an empty square anchored at a
+     top corner has a side >= 25% of the frame height. When the projection fails a plausibility check
+     (a projected triangle larger than half the frame, subject covering >= 98% of the frame, nothing
+     inside the frame, or missing data) the result is INFO: measure on a render instead.
   09 Complexity/size budget: WARN when bones, vertices, or file bytes exceed thresholds.
   15 SEQS bounding sphere (portrait mode): FAIL on any radius <= 0 or min == max.
   16 REGN bone lookup count (portrait mode): WARN when bone_lookup_count > 40 ("split the region").
@@ -593,6 +599,442 @@ def _camera_clip_stats(sl, model, T, io_m3=None):
     return (n, outside, near, far)
 
 
+# GEN-PORTRAIT-08 headroom: empty space above the head in the tall portrait frame (about 152:232).
+HEADROOM_ASPECT = 152.0 / 232.0
+HEADROOM_GRID = (152, 232)
+HEADROOM_OK = 0.05          # <= 5 % empty headroom is the target
+HEADROOM_WARN = 0.08        # > 8 % empty headroom -> WARN
+HEADROOM_CORNER_WARN = 0.25  # empty square anchored at a top corner, side >= 25 % of frame height -> WARN
+HEADROOM_MAX_TRI_AREA = 0.5  # a single projected subject triangle larger than half the frame -> implausible
+HEADROOM_MAX_FILL = 0.98     # subject covering >= 98 % of the frame -> implausible
+
+
+def _bone_chain_world(bones, i):
+    """World rest matrix of bone i from the rest transform chain (row-vector convention)."""
+    try:
+        W = None
+        seen = set()
+        j = i
+        while 0 <= j < len(bones) and j not in seen:
+            seen.add(j)
+            L = _bone_local_matrix(bones[j])
+            W = L if W is None else _mat_mul(W, L)
+            j = int(getattr(bones[j], 'parent', -1))
+        return W
+    except Exception:
+        return None
+
+
+def _fill_triangle(mask, W, H, pts):
+    """Mark pixels whose centre lies inside triangle pts (pixel coordinates) in mask (list of bytearrays)."""
+    (x0, y0), (x1, y1), (x2, y2) = pts
+    area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+    if abs(area) < 1e-12:
+        return
+    ymin = max(0, int(math.floor(min(y0, y1, y2) - 0.5)) )
+    ymax = min(H - 1, int(math.ceil(max(y0, y1, y2) - 0.5)))
+    xmin = max(0, int(math.floor(min(x0, x1, x2) - 0.5)))
+    xmax = min(W - 1, int(math.ceil(max(x0, x1, x2) - 0.5)))
+    if ymin > ymax or xmin > xmax:
+        return
+    sgn = 1.0 if area > 0 else -1.0
+    for y in range(ymin, ymax + 1):
+        py = y + 0.5
+        row = mask[y]
+        for x in range(xmin, xmax + 1):
+            if row[x]:
+                continue
+            px = x + 0.5
+            e0 = ((x1 - x0) * (py - y0) - (px - x0) * (y1 - y0)) * sgn
+            e1 = ((x2 - x1) * (py - y1) - (px - x1) * (y2 - y1)) * sgn
+            e2 = ((x0 - x2) * (py - y2) - (px - x2) * (y0 - y2)) * sgn
+            if e0 >= -1e-9 and e1 >= -1e-9 and e2 >= -1e-9:
+                row[x] = 1
+
+
+def measure_portrait_headroom(sl, model, T, io_m3=None):
+    """Project the rest-pose subject through CameraPortrait into the tall 152:232 frame.
+
+    Returns a dict with keys: status ('ok', 'implausible', 'unavailable'), reason, headroom,
+    corner_tl, corner_tr, fill, max_tri_area. Headroom is the fraction of the frame height between the
+    top edge and the topmost covered subject pixel. Corners are the side (fraction of frame height) of
+    the largest empty square anchored at the top-left / top-right corner.
+    """
+    res = {'status': 'unavailable', 'reason': ''}
+    cam = None
+    for c in _deref(sl, getattr(model, 'cameras', None)):
+        if T(getattr(c, 'name', '')).strip() == 'CameraPortrait':
+            cam = c
+            break
+    if cam is None:
+        res['reason'] = 'no CameraPortrait camera'
+        return res
+    bones = _deref(sl, getattr(model, 'bones', None))
+    rests = _deref(sl, getattr(model, 'bone_rests', None))
+    bi = int(getattr(cam, 'bone', -1))
+    if not (0 <= bi < len(bones)):
+        res['reason'] = 'CameraPortrait bone missing'
+        return res
+    Wc = _bone_chain_world(bones, bi)
+    Wi = _mat_inv(Wc) if Wc is not None else None
+    if Wi is None:
+        res['reason'] = 'CameraPortrait transform not invertible'
+        return res
+    try:
+        fov = float(cam.field_of_view.default)
+    except Exception:
+        res['reason'] = 'CameraPortrait FOV missing'
+        return res
+    if not (0.0 < fov < math.pi):
+        res['reason'] = f'CameraPortrait FOV {fov:g} out of range'
+        return res
+    vfov = int(getattr(cam, 'use_vertical_fov', 1) or 0)
+    if vfov:
+        th = math.tan(fov / 2.0)
+        tw = th * HEADROOM_ASPECT
+    else:
+        tw = math.tan(fov / 2.0)
+        th = tw / HEADROOM_ASPECT
+
+    vref = getattr(model, 'vertices', None)
+    if vref is None or not getattr(vref, 'entries', 0):
+        res['reason'] = 'no vertex data'
+        return res
+    try:
+        raw = bytes(bytearray(sl[vref].content))
+    except Exception:
+        res['reason'] = 'vertex data unreadable'
+        return res
+    vflags = int(getattr(model, 'vertex_flags', 0) or 0)
+    try:
+        if io_m3 is None:
+            io_m3 = C.load_io_m3()
+        stride = io_m3.M3StructureDescription.get_vertex_description(vflags).size
+    except SystemExit:
+        res['reason'] = 'm3studio not available for vertex layout'
+        return res
+    except Exception:
+        res['reason'] = 'vertex layout unknown'
+        return res
+    if not stride or stride < 20 or not (vflags & 0x1):
+        # need position + 4 weights + 4 lookups at offsets 12 and 16
+        res['reason'] = 'vertex format without bone weights'
+        return res
+    divs = _deref(sl, getattr(model, 'divisions', None))
+    if not divs:
+        res['reason'] = 'no divisions'
+        return res
+    dv = divs[0]
+    regs = _deref(sl, dv.regions)
+    faces = list(_deref(sl, dv.faces))
+    lut = [int(x) for x in _deref(sl, getattr(model, 'bone_lookup', None))]
+    refs = _deref(sl, getattr(model, 'material_references', None))
+    std = _deref(sl, getattr(model, 'materials_standard', None))
+
+    # subject regions: standard-material batches that are not background
+    subject = set()
+    for b in _deref(sl, dv.batches):
+        mri = int(getattr(b, 'material_reference_index', -1))
+        if not (0 <= mri < len(refs)):
+            continue
+        mr = refs[mri]
+        if int(getattr(mr, 'type', -1)) != 1:
+            continue
+        mi = int(getattr(mr, 'material_index', -1))
+        if not (0 <= mi < len(std)):
+            continue
+        nm = T(getattr(std[mi], 'name', '')).lower()
+        flags = int(getattr(std[mi], 'flags', 0) or 0)
+        if (flags & MAT_BACKGROUND_OBJECT) or 'bg' in nm or 'background' in nm or 'backdrop' in nm:
+            continue
+        subject.add(int(b.region_index))
+    if not subject:
+        res['reason'] = 'no subject regions (only background or non-standard materials)'
+        return res
+
+    rest_world = {}
+
+    def bone_world(i):
+        if i not in rest_world:
+            rest_world[i] = _bone_chain_world(bones, i)
+        return rest_world[i]
+
+    GW, GH = HEADROOM_GRID
+    mask = [bytearray(GW) for _ in range(GH)]
+    tris = []
+    n_behind = 0
+    for ri in sorted(subject):
+        if not (0 <= ri < len(regs)):
+            continue
+        r = regs[ri]
+        fv = int(r.first_vertex_index)
+        nv = int(r.vertex_count)
+        fbl = int(getattr(r, 'first_bone_lookup_index', 0))
+        nbl = int(getattr(r, 'bone_lookup_count', 0))
+        cache = {}
+
+        def project(i):
+            if i in cache:
+                return cache[i]
+            off = i * stride
+            if off + 20 > len(raw):
+                cache[i] = None
+                return None
+            x, y, z = struct.unpack_from('<3f', raw, off)
+            w = raw[off + 12:off + 16]
+            lk = raw[off + 16:off + 20]
+            acc = [0.0, 0.0, 0.0]
+            tws = 0.0
+            for k in range(4):
+                if w[k] == 0:
+                    continue
+                li = fbl + lk[k]
+                if lk[k] >= nbl or li >= len(lut):
+                    continue
+                bj = lut[li]
+                if not (0 <= bj < len(bones)):
+                    continue
+                B = bone_world(bj)
+                if B is None:
+                    continue
+                v = [x, y, z, 1.0]
+                if 0 <= bj < len(rests):
+                    I = _mat4(getattr(rests[bj], 'matrix', None))
+                else:
+                    I = None
+                if I is not None:
+                    v = [sum(v[q] * I[q][c] for q in range(4)) for c in range(3)] + [1.0]
+                o = [sum(v[q] * B[q][c] for q in range(4)) for c in range(3)]
+                for c in range(3):
+                    acc[c] += w[k] * o[c]
+                tws += w[k]
+            X = ([a / tws for a in acc] if tws else [x, y, z]) + [1.0]
+            cx, cy, cz = (sum(X[k] * Wi[k][c] for k in range(4)) for c in range(3))
+            d = -cz
+            if d <= 1e-4:
+                cache[i] = None
+                return None
+            cache[i] = (0.5 + 0.5 * (cx / d) / tw, 0.5 - 0.5 * (cy / d) / th)
+            return cache[i]
+
+        ff = int(r.first_face_index)
+        fc = int(r.face_count)
+        for f in range(ff, min(ff + fc, len(faces)) - 2, 3):
+            t = [project(fv + int(faces[f + k])) for k in range(3)]
+            if any(q is None for q in t):
+                n_behind += 1
+                continue
+            tris.append(t)
+    if not tris:
+        res['reason'] = 'no subject triangles in front of CameraPortrait'
+        return res
+    max_area = 0.0
+    for t in tris:
+        (x0, y0), (x1, y1), (x2, y2) = t
+        max_area = max(max_area, abs((x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)) / 2.0)
+        _fill_triangle(mask, GW, GH, [(q[0] * GW, q[1] * GH) for q in t])
+    covered = sum(sum(row) for row in mask)
+    fill = covered / float(GW * GH)
+    top_row = next((y for y in range(GH) if any(mask[y])), GH)
+    headroom = top_row / float(GH)
+
+    def empty_corner(right):
+        best = 0
+        for s in range(1, GW // 2 + 1):
+            xs = range(GW - s, GW) if right else range(0, s)
+            if all(mask[y][x] == 0 for y in range(s) for x in xs):
+                best = s
+            else:
+                break
+        return best / float(GH)
+
+    res.update({'headroom': headroom, 'corner_tl': empty_corner(False), 'corner_tr': empty_corner(True),
+                'fill': fill, 'max_tri_area': max_area, 'triangles': len(tris)})
+    if max_area > HEADROOM_MAX_TRI_AREA:
+        res['status'] = 'implausible'
+        res['reason'] = (f'a projected subject triangle covers {max_area:.2f} of the frame area '
+                         f'(limit {HEADROOM_MAX_TRI_AREA:g}); the rest-pose projection does not match a portrait view')
+    elif fill >= HEADROOM_MAX_FILL:
+        res['status'] = 'implausible'
+        res['reason'] = f'the projected subject covers {fill * 100:.0f}% of the frame'
+    elif covered == 0:
+        res['status'] = 'implausible'
+        res['reason'] = 'the projected subject lies completely outside the frame'
+    else:
+        res['status'] = 'ok'
+    return res
+
+
+def _headroom_rows(sl, model, T, io_m3=None):
+    m = measure_portrait_headroom(sl, model, T, io_m3=io_m3)
+    render_hint = ('measure on a render of the CameraPortrait view at the tall aspect (about 152:232) '
+                   'side by side with a stock portrait render at the same aspect')
+    if m['status'] == 'unavailable':
+        if m['reason'] == 'no CameraPortrait camera':
+            return []  # already a FAIL above
+        return [('INFO', 'GEN-PORTRAIT-08', f"headroom not measured ({m['reason']}); {render_hint}")]
+    nums = (f"headroom {m['headroom'] * 100:.1f}%, empty top-left corner {m['corner_tl'] * 100:.1f}%, "
+            f"empty top-right corner {m['corner_tr'] * 100:.1f}% of frame height")
+    if m['status'] == 'implausible':
+        return [('INFO', 'GEN-PORTRAIT-08',
+                 f"headroom measurement not reliable ({m['reason']}; rest-pose projection gives {nums}); {render_hint}")]
+    issues = []
+    if m['headroom'] > HEADROOM_WARN:
+        issues.append(f"empty headroom {m['headroom'] * 100:.1f}% above the head (WARN above {HEADROOM_WARN * 100:.0f}%, target <= {HEADROOM_OK * 100:.0f}%)")
+    for key, label in (('corner_tl', 'top-left'), ('corner_tr', 'top-right')):
+        if m[key] >= HEADROOM_CORNER_WARN:
+            issues.append(f"large empty {label} corner (empty square side {m[key] * 100:.1f}% of frame height, WARN from {HEADROOM_CORNER_WARN * 100:.0f}%)")
+    if issues:
+        return [('WARN', 'GEN-PORTRAIT-08',
+                 'portrait framing leaves empty space: ' + '; '.join(issues) +
+                 f' ({nums}). Zoom in or move the camera so the head reaches the top edge like stock portraits '
+                 f'(stock Hydralisk portrait: headroom about 0%), without cutting the head off; then {render_hint}')]
+    note = ''
+    if m['headroom'] > HEADROOM_OK:
+        note = f' (above the {HEADROOM_OK * 100:.0f}% target, below the {HEADROOM_WARN * 100:.0f}% WARN threshold)'
+    return [('PASS', 'GEN-PORTRAIT-08',
+             f'headroom from rest-pose projection: {nums}{note}; static estimate only, confirm on a render at the tall aspect against a stock portrait render')]
+
+
+
+# New portrait look rules (GEN-PORTRAIT-21..27).
+MAT_UNSHADED = 0x10
+BLEND_ADDITIVE = 2
+ALPHA_CHANNEL = 2  # LAYR.color_channels: alpha of the referenced bitmap
+IDLE_MIN_MS = 3000
+IDLE_MAX_MS = 6000
+
+
+def _layer0(sl, mm, field):
+    lst = _deref(sl, getattr(mm, field, None))
+    return lst[0] if lst else None
+
+
+def _color_rgb(lay):
+    try:
+        c = lay.color_value.default
+        return (int(c.r), int(c.g), int(c.b))
+    except Exception:
+        return None
+
+
+def _look_rule_rows(sl, model, T):
+    rows = []
+    mats = _deref(sl, getattr(model, 'materials_standard', None))
+    used = _used_material_indices(sl, model)
+
+    # GEN-PORTRAIT-22: wet organic skin envi reflection + envi mask with Fresnel.
+    env_warn = 0
+    env_checked = 0
+    for mi, mm in enumerate(mats):
+        if used and mi not in used:
+            continue
+        mname = T(getattr(mm, 'name', ''))
+        if _is_bg_material(mname, int(getattr(mm, 'flags', 0))) or 'eye' in mname.lower():
+            continue
+        if int(getattr(mm, 'blend_mode', 0)) != 0:
+            continue
+        if not _is_filled_layer(sl, _layer0(sl, mm, 'layer_diff')):
+            continue
+        env_checked += 1
+        envi = _layer0(sl, mm, 'layer_envi')
+        mask = _layer0(sl, mm, 'layer_envi_mask')
+        if not _is_filled_layer(sl, envi):
+            env_warn += 1
+            rows.append(('WARN', 'GEN-PORTRAIT-22',
+                         f'material {mname!r} has no envi reflection layer (layer_envi); wet organic skin uses an '
+                         'envi reflection plus an envi mask with Fresnel (stock Hydralisk portrait)'))
+            continue
+        if not _is_filled_layer(sl, mask):
+            env_warn += 1
+            rows.append(('WARN', 'GEN-PORTRAIT-22',
+                         f'material {mname!r} has an envi reflection but no envi mask (layer_envi_mask); stock uses '
+                         'the diffuse alpha as envi mask with Fresnel (exp ~2.0, min 0.1, max offset 0.9)'))
+            continue
+        ftype = int(getattr(mask, 'fresnel_type', 0) or 0) or int(getattr(envi, 'fresnel_type', 0) or 0)
+        if ftype == 0:
+            env_warn += 1
+            rows.append(('WARN', 'GEN-PORTRAIT-22',
+                         f'material {mname!r} envi mask has fresnel_type 0 (no Fresnel); stock Hydralisk portrait '
+                         'envi mask uses Fresnel exp ~2.0, min 0.1, max offset 0.9'))
+        mch = int(getattr(mask, 'color_channels', 0) or 0)
+        if mch != ALPHA_CHANNEL:
+            rows.append(('INFO', 'GEN-PORTRAIT-22',
+                         f'material {mname!r} envi mask uses color_channels {mch}, not the alpha channel (2) of its '
+                         'bitmap; stock takes the envi mask from the diffuse alpha'))
+    if env_checked and env_warn == 0:
+        rows.append(('PASS', 'GEN-PORTRAIT-22', f'{env_checked} opaque textured material(s) have envi reflection and envi mask with Fresnel'))
+
+    # GEN-PORTRAIT-23: material flag bits (documentation rule); INFO lists unshaded non-background materials.
+    unshaded = []
+    for mi, mm in enumerate(mats):
+        if used and mi not in used:
+            continue
+        mname = T(getattr(mm, 'name', ''))
+        fl = int(getattr(mm, 'flags', 0))
+        if not _is_bg_material(mname, fl) and (fl & MAT_UNSHADED):
+            unshaded.append(mname)
+    if unshaded:
+        rows.append(('INFO', 'GEN-PORTRAIT-23',
+                     'unshaded (material flags 0x10) non-background material(s): ' + ', '.join(repr(n) for n in unshaded) +
+                     '; flag bits: 0x4 unfogged, 0x8 two_sided, 0x10 unshaded; check that unshaded is intended'))
+
+    # GEN-PORTRAIT-24: eyes as additive emissive layer.
+    eye_seen = 0
+    eye_warn = 0
+    for mi, mm in enumerate(mats):
+        if used and mi not in used:
+            continue
+        mname = T(getattr(mm, 'name', ''))
+        if 'eye' not in mname.lower():
+            continue
+        eye_seen += 1
+        blend = int(getattr(mm, 'blend_mode', 0))
+        emis = _layer0(sl, mm, 'layer_emis1')
+        emis_on = False
+        if emis is not None:
+            col = _color_rgb(emis)
+            emis_on = _is_filled_layer(sl, emis) or (col is not None and max(col) > 0)
+        if blend != BLEND_ADDITIVE and not (blend == 0 and emis is not None and _is_filled_layer(sl, emis)):
+            eye_warn += 1
+            rows.append(('WARN', 'GEN-PORTRAIT-24',
+                         f'eye material {mname!r}: blend_mode {blend}, emissive layer '
+                         f'{"present" if emis_on else "missing or black"}; glowing eyes use an additive (blend_mode 2) '
+                         'emissive layer, not an opaque dark bitmap'))
+    if eye_seen and eye_warn == 0:
+        rows.append(('PASS', 'GEN-PORTRAIT-24', f'{eye_seen} eye material(s) use additive blending with an emissive layer'))
+
+    # GEN-PORTRAIT-26: baked internal lights.
+    lights = _deref(sl, getattr(model, 'lights', None))
+    if lights:
+        rows.append(('WARN', 'GEN-PORTRAIT-26',
+                     f'portrait defines {len(lights)} internal LITE light(s); baked lights can flatten the portrait '
+                     'into one hue; stock portraits use 0 internal lights and a varied palette'))
+    else:
+        rows.append(('PASS', 'GEN-PORTRAIT-26', '0 internal LITE lights'))
+
+    # GEN-PORTRAIT-27: idle loop length 3-6 s.
+    idle_warn = 0
+    idle_seen = 0
+    for s in _deref(sl, getattr(model, 'sequences', None)):
+        sname = T(getattr(s, 'name', '')).strip()
+        if not sname.lower().startswith('stand'):
+            continue
+        idle_seen += 1
+        dur = int(getattr(s, 'anim_ms_end', 0)) - int(getattr(s, 'anim_ms_start', 0))
+        if dur > IDLE_MAX_MS:
+            rows.append(('INFO', 'GEN-PORTRAIT-27',
+                         f'idle sequence {sname!r} lasts {dur / 1000:.2f} s (longer than 6 s); check that the motion stays clearly visible'))
+        elif dur < IDLE_MIN_MS:
+            idle_warn += 1
+            rows.append(('WARN', 'GEN-PORTRAIT-27',
+                         f'idle sequence {sname!r} lasts {dur / 1000:.2f} s; idle loops should last 3-6 s with clearly '
+                         'visible motion (not about 2 s with only 2-4 degrees of motion)'))
+    if idle_seen and idle_warn == 0:
+        rows.append(('PASS', 'GEN-PORTRAIT-27', f'{idle_seen} idle (Stand) sequence(s) last 3-6 s; visible motion is a visual review'))
+    return rows
+
+
 def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, max_verts=8000, max_bytes=1_500_000, model_path=None, textures_dir=None, io_m3=None):
     """Run GEN-PORTRAIT-01..09 checks on a loaded (sl, model). Returns list of (status, rule_id, message)."""
     rows = []
@@ -865,6 +1307,7 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
                              f'camera {cname!r} has use_vertical_fov={int(vfov)}; stock portrait cameras use '
                              'use_vertical_fov=1 (vertical FOV) for the tall in-game portrait frame (about 152:232)'))
         rows.extend(_camera_direction_rows(sl, model, T))
+        rows.extend(_headroom_rows(sl, model, T, io_m3=io_m3))
 
     # GEN-PORTRAIT-09: Complexity and file-size budget (portrait mode only).
     if not unit_mode:
@@ -1080,6 +1523,9 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
                                  f'({len(found_paths)} file(s); threshold {MAX_PORTRAIT_TEX_TOTAL_BYTES // (1024 * 1024)} MB)'))
         if e20_warn == 0:
             rows.append(('PASS', 'GEN-PORTRAIT-20', 'CameraPortrait clipping and resolved portrait textures within limits'))
+
+    if not unit_mode:
+        rows.extend(_look_rule_rows(sl, model, T))
 
     return rows
 
