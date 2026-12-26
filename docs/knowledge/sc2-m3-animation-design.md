@@ -137,3 +137,16 @@ Static checks and Blender renders remain **pre-engine evidence**, never in-game 
 - Include an **honest remaining-gaps list** distinguishing resolved defects from real topology, shading, lighting,
   or engine constraints (such as low-poly highlight facets, simplified fluid silhouettes, or baked vs real-time lighting).
 - Never claim a recreation is "identical" or "in-game verified" without evidence from both full-timeline review and SC2.
+
+## 11. M3 Toolchain Pitfalls (procedural builds with `io_m3`)
+
+Knowledge notes learned while building a custom `.m3` model procedurally by reading and writing M3 sections directly with `m3studio`'s `io_m3`. They are unnumbered notes, not rules with IDs. Static checks and re-imports are not in-game proof.
+
+1. **Section templates by tag, never by raw index.** Never use `sl[ref.index]` as a section template without checking `ref.index > 0`: `sl[0]` is the `MD34` header, and saving then fails with `'int' object has no attribute 'to_buffer'`. Resolve templates by tag instead (for example `'CHAR'`). Before saving, check `type(sec.content)` of every mutated section and keep the container type that `io_m3` created.
+2. **`IREF` stores the transposed inverse bind matrix.** `IREF` matrices store `Minv` transposed (the translation sits in the `w` row), not `Minv` itself. Writing `Minv` untransposed makes bones and cameras collapse to the origin and look towards `-Y`. After writing, re-import and confirm bone and camera positions and directions.
+3. **Packed `int16` UVs and `uv_multiply`.** UVs are stored as packed `int16` values (`uv * 2048`). Procedurally created `REGN` entries need `uv_multiply = 16.0`; otherwise only the top-left 1/16 x 1/16 of the texture is sampled. Check a textured render of every new region.
+4. **Attachments on bones with non-uniform scale.** When adding procedural attachments to bones with non-uniform scale, invert the blended skinning matrix (`w1*M1 + w2*M2`) exactly instead of blending inverted matrices or assuming unit scale.
+5. **Extending sequences: sweep all `sd*` fields.** When extending or adding sequences, sweep every `STC` field whose name starts with `sd` dynamically instead of hard-coding field names; a hard-coded list missed `sdev` and `sdr3`, leaving those animation references pointing at stale data.
+6. **Bone local axes before procedural rotations.** Verify each bone's local pitch/yaw/roll axes before authoring procedural idle rotations; a rotation around the assumed axis can move the part in an unexpected direction (see also section 6).
+7. **Triangle budget: cull what the camera never sees.** Reduce the triangle budget by culling off-camera triangles, not by decimating visible silhouette shells, which leaves faceted edges on the outline.
+8. **StormLib extraction: skip virtual entries.** When copying files out of an existing MPQ/SC2Map with StormLib, skip virtual entries whose names start with `(` such as `(listfile)`; they are archive metadata, not map files.

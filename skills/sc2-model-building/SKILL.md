@@ -60,6 +60,17 @@ To try the tools without any asset, generate a small sample with `tools/sc2model
 - Missing `Ref_Head`: the static facing test cannot run (warning); check side views.
 - Left/right inverted limb or wing motion that looks fine from one side: compare front and three-quarter views.
 
+## Toolchain pitfalls (procedural `.m3` builds with `io_m3`)
+Details: `docs/knowledge/sc2-m3-animation-design.md` section 11.
+- **Section templates:** never use `sl[ref.index]` as a template without checking `ref.index > 0` (`sl[0]` is the `MD34` header; saving then fails with `'int' object has no attribute 'to_buffer'`). Resolve templates by tag (for example `'CHAR'`), and check `type(sec.content)` of every mutated section so the container type `io_m3` created is kept.
+- **`IREF` matrices** store `Minv` transposed (translation in the `w` row), not `Minv`; otherwise bones and cameras collapse to the origin looking towards `-Y`.
+- **Packed `int16` UVs** (`uv * 2048`): procedural `REGN` entries need `uv_multiply = 16.0`, otherwise only the top-left 1/16 x 1/16 of the texture is sampled.
+- **Attachments on bones with non-uniform scale:** invert the blended matrix (`w1*M1 + w2*M2`) exactly.
+- **Extending sequences:** sweep every `STC` field starting with `sd` dynamically instead of hard-coding names (a hard-coded list missed `sdev` and `sdr3`).
+- **Idle rotations:** verify each bone's local pitch/yaw/roll axes before authoring procedural idle rotations.
+- **Triangle budget:** cull off-camera triangles instead of decimating visible silhouette shells (decimation leaves faceted edges).
+- **StormLib extraction:** when copying files out of an existing MPQ/SC2Map, skip virtual entries starting with `(` such as `(listfile)`.
+
 ## Reference-video recreation (`GEN-MODELREF-01`..`07`)
 When recreating a model, portrait, or animation from a reference video, follow `docs/knowledge/sc2-m3-animation-design.md` section 10:
 - Compare the **full timeline frame by frame**, including the **idle start** (rest posture, jaw/mouth gap, appendages, hanging fluids) — never only sparse peaks.
