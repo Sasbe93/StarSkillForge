@@ -20,7 +20,10 @@ Checks rules GEN-PORTRAIT-01..09 from docs/knowledge/sc2-portrait-models.md:
      color_multiply==0).
   07 Animation track end: FAIL when a matched STC_ SD* track has fend != SEQS.anim_ms_end.
   08 Cameras: FAIL if no camera named CameraPortrait; WARN if no CameraAvatar; WARN if a camera has
-     use_vertical_fov != 1 (stock portrait cameras use vertical FOV).
+     use_vertical_fov != 1 (stock portrait cameras use vertical FOV); WARN if the rest-pose -Z axis
+     (forward) of a CameraPortrait/CameraAvatar bone, or of the camera bone of a portrait without a
+     camera named CameraPortrait, points more than 45 deg away from the model bounding centre and from
+     Ref_Head (stock portrait camera bones use +X right, +Y up, -Z forward).
   09 Complexity/size budget: WARN when bones, vertices, or file bytes exceed thresholds.
 
 Exit code: 0 = no FAIL (WARN allowed); 1 = any FAIL or load error; 2 = m3studio not found.
@@ -218,6 +221,179 @@ def _total_vertex_count(sl, model):
             total += sum(int(getattr(r, 'vertex_count', 0)) for r in _deref(sl, getattr(dv, 'regions', None)))
     return total
 
+
+
+# GEN-PORTRAIT-08 camera bone orientation.
+# Stock portrait camera bones use +X right, +Y up, -Z forward (the camera looks along its local -Z).
+# A camera bone left in unrotated importer axes has +X forward instead.
+CAM_FORWARD_MAX_ANGLE = 45.0  # degrees between the camera's -Z and the direction to the model
+PORTRAIT_CAMERA_NAMES = ('CameraPortrait', 'CameraAvatar')
+
+
+def _mat4(M):
+    """4x4 matrix (list of rows) from an io_m3 MAT4 structure, or None."""
+    try:
+        return [[float(getattr(getattr(M, r), c)) for c in 'xyzw'] for r in 'xyzw']
+    except Exception:
+        return None
+
+
+def _mat_mul(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def _mat_inv(A):
+    """Inverse of a 4x4 matrix by Gauss-Jordan elimination, or None if singular."""
+    n = 4
+    M = [list(A[i]) + [1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(M[r][col]))
+        if abs(M[piv][col]) < 1e-12:
+            return None
+        M[col], M[piv] = M[piv], M[col]
+        p = M[col][col]
+        M[col] = [v / p for v in M[col]]
+        for r in range(n):
+            if r != col and M[r][col] != 0.0:
+                f = M[r][col]
+                M[r] = [a - f * b for a, b in zip(M[r], M[col])]
+    return [row[n:] for row in M]
+
+
+def _quat_mat3_rows(q):
+    x, y, z, w = q
+    n = x * x + y * y + z * z + w * w
+    if n <= 1e-12:
+        return [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    s = 2.0 / n
+    R = [[1 - s * (y * y + z * z), s * (x * y - z * w), s * (x * z + y * w)],
+         [s * (x * y + z * w), 1 - s * (x * x + z * z), s * (y * z - x * w)],
+         [s * (x * z - y * w), s * (y * z + x * w), 1 - s * (x * x + y * y)]]
+    return [[R[j][i] for j in range(3)] for i in range(3)]  # transposed, row-vector convention
+
+
+def _bone_local_matrix(b):
+    """Rest local transform of a bone from its default location/rotation/scale (row-vector convention)."""
+    loc = b.location.default
+    rot = b.rotation.default
+    scl = b.scale.default
+    R = _quat_mat3_rows([float(rot.x), float(rot.y), float(rot.z), float(rot.w)])
+    sc = [float(scl.x), float(scl.y), float(scl.z)]
+    M = [[R[i][j] * sc[i] for j in range(3)] + [0.0] for i in range(3)]
+    M.append([float(loc.x), float(loc.y), float(loc.z), 1.0])
+    return M
+
+
+def _bone_rest_world(sl, bones, rests, i):
+    """World rest matrix of bone i: inverse of its inverse bind pose (IREF), else the rest transform chain."""
+    if 0 <= i < len(rests):
+        I = _mat4(getattr(rests[i], 'matrix', None))
+        if I is not None:
+            W = _mat_inv(I)
+            if W is not None:
+                return W
+    try:
+        W = None
+        seen = set()
+        j = i
+        while 0 <= j < len(bones) and j not in seen:
+            seen.add(j)
+            L = _bone_local_matrix(bones[j])
+            W = L if W is None else _mat_mul(W, L)
+            j = int(getattr(bones[j], 'parent', -1))
+        return W
+    except Exception:
+        return None
+
+
+def _xyz(v):
+    return [float(v.x), float(v.y), float(v.z)]
+
+
+def _angle_deg(a, b):
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(x * x for x in b))
+    if na < 1e-9 or nb < 1e-9:
+        return None
+    d = sum(x * y for x, y in zip(a, b)) / (na * nb)
+    return math.degrees(math.acos(max(-1.0, min(1.0, d))))
+
+
+def _camera_direction_rows(sl, model, T):
+    """WARN rows for portrait camera bones whose rest -Z axis does not point at the model."""
+    bones = _deref(sl, getattr(model, 'bones', None))
+    rests = _deref(sl, getattr(model, 'bone_rests', None))
+    cams = _deref(sl, getattr(model, 'cameras', None))
+    if not bones or not cams:
+        return []
+    names = [T(getattr(b, 'name', '')).strip() for b in bones]
+
+    # Targets: model bounding centre and the Ref_Head attachment bone.
+    targets = []
+    bb = getattr(model, 'boundings', None)
+    if bb is not None and hasattr(bb, 'min') and hasattr(bb, 'max'):
+        lo, hi = _xyz(bb.min), _xyz(bb.max)
+        if any(abs(h - l) > 1e-6 for l, h in zip(lo, hi)):
+            targets.append(('the model bounding centre', [(l + h) / 2.0 for l, h in zip(lo, hi)]))
+    for a in _deref(sl, getattr(model, 'attachment_points', None)):
+        if T(getattr(a, 'name', '')).strip() == 'Ref_Head':
+            bi = int(getattr(a, 'bone', -1))
+            W = _bone_rest_world(sl, bones, rests, bi) if 0 <= bi < len(bones) else None
+            if W is not None:
+                targets.append(('Ref_Head', list(W[3][:3])))
+            break
+    if not targets:
+        return []
+
+    # Camera bones: the bone of each CameraPortrait/CameraAvatar camera, bones of those names, and,
+    # when the portrait has no camera named CameraPortrait, the bones of its other cameras.
+    todo = []  # (bone index, label)
+    cam_names = [T(getattr(c, 'name', '')).strip() for c in cams]
+    for c, cn in zip(cams, cam_names):
+        bi = getattr(c, 'bone', None)
+        if bi is None:
+            continue
+        bi = int(bi)
+        if cn in PORTRAIT_CAMERA_NAMES or 'CameraPortrait' not in cam_names:
+            if 0 <= bi < len(bones):
+                todo.append((bi, f'camera {cn!r} bone {names[bi]!r}'))
+    for bi, bn in enumerate(names):
+        if bn in PORTRAIT_CAMERA_NAMES:
+            todo.append((bi, f'bone {bn!r}'))
+
+    rows = []
+    done = set()
+    for bi, label in todo:
+        if bi in done:
+            continue
+        done.add(bi)
+        W = _bone_rest_world(sl, bones, rests, bi)
+        if W is None:
+            continue
+        fwd = [-W[2][0], -W[2][1], -W[2][2]]  # local -Z in world space
+        pos = list(W[3][:3])
+        angles = []
+        for tname, tpos in targets:
+            ang = _angle_deg(fwd, [t - p for t, p in zip(tpos, pos)])
+            if ang is not None:
+                angles.append((tname, ang))
+        if not angles:
+            continue
+        if min(a for _, a in angles) > CAM_FORWARD_MAX_ANGLE:
+            px = [W[0][0], W[0][1], W[0][2]]
+            px_angles = [_angle_deg(px, [t - p for t, p in zip(tpos, pos)]) for _, tpos in targets]
+            px_angles = [a for a in px_angles if a is not None]
+            hint = ''
+            if px_angles and min(px_angles) <= CAM_FORWARD_MAX_ANGLE:
+                hint = (f' Its local +X axis points at the model ({min(px_angles):.1f} deg), which is the '
+                        'unrotated importer orientation.')
+            desc = ', '.join(f'{a:.1f} deg from {t}' for t, a in angles)
+            rows.append(('WARN', 'GEN-PORTRAIT-08',
+                         f'{label}: the camera -Z axis (forward) in the rest pose is ({fwd[0]:.2f}, {fwd[1]:.2f}, '
+                         f'{fwd[2]:.2f}), {desc}; more than {CAM_FORWARD_MAX_ANGLE:.0f} deg, so the camera does not '
+                         'look at the model. Stock portrait camera bones use +X right, +Y up, -Z forward; rotate the '
+                         'camera bone so its -Z axis points at the head/upper torso.' + hint))
+    return rows
 
 def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, max_verts=8000, max_bytes=1_500_000):
     """Run GEN-PORTRAIT-01..09 checks on a loaded (sl, model). Returns list of (status, rule_id, message)."""
@@ -490,6 +666,7 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
                 rows.append(('WARN', 'GEN-PORTRAIT-08',
                              f'camera {cname!r} has use_vertical_fov={int(vfov)}; stock portrait cameras use '
                              'use_vertical_fov=1 (vertical FOV) for the tall in-game portrait frame (about 152:232)'))
+        rows.extend(_camera_direction_rows(sl, model, T))
 
     # GEN-PORTRAIT-09: Complexity and file-size budget (portrait mode only).
     if not unit_mode:

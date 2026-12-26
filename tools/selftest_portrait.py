@@ -254,6 +254,147 @@ def real_file_tests(expect, m3studio=None):
                any(s == 'WARN' and "'Portrait'" in msg and 'use_vertical_fov=0' in msg for s, msg in r08), str(r08))
 
 
+
+
+def _inv4(A):
+    n = 4
+    M = [list(A[i]) + [1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(M[r][col]))
+        M[col], M[piv] = M[piv], M[col]
+        p = M[col][col]
+        M[col] = [v / p for v in M[col]]
+        for r in range(n):
+            if r != col and M[r][col] != 0.0:
+                f = M[r][col]
+                M[r] = [a - f * b for a, b in zip(M[r], M[col])]
+    return [row[n:] for row in M]
+
+
+def _set_mat(dst, src):
+    for k, row in zip('xyzw', src):
+        for c, v in zip('xyzw', row):
+            setattr(getattr(dst, k), c, float(v))
+
+
+# Row-vector world rest matrices (rows = local axes in world, last row = position).
+# Stock-like: camera on the -Y side at (0,-3,1), +X right, +Y up, -Z forward toward the model (+Y).
+CAM_WORLD_STOCK_AXES = [[1.0, 0.0, 0.0, 0.0],
+                        [0.0, 0.0, 1.0, 0.0],
+                        [0.0, -1.0, 0.0, 0.0],
+                        [0.0, -3.0, 1.0, 1.0]]
+# Unrotated importer axes: +X forward toward the model (+Y), -Z down.
+CAM_WORLD_IMPORTER_AXES = [[0.0, 1.0, 0.0, 0.0],
+                          [-1.0, 0.0, 0.0, 0.0],
+                          [0.0, 0.0, 1.0, 0.0],
+                          [0.0, -3.0, 1.0, 1.0]]
+IDENTITY4 = [[1.0 if i == j else 0.0 for j in range(4)] for i in range(4)]
+
+
+def _write_real_camera_portrait(io, path, cameras, head_parent=None):
+    """Write a real .m3 with bones, inverse bind poses (IREF), bounds and cameras.
+
+    cameras: [(camera name, bone name, world rest matrix of the bone)].
+    Bone 0 is the model root at the origin; bone 1 is Ref_Head at (0, 0, 1), optionally a child of bone 0.
+    Model bounds: (-1,-1,0)..(1,1,2), centre (0, 0, 1)."""
+    sl = io.M3SectionList.new('SelftestPortraitCamera', 23)
+    model = sl.model
+    seqs = sl.section_for_reference(model, 'sequences', version=1)
+    s = seqs.content_add()
+    s.flags = 0
+    s.anim_ms_end = 1000
+    sl.section_for_reference(s, 'name').content_from_string('Stand')
+    for attr, val in (('x', -1.0), ('y', -1.0), ('z', 0.0)):
+        setattr(model.boundings.min, attr, val)
+    for attr, val in (('x', 1.0), ('y', 1.0), ('z', 2.0)):
+        setattr(model.boundings.max, attr, val)
+    model.boundings.radius = 1.8
+
+    bones_spec = [('Root', -1, IDENTITY4), ('Head', -1 if head_parent is None else head_parent,
+                                            [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0],
+                                             [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 1.0, 1.0]])]
+    for _cn, bn, W in cameras:
+        bones_spec.append((bn, -1, W))
+    bs = sl.section_for_reference(model, 'bones', version=1)
+    rs = sl.section_for_reference(model, 'bone_rests', version=0)
+    for name, parent, W in bones_spec:
+        b = bs.content_add()
+        b.parent = parent
+        sl.section_for_reference(b, 'name').content_from_string(name)
+        b.location.default.x, b.location.default.y, b.location.default.z = W[3][0], W[3][1], W[3][2]
+        b.rotation.default.w = 1.0
+        b.scale.default.x = b.scale.default.y = b.scale.default.z = 1.0
+        r = rs.content_add()
+        _set_mat(r.matrix, _inv4(W))
+    at = sl.section_for_reference(model, 'attachment_points', version=1)
+    a = at.content_add()
+    a.bone = 1
+    sl.section_for_reference(a, 'name').content_from_string('Ref_Head')
+    cs = sl.section_for_reference(model, 'cameras', version=3)
+    for idx, (cn, _bn, _W) in enumerate(cameras):
+        c = cs.content_add()
+        c.bone = 2 + idx
+        c.use_vertical_fov = 1
+        sl.section_for_reference(c, 'name').content_from_string(cn)
+    sl.resolve()
+    sl.save(path)
+
+
+def _direction_warns(rows):
+    return [m for s, r, m in rows if r == 'GEN-PORTRAIT-08' and s == 'WARN' and 'does not look at the model' in m]
+
+
+def camera_direction_tests(expect, m3studio=None):
+    """GEN-PORTRAIT-08 camera bone orientation on real saved and reloaded .m3 files."""
+    d = C.find_m3studio(m3studio)
+    if not d:
+        expect('camera direction tests (m3studio io_m3 found)', False, 'm3studio io_m3.py not found')
+        return
+    io = C.load_io_m3(d)
+
+    def run(path):
+        sl = io.M3SectionList.load(path)
+        model = sl[sl[0][0].model][0]
+        return PC.check_portrait(sl, model, file_size=os.path.getsize(path))
+
+    with tempfile.TemporaryDirectory(prefix='portrait_camdir_') as tmp:
+        good = os.path.join(tmp, 'SelftestCamStockAxes.m3')
+        _write_real_camera_portrait(io, good, [('CameraPortrait', 'CameraPortrait', CAM_WORLD_STOCK_AXES),
+                                              ('CameraAvatar', 'CameraAvatar', CAM_WORLD_STOCK_AXES)])
+        rows = run(good)
+        r08 = _by_rule(rows, 'GEN-PORTRAIT-08')
+        expect('real .m3: stock camera axes (+X right, +Y up, -Z forward toward the model) no direction WARN',
+               not _direction_warns(rows) and len(r08) == 1 and r08[0][0] == 'PASS', str(r08))
+
+        bad = os.path.join(tmp, 'SelftestCamImporterAxes.m3')
+        _write_real_camera_portrait(io, bad, [('CameraPortrait', 'CameraPortrait', CAM_WORLD_IMPORTER_AXES),
+                                             ('CameraAvatar', 'CameraAvatar', CAM_WORLD_IMPORTER_AXES)])
+        rows = run(bad)
+        w = _direction_warns(rows)
+        expect('real .m3: camera bones in unrotated importer axes (+X forward) WARN for both cameras',
+               len(w) == 2 and all('importer' in m for m in w), str(_by_rule(rows, 'GEN-PORTRAIT-08')))
+
+        renamed = os.path.join(tmp, 'SelftestCamRenamed.m3')
+        _write_real_camera_portrait(io, renamed, [('Portrait', 'PortraitCamera', CAM_WORLD_IMPORTER_AXES)])
+        rows = run(renamed)
+        expect('real .m3: portrait without a camera named CameraPortrait, camera bone in importer axes WARN',
+               len(_direction_warns(rows)) == 1, str(_by_rule(rows, 'GEN-PORTRAIT-08')))
+
+        avatar_bad = os.path.join(tmp, 'SelftestCamAvatarBad.m3')
+        _write_real_camera_portrait(io, avatar_bad, [('CameraPortrait', 'CameraPortrait', CAM_WORLD_STOCK_AXES),
+                                                    ('CameraAvatar', 'CameraAvatar', CAM_WORLD_IMPORTER_AXES)])
+        w = _direction_warns(run(avatar_bad))
+        expect('real .m3: only CameraAvatar in importer axes WARN names CameraAvatar',
+               len(w) == 1 and 'CameraAvatar' in w[0], str(w))
+
+        head_child = os.path.join(tmp, 'SelftestCamHeadChild.m3')
+        _write_real_camera_portrait(io, head_child, [('CameraPortrait', 'CameraPortrait', CAM_WORLD_STOCK_AXES)],
+                                    head_parent=0)
+        rows = run(head_child)
+        expect('real .m3: stock camera axes with Ref_Head on a child bone no direction WARN',
+               not _direction_warns(rows), str(_by_rule(rows, 'GEN-PORTRAIT-08')))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     C.add_m3studio_arg(ap)
@@ -409,6 +550,7 @@ def main(argv=None):
 
     # 11. Real saved and reloaded .m3 files with multi-entry sections (not mocks).
     real_file_tests(expect, a.m3studio)
+    camera_direction_tests(expect, a.m3studio)
 
     if failures:
         print(f'\nSELFTEST PORTRAIT FAILED ({len(failures)} failures)')
