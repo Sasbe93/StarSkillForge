@@ -1247,7 +1247,7 @@
       "manual": "SD* animation track fend equals SEQS.anim_ms_end (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
     },
     "GEN-PORTRAIT-08": {
-      "manual": "tight head/jaw framing via CameraPortrait (docs/knowledge/sc2-portrait-models.md); presence checked with standalone tools/sc2model/portrait_check.py and visual review"
+      "manual": "portrait framing like stock portraits and the user reference: head and upper torso visible, head centred horizontally in the upper third/half, whole head silhouette inside the frame, background still readable; CameraPortrait (+ CameraAvatar); no over-zoomed head/jaw close-up (docs/knowledge/sc2-portrait-models.md); CameraPortrait presence checked with standalone tools/sc2model/portrait_check.py, framing by visual review"
     },
     "GEN-PORTRAIT-09": {
       "manual": "portrait bone/vertex/file-size budget vs stock reference (docs/knowledge/sc2-portrait-models.md); warned by standalone tools/sc2model/portrait_check.py and tracked with check_size_budget.py"
@@ -1260,6 +1260,9 @@
     },
     "GEN-PORTRAIT-12": {
       "manual": "portrait teeth anchored in a jaw/gum line, arranged in rows, brightness matching the mouth lighting; close-up mouth crop review in several idle frames against the stock reference, mouth defects named, verdict covers every visible facial feature (docs/knowledge/sc2-portrait-models.md); manual review"
+    },
+    "GEN-PORTRAIT-13": {
+      "manual": "technical fix passes keep the accepted portrait look and apply only the technical fixes; before delivery compare against the original user reference AND the last accepted version (not only the stock reference) and name any regression (framing, background, mouth, skin colour/material) in the verdict (docs/knowledge/sc2-portrait-models.md); manual review"
     }
   }
 }

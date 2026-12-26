@@ -1,6 +1,6 @@
 # StarCraft II unit portrait models (quality standard)
 
-Rule ids: `GEN-PORTRAIT-01`..`12` (`docs/rules/general.md`). Skill: `skills/sc2-model-building/SKILL.md`, section "Portrait models". Checker: `tools/sc2model/portrait_check.py`.
+Rule ids: `GEN-PORTRAIT-01`..`13` (`docs/rules/general.md`). Skill: `skills/sc2-model-building/SKILL.md`, section "Portrait models". Checker: `tools/sc2model/portrait_check.py`.
 
 Applies when building, modifying, or validating an imported StarCraft II unit portrait model (`.m3`), its background quad, its portrait test map, or its visual comparison images.
 
@@ -67,9 +67,14 @@ Anti-pattern associated with fatal crashes on selection (strongly indicated by i
 
 ## 8. Camera framing (`GEN-PORTRAIT-08`)
 
-- Frame tightly on the head and jaw using a camera named `CameraPortrait` (too-wide framing shows torso/shoulders and loses readability in the portrait box).
-- Stock portraits typically also include `CameraAvatar`.
-- **Static check:** `portrait_check.py` emits `WARN` if no `CameraPortrait` camera is present.
+- Frame unit portraits **like stock portraits and like the user's reference**:
+  - **head and upper torso** are visible (stock portraits show the head together with the shoulders/upper body, not a head-only close-up);
+  - the head is **centred horizontally** in the **upper third or upper half** of the frame;
+  - the **whole head silhouette** is inside the frame (nothing of the head is cut off at the top or sides);
+  - the **background is still readable** and keeps its identity (recognisable scenery, not a flat gradient or a sliver behind a zoomed-in head).
+- Use a camera named `CameraPortrait`; stock portraits typically also include `CameraAvatar`.
+- **Anti-pattern:** framing "tightly on head and jaw". A later fix pass that zoomed in this way produced an over-zoomed portrait: the head was cut off at the top and shifted off-centre, arms and chest were missing, and the background identity was lost. "Tighter" is not "better"; match the framing of the stock portrait and of the user's reference.
+- **Static check:** `portrait_check.py` emits `WARN` if no `CameraPortrait` camera is present. It cannot judge the framing; review a rendered frame of the portrait camera side by side with the stock portrait and the user's reference.
 
 ## 9. Complexity and size budget (`GEN-PORTRAIT-09`)
 
@@ -104,6 +109,14 @@ When packaging a test map for portrait verification:
 - A quality verdict must **explicitly cover every visible facial feature**: eyes, mouth/teeth, head silhouette, and framing centre. A verdict that only discusses global lighting and framing is incomplete.
 - **Manual review.** Teeth are usually part of the head/body or mouth mesh and share its material and diffuse texture (a stock reference portrait uses one material for body and teeth), so a material-name or material-emissive comparison cannot reliably detect floating or over-bright teeth. `portrait_check.py` does not check this rule; the close-up crop review is required.
 
+## 13. Technical fix passes keep the accepted look (`GEN-PORTRAIT-13`)
+
+- A **technical fix pass** (for example fixing looping flags, background structure, lights, team colour, or animation IDs) must **not drift from the accepted look**.
+- **Keep the accepted look and apply only the technical fixes.** Do not reinterpret the art direction (framing, background image, mouth, skin colour or material) while fixing technical problems.
+- Before delivery, compare the result against the **original user reference AND the last accepted version**, not only against the stock reference. The stock reference guides technical structure and lighting; the user's reference and the last accepted version define the intended look.
+- **Name any regression** (framing, background, mouth, skin colour/material) explicitly in the quality verdict. If a technical fix changed the look, restore the accepted look before delivering.
+- **Manual review.** Compare rendered frames side by side: original user reference, last accepted version, new version, stock reference.
+
 ---
 
 ## Using `tools/sc2model/portrait_check.py`
@@ -134,8 +147,9 @@ python3 tools/selftest_portrait.py
 - [ ] All non-placeholder `AnimationReferenceHeader.id` values are unique (`GEN-PORTRAIT-05`).
 - [ ] No `CHAR`/section aliasing between layers and no zeroed `LAYR` copies (`GEN-PORTRAIT-06`).
 - [ ] All `SD*` tracks end at their sequence's `anim_ms_end` (`GEN-PORTRAIT-07`).
-- [ ] `CameraPortrait` frames head and jaw tightly (`GEN-PORTRAIT-08`).
+- [ ] `CameraPortrait` (+ `CameraAvatar`) frames like stock portraits and the user's reference: head and upper torso visible, head centred horizontally in the upper third/half, whole head silhouette inside the frame, background still readable (`GEN-PORTRAIT-08`).
 - [ ] Bone count, vertex count, and file size are checked against stock range (~60 bones, ~2.2–2.6k verts, ~0.4–0.6 MB) and map size budget (`GEN-PORTRAIT-09`).
 - [ ] Test map has a loading/minimap preview image, no auto-select, one change per unit for crash isolation, no known-broken variants, and big visible labels (`GEN-PORTRAIT-10`).
 - [ ] Comparison images show real stock reference art (reference only, never embedded), and delivery includes an honest self-reviewed verdict and states that static checks are not in-game proof (`GEN-PORTRAIT-11`).
 - [ ] Teeth are visibly anchored in a jaw/gum line, arranged in rows, and match the mouth's brightness/lighting; a close-up mouth crop in several idle frames was compared side by side with the stock reference, any mouth defect is named, and the verdict explicitly covers eyes, mouth/teeth, head silhouette, and framing centre (manual review, `GEN-PORTRAIT-12`).
+- [ ] Framing matches stock portraits and the user's reference, and a technical fix pass kept the accepted look: compared against the original user reference AND the last accepted version (not only the stock reference), with any regression (framing, background, mouth, skin colour/material) named in the verdict (manual review, `GEN-PORTRAIT-08`, `GEN-PORTRAIT-13`).

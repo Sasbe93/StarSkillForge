@@ -449,7 +449,7 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
         else:
             rows.append(('WARN', 'GEN-PORTRAIT-08',
                          f'no CameraPortrait camera found (cameras: {", ".join(cams) or "none"}); '
-                         'tight head/jaw framing uses CameraPortrait (stock also includes CameraAvatar)'))
+                         'portrait framing uses CameraPortrait (stock also includes CameraAvatar); frame like stock portraits: head and upper torso visible, whole head silhouette inside the frame'))
 
     # GEN-PORTRAIT-09: Complexity and file-size budget (portrait mode only).
     if not unit_mode:
