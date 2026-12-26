@@ -37,8 +37,10 @@ Anti-pattern associated with fatal crashes on selection (strongly indicated by i
 
 - Stock unit portraits do **not** use dynamic team colour.
 - Avoid layer blend modes `TEAMEMIS` (`4`) and `TEAMDIFF` (`5`) on portrait materials.
-- Avoid `color_channels == 1` (`ARGB`) on opaque diffuse layers in portraits, because StarCraft II reads opaque diffuse alpha as the team-colour mask.
-- **Static check:** `portrait_check.py` emits `FAIL` for `TEAMEMIS`/`TEAMDIFF` blend modes on any portrait material, and `WARN` when an opaque material with a filled `layer_diff` uses `color_channels == 1` (`ARGB`).
+- Do **not** use `color_channels == 1` (`ARGB`) on opaque diffuse layers (`blend_mode == 0`) in portraits, because StarCraft II reads opaque diffuse alpha as the team-colour mask. A portrait once shipped with dynamic team colour because this case was only a `WARN` and the warning was ignored.
+- `ARGB` on alpha-blended materials (`blend_mode != 0`) is allowed, because there the diffuse alpha is used for transparency.
+- **Static check:** `portrait_check.py` emits `FAIL` for `TEAMEMIS`/`TEAMDIFF` blend modes on any portrait material, and `FAIL` when an opaque material (`blend_mode == 0`) with a filled `layer_diff` uses `color_channels == 1` (`ARGB`). `ARGB` on alpha-blended materials (`blend_mode != 0`) is not flagged.
+- Never state that a build has or lacks team colour without checking that build's own file; checker WARNs are not to be ignored before delivery.
 
 ## 4. Environment lighting instead of `LITE` lights (`GEN-PORTRAIT-04`)
 
@@ -142,7 +144,7 @@ python3 tools/selftest_portrait.py
 - [ ] `python3 tools/sc2model/portrait_check.py <Portrait>.m3` exits `0` (or every remaining WARN is explained honestly).
 - [ ] All portrait sequences (`Stand`, `Stand` variants, `Talk` variants) have `SEQS.flags & 0x1 == 0` (`GEN-PORTRAIT-01`).
 - [ ] Background is one opaque quad (4 verts), empty `layer_diff`, only `layer_emis1` (~256×256 DXT1), `uv_source_related == 0`, `LAYR.flags == 236 (0xec)`, `color_value == (0,0,0,0)`, `hdr_emis == 1.0`, `blend_mode == 0`, plain `MAT_` flags (`GEN-PORTRAIT-02`).
-- [ ] No team colour blend mode (`TEAMEMIS`/`TEAMDIFF`) and no `ARGB` opaque diffuse mask in the portrait (`GEN-PORTRAIT-03`).
+- [ ] No team colour blend mode (`TEAMEMIS`/`TEAMDIFF`) and no `ARGB` opaque diffuse mask (`blend_mode == 0`) in the portrait; `ARGB` only on alpha-blended materials (`blend_mode != 0`). Any statement about team colour in the delivery is based on this build's own file, and no checker WARN was ignored (`GEN-PORTRAIT-03`).
 - [ ] No `LITE` lights; lighting uses `layer_envi` + `layer_envi_mask` (`GEN-PORTRAIT-04`).
 - [ ] All non-placeholder `AnimationReferenceHeader.id` values are unique (`GEN-PORTRAIT-05`).
 - [ ] No `CHAR`/section aliasing between layers and no zeroed `LAYR` copies (`GEN-PORTRAIT-06`).

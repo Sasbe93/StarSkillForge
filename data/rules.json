@@ -1232,7 +1232,7 @@
       "manual": "portrait background pattern and crash anti-pattern (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
     },
     "GEN-PORTRAIT-03": {
-      "manual": "no team colour in unit portraits (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+      "manual": "no team colour in unit portraits (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py, which fails on TEAMEMIS/TEAMDIFF blend modes and on opaque (blend_mode 0) diffuse ARGB (ARGB on alpha-blended materials, blend_mode != 0, allowed) (selftest: tools/selftest_portrait.py); never state that a build has or lacks team colour without checking that build's own file; checker WARNs are not to be ignored before delivery"
     },
     "GEN-PORTRAIT-04": {
       "manual": "no LITE lights in unit portraits, use envi cubemap + envi_mask (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"

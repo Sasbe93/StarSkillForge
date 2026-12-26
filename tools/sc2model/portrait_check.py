@@ -9,7 +9,9 @@ Checks rules GEN-PORTRAIT-01..09 from docs/knowledge/sc2-portrait-models.md:
   02 Background pattern: FAIL on filled emissive layer with uv_source_related < 0, or background
      material with both layer_diff and layer_emis1 filled; WARN on deviations from the stock pattern
      (4 verts, LAYR.flags 0xec, color_value (0,0,0,0), hdr_emis 1.0, blend_mode 0, plain MAT flags).
-  03 Team colour: FAIL on TEAMEMIS (4) / TEAMDIFF (5) blend modes; WARN on opaque diffuse ARGB (1).
+  03 Team colour: FAIL on TEAMEMIS (4) / TEAMDIFF (5) blend modes; FAIL on opaque (blend_mode 0)
+     diffuse ARGB (1), because opaque diffuse alpha is read as the team-colour mask. ARGB on
+     alpha-blended materials (blend_mode != 0) is allowed, where alpha is used for transparency.
   04 Lighting: WARN on LITE > 0 in portrait mode or missing layer_envi on non-background materials.
   05 Unique AnimationReferenceHeader.id across the model (ignores unset 0 and exporter default 1
      unless referenced by STC_.anim_ids): FAIL on duplicates.
@@ -315,10 +317,11 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
             if blend_mode == 0 and diff_filled:
                 ch = int(getattr(diff_lay, 'color_channels', 0))
                 if ch == CHANNEL_ARGB:
-                    tc_warn += 1
-                    rows.append(('WARN', 'GEN-PORTRAIT-03',
+                    tc_fail += 1
+                    rows.append(('FAIL', 'GEN-PORTRAIT-03',
                                  f'opaque material {mname!r} layer_diff uses color_channels=1 (ARGB); '
-                                 'this enables the diffuse-alpha team-colour mask, unused in stock portraits'))
+                                 'opaque diffuse alpha is read as the team-colour mask, and stock portraits use no team colour '
+                                 '(ARGB is allowed only on alpha-blended materials, blend_mode != 0)'))
 
         # GEN-PORTRAIT-06: CHAR/section aliasing between layers & zeroed LAYR copies.
         for lf in MAT_LAYER_FIELDS:

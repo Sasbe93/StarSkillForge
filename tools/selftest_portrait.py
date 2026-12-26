@@ -194,14 +194,29 @@ def main():
     expect('BG dual diff+emis1 & uvsr=-1 FAIL', sum(s == 'FAIL' for s, _ in r02) >= 2, str(r02))
     expect('BG deviations WARN (verts/flags/color/hdr/blend/mat)', sum(s == 'WARN' for s, _ in r02) >= 5, str(r02))
 
-    # 4. GEN-PORTRAIT-03: team colour blend mode FAIL & ARGB diffuse WARN.
+    # 4. GEN-PORTRAIT-03: team colour blend mode FAIL & opaque ARGB diffuse FAIL.
     sl, m = build_good_portrait()
     body_mat = sl[m.materials_standard][0]
     body_mat.blend_mode_emis1 = 4  # TEAMEMIS
     sl[body_mat.layer_diff][0].color_channels = 1  # ARGB
     r03 = _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-03')
     expect('TEAMEMIS blend mode FAIL', any(s == 'FAIL' for s, _ in r03), str(r03))
-    expect('opaque ARGB diffuse WARN', any(s == 'WARN' for s, _ in r03), str(r03))
+    expect('opaque ARGB diffuse FAIL', any(s == 'FAIL' and 'ARGB' in msg for s, msg in r03), str(r03))
+    expect('opaque ARGB diffuse no longer WARN', not any(s == 'WARN' for s, _ in r03), str(r03))
+
+    # 4b. GEN-PORTRAIT-03: ARGB on an alpha-blended material (blend_mode != 0) is allowed.
+    sl, m = build_good_portrait()
+    body_mat = sl[m.materials_standard][0]
+    body_mat.blend_mode = 1  # alpha blend: diffuse alpha is transparency
+    sl[body_mat.layer_diff][0].color_channels = 1  # ARGB
+    r03b = _by_rule(PC.check_portrait(sl, m), 'GEN-PORTRAIT-03')
+    expect('ARGB on alpha-blended material allowed', r03b and all(s == 'PASS' for s, _ in r03b), str(r03b))
+
+    # 4c. GEN-PORTRAIT-03: opaque ARGB alone (no team blend mode) makes the checker fail.
+    sl, m = build_good_portrait()
+    sl[sl[m.materials_standard][0].layer_diff][0].color_channels = 1
+    rows03 = PC.check_portrait(sl, m)
+    expect('opaque ARGB alone yields FAIL', any(s == 'FAIL' and r == 'GEN-PORTRAIT-03' for s, r, _ in rows03), str(_by_rule(rows03, 'GEN-PORTRAIT-03')))
 
     # 5. GEN-PORTRAIT-04: LITE lights > 0 & missing envi WARN.
     sl, m = build_good_portrait()
