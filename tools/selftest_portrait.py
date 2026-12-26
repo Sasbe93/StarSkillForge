@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Selftest for tools/sc2model/portrait_check.py using synthetic in-memory fixtures (no m3studio or Blender needed).
+"""Selftest for tools/sc2model/portrait_check.py.
 
-  python3 tools/selftest_portrait.py
+  python3 tools/selftest_portrait.py [--m3studio DIR]
+
+Part 1 uses synthetic in-memory fixtures (no m3studio needed). Part 2 writes real .m3 files with m3studio's
+io_m3 (located through tools/sc2model/m3common.py; no Blender needed), loads them back and runs the checker on
+the loaded data, so a bug that only shows on real M3Section objects cannot hide behind mock-only fixtures.
+If m3studio is not found, part 2 is reported as FAIL.
 """
-import copy, os, sys
+import argparse, copy, os, sys, tempfile
 from types import SimpleNamespace
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'sc2model'))
+import m3common as C
 import portrait_check as PC
 
 
@@ -147,7 +153,83 @@ def _by_rule(rows, rule_id):
     return [(s, m) for s, r, m in rows if r == rule_id]
 
 
-def main():
+def _write_real_portrait(io, path, sequences, materials):
+    """Write a real .m3 with io_m3: sequences [(name, flags)], materials [(name, blend_mode, diff_channels)]."""
+    sl = io.M3SectionList.new('SelftestPortrait', 23)
+    model = sl.model
+    seqs = sl.section_for_reference(model, 'sequences', version=1)
+    for name, flags in sequences:
+        s = seqs.content_add()
+        s.flags = flags
+        s.anim_ms_end = 1000
+        sl.section_for_reference(s, 'name').content_from_string(name)
+    mats = sl.section_for_reference(model, 'materials_standard', version=15)
+    for name, blend, channels in materials:
+        mm = mats.content_add()
+        mm.flags = 0x80000000
+        mm.blend_mode = blend
+        sl.section_for_reference(mm, 'name').content_from_string(name)
+        lay = sl.section_for_reference(mm, 'layer_diff', version=22).content_add()
+        lay.flags = 0xec
+        lay.color_channels = channels
+        lay.uv_tiling.null.x = 1.0
+        lay.uv_tiling.null.y = 1.0
+        lay.color_multiply.null = 1.0
+        sl.section_for_reference(lay, 'color_bitmap').content_from_string('Assets/Textures/%s_Diffuse.dds' % name)
+    sl.resolve()
+    sl.save(path)
+
+
+def real_file_tests(expect, m3studio=None):
+    """Load real saved .m3 files back and check multi-entry sections are fully inspected."""
+    d = C.find_m3studio(m3studio)
+    if not d:
+        expect('real .m3 file tests (m3studio io_m3 found)', False,
+               'm3studio io_m3.py not found; real-file tests cannot run (see DEPENDENCIES.md)')
+        return
+    io = C.load_io_m3(d)
+    with tempfile.TemporaryDirectory(prefix='portrait_selftest_') as tmp:
+        bad = os.path.join(tmp, 'SelftestBad.m3')
+        good = os.path.join(tmp, 'SelftestGood.m3')
+        # Bad entry is NOT the first entry, so a deref that only sees one object misses it.
+        _write_real_portrait(io, bad, [('Stand', 0), ('Talk 01', 0x1), ('Talk 02', 0)],
+                             [('Body', 0, 0), ('Skin', 0, 1), ('Eyes', 1, 1)])
+        _write_real_portrait(io, good, [('Stand', 0), ('Talk 01', 0), ('Talk 02', 0)],
+                             [('Body', 0, 0), ('Skin', 0, 0), ('Eyes', 1, 1)])
+
+        sl = io.M3SectionList.load(bad)
+        model = sl[sl[0][0].model][0]
+        seqs = PC._deref(sl, model.sequences)
+        mats = PC._deref(sl, model.materials_standard)
+        expect('real .m3: loaded SEQS section has 3 entries and deref returns all of them',
+               len(sl[model.sequences]) == 3 and len(seqs) == 3 and all(hasattr(s, 'flags') for s in seqs),
+               f'deref returned {len(seqs)} item(s)')
+        expect('real .m3: loaded MAT_ section has 3 entries and deref returns all of them',
+               len(sl[model.materials_standard]) == 3 and len(mats) == 3 and all(hasattr(x, 'blend_mode') for x in mats),
+               f'deref returned {len(mats)} item(s)')
+        rows = PC.check_portrait(sl, model, file_size=os.path.getsize(bad))
+        r01 = _by_rule(rows, 'GEN-PORTRAIT-01')
+        r03 = _by_rule(rows, 'GEN-PORTRAIT-03')
+        expect('real .m3: non-looping second sequence FAIL (GEN-PORTRAIT-01)',
+               any(s == 'FAIL' and 'Talk 01' in msg for s, msg in r01), str(r01))
+        expect('real .m3: opaque ARGB diffuse on second material FAIL (GEN-PORTRAIT-03)',
+               any(s == 'FAIL' and "'Skin'" in msg for s, msg in r03), str(r03))
+
+        sl = io.M3SectionList.load(good)
+        model = sl[sl[0][0].model][0]
+        rows = PC.check_portrait(sl, model, file_size=os.path.getsize(good))
+        r01 = _by_rule(rows, 'GEN-PORTRAIT-01')
+        r03 = _by_rule(rows, 'GEN-PORTRAIT-03')
+        expect('real .m3: all-looping sequences PASS and 3 sequences counted (GEN-PORTRAIT-01)',
+               len(r01) == 1 and r01[0][0] == 'PASS' and r01[0][1].startswith('3 sequence'), str(r01))
+        expect('real .m3: RGB opaque diffuse and ARGB on alpha-blended material PASS (GEN-PORTRAIT-03)',
+               len(r03) == 1 and r03[0][0] == 'PASS', str(r03))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    C.add_m3studio_arg(ap)
+    a = ap.parse_args(argv)
     failures = []
 
     def expect(name, cond, detail=''):
@@ -272,6 +354,9 @@ def main():
     sl[m.divisions][0].vertex_count = 12000
     r09 = _by_rule(PC.check_portrait(sl, m, file_size=3_400_000), 'GEN-PORTRAIT-09')
     expect('over-budget bones/verts/bytes WARN', sum(s == 'WARN' for s, _ in r09) == 3, str(r09))
+
+    # 11. Real saved and reloaded .m3 files with multi-entry sections (not mocks).
+    real_file_tests(expect, a.m3studio)
 
     if failures:
         print(f'\nSELFTEST PORTRAIT FAILED ({len(failures)} failures)')

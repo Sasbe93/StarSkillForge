@@ -37,10 +37,11 @@ Anti-pattern associated with fatal crashes on selection (strongly indicated by i
 
 - Stock unit portraits do **not** use dynamic team colour.
 - Avoid layer blend modes `TEAMEMIS` (`4`) and `TEAMDIFF` (`5`) on portrait materials.
-- Do **not** use `color_channels == 1` (`ARGB`) on opaque diffuse layers (`blend_mode == 0`) in portraits, because StarCraft II reads opaque diffuse alpha as the team-colour mask. A portrait once shipped with dynamic team colour because this case was only a `WARN` and the warning was ignored.
+- Do **not** use `color_channels == 1` (`ARGB`) on opaque diffuse layers (`blend_mode == 0`) in portraits, because StarCraft II reads opaque diffuse alpha as the team-colour mask. A portrait once shipped with dynamic team colour without the checker reporting this case, because a bug in the checker's reference lookup (`_deref` in `portrait_check.py`) made it inspect only the first entry of each multi-entry section of a real `.m3` file.
 - `ARGB` on alpha-blended materials (`blend_mode != 0`) is allowed, because there the diffuse alpha is used for transparency.
 - **Static check:** `portrait_check.py` emits `FAIL` for `TEAMEMIS`/`TEAMDIFF` blend modes on any portrait material, and `FAIL` when an opaque material (`blend_mode == 0`) with a filled `layer_diff` uses `color_channels == 1` (`ARGB`). `ARGB` on alpha-blended materials (`blend_mode != 0`) is not flagged.
 - Never state that a build has or lacks team colour without checking that build's own file; checker WARNs are not to be ignored before delivery.
+- Checker selftests must include real loaded files (saved and loaded back through the `.m3` library, with multi-entry sections), not only in-memory mocks; mock-only fixtures can hide bugs that appear only on real loaded data.
 
 ## 4. Environment lighting instead of `LITE` lights (`GEN-PORTRAIT-04`)
 
@@ -132,7 +133,7 @@ Optional thresholds: `--max-bones 120 --max-verts 8000 --max-bytes 1500000`.
 Requires `m3studio`'s `io_m3.py` (`--m3studio DIR`, `M3STUDIO_DIR`, or installed Blender add-on).
 Exit codes: `0` = no FAIL (WARN allowed), `1` = any FAIL or load error, `2` = `m3studio` not found.
 
-Run the standalone selftest (no `m3studio` or Blender required):
+Run the standalone selftest (the in-memory fixtures need no `m3studio`; the real-file tests need `m3studio`'s `io_m3.py` but no Blender, and fail if it is not found):
 ```bash
 python3 tools/selftest_portrait.py
 ```

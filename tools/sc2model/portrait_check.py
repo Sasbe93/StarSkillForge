@@ -49,6 +49,26 @@ MAT_LAYER_FIELDS = (
 )
 
 
+def _entries(val):
+    """Return the entries of a dereferenced section as a list.
+
+    In-memory fixtures return plain lists, but m3studio's io_m3 returns an M3Section for a real loaded
+    .m3 file. An M3Section is neither a list nor a tuple, so it must be unwrapped through its content
+    (it is also iterable); otherwise only the section object itself would be seen and every entry after
+    the first would be skipped.
+    """
+    if val is None:
+        return []
+    if isinstance(val, (list, tuple)):
+        return list(val)
+    content = getattr(val, 'content', None)
+    if isinstance(content, (list, tuple)):
+        return list(content)
+    if hasattr(val, '__iter__') and not isinstance(val, (str, bytes, bytearray, dict)):
+        return list(val)
+    return [val]
+
+
 def _deref(sl, ref):
     if ref is None:
         return []
@@ -60,7 +80,7 @@ def _deref(sl, ref):
         return []
     try:
         val = sl[ref]
-        return list(val) if isinstance(val, (list, tuple)) else [val]
+        return _entries(val)
     except Exception:
         return []
 
