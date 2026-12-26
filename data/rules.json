@@ -1275,6 +1275,24 @@
     },
     "GEN-PORTRAIT-14": {
       "manual": "rebuilt assets re-apply and verify every previously accepted fix: when a portrait, model, or other asset is rebuilt from a raw or earlier source, diff the new build field by field against the last accepted version (cameras, bones and orientation, sequences and loop flags, materials, team colour) and restore lost fixes before delivery; manual review because it compares against an earlier project version that is not part of the repository, supported by tools/sc2model/portrait_check.py for portrait models"
+    },
+    "GEN-PORTRAIT-15": {
+      "manual": "non-zero SEQS bounding spheres on portrait models (radius > 0 and min != max); checked in portrait mode by standalone tools/sc2model/portrait_check.py (FAIL) (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-16": {
+      "manual": "portrait REGN bone_lookup_count should not exceed 40 (split the region); warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-17": {
+      "manual": "textured layer_emis1 must have valid, unique, non-zero AnimationReferenceHeader.id values, and on m3 version >= 29 is a known portrait crash pattern (prefer a diffuse/unlit layer); checked in portrait mode by standalone tools/sc2model/portrait_check.py (FAIL on 0/duplicate ids, WARN on v29+) (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-18": {
+      "manual": "empty diffuse bitmaps in used portrait materials should be stored as an empty-string ref (entries = 1), not entries = 0, and textured layers on m3 version >= 29 should not have uv_triplanar_scale (0, 0, 0); warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-19": {
+      "manual": "camera bones with animated flag 0x200 or valid loc/rot/scale AnimRef flags (0x6) must have matching STC tracks; warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-20": {
+      "manual": "portrait rest-pose vertices outside CameraPortrait [near, far] or behind it (> 10%) and portrait .dds textures larger than 1024x1024 or totalling more than 4 MB; warned in portrait mode by standalone tools/sc2model/portrait_check.py (missing textures skipped silently) (selftest: tools/selftest_portrait.py)"
     }
   }
 }

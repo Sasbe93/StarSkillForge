@@ -4,7 +4,7 @@
   python3 tools/sc2model/portrait_check.py model.m3 [more.m3 ...] [--unit] [--json]
       [--max-bones 120] [--max-verts 8000] [--max-bytes 1500000] [--m3studio DIR]
 
-Checks rules GEN-PORTRAIT-01..09 from docs/knowledge/sc2-portrait-models.md:
+Checks rules GEN-PORTRAIT-01..09 and 15..20 from docs/knowledge/sc2-portrait-models.md:
   01 SEQS.flags bit 0x1 (not_looping): FAIL on any portrait sequence (or any Stand* seq with --unit).
   02 Background pattern: FAIL on filled emissive layer with uv_source_related < 0, or background
      material with both layer_diff and layer_emis1 filled; WARN on deviations from the stock pattern
@@ -25,11 +25,22 @@ Checks rules GEN-PORTRAIT-01..09 from docs/knowledge/sc2-portrait-models.md:
      camera named CameraPortrait, points more than 45 deg away from the model bounding centre and from
      Ref_Head (stock portrait camera bones use +X right, +Y up, -Z forward).
   09 Complexity/size budget: WARN when bones, vertices, or file bytes exceed thresholds.
+  15 SEQS bounding sphere (portrait mode): FAIL on any radius <= 0 or min == max.
+  16 REGN bone lookup count (portrait mode): WARN when bone_lookup_count > 40 ("split the region").
+  17 Textured layer_emis1 (portrait mode): FAIL on any AnimRef id of 0 or duplicated within the model;
+     WARN on m3 version >= 29 (known portrait crash pattern; suggest diffuse/unlit layer).
+  18 Empty diffuse ref / zero triplanar scale (portrait mode): WARN on entries=0 diffuse bitmap in a
+     used material, and on a textured layer with uv_triplanar_scale (0,0,0) on m3 version >= 29.
+  19 Camera bone tracks (portrait mode): WARN when a camera bone has animated bit 0x200 or valid
+     loc/rot/scale AnimRef flags (0x6) without a matching STC track.
+  20 Clipping & texture budget (portrait mode): WARN when >10% of rest-pose vertices lie outside
+     [near, far] of CameraPortrait or behind it, and when resolved portrait .dds textures exceed
+     1024x1024 or total >4 MB (missing textures are skipped silently).
 
 Exit code: 0 = no FAIL (WARN allowed); 1 = any FAIL or load error; 2 = m3studio not found.
 Static checks do not prove the portrait loads or renders correctly in StarCraft II.
 """
-import argparse, json, math, os, sys
+import argparse, json, math, os, struct, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -43,6 +54,13 @@ MAT_PLAIN_BG_ALLOWED = MAT_TWO_SIDED | MAT_BACKGROUND_OBJECT | MAT_GEOMETRY_VISI
 LAYR_STOCK_BG_FLAGS = 0xec  # 236: uv_wrap_x | uv_wrap_y | color_clamp | color_add | color_mult
 TEAM_COLOR_BLENDS = {4: 'TEAMEMIS', 5: 'TEAMDIFF'}
 CHANNEL_ARGB = 1
+MAX_REGN_BONE_LOOKUPS = 40
+M3_V29_VERSION = 29
+BONE_ANIMATED = 0x200
+ANIMREF_VALID_FLAGS = 0x6
+MAX_CLIP_OUTSIDE_FRACTION = 0.10
+MAX_PORTRAIT_TEX_DIM = 1024
+MAX_PORTRAIT_TEX_TOTAL_BYTES = 4 * 1024 * 1024
 
 SD_TRACK_FIELDS = ('sdev', 'sd2v', 'sd3v', 'sd4q', 'sdcc', 'sdr3', 'sdu8', 'sds6', 'sdu6', 'sds3', 'sdu3', 'sdfg', 'sdmb')
 MAT_LAYER_FIELDS = (
@@ -395,7 +413,187 @@ def _camera_direction_rows(sl, model, T):
                          'camera bone so its -Z axis points at the head/upper torso.' + hint))
     return rows
 
-def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, max_verts=8000, max_bytes=1_500_000):
+
+def _vec3_tuple(v):
+    if v is None:
+        return None
+    if all(hasattr(v, c) for c in ('x', 'y', 'z')):
+        return (float(v.x), float(v.y), float(v.z))
+    return None
+
+
+def _used_material_indices(sl, model):
+    """Set of standard material indices referenced by at least one division batch."""
+    mat_refs = _deref(sl, getattr(model, 'material_references', None))
+    used = set()
+    for dv in _deref(sl, getattr(model, 'divisions', None)):
+        for b in _deref(sl, getattr(dv, 'batches', None)):
+            mri = getattr(b, 'material_reference_index', -1)
+            if 0 <= mri < len(mat_refs):
+                mr = mat_refs[mri]
+                if getattr(mr, 'type', -1) == 1:
+                    used.add(int(getattr(mr, 'material_index', -1)))
+    return used
+
+
+def _layer_anim_headers(lay):
+    """Yield (field_name, aid) for every AnimRef header directly on a LAYR struct."""
+    attrs = getattr(lay, '__dict__', None)
+    if not isinstance(attrs, dict):
+        return
+    for k, v in attrs.items():
+        if k.startswith('_'):
+            continue
+        hdr = getattr(v, 'header', None)
+        if hdr is not None and hasattr(hdr, 'id'):
+            aid = getattr(hdr, 'id', None)
+            if isinstance(aid, int):
+                yield k, aid
+
+
+def _model_version(model):
+    desc = getattr(model, 'desc', None)
+    ver = getattr(desc, 'version', None)
+    return ver if isinstance(ver, int) else None
+
+
+def _candidate_texture_dirs(model_path, textures_dir=None):
+    dirs = []
+    if textures_dir:
+        dirs.append(os.path.abspath(textures_dir))
+    if model_path:
+        base = os.path.dirname(os.path.abspath(model_path))
+        dirs.append(os.path.abspath(os.path.join(base, '..', 'Textures')))
+        dirs.append(os.path.abspath(os.path.join(base, '..', '..', 'Textures')))
+        cur = base
+        while True:
+            dirs.append(os.path.join(cur, 'Assets', 'Textures'))
+            parent = os.path.dirname(cur)
+            if parent == cur:
+                break
+            cur = parent
+    seen = set()
+    out = []
+    for d in dirs:
+        if d not in seen and os.path.isdir(d):
+            seen.add(d)
+            out.append(d)
+    return out
+
+
+def _find_texture_file(tex_ref, search_dirs, dir_indexes):
+    norm = (tex_ref or '').replace('\\', '/').strip()
+    if not norm:
+        return None
+    name = os.path.basename(norm)
+    low = name.lower()
+    for d in search_dirs:
+        exact = os.path.join(d, name)
+        if os.path.isfile(exact):
+            return os.path.abspath(exact)
+        idx = dir_indexes.get(d)
+        if idx is None:
+            try:
+                idx = {fn.lower(): fn for fn in os.listdir(d)}
+            except OSError:
+                idx = {}
+            dir_indexes[d] = idx
+        hit = idx.get(low)
+        if hit:
+            fp = os.path.join(d, hit)
+            if os.path.isfile(fp):
+                return os.path.abspath(fp)
+    return None
+
+
+def _dds_dimensions(path):
+    try:
+        with open(path, 'rb') as f:
+            hdr = f.read(20)
+        if len(hdr) >= 20 and hdr[:4] == b'DDS ':
+            h, w = struct.unpack_from('<II', hdr, 12)
+            return int(w), int(h)
+    except OSError:
+        pass
+    return None
+
+
+def _camera_clip_stats(sl, model, T, io_m3=None):
+    """Return (total_verts, outside_count, near, far) for CameraPortrait rest-pose vertices, or None."""
+    cam_objs = _deref(sl, getattr(model, 'cameras', None))
+    cam = None
+    for c in cam_objs:
+        if T(getattr(c, 'name', '')).strip() == 'CameraPortrait':
+            cam = c
+            break
+    if cam is None:
+        return None
+    bi = getattr(cam, 'bone', None)
+    if bi is None:
+        return None
+    bi = int(bi)
+    bones = _deref(sl, getattr(model, 'bones', None))
+    rests = _deref(sl, getattr(model, 'bone_rests', None))
+    if not (0 <= bi < len(bones)):
+        return None
+    W = _bone_rest_world(sl, bones, rests, bi)
+    if W is None:
+        return None
+    Wi = _mat_inv(W)
+    if Wi is None:
+        return None
+    vref = getattr(model, 'vertices', None)
+    if vref is None or not getattr(vref, 'entries', 0):
+        return None
+    vsec = None
+    try:
+        vsec = sl[vref]
+    except Exception:
+        return None
+    raw_content = getattr(vsec, 'content', None)
+    if raw_content is None:
+        return None
+    raw = bytes(bytearray(raw_content))
+    if not raw:
+        return None
+    vflags = getattr(model, 'vertex_flags', None)
+    if vflags is None:
+        return None
+    stride = None
+    if io_m3 is not None:
+        desc = io_m3.M3StructureDescription.get_vertex_description(vflags)
+        stride = desc.size
+    else:
+        try:
+            io_m3 = C.load_io_m3()
+            desc = io_m3.M3StructureDescription.get_vertex_description(vflags)
+            stride = desc.size
+        except SystemExit:
+            return None
+        except Exception:
+            return None
+    if not stride or stride < 12:
+        return None
+    n = len(raw) // stride
+    if n <= 0:
+        return None
+    nc = getattr(cam, 'near_clip', None)
+    fc = getattr(cam, 'far_clip', None)
+    if nc is None or fc is None:
+        return None
+    near = float(getattr(nc, 'default', 0.0))
+    far = float(getattr(fc, 'default', 0.0))
+    outside = 0
+    w02, w12, w22, w32 = Wi[0][2], Wi[1][2], Wi[2][2], Wi[3][2]
+    for i in range(n):
+        x, y, z = struct.unpack_from('<3f', raw, i * stride)
+        d = -(x * w02 + y * w12 + z * w22 + w32)
+        if d <= 0.0 or d < near or d > far:
+            outside += 1
+    return (n, outside, near, far)
+
+
+def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, max_verts=8000, max_bytes=1_500_000, model_path=None, textures_dir=None, io_m3=None):
     """Run GEN-PORTRAIT-01..09 checks on a loaded (sl, model). Returns list of (status, rule_id, message)."""
     rows = []
     T = lambda ref: C.text(ref, sl)
@@ -689,6 +887,200 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
             sz = f', {file_size / 1e6:.2f} MB' if file_size is not None else ''
             rows.append(('PASS', 'GEN-PORTRAIT-09', f'within portrait budget ({nbones} bones, {nverts} verts{sz})'))
 
+
+    # GEN-PORTRAIT-15..20: Portrait-mode crash and rendering guards.
+    if not unit_mode:
+        model_ver = _model_version(model)
+
+        # GEN-PORTRAIT-15: SEQS bounding sphere must be non-zero.
+        bad_bounds = []
+        for s in seqs:
+            bs = getattr(s, 'bounding_sphere', None)
+            if bs is None:
+                continue
+            rad = float(getattr(bs, 'radius', 0.0))
+            mn = _vec3_tuple(getattr(bs, 'min', None))
+            mx = _vec3_tuple(getattr(bs, 'max', None))
+            if rad <= 0.0 or (mn is not None and mx is not None and mn == mx):
+                sname = T(getattr(s, 'name', ''))
+                bad_bounds.append(f'{sname!r} (radius={rad:g}, min==max={mn == mx})')
+        if bad_bounds:
+            sample = '; '.join(bad_bounds[:5])
+            more = f' (+{len(bad_bounds) - 5} more)' if len(bad_bounds) > 5 else ''
+            rows.append(('FAIL', 'GEN-PORTRAIT-15',
+                         f'{len(bad_bounds)} sequence(s) have zero/degenerate SEQS bounding sphere: {sample}{more}'))
+        else:
+            rows.append(('PASS', 'GEN-PORTRAIT-15', f'{len(seqs)} sequence(s) checked: bounding spheres non-zero'))
+
+        # GEN-PORTRAIT-16: REGN bone_lookup_count > 40 ("split the region").
+        regn_warn = 0
+        for di, dv in enumerate(_deref(sl, getattr(model, 'divisions', None))):
+            for ri, r in enumerate(_deref(sl, getattr(dv, 'regions', None))):
+                blc = int(getattr(r, 'bone_lookup_count', 0))
+                if blc > MAX_REGN_BONE_LOOKUPS:
+                    regn_warn += 1
+                    rows.append(('WARN', 'GEN-PORTRAIT-16',
+                                 f'division {di} region {ri} has bone_lookup_count={blc} '
+                                 f'(threshold {MAX_REGN_BONE_LOOKUPS}); split the region'))
+        if regn_warn == 0:
+            rows.append(('PASS', 'GEN-PORTRAIT-16',
+                         f'all regions have bone_lookup_count <= {MAX_REGN_BONE_LOOKUPS}'))
+
+        # GEN-PORTRAIT-17: Textured layer_emis1 AnimRef id validity and v29 crash pattern.
+        e17_fail = 0
+        e17_warn = 0
+        for mm in mats:
+            mname = T(getattr(mm, 'name', ''))
+            for lay in _deref(sl, getattr(mm, 'layer_emis1', None)):
+                if not _is_filled_layer(sl, lay):
+                    continue
+                zero_fields = []
+                dup_fields = []
+                for fname, aid in _layer_anim_headers(lay):
+                    if aid == 0:
+                        zero_fields.append(fname)
+                    elif len(id_locs.get(aid, ())) > 1:
+                        dup_fields.append(f'{fname}=0x{aid:x}')
+                if zero_fields or dup_fields:
+                    e17_fail += 1
+                    parts = []
+                    if zero_fields:
+                        parts.append(f'{len(zero_fields)} AnimRef id(s) at 0 ({", ".join(zero_fields[:4])})')
+                    if dup_fields:
+                        parts.append(f'{len(dup_fields)} duplicate AnimRef id(s) ({", ".join(dup_fields[:4])})')
+                    rows.append(('FAIL', 'GEN-PORTRAIT-17',
+                                 f'material {mname!r} textured layer_emis1 has invalid AnimRef id(s): '
+                                 + '; '.join(parts)))
+                if model_ver is not None and model_ver >= M3_V29_VERSION:
+                    e17_warn += 1
+                    rows.append(('WARN', 'GEN-PORTRAIT-17',
+                                 f'material {mname!r} uses a textured layer_emis1 on m3 version {model_ver}; '
+                                 'this is a known portrait crash pattern — consider a diffuse/unlit layer instead'))
+        if e17_fail == 0 and e17_warn == 0:
+            rows.append(('PASS', 'GEN-PORTRAIT-17', 'no invalid textured layer_emis1 AnimRef ids or v29 crash pattern'))
+
+        # GEN-PORTRAIT-18: Empty diffuse bitmap entries=0 in used materials, and v29 uv_triplanar_scale (0,0,0).
+        used_mats = _used_material_indices(sl, model)
+        e18_warn = 0
+        for mi, mm in enumerate(mats):
+            mname = T(getattr(mm, 'name', ''))
+            if mi in used_mats:
+                for diff_lay in _deref(sl, getattr(mm, 'layer_diff', None)):
+                    bmp_ref = getattr(diff_lay, 'color_bitmap', None)
+                    if bmp_ref is not None and int(getattr(bmp_ref, 'entries', 0)) == 0:
+                        e18_warn += 1
+                        rows.append(('WARN', 'GEN-PORTRAIT-18',
+                                     f'used material {mname!r} layer_diff has color_bitmap.entries=0 '
+                                     '(stock stores an empty diffuse bitmap as an empty-string ref with entries=1)'))
+            if model_ver is not None and model_ver >= M3_V29_VERSION:
+                for lf in MAT_LAYER_FIELDS:
+                    for lay in _deref(sl, getattr(mm, lf, None)):
+                        if not _is_filled_layer(sl, lay):
+                            continue
+                        tri = getattr(lay, 'uv_triplanar_scale', None)
+                        if tri is None:
+                            continue
+                        tv = getattr(tri, 'default', tri)
+                        tup = _vec3_tuple(tv)
+                        if tup == (0.0, 0.0, 0.0):
+                            e18_warn += 1
+                            rows.append(('WARN', 'GEN-PORTRAIT-18',
+                                         f'material {mname!r} textured {lf} has uv_triplanar_scale=(0,0,0) '
+                                         f'on m3 version {model_ver} (expected (1,1,1))'))
+        if e18_warn == 0:
+            rows.append(('PASS', 'GEN-PORTRAIT-18',
+                         'no entries=0 diffuse bitmaps in used materials or zero v29 uv_triplanar_scale'))
+
+        # GEN-PORTRAIT-19: Camera bone animated bit 0x200 or valid loc/rot/scale AnimRef without STC track.
+        cam_objs_19 = _deref(sl, getattr(model, 'cameras', None))
+        bones_19 = _deref(sl, getattr(model, 'bones', None))
+        cam_track_warn = 0
+        seen_cam_bones = set()
+        for c in cam_objs_19:
+            bi = getattr(c, 'bone', None)
+            if bi is None:
+                continue
+            bi = int(bi)
+            if bi in seen_cam_bones or not (0 <= bi < len(bones_19)):
+                continue
+            seen_cam_bones.add(bi)
+            b = bones_19[bi]
+            bname = T(getattr(b, 'name', ''))
+            cname = T(getattr(c, 'name', '')).strip()
+            bflags = int(getattr(b, 'flags', 0))
+            is_anim = bool(bflags & BONE_ANIMATED)
+            missing = []
+            for attr in ('location', 'rotation', 'scale'):
+                tr = getattr(b, attr, None)
+                hdr = getattr(tr, 'header', None)
+                if hdr is None:
+                    continue
+                hflags = int(getattr(hdr, 'flags', 0))
+                hid = int(getattr(hdr, 'id', 0))
+                valid_ref = bool(hflags & ANIMREF_VALID_FLAGS)
+                if (is_anim or valid_ref) and hid not in active_ids:
+                    missing.append(f'{attr} (flags=0x{hflags:x}, id={hid})')
+            if missing:
+                cam_track_warn += 1
+                rows.append(('WARN', 'GEN-PORTRAIT-19',
+                             f'camera {cname!r} bone {bname!r} (flags=0x{bflags:x}) has no matching STC track for: '
+                             + ', '.join(missing)))
+        if cam_track_warn == 0:
+            rows.append(('PASS', 'GEN-PORTRAIT-19',
+                         'no camera bone has animated flag or valid loc/rot/scale refs without STC track'))
+
+        # GEN-PORTRAIT-20: Rest-pose vertex clipping (>10% outside CameraPortrait [near, far]) & texture budget.
+        e20_warn = 0
+        clip_stats = _camera_clip_stats(sl, model, T, io_m3=io_m3)
+        if clip_stats is not None:
+            ntot, nout, near, far = clip_stats
+            frac = nout / ntot if ntot else 0.0
+            if frac > MAX_CLIP_OUTSIDE_FRACTION:
+                e20_warn += 1
+                rows.append(('WARN', 'GEN-PORTRAIT-20',
+                             f'{nout}/{ntot} ({frac * 100:.1f}%) rest-pose vertices lie outside CameraPortrait '
+                             f'[near={near:g}, far={far:g}] or behind camera (threshold {MAX_CLIP_OUTSIDE_FRACTION * 100:.0f}%)'))
+
+        tex_dirs = _candidate_texture_dirs(model_path, textures_dir=textures_dir)
+        if tex_dirs:
+            tex_refs = []
+            seen_refs_low = set()
+            for mm in mats:
+                for lf in MAT_LAYER_FIELDS:
+                    for lay in _deref(sl, getattr(mm, lf, None)):
+                        bmp = T(getattr(lay, 'color_bitmap', None)) if hasattr(lay, 'color_bitmap') else ''
+                        key = os.path.basename(bmp.replace('\\', '/')).lower()
+                        if bmp and key and key not in seen_refs_low:
+                            seen_refs_low.add(key)
+                            tex_refs.append(bmp)
+            dir_indexes = {}
+            found_paths = {}
+            for ref in tex_refs:
+                fp = _find_texture_file(ref, tex_dirs, dir_indexes)
+                if fp and fp not in found_paths:
+                    found_paths[fp] = os.path.basename(ref.replace('\\', '/'))
+            if found_paths:
+                total_tex_bytes = 0
+                for fp, label in sorted(found_paths.items(), key=lambda kv: kv[1].lower()):
+                    try:
+                        total_tex_bytes += os.path.getsize(fp)
+                    except OSError:
+                        continue
+                    dims = _dds_dimensions(fp)
+                    if dims is not None:
+                        tw, th = dims
+                        if tw > MAX_PORTRAIT_TEX_DIM or th > MAX_PORTRAIT_TEX_DIM:
+                            e20_warn += 1
+                            rows.append(('WARN', 'GEN-PORTRAIT-20',
+                                         f'portrait texture {label!r} is {tw}x{th} (threshold {MAX_PORTRAIT_TEX_DIM}x{MAX_PORTRAIT_TEX_DIM})'))
+                if total_tex_bytes > MAX_PORTRAIT_TEX_TOTAL_BYTES:
+                    e20_warn += 1
+                    rows.append(('WARN', 'GEN-PORTRAIT-20',
+                                 f'resolved portrait textures total {total_tex_bytes / (1024 * 1024):.2f} MB '
+                                 f'({len(found_paths)} file(s); threshold {MAX_PORTRAIT_TEX_TOTAL_BYTES // (1024 * 1024)} MB)'))
+        if e20_warn == 0:
+            rows.append(('PASS', 'GEN-PORTRAIT-20', 'CameraPortrait clipping and resolved portrait textures within limits'))
+
     return rows
 
 
@@ -701,6 +1093,7 @@ def main(argv=None):
     ap.add_argument('--max-bones', type=int, default=120)
     ap.add_argument('--max-verts', type=int, default=8000)
     ap.add_argument('--max-bytes', type=int, default=1_500_000)
+    ap.add_argument('--textures-dir', default=None, help='optional extra directory to resolve portrait .dds textures')
     C.add_m3studio_arg(ap)
     a = ap.parse_args(argv)
     io = C.load_io_m3(a.m3studio)
@@ -712,7 +1105,8 @@ def main(argv=None):
             sl = io.M3SectionList.load(p)
             model = sl[sl[0][0].model][0]
             rows = check_portrait(sl, model, file_size=os.path.getsize(p), unit_mode=a.unit,
-                                  max_bones=a.max_bones, max_verts=a.max_verts, max_bytes=a.max_bytes)
+                                  max_bones=a.max_bones, max_verts=a.max_verts, max_bytes=a.max_bytes,
+                                  model_path=p, textures_dir=a.textures_dir, io_m3=io)
             nf = sum(s == 'FAIL' for s, _, _ in rows)
             nw = sum(s == 'WARN' for s, _, _ in rows)
             if nf:

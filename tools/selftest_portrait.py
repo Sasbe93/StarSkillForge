@@ -67,11 +67,11 @@ def _make_layer(sl, bmp, flags=0xec, uv_source_related=0, color_channels=0, colo
             default=_col(*color_val),
         ),
         uv_tiling=SimpleNamespace(
-            header=_anim_hdr(0),
+            header=_anim_hdr((hdr_id + 0x100) if hdr_id else 0),
             null=SimpleNamespace(x=uv_tiling[0], y=uv_tiling[1]),
         ),
         color_multiply=SimpleNamespace(
-            header=_anim_hdr(0),
+            header=_anim_hdr((hdr_id + 0x200) if hdr_id else 0),
             null=color_mult,
         ),
     )
@@ -153,16 +153,24 @@ def _by_rule(rows, rule_id):
     return [(s, m) for s, r, m in rows if r == rule_id]
 
 
-def _write_real_portrait(io, path, sequences, materials, cameras=()):
+def _set_valid_bounds(bs):
+    bs.min.x, bs.min.y, bs.min.z = -1.0, -1.0, 0.0
+    bs.max.x, bs.max.y, bs.max.z = 1.0, 1.0, 2.0
+    bs.radius = 1.8
+
+
+def _write_real_portrait(io, path, sequences, materials, cameras=(), valid_bounds=True, m3_version=23):
     """Write a real .m3 with io_m3: sequences [(name, flags)], materials [(name, blend_mode, diff_channels)],
     cameras [(name, use_vertical_fov)]."""
-    sl = io.M3SectionList.new('SelftestPortrait', 23)
+    sl = io.M3SectionList.new('SelftestPortrait', m3_version)
     model = sl.model
     seqs = sl.section_for_reference(model, 'sequences', version=1)
     for name, flags in sequences:
         s = seqs.content_add()
         s.flags = flags
         s.anim_ms_end = 1000
+        if valid_bounds:
+            _set_valid_bounds(s.bounding_sphere)
         sl.section_for_reference(s, 'name').content_from_string(name)
     mats = sl.section_for_reference(model, 'materials_standard', version=15)
     for name, blend, channels in materials:
@@ -303,6 +311,7 @@ def _write_real_camera_portrait(io, path, cameras, head_parent=None):
     s = seqs.content_add()
     s.flags = 0
     s.anim_ms_end = 1000
+    _set_valid_bounds(s.bounding_sphere)
     sl.section_for_reference(s, 'name').content_from_string('Stand')
     for attr, val in (('x', -1.0), ('y', -1.0), ('z', 0.0)):
         setattr(model.boundings.min, attr, val)
@@ -393,6 +402,138 @@ def camera_direction_tests(expect, m3studio=None):
         rows = run(head_child)
         expect('real .m3: stock camera axes with Ref_Head on a child bone no direction WARN',
                not _direction_warns(rows), str(_by_rule(rows, 'GEN-PORTRAIT-08')))
+
+
+
+
+def _write_minimal_dds(path, width, height, total_bytes=128):
+    import struct
+    hdr = bytearray(max(128, total_bytes))
+    hdr[:4] = b'DDS '
+    struct.pack_into('<III', hdr, 4, 124, 0x1007, height)
+    struct.pack_into('<I', hdr, 16, width)
+    with open(path, 'wb') as f:
+        f.write(hdr)
+
+
+def real_crash_black_tests(expect, m3studio=None):
+    """Real saved .m3 fixtures for GEN-PORTRAIT-15..20 (io_m3)."""
+    d = C.find_m3studio(m3studio)
+    if not d:
+        expect('real .m3 GEN-PORTRAIT-15..20 tests (m3studio io_m3 found)', False,
+               'm3studio io_m3.py not found')
+        return
+    io = C.load_io_m3(d)
+    with tempfile.TemporaryDirectory(prefix='portrait_selftest_new_') as tmp:
+        # 1. Zero SEQS bounding sphere -> FAIL GEN-PORTRAIT-15.
+        zpath = os.path.join(tmp, 'ZeroBounds.m3')
+        _write_real_portrait(io, zpath, [('Stand', 0)], [('Body', 0, 0)],
+                             cameras=[('CameraPortrait', 1), ('CameraAvatar', 1)], valid_bounds=False)
+        sl = io.M3SectionList.load(zpath)
+        model = sl[sl[0][0].model][0]
+        r15 = _by_rule(PC.check_portrait(sl, model, file_size=os.path.getsize(zpath)), 'GEN-PORTRAIT-15')
+        expect('real .m3: zero SEQS bounding sphere FAIL (GEN-PORTRAIT-15)',
+               any(s == 'FAIL' and 'Stand' in msg for s, msg in r15), str(r15))
+
+        # 2. REGN bone_lookup_count > 40 -> WARN GEN-PORTRAIT-16.
+        rpath = os.path.join(tmp, 'HighBoneLookup.m3')
+        sl = io.M3SectionList.new('SelftestRegn', 23)
+        model = sl.model
+        s = sl.section_for_reference(model, 'sequences', version=1).content_add()
+        s.flags = 0; s.anim_ms_end = 1000; _set_valid_bounds(s.bounding_sphere)
+        sl.section_for_reference(s, 'name').content_from_string('Stand')
+        dv = sl.section_for_reference(model, 'divisions', version=2).content_add()
+        reg = sl.section_for_reference(dv, 'regions', version=4).content_add()
+        reg.bone_lookup_count = 45
+        sl.resolve(); sl.save(rpath)
+        sl = io.M3SectionList.load(rpath)
+        model = sl[sl[0][0].model][0]
+        r16 = _by_rule(PC.check_portrait(sl, model, file_size=os.path.getsize(rpath)), 'GEN-PORTRAIT-16')
+        expect('real .m3: REGN bone_lookup_count > 40 WARN (GEN-PORTRAIT-16)',
+               any(s == 'WARN' and '45' in msg and 'split' in msg.lower() for s, msg in r16), str(r16))
+
+        # 3. Textured layer_emis1 with zero AnimRef ids on v29 -> FAIL + WARN GEN-PORTRAIT-17,
+        #    plus empty diffuse entries=0 in used mat and triplanar (0,0,0) -> WARN GEN-PORTRAIT-18.
+        epath = os.path.join(tmp, 'EmisZeroIds.m3')
+        sl = io.M3SectionList.new('SelftestEmis', 29)
+        model = sl.model
+        s = sl.section_for_reference(model, 'sequences', version=1).content_add()
+        s.flags = 0; s.anim_ms_end = 1000; _set_valid_bounds(s.bounding_sphere)
+        sl.section_for_reference(s, 'name').content_from_string('Stand')
+        mm = sl.section_for_reference(model, 'materials_standard', version=20).content_add()
+        mm.flags = 0x80000000; mm.blend_mode = 0
+        sl.section_for_reference(mm, 'name').content_from_string('BG')
+        dl = sl.section_for_reference(mm, 'layer_diff', version=26).content_add()
+        dl.flags = 0xec; dl.uv_tiling.null.x = 1.0; dl.uv_tiling.null.y = 1.0; dl.color_multiply.null = 1.0
+        el = sl.section_for_reference(mm, 'layer_emis1', version=26).content_add()
+        el.flags = 0xec; el.uv_tiling.null.x = 1.0; el.uv_tiling.null.y = 1.0; el.color_multiply.null = 1.0
+        sl.section_for_reference(el, 'color_bitmap').content_from_string('Assets/Textures/BG.dds')
+        if hasattr(el, 'uv_triplanar_scale') and hasattr(el.uv_triplanar_scale, 'default'):
+            el.uv_triplanar_scale.default.x = 0.0
+            el.uv_triplanar_scale.default.y = 0.0
+            el.uv_triplanar_scale.default.z = 0.0
+        mr = sl.section_for_reference(model, 'material_references', version=0).content_add()
+        mr.type = 1; mr.material_index = 0
+        dv = sl.section_for_reference(model, 'divisions', version=2).content_add()
+        sl.section_for_reference(dv, 'regions', version=4).content_add().vertex_count = 4
+        b = sl.section_for_reference(dv, 'batches', version=1).content_add()
+        b.region_index = 0; b.material_reference_index = 0
+        sl.resolve(); sl.save(epath)
+        sl = io.M3SectionList.load(epath)
+        model = sl[sl[0][0].model][0]
+        rows = PC.check_portrait(sl, model, file_size=os.path.getsize(epath))
+        r17 = _by_rule(rows, 'GEN-PORTRAIT-17')
+        r18 = _by_rule(rows, 'GEN-PORTRAIT-18')
+        expect('real .m3: textured layer_emis1 zero AnimRef ids FAIL (GEN-PORTRAIT-17)',
+               any(s == 'FAIL' and '0' in msg for s, msg in r17), str(r17))
+        expect('real .m3: textured layer_emis1 on v29 crash WARN (GEN-PORTRAIT-17)',
+               any(s == 'WARN' and 'crash' in msg.lower() for s, msg in r17), str(r17))
+        expect('real .m3: used material diff entries=0 WARN (GEN-PORTRAIT-18)',
+               any(s == 'WARN' and 'entries=0' in msg for s, msg in r18), str(r18))
+        expect('real .m3: v29 textured layer uv_triplanar_scale=(0,0,0) WARN (GEN-PORTRAIT-18)',
+               any(s == 'WARN' and 'uv_triplanar_scale' in msg for s, msg in r18), str(r18))
+
+        # 4. Camera bone with animated bit 0x200 / AnimRef flags 0x6 without STC track -> WARN GEN-PORTRAIT-19.
+        cpath = os.path.join(tmp, 'CamTrackMissing.m3')
+        sl = io.M3SectionList.new('SelftestCamTrack', 23)
+        model = sl.model
+        s = sl.section_for_reference(model, 'sequences', version=1).content_add()
+        s.flags = 0; s.anim_ms_end = 1000; _set_valid_bounds(s.bounding_sphere)
+        sl.section_for_reference(s, 'name').content_from_string('Stand')
+        b = sl.section_for_reference(model, 'bones', version=1).content_add()
+        b.parent = -1; b.flags = 0x200
+        b.location.header.flags = 0x6; b.location.header.id = 9001
+        b.rotation.header.flags = 0x6; b.rotation.header.id = 9002
+        b.scale.header.flags = 0x6; b.scale.header.id = 9003
+        b.rotation.default.w = 1.0; b.scale.default.x = b.scale.default.y = b.scale.default.z = 1.0
+        sl.section_for_reference(b, 'name').content_from_string('CameraPortrait')
+        c = sl.section_for_reference(model, 'cameras', version=3).content_add()
+        c.bone = 0; c.use_vertical_fov = 1
+        sl.section_for_reference(c, 'name').content_from_string('CameraPortrait')
+        sl.resolve(); sl.save(cpath)
+        sl = io.M3SectionList.load(cpath)
+        model = sl[sl[0][0].model][0]
+        r19 = _by_rule(PC.check_portrait(sl, model, file_size=os.path.getsize(cpath)), 'GEN-PORTRAIT-19')
+        expect('real .m3: camera bone animated/valid refs without STC track WARN (GEN-PORTRAIT-19)',
+               any(s == 'WARN' and 'location' in msg and 'scale' in msg for s, msg in r19), str(r19))
+
+        # 5. Oversized textures (>1024x1024 and >4 MB total) -> WARN GEN-PORTRAIT-20.
+        tdir = os.path.join(tmp, 'Assets', 'Textures')
+        os.makedirs(tdir, exist_ok=True)
+        _write_minimal_dds(os.path.join(tdir, 'Body_Diffuse.dds'), 2048, 2048, total_bytes=2_500_000)
+        _write_minimal_dds(os.path.join(tdir, 'Skin_Diffuse.dds'), 1024, 1024, total_bytes=2_500_000)
+        tpath = os.path.join(tmp, 'Assets', 'Portraits', 'BigTex.m3')
+        os.makedirs(os.path.dirname(tpath), exist_ok=True)
+        _write_real_portrait(io, tpath, [('Stand', 0)], [('Body', 0, 0), ('Skin', 0, 0)],
+                             cameras=[('CameraPortrait', 1), ('CameraAvatar', 1)])
+        sl = io.M3SectionList.load(tpath)
+        model = sl[sl[0][0].model][0]
+        r20 = _by_rule(PC.check_portrait(sl, model, file_size=os.path.getsize(tpath), model_path=tpath, io_m3=io),
+                       'GEN-PORTRAIT-20')
+        expect('real .m3: oversized texture dim >1024 WARN (GEN-PORTRAIT-20)',
+               any(s == 'WARN' and '2048x2048' in msg for s, msg in r20), str(r20))
+        expect('real .m3: portrait textures >4 MB total WARN (GEN-PORTRAIT-20)',
+               any(s == 'WARN' and 'total' in msg.lower() for s, msg in r20), str(r20))
 
 
 def main(argv=None):
@@ -551,6 +692,7 @@ def main(argv=None):
     # 11. Real saved and reloaded .m3 files with multi-entry sections (not mocks).
     real_file_tests(expect, a.m3studio)
     camera_direction_tests(expect, a.m3studio)
+    real_crash_black_tests(expect, a.m3studio)
 
     if failures:
         print(f'\nSELFTEST PORTRAIT FAILED ({len(failures)} failures)')

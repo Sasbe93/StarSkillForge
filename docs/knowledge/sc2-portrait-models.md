@@ -125,6 +125,19 @@ When packaging a test map for portrait verification:
 
 ---
 
+## 14. Crash and black-portrait guards (`GEN-PORTRAIT-15`..`20`)
+
+All six checks below run in portrait mode of `tools/sc2model/portrait_check.py` (not with `--unit`):
+
+- **SEQS bounding spheres (`GEN-PORTRAIT-15`, FAIL):** every sequence must have `bounding_sphere.radius > 0` and `min != max`. Writers such as `io_m3` default these fields to zero; zero bounds can cause StarCraft II to cull the entire portrait (black portrait frame).
+- **Region bone lookups (`GEN-PORTRAIT-16`, WARN):** `REGN.bone_lookup_count > 40` warns to split the region.
+- **Textured `layer_emis1` (`GEN-PORTRAIT-17`, FAIL/WARN):** on a textured `layer_emis1`, any `AnimRef` id of `0` or duplicated within the model is a `FAIL`. On `m3` version `>= 29`, a textured `layer_emis1` also emits a `WARN` as a known portrait crash pattern; prefer a diffuse/unlit layer.
+- **Empty diffuse ref and zero triplanar scale (`GEN-PORTRAIT-18`, WARN):** stock portraits store an empty diffuse bitmap as an empty-string ref (`entries = 1`); `entries = 0` in a used material warns. On `m3` version `>= 29`, textured layers normally use `uv_triplanar_scale = (1, 1, 1)`; `(0, 0, 0)` warns.
+- **Camera bone animation tracks (`GEN-PORTRAIT-19`, WARN):** stock camera bones use flags `0x0` or `0x800` with `loc`/`rot`/`scale` `AnimRef` flags `0x0`. A camera bone with the animated bit (`0x200`) or valid `AnimRef` flags (`0x6`) without a matching `STC` track warns (including an unused `scale` ref on an otherwise animated camera bone).
+- **Clipping and texture budget (`GEN-PORTRAIT-20`, WARN):** warns if more than 10 % of rest-pose vertices lie behind `CameraPortrait` or outside `[near, far]`, or if resolved portrait `.dds` textures exceed `1024x1024` each or `4 MB` in total. Textures are resolved relative to the model path (`../Textures`, `../../Textures`, `Assets/Textures` up the tree, or `--textures-dir`); missing files are skipped silently.
+
+---
+
 ## Using `tools/sc2model/portrait_check.py`
 
 ```bash
@@ -132,7 +145,7 @@ python3 tools/sc2model/portrait_check.py path/to/Portrait.m3 [--json]
 python3 tools/sc2model/portrait_check.py path/to/Unit.m3 --unit [--json]
 ```
 
-Optional thresholds: `--max-bones 120 --max-verts 8000 --max-bytes 1500000`.
+Optional thresholds: `--max-bones 120 --max-verts 8000 --max-bytes 1500000`. Optional texture search directory: `--textures-dir DIR`.
 Requires `m3studio`'s `io_m3.py` (`--m3studio DIR`, `M3STUDIO_DIR`, or installed Blender add-on).
 Exit codes: `0` = no FAIL (WARN allowed), `1` = any FAIL or load error, `2` = `m3studio` not found.
 
@@ -161,3 +174,4 @@ python3 tools/selftest_portrait.py
 - [ ] Framing matches stock portraits and the user's reference, and a technical fix pass kept the accepted look: compared against the original user reference AND the last accepted version (not only the stock reference), with any regression (framing, background, mouth, skin colour/material) named in the verdict (manual review, `GEN-PORTRAIT-08`, `GEN-PORTRAIT-13`).
 - [ ] Camera bones use the stock orientation (+X right, +Y up, -Z forward): `portrait_check.py` reports no camera-direction WARN (`GEN-PORTRAIT-08`).
 - [ ] A portrait rebuilt from a raw or earlier source was diffed field by field against the last accepted version, and every previously accepted fix is still present (`GEN-PORTRAIT-14`).
+- [ ] All `SEQS` bounding spheres are non-zero (`radius > 0`, `min != max`, `GEN-PORTRAIT-15`), no `REGN` exceeds 40 bone lookups unaddressed (`GEN-PORTRAIT-16`), no textured `layer_emis1` has zero/duplicate `AnimRef` ids or unreviewed v29+ usage (`GEN-PORTRAIT-17`), no used material has `layer_diff` `entries = 0` or zero v29+ `uv_triplanar_scale` (`GEN-PORTRAIT-18`), camera bones have no animated/valid refs missing `STC` tracks (`GEN-PORTRAIT-19`), and clipping/textures are within limits (`GEN-PORTRAIT-20`).
