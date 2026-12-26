@@ -1000,7 +1000,8 @@ def _look_rule_rows(sl, model, T):
             rows.append(('WARN', 'GEN-PORTRAIT-24',
                          f'eye material {mname!r}: blend_mode {blend}, emissive layer '
                          f'{"present" if emis_on else "missing or black"}; glowing eyes use an additive (blend_mode 2) '
-                         'emissive layer, not an opaque dark bitmap'))
+                         'emissive layer, not an opaque dark bitmap; this applies only to designs that have eyes, '
+                         'never add eyes the reference lacks'))
     if eye_seen and eye_warn == 0:
         rows.append(('PASS', 'GEN-PORTRAIT-24', f'{eye_seen} eye material(s) use additive blending with an emissive layer'))
 
