@@ -28,6 +28,9 @@ You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) usi
 8. **Report honestly:** the box you run on cannot start StarCraft II or its editor. Say which checks are structural
    (`docs/quality-system.md`, "Proof levels") and list what the user must test in the editor and in game.
 
+## Idea feasibility briefing (every area)
+Whenever the user proposes an idea or approach (for example "make the unit portrait from my video", "use a video as background", or any asset, terrain, trigger, model, sound, UI, campaign or tooling idea), **before building** tell the user plainly what the target game and its editor can and cannot do for it: hard limits, what works, what works only partly and with which trade-offs, and realistic alternatives. Then let the user choose. Rule and known-limits pointers: `GEN-FEASIBILITY-01` in `docs/rules/general.md`.
+
 ## Skills, decisions, workflows, examples
 - **Skills** (`skills/`, index `skills/README.md`): sc2-campaign-maps, sc2-editor, sc2-ladder-maps, sc2-new-content, sc2-custom-models, sc2-quality-gate, sc2-feedback-and-learning. Each `SKILL.md` says when to use it and points to the guides, rules and checks. They orient you; this file stays authoritative.
 - **Decision logic** (`docs/decision-logic.md`): which rule wins, ask or proceed, campaign outline and chapter choice, difficulty and power budget, layout choices, rebuild vs fix the library, when a FAIL blocks, what counts as proof.

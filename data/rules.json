@@ -1263,6 +1263,9 @@
     },
     "GEN-PORTRAIT-13": {
       "manual": "technical fix passes keep the accepted portrait look and apply only the technical fixes; before delivery compare against the original user reference AND the last accepted version (not only the stock reference) and name any regression (framing, background, mouth, skin colour/material) in the verdict (docs/knowledge/sc2-portrait-models.md); manual review"
+    },
+    "GEN-FEASIBILITY-01": {
+      "manual": "idea feasibility briefing before building: when the user proposes an idea or approach, tell them what the game and editor can and cannot do (hard limits, what works, partial options with trade-offs, realistic alternatives) and let them choose (docs/rules/general.md, idea feasibility briefing); manual because it is a conversation step before building"
     }
   }
 }

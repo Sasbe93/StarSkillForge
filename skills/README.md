@@ -23,3 +23,5 @@ reusing a few general ideas is fine. See `examples/good-vs-bad/README.md`.
 Custom units, abilities and models are partly implemented in the library (`sc2forge.custom`, check `custom_content`);
 the current state, the parts still planned and the open points are in `docs/custom-content-notes.md` (editor loading unverified). The decision rules behind the skills are in `docs/decision-logic.md`, the
 step lists in `docs/workflows.md`.
+
+**Idea feasibility briefing (every skill):** when the user proposes an idea or approach, first tell them what the game and its editor can and cannot do for it (hard limits, what works, partial options with trade-offs, realistic alternatives) and let them choose before building (`GEN-FEASIBILITY-01`, `docs/rules/general.md`).
