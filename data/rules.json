@@ -1224,6 +1224,39 @@
     },
     "GEN-COMPOSE-09": {
       "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-PORTRAIT-01": {
+      "manual": "portrait and unit Stand looping standard (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-02": {
+      "manual": "portrait background pattern and crash anti-pattern (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-03": {
+      "manual": "no team colour in unit portraits (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-04": {
+      "manual": "no LITE lights in unit portraits, use envi cubemap + envi_mask (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-05": {
+      "manual": "unique AnimationReferenceHeader.id across the model (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-06": {
+      "manual": "no CHAR/section aliasing between layers or zeroed LAYR copies (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-07": {
+      "manual": "SD* animation track fend equals SEQS.anim_ms_end (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-08": {
+      "manual": "tight head/jaw framing via CameraPortrait (docs/knowledge/sc2-portrait-models.md); presence checked with standalone tools/sc2model/portrait_check.py and visual review"
+    },
+    "GEN-PORTRAIT-09": {
+      "manual": "portrait bone/vertex/file-size budget vs stock reference (docs/knowledge/sc2-portrait-models.md); warned by standalone tools/sc2model/portrait_check.py and tracked with check_size_budget.py"
+    },
+    "GEN-PORTRAIT-10": {
+      "manual": "portrait test map setup (loading/minimap preview, no auto-select, one change per unit, no known-broken variants, big visible labels); manual review against docs/knowledge/sc2-portrait-models.md"
+    },
+    "GEN-PORTRAIT-11": {
+      "manual": "portrait/icon/wireframe comparison images show real stock reference (reference only, never embedded) with honest self-review; manual review against docs/knowledge/sc2-portrait-models.md"
     }
   }
 }

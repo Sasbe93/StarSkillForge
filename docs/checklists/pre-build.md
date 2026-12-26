@@ -18,3 +18,4 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] The prompt is logged in the provenance record before the first build.
 - [ ] Design brief includes concrete `SYSTEM_VALUE`, `RESCUE_BUDGET`, `CHOICE_INTEGRITY`, and `MAIN_BASE_RESERVE` lines (`design_brief`).
 - [ ] Enemy air and cloaked/burrowed classes have reachable player answers, and no resources or structures overlap.
+- [ ] If building or testing a custom portrait model, review `docs/knowledge/sc2-portrait-models.md` (`GEN-PORTRAIT-01`..`11`), including camera framing, size budget, and test-map setup (preview image, no auto-select, big visible labels).

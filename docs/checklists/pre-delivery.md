@@ -17,3 +17,4 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 - [ ] My report says honestly what was not tested in game.
 - [ ] `colocated_placements`, `enemy_answers`, and `dead_pauses` pass.
 - [ ] Self-review questions 11-14 answer faction logic, survive/lock reasons, the first 60 s after each phase transition, and signalling of non-obvious mechanics.
+- [ ] If shipping a custom portrait model, `python3 tools/sc2model/portrait_check.py <Portrait>.m3` exits 0 (or every WARN is explained), comparison images show the real stock reference (never embedded) with an honest verdict, and the portrait test map follows `GEN-PORTRAIT-10`.

@@ -178,3 +178,6 @@ Quality standard for looks built only in the editor from stock models: `docs/kno
 - The result must read as a **new creature**, not a stock unit with parts glued on: silhouette new, seams hidden, parts grown in, spike directions consistent, fan-shaped spikes checked for a sail/wing look.
 - Buildings: compare with the most similar stock race building (one image) in construction, stand, death and decay; stock construction sequence; real stock death model; height, saturation, centre mass, material read, creep and organic ground.
 - Static checks and Blender renders are not editor or in-game proof.
+
+## Unit portrait models
+For custom `.m3` unit portraits (looping sequences, single-quad emissive background pattern, no team colour, `envi` lighting instead of `LITE`, unique animation header IDs, no layer aliasing or zeroed copies, track `fend`, `CameraPortrait` framing, budget, test maps, and real-stock comparison images), follow `docs/knowledge/sc2-portrait-models.md` (`GEN-PORTRAIT-01`..`11`) and run `python3 tools/sc2model/portrait_check.py <Portrait>.m3`.

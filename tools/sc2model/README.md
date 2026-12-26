@@ -21,6 +21,7 @@ Blender themselves. All checks are static: they do not replace a test in StarCra
 | `preview_video.py` | Blender + ffmpeg | preview video with every sequence once |
 | `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with simplified Zergling, Hydralisk and Ultralisk silhouettes (`docs/knowledge/sc2-unit-size-proxies.md`) |
 | `check_size_budget.py` | Python | archive size of a map or mod, largest imported files, warning above a configurable budget (default 30 MB) (`docs/knowledge/sc2-custom-model-size-budget.md`, `GEN-MODELSIZE-01`..`04`) |
+| `portrait_check.py` | Python | static checks for SC2 `.m3` unit portraits: looping, background quad, team colour, lights, unique anim IDs, layer aliasing/zeroed copies, track end, camera, budget (`docs/knowledge/sc2-portrait-models.md`, `GEN-PORTRAIT-01`..`09`) |
 
 ## make_sample.py
 
@@ -94,3 +95,15 @@ Renders a side-view size sheet with simplified silhouettes of Zergling, Hydralis
 models, minimally altered; 2D single-colour silhouettes with transparency, `size_proxies/*_ref.png`, drawn at the stock heights, with the stock radii); `--light`
 uses a light background. A new model can be placed on the far right. Plain Python, Pillow only for PNG output.
 Details: `docs/knowledge/sc2-unit-size-proxies.md`.
+
+## portrait_check.py
+
+```
+python3 tools/sc2model/portrait_check.py model.m3 [more.m3 ...] [--unit] [--json]
+    [--max-bones 120] [--max-verts 8000] [--max-bytes 1500000]
+```
+
+Static checker for unit portrait models (`GEN-PORTRAIT-01`..`09`). With `--unit`, relaxes portrait-only rules
+(keeps `Stand` looping, emissive `uv_source_related`, layer aliasing/zeroed copies, and track `fend`).
+Exit 0 = no FAIL (WARN allowed), 1 = any FAIL or load error, 2 = m3studio not found.
+Selftest (synthetic fixtures, no m3studio/Blender required): `python3 tools/selftest_portrait.py`.

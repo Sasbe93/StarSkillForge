@@ -1,0 +1,131 @@
+# StarCraft II unit portrait models (quality standard)
+
+Rule ids: `GEN-PORTRAIT-01`..`11` (`docs/rules/general.md`). Skill: `skills/sc2-model-building/SKILL.md`, section "Portrait models". Checker: `tools/sc2model/portrait_check.py`.
+
+Applies when building, modifying, or validating an imported StarCraft II unit portrait model (`.m3`), its background quad, its portrait test map, or its visual comparison images.
+
+**Evidence and proof level:** Structural field patterns were derived by inspecting stock `HydraliskPortrait.m3` and `ZerglingPortrait.m3` locally as reference only (no Blizzard files or extracted data are included in this repository) and from in-game crash-isolation tests. Static checks do **not** prove a portrait works in StarCraft II. In particular, the fatal crash on selection associated with the emissive background anti-pattern (section 2) is **strongly indicated** by crash-isolation testing, **not 100 % proven** as the sole engine cause.
+
+---
+
+## 1. Looping sequences (`GEN-PORTRAIT-01`)
+
+- `SEQS.flags` bit `0x1` is `not_looping`.
+- **Every** portrait sequence (`Stand`, `Stand` variants such as `Stand 01`, `Talk` variants) must loop (`flags & 0x1 == 0`, typically `flags == 0`).
+- A non-looping `Stand` variant with high frequency causes the portrait idle animation to play once and freeze.
+- On **unit** models, `Stand` sequences (`Stand`, `Stand 01`, etc.) must also loop.
+- **Static check:** `tools/sc2model/portrait_check.py` emits `FAIL` if any portrait sequence has bit `0x1` set (or, with `--unit`, if any `Stand` sequence has bit `0x1` set).
+
+## 2. Portrait background (`GEN-PORTRAIT-02`)
+
+Observed stock portrait background pattern:
+- **Geometry:** one opaque quad (4 vertices).
+- **Diffuse layer (`layer_diff`):** empty (no bitmap).
+- **Emissive layer (`layer_emis1`):** the only filled layer (roughly 256×256 DXT1 texture).
+- **Layer fields:** `uv_source_related == 0`, `LAYR.flags == 236` (`0xec` = `uv_wrap_x | uv_wrap_y | color_clamp | color_add | color_mult`), `color_value == (0, 0, 0, 0)`.
+- **Material fields:** `hdr_emis == 1.0`, `blend_mode == 0` (Opaque), plain `MAT_` flags.
+
+Anti-pattern associated with fatal crashes on selection (strongly indicated by isolation testing, not 100 % proven):
+- Multi-quad backgrounds with **both** `layer_diff` and `layer_emis1` populated, `uv_source_related == -1`, `color_value == 255`, and `LAYR.flags == 204` (`0xcc`, missing `color_clamp`).
+
+**Static check:** `portrait_check.py` emits:
+- `FAIL` if any filled emissive layer (`layer_emis1` / `layer_emis2`) has `uv_source_related < 0`.
+- `FAIL` if any background material (`MAT_.flags & 0x4000000` `background_object`, or material name indicating background) has both `layer_diff` and `layer_emis1` filled.
+- `WARN` on deviations from the stock background pattern: vertex count != 4, `LAYR.flags != 0xec` (236), non-zero `color_value`, `hdr_emis != 1.0`, `blend_mode != 0`, or extra `MAT_` flags beyond plain opaque/two-sided/`geometry_visible`/`background_object`.
+
+## 3. No team colour in portraits (`GEN-PORTRAIT-03`)
+
+- Stock unit portraits do **not** use dynamic team colour.
+- Avoid layer blend modes `TEAMEMIS` (`4`) and `TEAMDIFF` (`5`) on portrait materials.
+- Avoid `color_channels == 1` (`ARGB`) on opaque diffuse layers in portraits, because StarCraft II reads opaque diffuse alpha as the team-colour mask.
+- **Static check:** `portrait_check.py` emits `FAIL` for `TEAMEMIS`/`TEAMDIFF` blend modes on any portrait material, and `WARN` when an opaque material with a filled `layer_diff` uses `color_channels == 1` (`ARGB`).
+
+## 4. Environment lighting instead of `LITE` lights (`GEN-PORTRAIT-04`)
+
+- Stock portraits contain **no** `LITE` light entries (`len(lights) == 0`).
+- Lighting comes from an environment cubemap (`layer_envi`) plus environment mask (`layer_envi_mask`).
+- Coloured `LITE` lights in a portrait can produce shifting colour casts that look like unintended team or tint changes.
+- **Static check:** `portrait_check.py` emits `WARN` when `len(lights) > 0` in portrait mode, and `WARN` when no non-background material has `layer_envi`.
+
+## 5. Unique animation reference header IDs (`GEN-PORTRAIT-05`)
+
+- Every `AnimationReferenceHeader.id` used across the model must be unique (unset `0` and exporter placeholder `1` are ignored unless actively referenced in `STC_.anim_ids`).
+- Copying material layers or nodes without regenerating header IDs creates duplicate IDs that break animation lookup and can crash selection.
+- **Static check:** `portrait_check.py` emits `FAIL` on duplicate non-placeholder `AnimationReferenceHeader.id` values, or on any duplicate ID (including `1`) referenced in `STC_.anim_ids`.
+
+## 6. No data aliasing or zeroed layer copies (`GEN-PORTRAIT-06`)
+
+- Distinct material layers must not alias the same `CHAR` or section reference index (for example two `LAYR` entries pointing to the same `color_bitmap` reference slot).
+- Filled `LAYR` entries must not be zeroed copies (e.g. `flags == 0`, zeroed `uv_tiling`, or zeroed `color_multiply`).
+- **Static check:** `portrait_check.py` emits `FAIL` when two distinct filled layers share a referenced section entry, or when a filled `LAYR` has zeroed copy fields (`flags == 0`, `uv_tiling == (0, 0)`, or `color_multiply == 0.0`).
+
+## 7. Track end matches sequence end (`GEN-PORTRAIT-07`)
+
+- When extending or editing a sequence, every animation data track (`SD*`) belonging to that sequence must end at the sequence end (`fend == SEQS.anim_ms_end`).
+- Mismatched `fend` values cause tracks to freeze early or desync when looping.
+- **Static check:** `portrait_check.py` emits `FAIL` when a matched `STC_` track with `fend > 0` (or keyframes) has `fend != SEQS.anim_ms_end`.
+
+## 8. Camera framing (`GEN-PORTRAIT-08`)
+
+- Frame tightly on the head and jaw using a camera named `CameraPortrait` (too-wide framing shows torso/shoulders and loses readability in the portrait box).
+- Stock portraits typically also include `CameraAvatar`.
+- **Static check:** `portrait_check.py` emits `WARN` if no `CameraPortrait` camera is present.
+
+## 9. Complexity and size budget (`GEN-PORTRAIT-09`)
+
+Reference range observed in stock unit portraits (approximate):
+- **Bones:** ~60
+- **Vertices:** ~2,200–2,600
+- **File size:** ~0.4–0.6 MB
+
+Portraits count toward map/mod publishing size limits (`GEN-MODELSIZE-01`..`04`, `docs/knowledge/sc2-custom-model-size-budget.md`).
+- **Static check:** `portrait_check.py` emits `WARN` when a portrait exceeds the default thresholds (**120 bones**, **8,000 vertices**, or **1.5 MB**; configurable via `--max-bones`, `--max-verts`, `--max-bytes`).
+
+## 10. Portrait test maps (`GEN-PORTRAIT-10`)
+
+When packaging a test map for portrait verification:
+- Include a **loading/minimap preview image** so the map displays a preview while loading.
+- Do **not auto-select** the unit at map start (so a selection-triggered crash does not occur before the tester chooses a unit).
+- For crash isolation, put **one change per unit** so each suspect is tested independently.
+- **Never include variants whose faults are already known**; include only new candidate fixes or clean isolation cases.
+- Place **large, clearly visible labels** over each test unit (plus optional chat line on selection) so the tester knows immediately which variant is being tested.
+
+## 11. Comparison images and honest quality review (`GEN-PORTRAIT-11`)
+
+- Comparison images for custom portraits, icons, and wireframes must show the **real stock reference** side by side (fetched as reference only — **never** embedded in shipped maps, mods, or public repositories). Never use a placeholder silhouette.
+- Look directly at the rendered comparison images and write an **honest quality verdict** comparing framing, lighting, contrast, material read, and silhouette against the stock reference before delivering.
+
+---
+
+## Using `tools/sc2model/portrait_check.py`
+
+```bash
+python3 tools/sc2model/portrait_check.py path/to/Portrait.m3 [--json]
+python3 tools/sc2model/portrait_check.py path/to/Unit.m3 --unit [--json]
+```
+
+Optional thresholds: `--max-bones 120 --max-verts 8000 --max-bytes 1500000`.
+Requires `m3studio`'s `io_m3.py` (`--m3studio DIR`, `M3STUDIO_DIR`, or installed Blender add-on).
+Exit codes: `0` = no FAIL (WARN allowed), `1` = any FAIL or load error, `2` = `m3studio` not found.
+
+Run the standalone selftest (no `m3studio` or Blender required):
+```bash
+python3 tools/selftest_portrait.py
+```
+
+---
+
+## Pre-delivery checklist for portrait models
+
+- [ ] `python3 tools/sc2model/portrait_check.py <Portrait>.m3` exits `0` (or every remaining WARN is explained honestly).
+- [ ] All portrait sequences (`Stand`, `Stand` variants, `Talk` variants) have `SEQS.flags & 0x1 == 0` (`GEN-PORTRAIT-01`).
+- [ ] Background is one opaque quad (4 verts), empty `layer_diff`, only `layer_emis1` (~256×256 DXT1), `uv_source_related == 0`, `LAYR.flags == 236 (0xec)`, `color_value == (0,0,0,0)`, `hdr_emis == 1.0`, `blend_mode == 0`, plain `MAT_` flags (`GEN-PORTRAIT-02`).
+- [ ] No team colour blend mode (`TEAMEMIS`/`TEAMDIFF`) and no `ARGB` opaque diffuse mask in the portrait (`GEN-PORTRAIT-03`).
+- [ ] No `LITE` lights; lighting uses `layer_envi` + `layer_envi_mask` (`GEN-PORTRAIT-04`).
+- [ ] All non-placeholder `AnimationReferenceHeader.id` values are unique (`GEN-PORTRAIT-05`).
+- [ ] No `CHAR`/section aliasing between layers and no zeroed `LAYR` copies (`GEN-PORTRAIT-06`).
+- [ ] All `SD*` tracks end at their sequence's `anim_ms_end` (`GEN-PORTRAIT-07`).
+- [ ] `CameraPortrait` frames head and jaw tightly (`GEN-PORTRAIT-08`).
+- [ ] Bone count, vertex count, and file size are checked against stock range (~60 bones, ~2.2–2.6k verts, ~0.4–0.6 MB) and map size budget (`GEN-PORTRAIT-09`).
+- [ ] Test map has a loading/minimap preview image, no auto-select, one change per unit for crash isolation, no known-broken variants, and big visible labels (`GEN-PORTRAIT-10`).
+- [ ] Comparison images show real stock reference art (reference only, never embedded), and delivery includes an honest self-reviewed verdict and states that static checks are not in-game proof (`GEN-PORTRAIT-11`).
