@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CSound id="FIX_Unit_Ready" parent="Ready">
+        <AssetArray File="Assets\Sounds\Fixture\Unit_Ready00.ogg"/>
+    </CSound>
+    <CSound id="FIX_Unit_What" parent="FixtureStockBase">
+        <AssetArray File="Assets\Sounds\Fixture\Unit_What00.ogg"/>
+    </CSound>
+    <CSound id="FIX_Unit_Yes" parent="Voice">
+        <AssetArray File="Assets\Sounds\Fixture\Unit_Yes00.ogg"/>
+    </CSound>
+    <CSound id="FIX_Unit_Attack" parent="Voice">
+        <AssetArray File="Assets\Sounds\Fixture\Unit_Attack00.ogg"/>
+    </CSound>
+    <CSound id="FIX_Unit_Pissed" parent="Pissed">
+        <AssetArray File="Assets\Sounds\Fixture\Unit_Pissed00.ogg"/>
+    </CSound>
+    <CSound id="FIX_Unit_Death" parent="Death">
+        <AssetArray File="Assets\Sounds\Fixture\Unit_Death00.ogg"/>
+    </CSound>
+</Catalog>

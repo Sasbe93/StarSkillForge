@@ -1266,6 +1266,9 @@
     },
     "GEN-FEASIBILITY-01": {
       "manual": "idea feasibility briefing before building: when the user proposes an idea or approach, tell them what the game and editor can and cannot do (hard limits, what works, partial options with trade-offs, realistic alternatives) and let them choose (docs/rules/general.md, idea feasibility briefing); manual because it is a conversation step before building"
+    },
+    "GEN-MOD-18": {
+      "manual": "checked by tools/checks/check_mod.py (GEN-MOD-18: CSound parents resolve to a mod or stock CSound; What, Yes and Attack as parents always FAIL; other unknown parents FAIL with --stock-data and WARN without it, custom unit actor SoundArray/DeathArray sound links resolve, referenced sound files exist with exact path case); a mod is not a map, so it is not a registered map check; its fixtures run in tools/selftest_mod.py, called by tools/selftest.py. Whether a unit should speak, and whether its test map carries the voice, are reviewed by hand with the pre-build and pre-delivery checklists"
     }
   }
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+    <CActorUnit id="FIX_Unit" unitName="FIX_Unit">
+        <Model value="FIX_Unit"/>
+        <SoundArray index="Ready" value="FIX_Unit_Ready"/>
+        <SoundArray index="What" value="FIX_Unit_What"/>
+        <SoundArray index="Yes" value="FIX_Unit_Yes"/>
+        <SoundArray index="Attack" value="FIX_Unit_Attack"/>
+        <SoundArray index="Pissed" value="FIX_Unit_Pissed"/>
+        <DeathArray index="Normal" ModelLink="FIX_Unit" SoundLink="FIX_Unit_Die"/>
+    </CActorUnit>
+</Catalog>

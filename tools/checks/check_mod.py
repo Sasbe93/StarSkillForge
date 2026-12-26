@@ -73,6 +73,135 @@ def mod_plugins():
         mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); out.append(mod)
     return out
 
+# ---- GEN-MOD-18 sounds and unit voice lines
+# Small hand-written list of common stock base/parent CSound ids (generic ids only, no game data dump). Any other stock
+# CSound id is only known when the user passes --stock-data <local SoundData.xml or extracted game data dir>.
+STOCK_SOUND_PARENTS = frozenset({
+    'Voice', 'Ready', 'Pissed', 'Death', 'ZergAck', 'TerranAck', 'ProtossAck',
+    'ZergReady', 'TerranReady', 'ProtossReady', 'ZergPissed', 'TerranPissed', 'ProtossPissed',
+    'ZergDeath', 'TerranDeath', 'ProtossDeath', 'DeathVoice', 'VoiceDeathAlways',
+    'ZergHelp', 'TerranHelp', 'ProtossHelp',
+    'Spell', 'Combat', 'UI', 'Movement', 'Alert', 'Foley', 'Interactive', 'Other',
+    'Ambience_Object', 'Ambience_Map', 'MUSIC', 'VO', 'Campaign', 'CutScene', 'Briefings', 'SetPiece',
+    'Announcer', 'Ping', 'Burrow',
+})
+# unit response slot names that are not CSound ids; using one as a parent never resolves
+SLOT_NAME_PARENTS = {'What', 'Yes', 'Attack'}
+SLOT_PARENT_HINT = {'What': 'Voice', 'Yes': 'Voice', 'Attack': 'Voice', 'Ready': 'Ready', 'Pissed': 'Pissed', 'Death': 'Death'}
+STOCK_DATA_HINT = ('verify it in your local game data: rerun with --stock-data <local SoundData.xml or extracted game data '
+                   'folder>, or look the id up in the SoundData.xml of the stock mods')
+_STOCK_DATA = {'path': None, 'ids': None}
+
+class StockDataError(Exception):
+    pass
+
+def load_stock_sound_ids(path):
+    """CSound ids from the user's own local game data: one SoundData.xml, or every *SoundData.xml below an extracted folder."""
+    if not os.path.exists(path): raise StockDataError('--stock-data path does not exist: %s' % path)
+    if os.path.isfile(path): xmls = [path]
+    else:
+        xmls = []
+        for dp, _, fns in os.walk(path):
+            xmls += [os.path.join(dp, fn) for fn in fns if fn.lower().endswith('sounddata.xml')]
+    ids = set(); bad = []
+    for x in sorted(xmls):
+        try: root = ET.parse(x).getroot()
+        except (ET.ParseError, OSError) as e: bad.append('%s (%s)' % (x, e)); continue
+        ids |= {el.get('id') for el in root.iter('CSound') if el.get('id')}
+    if not ids:
+        raise StockDataError('--stock-data %s: no CSound ids found%s' % (path, ' (' + '; '.join(bad[:3]) + ')' if bad else ''))
+    return ids
+
+def set_stock_data(path):
+    _STOCK_DATA['path'] = path; _STOCK_DATA['ids'] = None
+
+def stock_sounds():
+    """(known stock CSound ids, full) where full is True when --stock-data supplied the complete local stock id set."""
+    if _STOCK_DATA['path'] is None: return set(STOCK_SOUND_PARENTS), False
+    if _STOCK_DATA['ids'] is None: _STOCK_DATA['ids'] = load_stock_sound_ids(_STOCK_DATA['path'])
+    return set(STOCK_SOUND_PARENTS) | _STOCK_DATA['ids'], True
+
+def sound_checks(files, prefix, label='', stock_data=None):
+    """GEN-MOD-18: every CSound parent resolves (defined in the mod/map or a stock CSound id); the slot names What, Yes and
+    Attack as parents always FAIL; any other parent that is neither defined here nor a known stock id FAILs when the full
+    stock id set is loaded (--stock-data) and WARNs otherwise; every SoundArray value and DeathArray SoundLink of a custom
+    unit actor points at an existing CSound; every sound file a CSound names exists in the archive/folder with the exact
+    path case. Returns rows [(status, message)]."""
+    out = []; tag = ('GEN-MOD-18 %s' % label).strip()
+    ents = []
+    for n, b in files.items():
+        if not (n.startswith('Base.SC2Data\\GameData\\') and n.endswith('.xml')): continue
+        try: root = ET.fromstring(b)
+        except ET.ParseError: continue
+        ents += [el for el in root.iter() if isinstance(el.tag, str)]
+    sounds = {el.get('id'): el for el in ents if el.tag == 'CSound' and el.get('id')}
+    actors = [el for el in ents if el.tag.startswith('CActorUnit') and el.get('id')]
+    if not sounds and not any(a.findall('SoundArray') or a.findall('DeathArray') for a in actors): return out
+    if stock_data is not None: stock, full = set(STOCK_SOUND_PARENTS) | set(stock_data), True
+    else: stock, full = stock_sounds()
+    known = lambda i: i in sounds or i in stock
+    actor_sounds = {el.get('id') for el in ents if el.tag == 'CActorSound' and el.get('id')}
+    bad = []; warn = []
+    # parents
+    for sid, el in sorted(sounds.items()):
+        p = el.get('parent')
+        if not p: continue
+        if p in SLOT_NAME_PARENTS and p not in sounds:
+            bad.append('CSound %s has parent "%s" ("%s" is a unit response slot name, not a CSound id; stock unit %s sounds use parent="%s")' % (sid, p, p, p, SLOT_PARENT_HINT[p]))
+        elif not known(p):
+            if full: bad.append('CSound %s has parent "%s" which is neither defined here nor a stock CSound' % (sid, p))
+            else: warn.append('CSound %s has parent "%s" which is not defined here and not in the short list of common stock parents; %s' % (sid, p, STOCK_DATA_HINT))
+    # actor links (custom unit actors: prefixed ids, or actors of prefixed units)
+    def link(aid, where, v):
+        if known(v) or v in actor_sounds: return
+        if full or (prefix and v.startswith(prefix)):
+            bad.append('actor %s %s missing CSound %s' % (aid, where, v))
+        else:
+            warn.append('actor %s %s links CSound %s which is not defined here and not in the short list of common stock sounds; %s' % (aid, where, v, STOCK_DATA_HINT))
+    for a in actors:
+        aid = a.get('id'); un = a.get('unitName') or ''
+        if not (aid.startswith(prefix) or un.startswith(prefix)): continue
+        for s in a.findall('SoundArray'):
+            v = s.get('value')
+            if not v: continue
+            link(aid, 'SoundArray %s links' % s.get('index'), v)
+        for s in a.findall('DeathArray'):
+            v = s.get('SoundLink')
+            if not v: continue
+            link(aid, 'DeathArray %s SoundLink' % s.get('index'), v)
+    # files, exact path case
+    names = set(files)
+    lower = {}
+    for n in names: lower.setdefault(n.lower(), n)
+    nfiles = 0
+    for sid, el in sorted(sounds.items()):
+        custom = sid.startswith(prefix)
+        for aa in el.iter():
+            f = aa.get('File') if isinstance(aa.tag, str) else None
+            if not f or '^' in f: continue
+            nfiles += 1
+            k = f.replace('/', '\\')
+            if k in names: continue
+            if k.lower() in lower:
+                msg = 'CSound %s file %s differs in case from the shipped file %s' % (sid, f, lower[k.lower()])
+            else:
+                msg = 'CSound %s file %s is not in the archive/folder' % (sid, f)
+            if custom or sid in stock:
+                # custom sound, or a stock override that ships its own files: a known stock override refers to stock files
+                if sid not in stock or custom: bad.append(msg)
+            elif full:
+                bad.append(msg)          # not prefixed and not a stock id: a custom sound without the prefix
+            else:
+                warn.append(msg + ' (not prefixed; a stock override or a custom sound? %s)' % STOCK_DATA_HINT)
+    more = lambda xs: '; '.join(xs[:8]) + (' (+%d more)' % (len(xs) - 8) if len(xs) > 8 else '')
+    if bad: out.append(('FAIL', '%s sounds/voice: ' % tag + more(bad)))
+    if warn: out.append(('WARN', '%s sounds/voice unverified: ' % tag + more(warn)))
+    if not bad and not warn:
+        out.append(('PASS', '%s %d CSound entries: every parent resolves%s, every custom unit actor sound link resolves, %d sound files present with exact case' % (tag, len(sounds), ' (stock ids from --stock-data)' if full else ' against the mod and the common stock parents', nfiles)))
+    elif not bad:
+        out.append(('PASS', '%s %d CSound entries: no broken sound parent, link or file found; unverified items are listed as WARN' % (tag, len(sounds))))
+    return out
+
 def run(path):
     files = load(path); out = []
     F = lambda m: out.append(('FAIL', m)); P = lambda m: out.append(('PASS', m)); W = lambda m: out.append(('WARN', m))
@@ -250,6 +379,7 @@ def run(path):
     deps = [d for d in deps if d.startswith('bnet:') or d.startswith('file:')]
     if sorted(deps) != sorted(components.DEPENDENCIES): F('mod dependencies are not exactly the multiplayer stack: %s' % deps)
     else: P('mod depends on the multiplayer stack only (Liberty, Swarm, Void, Void Multi)')
+    out += sound_checks(files, prefix)
     return out
 
 
@@ -442,6 +572,8 @@ def run_map(mod_path, map_path):
         if 'BankLoad(' not in sc or 'BankSave(' not in sc or '.SC2Bank' not in sc: vb.append('test map lacks Bank file logging or on-screen Bank path')
         if vb: F('GEN-MOD-25 test map vision/bank: ' + '; '.join(vb))
         else: P('GEN-MOD-25 test map: full vision from start without cheats, no -spoiler command, Bank file logging with path on screen')
+    man0 = json.loads(reader.forge_file(mf, 'manifest.json') or b'{}')
+    out += sound_checks(mfiles, man0.get('prefix') or default_prefix(mf), 'test map')
     r = ML.measure(map_path); lm, om = r['liquid_mask'], r['open_mask']
     regs = re.findall(r'<name value="(Naval Reserve[^"]*)"/>\s*<shape type="rect">\s*<quad value="([-0-9.,]+)"', m.text('Regions') or '')
     if r['liquid_share'] <= 0: F('test map has no liquid (t3Water)')
@@ -478,8 +610,15 @@ def stock_models():
     return _STOCK_MODELS
 
 def main():
-    path = sys.argv[1]; rows = run(path)
-    if '--map' in sys.argv: rows += run_map(path, sys.argv[sys.argv.index('--map') + 1])
+    args = sys.argv[1:]
+    if '--stock-data' in args:
+        i = args.index('--stock-data')
+        if i + 1 >= len(args): print('FAIL --stock-data needs a path to a local SoundData.xml or extracted game data folder'); sys.exit(2)
+        set_stock_data(args[i + 1]); del args[i:i + 2]
+        try: stock_sounds()
+        except StockDataError as e: print('FAIL %s' % e); sys.exit(2)
+    path = args[0]; rows = run(path)
+    if '--map' in args: rows += run_map(path, args[args.index('--map') + 1])
     for st, m in rows: print('%-4s %s' % (st, m))
     nf = sum(s == 'FAIL' for s, _ in rows); nw = sum(s == 'WARN' for s, _ in rows)
     print('\n%d FAIL, %d WARN, %d PASS. Static passes do not prove the mod works in the editor or in game.' % (nf, nw, len(rows) - nf - nw))
