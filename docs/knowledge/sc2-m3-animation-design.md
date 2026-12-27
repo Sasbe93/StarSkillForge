@@ -150,3 +150,16 @@ Knowledge notes learned while building a custom `.m3` model procedurally by read
 6. **Bone local axes before procedural rotations.** Verify each bone's local pitch/yaw/roll axes before authoring procedural idle rotations; a rotation around the assumed axis can move the part in an unexpected direction (see also section 6).
 7. **Triangle budget: cull what the camera never sees.** Reduce the triangle budget by culling off-camera triangles, not by decimating visible silhouette shells, which leaves faceted edges on the outline.
 8. **StormLib extraction: skip virtual entries.** When copying files out of an existing MPQ/SC2Map with StormLib, skip virtual entries whose names start with `(` such as `(listfile)`; they are archive metadata, not map files.
+
+## 12. Structural Crash Patterns in Hand-Built `.m3` Models
+
+Knowledge notes, not rules with IDs. A hand-built or procedurally edited `.m3` can pass the portrait and model look checks and still crash StarCraft II when it is loaded, for example a portrait when its unit is selected. Passing `portrait_check.py` therefore does not show that the file structure is sound. Static checks are not in-game proof.
+
+1. **`STC` anim_ref type index by name.** The high 16 bits of an `STC_.anim_refs` entry are an index into the fixed `SD*` order: `SDEV` 0, `SD2V` 1, `SD3V` 2, `SD4Q` 3, `SDCC` 4, `SDR3` 5, `SDU8` 6, `SDS6` 7, `SDU6` 8, `SDS3` 9, `SDU3` 10, `SDFG` 11, `SDMB` 12. Take the index from this list by section name, never from memory or from the position of a field in another tool. A bounding-box track referenced as 11 (the empty `SDFG` section) instead of 12 (`SDMB`) crashed a model. Every anim_ref must point to an existing track of that type, and every track must be referenced exactly once.
+2. **`cameras_addon`.** The model needs one `cameras_addon` entry per camera, and each entry is `0xFFFF`.
+3. **Material visibility flag.** `MAT_` version 17 and later standard materials need the `geometry_visible` flag `0x80000000`.
+4. **Skinned bones and region root.** Every bone listed in a region's bone lookup needs the skinned flag `0x800`, and `REGN.root_bone` must be the first bone lookup entry of that region.
+5. **Never hide geometry with a bone scale of exactly 0.** Use a small scale of about `0.001` instead, with the bone pivot behind the visible surface, so the hidden part collapses out of sight without a zero scale.
+6. **Diff against the last working model.** When a build crashes, compare every section of the crashing model field by field against the last model that worked in game, not only the sections that were edited on purpose.
+
+Static check: `python3 tools/sc2model/m3_struct_check.py model.m3` reports these faults (items 1 to 5, plus reference, sequence and mesh consistency) and exits 1 on any FAIL. Selftest with synthetic fixtures: `python3 tools/selftest_m3_struct.py`.

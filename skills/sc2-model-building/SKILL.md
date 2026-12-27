@@ -71,6 +71,16 @@ Details: `docs/knowledge/sc2-m3-animation-design.md` section 11.
 - **Triangle budget:** cull off-camera triangles instead of decimating visible silhouette shells (decimation leaves faceted edges).
 - **StormLib extraction:** when copying files out of an existing MPQ/SC2Map, skip virtual entries starting with `(` such as `(listfile)`.
 
+## Structural crash patterns (hand-built `.m3`)
+Details: `docs/knowledge/sc2-m3-animation-design.md` section 12. A hand-built `.m3` can pass the portrait and look checks and still crash StarCraft II on load (for example a portrait when its unit is selected).
+- **anim_ref type index by name:** `SDEV` 0, `SD2V` 1, `SD3V` 2, `SD4Q` 3, `SDCC` 4, `SDR3` 5, `SDU8` 6, `SDS6` 7, `SDU6` 8, `SDS3` 9, `SDU3` 10, `SDFG` 11, `SDMB` 12. A bounding-box track referenced as 11 (empty `SDFG`) instead of 12 crashed a model. Every reference points to an existing track of that type, and every track is referenced.
+- **`cameras_addon`:** one `0xFFFF` entry per camera.
+- **Materials:** `MAT_` v17+ needs `geometry_visible` (`0x80000000`).
+- **Bones:** bones in a region's bone lookup need the skinned flag `0x800`; `REGN.root_bone` is the first lookup entry.
+- **Hiding geometry:** never with a bone scale of exactly 0; use about 0.001 with the pivot behind the visible surface.
+- **After a crash:** diff every section against the last model that worked in game.
+- **Check:** `python3 tools/sc2model/m3_struct_check.py model.m3` (static, not in-game proof).
+
 ## Reference-video recreation (`GEN-MODELREF-01`..`07`)
 When recreating a model, portrait, or animation from a reference video, follow `docs/knowledge/sc2-m3-animation-design.md` section 10:
 - Compare the **full timeline frame by frame**, including the **idle start** (rest posture, jaw/mouth gap, appendages, hanging fluids) — never only sparse peaks.

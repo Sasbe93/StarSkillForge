@@ -22,6 +22,7 @@ Blender themselves. All checks are static: they do not replace a test in StarCra
 | `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with simplified Zergling, Hydralisk and Ultralisk silhouettes (`docs/knowledge/sc2-unit-size-proxies.md`) |
 | `check_size_budget.py` | Python | archive size of a map or mod, largest imported files, warning above a configurable budget (default 30 MB) (`docs/knowledge/sc2-custom-model-size-budget.md`, `GEN-MODELSIZE-01`..`04`) |
 | `portrait_check.py` | Python | static checks for SC2 `.m3` unit portraits: looping, background quad, team colour, lights, unique anim IDs, layer aliasing/zeroed copies, track end, camera, budget (`docs/knowledge/sc2-portrait-models.md`, `GEN-PORTRAIT-01`..`09`) |
+| `m3_struct_check.py` | Python | structural integrity of hand-built or procedurally edited `.m3` models: `STC` anim_ref type indices, track references, `cameras_addon`, `MAT_` `geometry_visible`, skinned bones, `REGN.root_bone`, zero bone scales, mesh and sequence consistency (`docs/knowledge/sc2-m3-animation-design.md` section 12) |
 
 ## make_sample.py
 
@@ -107,3 +108,18 @@ Static checker for unit portrait models (`GEN-PORTRAIT-01`..`09`). With `--unit`
 (keeps `Stand` looping, emissive `uv_source_related`, layer aliasing/zeroed copies, and track `fend`).
 Exit 0 = no FAIL (WARN allowed), 1 = any FAIL or load error, 2 = m3studio not found.
 Selftest (synthetic fixtures, no m3studio/Blender required): `python3 tools/selftest_portrait.py`.
+
+## m3_struct_check.py
+
+```
+python3 tools/sc2model/m3_struct_check.py model.m3 [more.m3 ...] [--json]
+```
+
+Structural integrity check for hand-built or procedurally edited `.m3` models, including portraits: a model can pass
+`portrait_check.py` and still crash StarCraft II on load. Checks `STC` anim_ref type indices (fixed `SD*` order by name,
+`SDFG` 11, `SDMB` 12), that every anim_ref points to an existing track and every track is referenced once, one `0xFFFF`
+`cameras_addon` entry per camera, `geometry_visible` (`0x80000000`) on `MAT_` v17+ materials used by a batch, the skinned
+flag `0x800` on bone lookup bones, `REGN.root_bone` equal to the first lookup entry, no bone scale of exactly 0, and
+reference, mesh and sequence consistency. Prints `M3STRUCT PASS` or `FAIL`. Exit 0 = no FAIL (WARN allowed), 1 = any FAIL
+or load error, 2 = m3studio not found. Static checks do not prove that a model loads in StarCraft II.
+Selftest (synthetic fixtures written with `io_m3` into a temp folder): `python3 tools/selftest_m3_struct.py`.

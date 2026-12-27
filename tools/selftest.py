@@ -590,6 +590,14 @@ def main():
         rm = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_mod.py')], capture_output=True, text=True)
         bad = [l.strip() for l in rm.stdout.splitlines() if l.strip().startswith('FAIL')]
         ok(rm.returncode == 0, 'mod checks selftest (tools/selftest_mod.py): %s' % ('; '.join(bad)[:300] or rm.stderr[-300:]))
+        # 5e. M3 structural check: synthetic fixtures (tools/selftest_m3_struct.py); needs m3studio io_m3 to write them
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'sc2model'))
+        if __import__('m3common').find_m3studio():
+            rs3 = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_m3_struct.py')], capture_output=True, text=True)
+            bad = [l.strip() for l in rs3.stdout.splitlines() if l.strip().startswith('FAIL')]
+            ok(rs3.returncode == 0, 'M3 structural check selftest (tools/selftest_m3_struct.py): %s' % ('; '.join(bad)[:300] or rs3.stderr[-300:]))
+        else:
+            print('SKIP M3 structural check selftest (tools/selftest_m3_struct.py): m3studio io_m3.py not found')
         # 6. repository
         for n in ('repo_clean', 'rules_traceability'):
             res = K.REGISTRY[n]['fn'](None); ok(all(s != 'FAIL' for s, _ in res), 'repository check %s: %s' % (n, '; '.join(m for s, m in res if s == 'FAIL')[:300]))
