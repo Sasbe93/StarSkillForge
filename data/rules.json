@@ -1320,6 +1320,12 @@
     },
     "GEN-PORTRAIT-29": {
       "manual": "Reference before stock lessons: before applying any stock-derived look lesson (for example eye glow, eye line in framing, or other features taken from a stock portrait), check the creature's own reference or design. Stock lessons adapt to the design; they never add, remove or reshape anatomy against it. A creature whose design has no eyes gets no eyes and no eye glow. Manual review."
+    },
+    "GEN-PORTRAIT-30": {
+      "manual": "Flipbook/video portrait talk animations: the engine cuts a portrait's talk animation when the voice sound ends (observed in game). Build one talk sequence per voice line, with unique sequence names (Talk, Talk B, Talk C, ...); numbered names such as \"Talk 01\" are random variants of the same animation, not separate per-line animations. Each sequence is at most the sound length minus 0.1 s, ends on the idle frame, and has its mouth openings aligned to the audio peaks. Wire each line's SoundData asset via FacialAnim/PortraitAnim to its own sequence. Static check: portrait_check.py --sound-data <SoundData.xml, unpacked folder or map/mod archive> warns when a named sequence is longer than its sound minus 0.1 s (selftest: tools/selftest_portrait.py). Per-line talk sequences are not yet confirmed in game."
+    },
+    "GEN-PORTRAIT-31": {
+      "manual": "Flipbook/video portrait talk endings: portrait sequences must loop, so in the gap between the sequence end and the sound end the first frames of the sequence play again. Start talk sequences with idle-like frames, and never let a closing frame go past the idle pose (for example a jaw or mandibles pinched tighter than idle), because the following idle frame then reads as a brief reopening. Measure the relevant spread (mouth, jaw or mandible opening) per frame through the ending and the wrap into the first frames, and replace over-closed frames with real source frames at idle width. Manual review of per-frame measurements and the preview."
     }
   }
 }

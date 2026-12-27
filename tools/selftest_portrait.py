@@ -767,6 +767,78 @@ def look_rule_tests(expect, m3studio=None):
                and not any(s == 'WARN' for s, m in r), str(r))
 
 
+
+def _write_wav(path, seconds, rate=8000):
+    import wave
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(b'\x00\x00' * int(round(seconds * rate)))
+
+
+def talk_length_tests(expect):
+    """GEN-PORTRAIT-30: synthetic in-memory portrait plus synthetic SoundData.xml and WAV files."""
+    sl = FakeSectionList()
+    seqs = [('Stand', 4000), ('Talk', 1900), ('Talk B', 900), ('Talk C', 1500)]
+    model = SimpleNamespace(sequences=sl.add([
+        SimpleNamespace(name=sl.add(list(n.encode('ascii')) + [0]), flags=0, anim_ms_start=0, anim_ms_end=ms)
+        for n, ms in seqs]))
+    T = lambda ref: C.text(ref, sl)
+    xml = '''<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+  <CSound id="Unit_What">
+    <AssetArray File="Assets\\Sounds\\Unit_What00.wav" FacialAnim="Talk" PortraitAnim="Talk"/>
+  </CSound>
+  <CSound id="Unit_Yes">
+    <AssetArray File="Assets\\Sounds\\Unit_Yes00.wav" FacialAnim="Talk B" PortraitAnim="Talk B"/>
+  </CSound>
+  <CSound id="Unit_Pissed">
+    <AssetArray>
+      <File value="Assets\\Sounds\\Unit_Pissed00.wav"/>
+      <FacialAnim value="Talk C"/>
+    </AssetArray>
+    <AssetArray File="Assets\\Sounds\\Unit_Gone00.wav" FacialAnim="Talk B"/>
+    <AssetArray File="Assets\\Sounds\\Unit_Other00.wav" FacialAnim="Happy"/>
+  </CSound>
+</Catalog>
+'''
+    with tempfile.TemporaryDirectory() as td:
+        gd = os.path.join(td, 'Base.SC2Data', 'GameData')
+        sd = os.path.join(td, 'Assets', 'Sounds')
+        os.makedirs(gd)
+        os.makedirs(sd)
+        open(os.path.join(gd, 'SoundData.xml'), 'w', encoding='utf-8').write(xml)
+        _write_wav(os.path.join(sd, 'Unit_What00.wav'), 2.0)     # Talk 1.9 s <= 1.9 s: ok
+        _write_wav(os.path.join(sd, 'Unit_Yes00.wav'), 1.2)      # Talk B 0.9 s <= 1.1 s: ok
+        _write_wav(os.path.join(sd, 'Unit_Pissed00.wav'), 1.55)  # Talk C 1.5 s > 1.45 s: WARN
+        rows = PC.talk_length_rows(sl, model, T, PC._SoundSource(td))
+        warns = [m for s, r, m in rows if s == 'WARN' and r == 'GEN-PORTRAIT-30']
+        expect('talk length: sequence longer than sound minus 0.1 s WARN (GEN-PORTRAIT-30)',
+               len(warns) == 1 and "'Talk C'" in warns[0] and 'Unit_Pissed' in warns[0], str(rows))
+        expect('talk length: sequences within sound minus 0.1 s give no WARN (GEN-PORTRAIT-30)',
+               not any("'Talk'" in m or "'Talk B'" in m for m in warns), str(rows))
+        expect('talk length: missing sound file is INFO "sound file not found, length unknown" (GEN-PORTRAIT-30)',
+               any(s == 'INFO' and 'sound file not found, length unknown' in m and 'Unit_Gone00.wav' in m
+                   for s, r, m in rows) and not any(s == 'FAIL' for s, r, m in rows), str(rows))
+        expect('talk length: animation name that is not a sequence of the model is INFO only (GEN-PORTRAIT-30)',
+               any(s == 'INFO' and 'Happy' in m for s, r, m in rows), str(rows))
+        # boundary: exactly sound minus 0.1 s is allowed
+        _write_wav(os.path.join(sd, 'Unit_Pissed00.wav'), 1.6)
+        rows = PC.talk_length_rows(sl, model, T, PC._SoundSource(os.path.join(gd, 'SoundData.xml')))
+        expect('talk length: sequence equal to sound minus 0.1 s passes, XML file input (GEN-PORTRAIT-30)',
+               any(s == 'PASS' for s, r, m in rows if r == 'GEN-PORTRAIT-30')
+               and not any(s == 'WARN' for s, r, m in rows), str(rows))
+        # a long shared talk sequence on a short line
+        _write_wav(os.path.join(sd, 'Unit_What00.wav'), 1.0)
+        rows = PC.talk_length_rows(sl, model, T, PC._SoundSource(td))
+        expect('talk length: shared long talk sequence on a short line WARN (GEN-PORTRAIT-30)',
+               any(s == 'WARN' and "'Talk'" in m and 'Unit_What' in m for s, r, m in rows), str(rows))
+    # default checker output is unchanged without --sound-data
+    sl2, m2 = build_good_portrait()
+    expect('talk length: not run without --sound-data',
+           not any(r == 'GEN-PORTRAIT-30' for s, r, m in PC.check_portrait(sl2, m2, file_size=500_000)))
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     C.add_m3studio_arg(ap)
@@ -927,6 +999,7 @@ def main(argv=None):
     real_crash_black_tests(expect, a.m3studio)
     headroom_tests(expect, a.m3studio)
     look_rule_tests(expect, a.m3studio)
+    talk_length_tests(expect)
 
     if failures:
         print(f'\nSELFTEST PORTRAIT FAILED ({len(failures)} failures)')

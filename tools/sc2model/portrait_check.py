@@ -42,6 +42,10 @@ Checks rules GEN-PORTRAIT-01..09 and 15..20 from docs/knowledge/sc2-portrait-mod
   20 Clipping & texture budget (portrait mode): WARN when >10% of rest-pose vertices lie outside
      [near, far] of CameraPortrait or behind it, and when resolved portrait .dds textures exceed
      1024x1024 or total >4 MB (missing textures are skipped silently).
+  30 Talk sequence length (only with --sound-data): WARN when a sound asset's FacialAnim or PortraitAnim
+     names a sequence of the model that is longer than that sound's length minus 0.1 s. Sound lengths are
+     read from WAV, Ogg Vorbis and Ogg Opus. A sound file that is not found gives INFO
+     "sound file not found, length unknown".
 
 Exit code: 0 = no FAIL (WARN allowed); 1 = any FAIL or load error; 2 = m3studio not found.
 Static checks do not prove the portrait loads or renders correctly in StarCraft II.
@@ -1531,6 +1535,208 @@ def check_portrait(sl, model, file_size=None, unit_mode=False, max_bones=120, ma
     return rows
 
 
+
+# ------------------------------------------------------------------ GEN-PORTRAIT-30: talk sequence length vs voice sound length
+TALK_END_MARGIN_S = 0.1
+
+
+def _ogg_duration(data):
+    """Duration in seconds of an Ogg Vorbis or Ogg Opus stream from its last page granule position, or None."""
+    import struct
+    i = data.find(b'\x01vorbis')
+    if 0 <= i < 65536:
+        rate = struct.unpack('<I', data[i + 12:i + 16])[0]
+        pre_skip = 0
+    else:
+        i = data.find(b'OpusHead')
+        if not (0 <= i < 65536):
+            return None
+        rate = 48000
+        pre_skip = struct.unpack('<H', data[i + 10:i + 12])[0]
+    j = data.rfind(b'OggS')
+    if j < 0 or not rate:
+        return None
+    granule = struct.unpack('<q', data[j + 6:j + 14])[0]
+    if granule < 0:
+        return None
+    return max(0, granule - pre_skip) / float(rate)
+
+
+def audio_duration_seconds(data):
+    """Duration in seconds of WAV (PCM), Ogg Vorbis or Ogg Opus bytes; None when it cannot be read."""
+    import io, wave
+    if not data:
+        return None
+    if data[:4] == b'RIFF':
+        try:
+            with wave.open(io.BytesIO(data)) as w:
+                rate = w.getframerate()
+                return w.getnframes() / float(rate) if rate else None
+        except Exception:
+            return None
+    if data[:4] == b'OggS':
+        return _ogg_duration(data)
+    return None
+
+
+def _norm_asset(p):
+    return p.replace('\\', '/').replace('//', '/').strip('/').lower()
+
+
+class _SoundSource:
+    """SoundData.xml plus the audio files of a map/mod: an .SC2Map archive, an unpacked folder, or a SoundData.xml file."""
+
+    def __init__(self, path, sounds_dir=None):
+        self.path = path
+        self.files = None      # archive/folder contents: normalized name -> bytes
+        self.roots = []        # folders to search for audio files
+        self.xmls = []         # SoundData xml bytes
+        if os.path.isdir(path):
+            for dp, _dn, fns in os.walk(path):
+                for fn in fns:
+                    if fn.lower().endswith('sounddata.xml'):
+                        self.xmls.append(open(os.path.join(dp, fn), 'rb').read())
+            self.roots.append(path)
+        elif path.lower().endswith('.xml'):
+            self.xmls.append(open(path, 'rb').read())
+            d = os.path.dirname(os.path.abspath(path))
+            for _ in range(4):
+                self.roots.append(d)
+                d = os.path.dirname(d)
+        else:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+            from sc2forge import reader
+            files = reader.read_archive(path)
+            self.files = {_norm_asset(n): d for n, d in files.items()}
+            self.xmls = [d for n, d in self.files.items() if n.endswith('sounddata.xml') and d]
+        if sounds_dir:
+            self.roots.insert(0, sounds_dir)
+        if not self.xmls:
+            raise ValueError('no SoundData.xml found in %s' % path)
+
+    def audio(self, ref):
+        key = _norm_asset(ref)
+        if self.files is not None:
+            if key in self.files:
+                return self.files[key]
+            base = key.rsplit('/', 1)[-1]
+            hits = [d for n, d in self.files.items() if n.rsplit('/', 1)[-1] == base]
+            return hits[0] if len(hits) == 1 else None
+        for root in self.roots:
+            cand = os.path.join(root, *key.split('/'))
+            if os.path.isfile(cand):
+                return open(cand, 'rb').read()
+            # case-insensitive fallback
+            cur = root
+            ok = True
+            for part in key.split('/'):
+                try:
+                    names = {n.lower(): n for n in os.listdir(cur)}
+                except OSError:
+                    ok = False
+                    break
+                if part not in names:
+                    ok = False
+                    break
+                cur = os.path.join(cur, names[part])
+            if ok and os.path.isfile(cur):
+                return open(cur, 'rb').read()
+        if self.roots:
+            base = key.rsplit('/', 1)[-1]
+            hits = []
+            for root in self.roots[:1] if len(self.roots) == 1 else self.roots[-1:]:
+                for dp, _dn, fns in os.walk(root):
+                    hits += [os.path.join(dp, fn) for fn in fns if fn.lower() == base]
+            if len(hits) == 1:
+                return open(hits[0], 'rb').read()
+        return None
+
+
+def _sound_assets(xml_bytes):
+    """[(sound id, asset file, [animation names from FacialAnim/PortraitAnim])] for assets that name an animation."""
+    import xml.etree.ElementTree as ET
+    out = []
+    root = ET.fromstring(xml_bytes.lstrip(b'\xef\xbb\xbf'))
+    for snd in root.iter('CSound'):
+        sid = snd.get('id') or '?'
+        for asset in snd.findall('AssetArray'):
+            f = asset.get('File')
+            anims = [asset.get('FacialAnim'), asset.get('PortraitAnim')]
+            for child in asset:
+                if child.tag == 'File' and not f:
+                    f = child.get('value')
+                if child.tag in ('FacialAnim', 'PortraitAnim'):
+                    anims.append(child.get('value'))
+            names = []
+            for a in anims:
+                if a and a.strip() and a.strip() not in names:
+                    names.append(a.strip())
+            if f and names:
+                out.append((sid, f, names))
+    return out
+
+
+def talk_length_rows(sl, model, T, source):
+    """GEN-PORTRAIT-30: WARN when a sound asset's FacialAnim/PortraitAnim names a sequence of this model that is
+    longer than the asset's sound length minus 0.1 s. Returns rows (status, rule, message)."""
+    seqs = {}
+    for s in _deref(sl, getattr(model, 'sequences', None)):
+        name = T(getattr(s, 'name', '')).strip()
+        seqs[name] = (int(getattr(s, 'anim_ms_end', 0)) - int(getattr(s, 'anim_ms_start', 0))) / 1000.0
+    rows = []
+    checked = 0
+    warned = 0
+    missing = []
+    unreadable = []
+    unmatched = set()
+    seen = set()
+    for xml in source.xmls:
+        for sid, f, names in _sound_assets(xml):
+            for anim in names:
+                if anim not in seqs:
+                    unmatched.add(anim)
+                    continue
+                key = (sid, _norm_asset(f), anim)
+                if key in seen:
+                    continue
+                seen.add(key)
+                data = source.audio(f)
+                dur = audio_duration_seconds(data) if data is not None else None
+                if data is None:
+                    missing.append(os.path.basename(f.replace('\\', '/')))
+                    continue
+                if dur is None:
+                    unreadable.append(os.path.basename(f.replace('\\', '/')))
+                    continue
+                checked += 1
+                seq_len = seqs[anim]
+                limit = dur - TALK_END_MARGIN_S
+                if seq_len > limit + 1e-6:
+                    warned += 1
+                    rows.append(('WARN', 'GEN-PORTRAIT-30',
+                                 'sound %s: sequence %r is %.3f s, longer than its sound %.3f s minus %.1f s (limit %.3f s); '
+                                 'the engine cuts the talk animation when the sound ends, so fit the sequence to this line'
+                                 % (sid, anim, seq_len, dur, TALK_END_MARGIN_S, max(limit, 0.0))))
+    if checked and not warned:
+        rows.append(('PASS', 'GEN-PORTRAIT-30',
+                     '%d sound asset/sequence pair(s) checked: every named talk sequence ends at least %.1f s before its sound'
+                     % (checked, TALK_END_MARGIN_S)))
+    elif not checked and not warned and not missing and not unreadable:
+        rows.append(('INFO', 'GEN-PORTRAIT-30', 'no sound asset names a sequence of this model via FacialAnim/PortraitAnim'))
+    if missing:
+        rows.append(('INFO', 'GEN-PORTRAIT-30',
+                     '%d sound asset(s): sound file not found, length unknown: %s'
+                     % (len(missing), ', '.join(sorted(set(missing))[:8]))))
+    if unreadable:
+        rows.append(('INFO', 'GEN-PORTRAIT-30',
+                     '%d sound asset(s) skipped because the audio length could not be read (WAV, Ogg Vorbis and Ogg Opus are read): %s'
+                     % (len(unreadable), ', '.join(sorted(set(unreadable))[:8]))))
+    if unmatched:
+        rows.append(('INFO', 'GEN-PORTRAIT-30',
+                     'animation name(s) in FacialAnim/PortraitAnim that are not sequences of this model (not checked): %s'
+                     % ', '.join(sorted(unmatched)[:12])))
+    return rows
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0], epilog=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1541,9 +1747,25 @@ def main(argv=None):
     ap.add_argument('--max-verts', type=int, default=8000)
     ap.add_argument('--max-bytes', type=int, default=1_500_000)
     ap.add_argument('--textures-dir', default=None, help='optional extra directory to resolve portrait .dds textures')
+    ap.add_argument('--sound-data', default=None,
+                    help='GEN-PORTRAIT-30: SoundData.xml, unpacked map/mod folder, or .SC2Map/.SC2Mod archive; WARNs when a '
+                         'sound asset names (FacialAnim/PortraitAnim) a sequence of the model that is longer than the sound minus 0.1 s')
+    ap.add_argument('--sounds-dir', default=None,
+                    help='optional folder that holds the audio files named in --sound-data (when they are not beside it)')
     C.add_m3studio_arg(ap)
     a = ap.parse_args(argv)
     io = C.load_io_m3(a.m3studio)
+
+    sound_source = None
+    if a.sound_data:
+        try:
+            sound_source = _SoundSource(a.sound_data, a.sounds_dir)
+        except Exception as e:
+            print(f'--sound-data {a.sound_data}: cannot read sound data: {type(e).__name__}: {e}')
+            return 1
+    elif a.sounds_dir:
+        print('--sounds-dir needs --sound-data')
+        return 1
 
     rc = 0
     out = []
@@ -1554,6 +1776,8 @@ def main(argv=None):
             rows = check_portrait(sl, model, file_size=os.path.getsize(p), unit_mode=a.unit,
                                   max_bones=a.max_bones, max_verts=a.max_verts, max_bytes=a.max_bytes,
                                   model_path=p, textures_dir=a.textures_dir, io_m3=io)
+            if sound_source is not None:
+                rows = list(rows) + talk_length_rows(sl, model, lambda ref: C.text(ref, sl), sound_source)
             nf = sum(s == 'FAIL' for s, _, _ in rows)
             nw = sum(s == 'WARN' for s, _, _ in rows)
             if nf:

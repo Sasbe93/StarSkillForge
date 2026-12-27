@@ -145,6 +145,23 @@ All six checks below run in portrait mode of `tools/sc2model/portrait_check.py` 
 
 ---
 
+## 15. Flipbook/video portrait talk animations (`GEN-PORTRAIT-30`, `GEN-PORTRAIT-31`)
+
+A video cannot be played directly as a unit portrait; a video-based portrait is built as a flipbook: the video frames are stored in texture atlases and played back by the portrait model's `Stand` and `Talk` sequences. The portrait rules above (looping sequences, framing, accepted look) also apply to flipbook portraits.
+
+- **Talk sequence per voice line (`GEN-PORTRAIT-30`):** the engine cuts a portrait's talk animation when the voice sound ends. Build **one talk sequence per voice line**, with **unique sequence names** (`Talk`, `Talk B`, `Talk C`, ...). Numbered names such as `Talk 01` are random variants of the same animation, not separate per-line animations.
+  - Each talk sequence is **at most the sound length minus 0.1 s**, **ends on the idle frame**, and has its **mouth openings aligned to the audio peaks** of that line.
+  - Wire each line's `SoundData` asset via `FacialAnim`/`PortraitAnim` to its own sequence.
+  - **Status:** the cut at the sound end was observed in game; per-line talk sequences are **not yet confirmed in game**.
+  - **Static check:** `python3 tools/sc2model/portrait_check.py <Portrait>.m3 --sound-data <SoundData.xml | unpacked map/mod folder | .SC2Map/.SC2Mod>` warns when a sequence named by a sound asset's `FacialAnim`/`PortraitAnim` is longer than that sound asset's length minus 0.1 s. Sound lengths are read from WAV, Ogg Vorbis and Ogg Opus; a sound file that is not found is reported as INFO "sound file not found, length unknown". The check does not judge the end frame or the alignment to audio peaks.
+- **Talk endings and the loop wrap (`GEN-PORTRAIT-31`):** portrait sequences must loop (`GEN-PORTRAIT-01`), so in the gap between the sequence end and the sound end the first frames of the sequence play again.
+  - **Start talk sequences with idle-like frames**, so the wrap does not jump to an open mouth.
+  - **Never let a closing frame go past the idle pose** (for example a jaw or mandibles pinched tighter than idle): the following idle frame then reads as a brief reopening.
+  - **Measure** the relevant spread (mouth, jaw or mandible opening) per frame through the ending and the wrap into the first frames, and **replace over-closed frames with real source frames at idle width**.
+  - **Manual review** of the per-frame measurements and the preview; there is no static check.
+
+---
+
 ## Using `tools/sc2model/portrait_check.py`
 
 ```bash
@@ -195,3 +212,5 @@ python3 tools/selftest_portrait.py
 - **GEN-PORTRAIT-28** Engine limits for portrait looks: the StarCraft II portrait shader is Blinn-Phong style, with no PBR materials and no subsurface scattering. A realistic HDR look depends on the in-game lighting and environment reflection, so judge portrait materials in the game or in a render that matches it, and do not promise PBR or subsurface effects. Manual note; explain these limits before building a portrait look.
 - **GEN-PORTRAIT-29** Reference before stock lessons: before applying any stock-derived look lesson (for example eye glow, eye line in framing, or other features taken from a stock portrait), check the creature's own reference or design. Stock lessons adapt to the design; they never add, remove or reshape anatomy against it. A creature whose design has no eyes gets no eyes and no eye glow. Manual review.
 - [ ] Structural integrity: `python3 tools/sc2model/m3_struct_check.py <Portrait>.m3` exits `0`. A portrait can pass `portrait_check.py` and still crash the game when its unit is selected: `STC` anim_ref type indices by name (`SDFG` 11, `SDMB` 12), one `0xFFFF` `cameras_addon` entry per camera, `geometry_visible` on `MAT_` v17+, skinned flag `0x800` on bone lookup bones, `REGN.root_bone` = first lookup entry, no bone scale of exactly 0 (about 0.001 instead); after a crash, diff every section against the last model that worked in game (`docs/knowledge/sc2-m3-animation-design.md` section 12).
+- [ ] Flipbook/video portrait: one talk sequence per voice line with unique names (`Talk`, `Talk B`, `Talk C`, ...; numbered names like `Talk 01` are random variants), each at most the sound length minus 0.1 s, ending on the idle frame, mouth openings aligned to the audio peaks, and each line's `SoundData` asset wired via `FacialAnim`/`PortraitAnim` to its sequence; `portrait_check.py <Portrait>.m3 --sound-data <SoundData.xml | folder | archive>` reports no `GEN-PORTRAIT-30` WARN. The cut at the sound end was observed in game; per-line sequences are not yet confirmed in game (`GEN-PORTRAIT-30`).
+- [ ] Flipbook/video portrait: talk sequences start with idle-like frames, no closing frame goes past the idle pose (for example a jaw or mandibles pinched tighter than idle), and the relevant spread was measured per frame through the ending and the loop wrap; over-closed frames were replaced with real source frames at idle width (manual review, `GEN-PORTRAIT-31`).
