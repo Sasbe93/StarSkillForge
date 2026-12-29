@@ -24,6 +24,8 @@ Proof level: derived from static data checks and Blender previews of composed un
   - `TextureSelectByMatch` fills a slot with the matching texture of another slot (for example a normal map); it does not search and replace a named texture;
   - a part disappears without import only if the stock model already has an animation that hides it (for example a cover or deploy animation that removes a shield); check the model's sequences and visibility tracks before promising it;
   - before claiming a part can or cannot be hidden, check the model's regions, materials (blend mode, alpha test) and sequences; say "only partly possible" and show alternatives (use the host's own moving parts, a whole other stock model, or an imported part).
+- When a stock part must be isolated anyway, cut it into its **own small imported .m3** (only its geometry, the bones driving it, its material and a looping animation) and attach it by actor; reference the stock texture path instead of importing the texture when it already ships with a loaded dependency.
+- Mirroring an attachment with a negative actor scale is risky when its material is **single-sided** (backface culling and normals flip). Check the material's two-sided flag; if single-sided, build a separate right-side model from the source's own right part and state the extra size.
 
 ## 2. Choosing the host and the parts
 
