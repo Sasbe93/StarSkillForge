@@ -35,9 +35,13 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 Tick these lines when the map has a custom AI; otherwise mark the section as not applicable in the self-review.
 
 - [ ] Every AI faction can produce its worker, and shared units are allowed for every faction that lists them (`ai_unit_permissions`, `GEN-AI-05`).
-- [ ] The AI puts workers on minerals before building gas, adds gas only when existing gas buildings are staffed, refills non-depleted gas buildings without exceeding 3 workers per team building, and keeps workers from sitting idle (`GEN-AI-01` to `GEN-AI-04`).
-- [ ] The AI launches repeated waves based on army strength, retargets and regroups after an attack or a retreat; defense ignores harmless units and does not stop the rest of the AI update (`ai_defense_readiness`, `GEN-AI-06` to `GEN-AI-09`).
+- [ ] The AI puts workers on minerals before building gas, adds gas only when existing gas buildings are staffed, refills non-depleted gas buildings without exceeding 3 workers per team building, and keeps workers from sitting idle (`GEN-AI-01` to `GEN-AI-04`). `ai_economy` reports no FAIL.
+- [ ] The AI launches repeated waves based on army strength, retargets and regroups after an attack or a retreat; defense ignores harmless units and does not stop the rest of the AI update (`ai_defense_readiness`, `GEN-AI-06` to `GEN-AI-09`). Defense that treats every enemy unit near a hall as a threat is a FAIL unless `AI_DEFENSE_OK` documents the exception.
 - [ ] The AI finishes weakened enemies and does not idle at a staging point for more than 90 seconds when it knows enemy positions and has a sufficient force (`GEN-AI-10` to `GEN-AI-12`).
 - [ ] Every AI team has detection, sends mobile detectors with attacks and builds or sends detection against cloaked and burrowed enemies (`GEN-AI-13` to `GEN-AI-15`).
 - [ ] AI logs cover the whole game: minute snapshots without a fixed cap, worker activity, gas buildings, income, build orders, every attack wave, detectors, AI states and decision reasons (`ai_logging`, `GEN-AI-16` to `GEN-AI-18`).
+- [ ] Attack waves repeat for the whole game, based on army strength; waves retarget and finish weakened enemies (`ai_wave_terminal`, `ai_defense_readiness`, `GEN-AI-20`).
+- [ ] Every active ability of every AI-trained caster is autocast or issued by the script, and appears on the command card (`ai_caster_abilities`, `GEN-AI-21`).
+- [ ] No frequent periodic trigger iterates unbounded whole-map unit groups; AI players are staggered and bank saves are separate from heavy AI steps (`ai_periodic_budget`, `GEN-AI-22`).
+- [ ] The AI logs every wave launch, target choice, defense trigger and hold with a reason code; snapshots and important events cover the whole game, not only the last N events (`ai_decision_log`, `ai_logging`, `GEN-AI-23`).
 - [ ] The AI result is reported with its proof level: evaluated logged game, or static checks only (`GEN-AI-19`).

@@ -1344,7 +1344,10 @@
       "manual": "Flipbook/video portrait: no cross-clip splices inside one talk line. Splicing frames from a different clip mid-line causes a head-pose jump and breaks the sync with the audio; use the source clip's own continuation, even if it costs extra atlas cells. Manual checklist item (source clip per frame, frame-to-frame visual distance spikes)."
     },
     "GEN-AI-01": {
-      "manual": "Log every gas construction order with time, player, current mineral workers, total workers and stored minerals; flag any first gas order below the threshold. Static script review: every gas-construction branch depends on mineral worker counts."
+      "checks": [
+        "ai_economy"
+      ],
+      "partial": "Log every gas construction order with time, player, current mineral workers, total workers and stored minerals; flag any first gas order below the threshold. Static script review: every gas-construction branch depends on mineral worker counts. ai_economy finds recognized AI economy functions that build gas without a worker-count condition."
     },
     "GEN-AI-02": {
       "manual": "At each additional gas construction order, check the logged occupancy of all existing gas buildings with gas remaining. Each must have at least 2 workers, or the log must state an explicit exception reason."
@@ -1353,7 +1356,10 @@
       "manual": "No completed gas building with gas remaining has 0 workers for more than 15 seconds while the team has at least 6 mineral workers and the base is safe; no gas building exceeds 3 assigned workers across the team. Check the per-building occupancy and remaining gas in the log."
     },
     "GEN-AI-04": {
-      "manual": "In each minute's log, the total number of workers equals the sum of mutually exclusive activity categories. Flag an AI that has more than one worker idle for longer than 10 seconds in two consecutive minutes."
+      "checks": [
+        "ai_economy"
+      ],
+      "partial": "In each minute's log, the total number of workers equals the sum of mutually exclusive activity categories. Flag an AI that has more than one worker idle for longer than 10 seconds in two consecutive minutes. ai_economy finds recognized transfers of busy workers to gas without a ratio rule."
     },
     "GEN-AI-05": {
       "checks": [
@@ -1377,7 +1383,7 @@
       "checks": [
         "ai_defense_readiness"
       ],
-      "partial": "The check warns when a recognized defense branch uses an unfiltered unit group and returns from the update. The response to harmless units is verified in a runtime test."
+      "partial": "The check fails when a recognized defense branch uses an unfiltered unit group and returns from the update, unless the design note documents AI_DEFENSE_OK. The response to harmless units is verified in a runtime test."
     },
     "GEN-AI-10": {
       "manual": "Log the weakened flag, its reason and the time it became true. An attack or reinforcement starts within 30 seconds if the forces exist."
@@ -1389,10 +1395,16 @@
       "manual": "Fill the intelligence memory with minor structures in a test and confirm that a newly discovered hall is still remembered. With the whole map explored and no enemy known, the AI still chooses a patrol or search target."
     },
     "GEN-AI-13": {
-      "manual": "Static review of every possible AI team composition confirms at least one detector that the team is allowed to produce and whose prerequisites it can build. In a runtime log, a mobile detector exists within 120 seconds after the team reaches the required technology."
+      "checks": [
+        "ai_economy"
+      ],
+      "partial": "Static review of every possible AI team composition confirms at least one detector that the team is allowed to produce and whose prerequisites it can build. In a runtime log, a mobile detector exists within 120 seconds after the team reaches the required technology. ai_economy warns when a recognized scripted AI reaches no detector and hidden enemies are present."
     },
     "GEN-AI-14": {
-      "manual": "In a runtime test with a hidden enemy attacking, a detector reaches the location or static detection covers it within 60 seconds. Log the suspicion, the evidence and the time from suspicion to detection."
+      "checks": [
+        "ai_economy"
+      ],
+      "partial": "In a runtime test with a hidden enemy attacking, a detector reaches the location or static detection covers it within 60 seconds. Log the suspicion, the evidence and the time from suspicion to detection. ai_economy warns when a recognized scripted AI reaches no detector and hidden enemies are present."
     },
     "GEN-AI-15": {
       "manual": "Log the number of detectors per AI player and team every minute, and the detector count of every wave. At least 90% of waves launched after the team owns a mobile detector include one. A team without any detector may launch, but the missing detector must be logged."
@@ -1411,6 +1423,30 @@
     },
     "GEN-AI-19": {
       "manual": "Before delivery, evaluate at least one complete logged game against GEN-AI-01 to GEN-AI-18 and report which checks ran in game and which were static only. If no in-game test was possible, state that the AI is untested in game."
+    },
+    "GEN-AI-20": {
+      "checks": [
+        "ai_wave_terminal"
+      ],
+      "partial": "The check finds recognized attack flags that permanently disable later waves. Repeated waves, retargeting and finishing weakened enemies are verified in a runtime test."
+    },
+    "GEN-AI-21": {
+      "checks": [
+        "ai_caster_abilities"
+      ],
+      "partial": "The check compares active abilities of custom units named in the script with autocast data and script references. It cannot prove that a cast happens in game."
+    },
+    "GEN-AI-22": {
+      "checks": [
+        "ai_periodic_budget"
+      ],
+      "partial": "The check finds recognized frequent periodic triggers that reach unbounded whole-map unit groups. Staggering and actual performance are checked by review and in a stress test."
+    },
+    "GEN-AI-23": {
+      "checks": [
+        "ai_decision_log"
+      ],
+      "partial": "The check warns about missing decision reason codes and fails on recognized event logs that discard events. Completeness of every decision record is verified from a logged game."
     }
   }
 }

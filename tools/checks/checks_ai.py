@@ -1,7 +1,7 @@
 """Custom AI quality checks: faction unit permissions, whole-game snapshot logs, defense and attack readiness.
 
-Only recognized patterns are judged. Permission conflicts and hard snapshot limits FAIL; heuristic defense and
-attack-readiness findings only WARN. Scripts without these patterns pass.
+Only recognized patterns are judged. Permission conflicts and hard snapshot limits FAIL; unfiltered defense returns FAIL unless the design note documents
+AI_DEFENSE_OK; attack-readiness findings only WARN. Scripts without these patterns pass.
 
   python3 tools/checks/checks_ai.py script.galaxy [more.galaxy]
 """
@@ -515,9 +515,10 @@ def defense_findings(src):
                           if n != 'UnitGroupCount' and re.search(r'\b' + re.escape(n) + r'\s*\(\s*' + re.escape(var) + r'\b', c['cond'])]
                 if custom: break
                 if exits and re.search(r'Order|Issue', c['body']):
-                    out.append(('WARN', 'script line %d: defense in %s reacts to an unfiltered unit group and returns from the update; '
-                                'ignore harmless units such as creep tumours and scouts, and continue the remaining AI update'
-                                % (sc.line(c['pos']), f['name'])))
+                    out.append(('FAIL', 'script line %d: defense in %s reacts to an unfiltered unit group (any enemy unit near a hall) and '
+                                'returns from the update; ignore harmless units such as creep tumours, passive structures, workers and scouts, '
+                                'and continue the remaining AI update. A documented exception is AI_DEFENSE_OK: %s :: <reason> in the design note'
+                                % (sc.line(c['pos']), f['name'], f['name']), f['name']))
                 break
     return out
 
@@ -610,10 +611,19 @@ def register():
 
     @check('ai_defense_readiness', ['GEN-AI-07', 'GEN-AI-09'], 'static')
     def ai_defense_readiness(c):
-        """Warn when defense reacts to every enemy unit or attack readiness uses only raw unit counts."""
+        """Fail when defense reacts to every enemy unit near a hall and returns from the update (unless the design note documents AI_DEFENSE_OK); warn when attack readiness uses only raw unit counts."""
         rows = []
         for s in context_scripts(c): rows += defense_findings(s) + readiness_findings(s)
-        return result(rows, 'no unfiltered defense return or count-only attack readiness found')
+        import checks_ai_lessons as L
+        ov = L.overrides(L.notes_of(c), 'AI_DEFENSE_OK')
+        fixed = []
+        for r in rows:
+            why = L.overridden(ov, r[2]) if len(r) > 2 else None
+            if r[0] == 'FAIL' and why:
+                fixed.append(('PASS', r[1].split('. A documented')[0] + ': accepted by design note AI_DEFENSE_OK :: ' + why))
+            else:
+                fixed.append(r[:2])
+        return result(fixed, 'no unfiltered defense return or count-only attack readiness found')
 
 
 if __name__ == '__main__':
@@ -623,7 +633,8 @@ if __name__ == '__main__':
     for path in sys.argv[1:]:
         with open(path, encoding='utf-8', errors='replace') as fh: source = fh.read()
         for fn in (permission_findings, logging_findings, defense_findings, readiness_findings):
-            for st, msg in fn(source):
+            for row in fn(source):
+                st, msg = row[0], row[1]
                 print('%s %s: %s' % (st, os.path.basename(path), msg)); failed |= st == 'FAIL'
     sys.exit(1 if failed else 0)
 else:

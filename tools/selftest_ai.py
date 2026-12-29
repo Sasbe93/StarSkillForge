@@ -155,7 +155,7 @@ void fx_Tick () {
 '''),
 
     'filtered local defense and supply-based attacks': ('ai_defense_readiness', 'PASS', DEFENSE),
-    'unfiltered defense exits the update': ('ai_defense_readiness', 'WARN',
+    'unfiltered defense exits the update': ('ai_defense_readiness', 'FAIL',
         change(change(DEFENSE, 'Dead,Hidden,Structure,Worker', 'Dead,Hidden'),
                'UnitIssueOrder(fx_LocalDefender(p), OrderTargetingPoint(AbilityCommand("attack", 0), fx_home), c_orderQueueReplace);',
                'UnitGroupIssueOrder(army, OrderTargetingPoint(AbilityCommand("attack", 0), fx_home), c_orderQueueReplace); return;')),
@@ -218,7 +218,7 @@ MUTATION_CASES = [
     ('worker in removal list', ''),
     ('snapshot counter stops logging', ''),
     ('minute counter limits snapshots', ''),
-    ('unfiltered defense exits the update', 'WARN: '),
+    ('unfiltered defense exits the update', ''),
     ('attack readiness by raw unit count', 'WARN: '),
 ]
 
@@ -229,6 +229,7 @@ def mutations(c, sub, rewrite):
     for name, prefix in MUTATION_CASES:
         chk, _, source = CASES[name]
         out[prefix + 'AI: ' + name] = (chk, lambda source=source: rewrite(path, lambda t: t + '\n' + source))
+    out.update(__import__('selftest_ai_lessons').mutations(c, rewrite))
     return out
 
 
@@ -240,6 +241,7 @@ def status_matches(rows, expected):
 
 
 def run_tests(ok):
+    __import__('selftest_ai_lessons').run_tests(ok)
     import checks as K
     for name, (chk, expected, source) in CASES.items():
         ctx = types.SimpleNamespace(files={'MapScript.galaxy': source.encode('utf-8')}, script=source, manifest={})

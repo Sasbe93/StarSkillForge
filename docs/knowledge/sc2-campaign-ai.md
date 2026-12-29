@@ -26,4 +26,4 @@ computer slots (which builds and expands on its own) and `MapProject.scripted()`
 
 ## Custom scripted AI
 
-For a custom AI that manages its own economy and armies, see `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-19`).
+For a custom AI that manages its own economy and armies, see `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-23`).

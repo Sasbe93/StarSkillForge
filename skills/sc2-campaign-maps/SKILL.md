@@ -46,7 +46,7 @@ Feedback: game rule -> `docs/rules/*.md` with an id; measurable -> a check and f
 
 ## Custom AI behaviour
 
-When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-19`):
+When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-23`):
 
 - Minerals come first: build gas only after enough workers mine minerals, and refill every gas building that still has gas.
 - Every faction must be able to produce its worker, including workers shared by several factions.
