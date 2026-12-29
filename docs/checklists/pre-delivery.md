@@ -48,3 +48,5 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** The build ships an in-game unit test map that asserts the actually built features (unit data, weapons, abilities, AI behaviour) and logs PASS/FAIL for every assertion to a bank (GEN-TEST-01).
 - [ ] **BLOCKING:** Every assertion in the new and existing tests matches the current design decisions; no test asserts a superseded state (GEN-TEST-02).
 - [ ] **BLOCKING:** Every custom worker carrying resources returns them when right-clicking a drop-off, also when it is not gathering automatically; the unit test map covers this (GEN-WORKER-01).
+- [ ] **BLOCKING:** The build script embeds Galaxy code through raw strings or files, and the generated final script contains no string literal broken by a real newline (GEN-GALAXY-01).
+- [ ] **BLOCKING:** Every verifier ran a strict Galaxy compile check on the final build and cross-checked every UnitCreate call: unit id in UnitData and ActorData, existing player, point inside the playable bounds (galaxy_script, GEN-GALAXY-02).

@@ -1456,6 +1456,12 @@
     },
     "GEN-WORKER-01": {
       "manual": "Blocking manual delivery item: custom workers carrying resources return them when right-clicking a drop-off, also when not gathering automatically; verified by a script and data review and an in-game unit test."
+    },
+    "GEN-GALAXY-01": {
+      "manual": "Blocking manual delivery item: build scripts embed Galaxy code through raw strings or files, and the reviewer checks the build script and the generated script for broken string literals."
+    },
+    "GEN-GALAXY-02": {
+      "manual": "Blocking manual delivery item: every verifier runs a strict Galaxy compile check and cross-checks the unit, actor, player and playable bounds of every UnitCreate call."
     }
   }
 }

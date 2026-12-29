@@ -81,3 +81,7 @@ Working lesson: when the user still sees a rendering bug after a "fix", compare 
 
 ## Design coherence lesson
 Technical checks can pass while a mission still feels incoherent: overlapping resources or structures, enemy air or cloaked units with no reachable counter, silent >20 s waits after objective completion, and unexamined choices or non-obvious mechanics. Checks `colocated_placements`, `enemy_answers`, and `dead_pauses`, brief lines (`SYSTEM_VALUE`, `RESCUE_BUDGET`, `CHOICE_INTEGRITY`, `MAIN_BASE_RESERVE`), and self-review questions 11-14 enforce these before delivery.
+
+## Galaxy embedding and verification
+
+Embed Galaxy code only through raw strings or files (GEN-GALAXY-01). Every verifier runs the strict Galaxy compile check and the UnitCreate cross-checks (GEN-GALAXY-02); see docs/rules/general.md.
