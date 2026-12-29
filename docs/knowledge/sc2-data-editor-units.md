@@ -89,3 +89,9 @@ Every mod or map build ships an in-game unit test map under GEN-TEST-01; its ass
 - Effect actors and buttons reference only stock ids verified against the multiplayer catalog stack, or their own prefixed entries (GEN-MOD-02, GEN-MOD-04, GEN-MOD-09).
 - A behaviour Off event reverts with a 0.5 to 1.0 s blend even when the On event uses no tint (GEN-MOD-10).
 - In-game tests compare numeric catalog values with StringToFixed and an epsilon; timed tests start harvesting at t=0 and check asynchronous side effects in a later phase (GEN-TEST-01).
+
+## Sizes, friendly force attacks and the buff bar
+
+- Restore all size-related fields together and compare them with the stock data; inherited values also count (GEN-SIZE-01).
+- Keep stock-style weapon TargetFilters so the player can force-attack friendly units and structures (GEN-FORCE-01).
+- Hide internal marker and timer behaviours; give every visible behaviour a name, tooltip and icon (GEN-BUFF-01).

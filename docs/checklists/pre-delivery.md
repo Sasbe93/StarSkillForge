@@ -62,3 +62,6 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** Effect actors and buttons reference only stock ids verified against the multiplayer catalog stack or their own prefixed entries (GEN-MOD-02, GEN-MOD-04, GEN-MOD-09).
 - [ ] **BLOCKING:** Every behaviour Off event reverts with a 0.5 to 1.0 s blend, even when the On event uses no tint (GEN-MOD-10).
 - [ ] **BLOCKING:** No generated build script expanded an escape sequence \n inside a Galaxy string literal into a real newline (GEN-GALAXY-01).
+- [ ] **BLOCKING:** Every unit or building restored to stock size matches the stock model scale, Footprint, PlacementFootprint, Radius, SeparationRadius, MinimapRadius and SelectionRadius; restored_stock_size passes and size tests check footprint and placement size (GEN-SIZE-01).
+- [ ] **BLOCKING:** Custom attacking units can force-attack own and allied units and structures; every force_attack_filters warning is fixed or documented, and the unit tests include a force-attack-on-own-unit check (GEN-FORCE-01).
+- [ ] **BLOCKING:** behavior_display passes: internal behaviours are hidden, every visible behaviour has a name, tooltip and icon, and the buff bar shows no Unknown entry (GEN-BUFF-01).

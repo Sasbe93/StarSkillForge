@@ -1450,7 +1450,7 @@
       "partial": "The check warns about missing decision reason codes and fails on recognized event logs that discard events. Completeness of every decision record is verified from a logged game."
     },
     "GEN-TEST-01": {
-      "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase."
+      "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase. Size tests must also cover footprint and placement size, and custom attacking units need a force-attack-on-own-unit test."
     },
     "GEN-TEST-02": {
       "manual": "Blocking manual delivery item: the reviewer compares every assertion, including earlier automated tests, with the current design decisions and removes assertions of superseded states."
@@ -1478,6 +1478,23 @@
     },
     "GEN-ALT-01": {
       "manual": "Blocking manual delivery item: an alternative requested by the user is delivered alongside the unchanged approved version, and both remain available."
+    },
+    "GEN-SIZE-01": {
+      "checks": [
+        "restored_stock_size"
+      ],
+      "partial": "The check verifies Footprint and PlacementFootprint of units declared restored to stock size. Model scale and the radii are compared manually with the stock values."
+    },
+    "GEN-FORCE-01": {
+      "checks": [
+        "force_attack_filters"
+      ],
+      "partial": "The check warns about custom weapons whose own or locally inherited TargetFilters exclude friendly targets; the in-game test verifies the actual force attack."
+    },
+    "GEN-BUFF-01": {
+      "checks": [
+        "behavior_display"
+      ]
     }
   }
 }

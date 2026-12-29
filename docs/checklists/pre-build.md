@@ -42,3 +42,6 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] New portrait details match the reference design and add no invented anatomy (GEN-PORTRAIT-34); every test map is planned under GEN-PORTRAIT-10, and all UI art is planned against real stock references under GEN-PORTRAIT-11.
 - [ ] Stock ids planned for effect actors and buttons are verified against the multiplayer catalog stack; all others get their own prefixed entries (GEN-MOD-02, GEN-MOD-04, GEN-MOD-09).
 - [ ] Timed in-game tests are planned to start harvesting at t=0 and to check asynchronous trigger side effects in a later phase (GEN-TEST-01).
+- [ ] Restoring a unit or building to stock size is planned for model scale, footprint, placement footprint and every radius together (GEN-SIZE-01).
+- [ ] Custom weapons allow force attacks on own and allied targets like stock weapons (GEN-FORCE-01).
+- [ ] Internal helper behaviours are planned as hidden; every visible behaviour has a planned name, tooltip and icon (GEN-BUFF-01).

@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- Complete restoration of stock size (GEN-SIZE-01, check restored_stock_size). Problem: restoring only the model scale could leave a custom larger footprint in place. Fix: every size-related field must be restored together, the new check fails when a unit declared restored keeps a custom footprint or placement footprint, and size tests check both footprints.
+- Force attacks on friendly targets (GEN-FORCE-01, check force_attack_filters). Problem: custom weapons could exclude friendly targets and prevent force attacks that stock units allow. Fix: weapon filters must keep friendly targets available, the new check warns about filters that exclude them without documentation, and unit tests include a force-attack-on-own-unit check.
+- Behaviour display (GEN-BUFF-01, check behavior_display). Problem: visible internal behaviours could appear in the buff bar as Unknown entries. Fix: internal behaviours must be hidden, and every visible behaviour must have a name, a tooltip and an icon.
 - (a) Problem: Galaxy scripts failed when a local declaration followed an executable statement or a helper was called before its definition, and checking only one script could miss errors in another. Fix: local declarations go at the top of the function block, earlier calls need a forward declaration, and both the library and the embedded MapScript are compiled with strict plaxtony (EDITOR-08, GEN-MOD-07, GEN-GALAXY-02).
 - (b) Problem: in-game tests using exact string comparisons on CatalogFieldValueGet values failed because the engine returns strings such as "1.000000". Fix: numeric catalog values are compared with StringToFixed and an epsilon (GEN-TEST-01).
 - (c) Problem: timed tests could start harvesting late and check asynchronous trigger effects on the same tick as the order. Fix: timed tests start harvesting at t=0 and check asynchronous side effects in a later phase (GEN-TEST-01).

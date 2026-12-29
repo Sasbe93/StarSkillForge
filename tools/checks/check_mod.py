@@ -383,6 +383,8 @@ def run(path):
     # ---- GEN-SOUND-01 custom weapon attack sounds (launch/swing plus impact)
     sys.path.insert(0, HERE); import checks_attack_sound as CAS
     out += CAS.check_files(files, CAS.notes_near(path, files))
+    import checks_unit_content as CUC
+    out += CUC.mod_findings(files, path)
     return out
 
 
