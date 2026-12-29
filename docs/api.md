@@ -69,6 +69,50 @@ melee trigger. Targets: `docs/ladder-map-design.md`.
 - `m.sym_zone(kind, x, y)`: `InhibitorZoneSmall/Medium` or `AccelerationZoneSmall/Medium/Large` (ids from Blizzard maps), checked by `special_objects_clear` (GEN-RES-05).
 - `m.sym_sight_blocker(x, y, dress=None, scale, rotation)`: `PathingandSightBlocker2x2Doodad` (blocks ground pathing and sight, as on Kairos Junction) with an optional dressing doodad; also checked by `special_objects_clear`.
 
+## Loading screens (`GEN-LOADING-01`)
+`MapProject.build()` and `LadderProject.build()` automatically embed a loading screen in every map, including test maps.
+The image is generated from the final terrain and objects. Default output is a 1920x1080 DDS DXT1 image (about 1 MB)
+at `Assets\Textures\StarSkillForge\loading_screen.dds`, with MapInfo custom loading type and aspect-preserving scaling.
+
+```python
+# Mission, campaign or mod map: omit image to compose an image from this map.
+m.set_loading_screen(title='My Map', tip='Build an expansion early.')
+
+# Or supply a composed or generated image that may be redistributed with the map.
+m.set_loading_screen('output/MyMap/loading.png', title='My Map', tip='Build an expansion early.',
+                     body='Secure the northern ridge.', restart_tip='Fortify the ramps before advancing.')
+
+# Ladder or melee map: the image always comes from this map itself.
+m.set_loading_screen(title='My Ladder Map', tip='Scout early and take your natural expansion.')
+```
+
+| Call | Effect |
+|---|---|
+| `m.set_loading_screen(image=None, title=None, tip=None, body=None, restart_tip=None, size=(1920, 1080), fit='contain')` | Configures the loading screen written by `build()` and returns the project. Calling it again replaces the previous configuration. |
+| `sc2forge.loading_screen.apply(files, image=None, kind=None, title=None, tip=None, body=None, restart_tip=None, size=(1920, 1080), fit='contain')` | Adds or replaces the loading screen in an archive file dictionary, in place; returns the embedded image path. `files` maps backslash-separated archive paths to bytes. |
+
+- Ladder, melee and ranked maps use their own top-down view, north up, showing the playable area, starting locations, minerals and Vespene gas. Passing a custom `image` for one of these maps raises `ValueError`.
+- Missions, campaign maps and maps that use a mod get a composed image from the map by default, or a custom composed or generated image. `image` is a PNG/JPEG/TGA/DDS path, bytes or a PIL image (Pillow must be able to read it), at least 512x256.
+- `fit='contain'` (default) shows the whole custom image and fills unused areas with a dark background. `fit='cover'` fills the canvas and crops the edges. Neither stretches the image. Custom images are not overlaid with text; the game displays the title and tip from the strings.
+- `size` defaults to (1920, 1080). Width must be 512 to 4096 and height 256 to 4096; both must be multiples of 4.
+- Text is written to the English `GameStrings.txt` (`enUS.SC2Data\LocalizedData\GameStrings.txt`) as `LoadingScreen/Title`, `LoadingScreen/Tip`, and optionally `LoadingScreen/TextBody` (`body`) and `LoadingScreen/TipRestart` (`restart_tip`). Write English text without story spoilers. The title is one line of at most 60 characters; each other field has at most 300 characters and 5 lines. These are forge limits, not measured engine limits.
+- Omitted text keeps existing loading-screen text. Otherwise the title comes from the map name and the tip is a default for the map kind. Pass an empty string to remove an optional body or restart tip.
+- For `apply`, `kind` is `'mission'`, `'mod'`, `'ladder'`, `'melee'` or `'ranked'`; it defaults to the forge manifest kind, or `'mission'` if there is none. Changing `kind` does not bypass the check: a ladder map is still checked as a ladder map.
+
+```python
+from sc2forge import loading_screen, mpq, reader
+
+files = reader.read_map('output/MyMap/MyMap.SC2Map').files
+# Finish all terrain, object and GameStrings edits first.
+loading_screen.apply(files, kind='mission', title='My Map', tip='Build an expansion early.')
+mpq.write('output/MyMap/MyMap.SC2Map', files)
+```
+
+A standalone mod archive has no MapInfo and raises `ValueError` in `apply`; add the loading screen to each map that uses the mod.
+If the archive has no forge manifest, `apply` cannot record which image it wrote, and calling it again on the processed dictionary raises an error. Keep the original dictionary and start each run from a copy, or remove only the previously generated loading image after confirming its path.
+The blocking check `loading_screen` fails when the image is missing, unreadable, blank or in the wrong format, when the aspect ratio is not kept, when required text is missing or too long, or when a ladder image does not match the current map.
+This check is static; view the decoded image and verify the loading screen in game.
+
 ## Reading, measuring, rendering
 `sc2forge.reader.read_map(path)` (archive or component folder: `files`, `mapinfo()`, `objects()`, `heightmap()`,
 `ramps()`), `python3 tools/sc2/measure_maps.py MAPS --json out.json --render DIR`,
@@ -119,11 +163,11 @@ Writes `Base.SC2Data/GameData/{Unit,Abil,Effect,Behavior,Button,Actor,Model}Data
 from sc2forge.custom import Attach
 m.composed_model('VSF_WardModel', 'SensorTower', scale=1.5, tint=(80, 220, 210),
                  attachments=[Attach('XelNagaHalo', site='Overhead', scale=0.6, tint=None)], reason='...')
-m.custom_behavior('VSF_Slow', 'Name', 'Tooltip', duration=4, icon='Assets\\Textures\\btn-....dds', alignment='Negative', move_speed=0.6, attack_speed=0.85)
+m.custom_behavior('VSF_Slow', 'Name', 'Tooltip', duration=4, icon='Assets\Textures\btn-....dds', alignment='Negative', move_speed=0.6, attack_speed=0.85)
 m.custom_effect('VSF_Hit', 'damage', amount=40)                       # kinds: damage, modify_unit (life=, impact='Caster'|'Target'),
 m.custom_effect('VSF_Area', 'enum_area', radius=6, effect='VSF_Hit', filters='Ground;Player,Ally,Neutral,Missile,Dead')
 m.custom_effect('VSF_Cast', 'set', effects=['VSF_Area', ...])          #        apply_behavior (behavior=), set, enum_area
-m.custom_ability('VSF_Surge', 'Name', 'Tooltip', 'VSF_Cast', icon='Assets\\Textures\\btn-....dds', hotkey='E', energy=50, cooldown=20, life_cost=0, novel='...')
+m.custom_ability('VSF_Surge', 'Name', 'Tooltip', 'VSF_Cast', icon='Assets\Textures\btn-....dds', hotkey='E', energy=50, cooldown=20, life_cost=0, novel='...')
 m.custom_unit('VSF_Hero', 'Queen', 'Venn', model='VSF_HeroModel', fields={'LifeMax': 450, 'LifeStart': 450}, heroic=True,
               abilities=['VSF_Surge'], remove_abilities=['BurrowQueenDown'], remove_buttons=[8],
               buttons=[('VSF_Surge', 'VSF_Surge,Execute', 2, 3)], role='hero caster', showcase='...')

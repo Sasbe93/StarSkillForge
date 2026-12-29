@@ -5,6 +5,8 @@ description: Use before delivering any StarCraft II map built with StarSkillForg
 
 # Quality gate and delivery (StarSkillForge)
 
+Loading screens: the blocking `loading_screen` check (`GEN-LOADING-01`) must pass for every map, including test maps. Decode the embedded DDS from the delivered archive, for example with Pillow, and view it; read the `LoadingScreen/...` strings in the English GameStrings. A passing check is static only: ask the user to verify the loading screen in game until it has been seen there. See the [loading screen API](../../docs/api.md#loading-screens-gen-loading-01).
+
 Files: `docs/quality-system.md`, `docs/quality-bar.md`, `docs/checklists/pre-build.md`, `docs/checklists/pre-delivery.md`, `docs/review-prompt.md`, `docs/provenance.md`.
 
 > **Examples are for learning, never for copying.** Do not copy layout, terrain, story, names, numbers or triggers from any example mission, note or case (good or bad). Take only the principle. Accidentally reusing a few general ideas is fine.

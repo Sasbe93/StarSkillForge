@@ -7,6 +7,9 @@ description: Use when designing or building StarCraft II ladder/melee maps with 
 
 # SC2 ladder maps (StarSkillForge)
 
+## Loading screen
+Every ladder, melee and ranked map shows its own top-down view on the loading screen (`GEN-LOADING-01`). `LadderProject.build()` generates it from the final map. Set the English title and tip with `m.set_loading_screen(title='My Ladder Map', tip='Scout early and take your natural expansion.')`; do not pass a custom image. After editing the built map, regenerate the loading screen with `sc2forge.loading_screen.apply(files, kind='ladder')`. See the [loading screen API](../../docs/api.md#loading-screens-gen-loading-01).
+
 1. Read `AGENTS.md` in the StarSkillForge checkout and follow its workflow (fetch_external, selftest, checklists, provenance, brief, build, check, self-review, deliver).
 2. Also read `docs/rules/ladder-maps.md`, `docs/ladder-map-design.md`, `docs/terrain/measurements.md`,
    `docs/terrain/base-layout.md` and `data/ladder_measurements.json`. These are measured from real ladder maps, but

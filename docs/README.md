@@ -27,6 +27,7 @@ The ten parts of an exportable agent and where they live in this repository:
 | `funmap-patterns.md` | Optional Arcade / custom-game design patterns per type, with sources |
 | `terrain/measurements.md`, `terrain/base-layout.md` | Measured terrain and base numbers from Blizzard ladder maps |
 | `format/README.md` and the other files in `format/` | What the SC2 Editor expects in a map archive (components, terrain, objects, triggers, editor invisibility) |
+| [Loading screens](api.md#loading-screens-gen-loading-01) | Required loading image, title and tip for every map, including test maps (`GEN-LOADING-01` in `rules/general.md`, blocking check `loading_screen`) |
 | `custom-content-notes.md` | Custom units, abilities and models: partly implemented API and checks, planned parts (editor loading unverified) |
 | [`knowledge/blender-workflow.md`](knowledge/blender-workflow.md) | Blender quality standard: add-ons, headless viewing, textures, cameras, measurements, comparisons, videos, import and export |
 

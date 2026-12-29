@@ -7,6 +7,9 @@ description: Use when planning, building, fixing or delivering StarCraft II camp
 
 # SC2 campaign missions (StarSkillForge)
 
+## Loading screen
+Every mission map, including test maps, needs its own loading screen (`GEN-LOADING-01`). `MapProject.build()` composes one automatically. To use a fitting composed or generated image, call `m.set_loading_screen('output/MyMap/loading.png', title='My Map', tip='Build an expansion early.')` before building. Choose the image or composition that fits the mission, use only redistributable images, and keep the English text free of story spoilers. See the [loading screen API](../../docs/api.md#loading-screens-gen-loading-01).
+
 The repository is the source of truth. This skill only routes you there.
 
 1. Open the StarSkillForge checkout and read `AGENTS.md` completely. Follow its numbered workflow. Do not skip steps.

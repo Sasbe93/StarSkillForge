@@ -9,6 +9,9 @@ description: Use when giving a StarCraft II unit, building, doodad or effect a c
 
 For Blender viewing, texture inspection, previews, measurements, import and export, follow the [Blender workflow](../../docs/knowledge/blender-workflow.md).
 
+## Loading screens for test maps
+Every model test map needs a loading screen, like any other map (`GEN-LOADING-01`). The forge builders add one automatically; for a direct archive build use `sc2forge.loading_screen.apply`. See the [loading screen API](../../docs/api.md#loading-screens-gen-loading-01).
+
 Content rules for units and abilities: see `sc2-new-content`. File-level work: see `sc2-editor`.
 
 Proof level: from Blizzard GameData (read locally) and public editor guides. Not tested in the SC2 Editor or in game. Items marked **(unverified)** were not confirmed.
