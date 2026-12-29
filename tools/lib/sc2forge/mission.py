@@ -952,11 +952,17 @@ class MapProject:
         return code
 
     def set_loading_screen(self, image=None, title=None, tip=None, body=None, restart_tip=None,
-                           size=(1920, 1080), fit='contain'):
+                           size=(1920, 1080), fit='contain', override=None):
         """Configure the loading screen written by build() (GEN-LOADING-01). image: PNG/JPEG/TGA/DDS path or PIL Image
-        for a mod or campaign map. Ladder maps always use their own top-down map. Text is English."""
+        for a mod or campaign map. Ladder maps use their own top-down map unless an explicit override
+        dict(source='composed' or 'custom', reason='...') is declared. Text is English."""
         self.loading_screen_options = dict(image=image, title=title, tip=tip, body=body, restart_tip=restart_tip,
                                            size=size, fit=fit)
+        if override is not None:
+            from . import loading_screen
+            problems = loading_screen.override_problems(override)
+            if problems: raise ValueError('loading screen: ' + '; '.join(problems))
+            self.loading_screen_options['override'] = dict(override)
         return self
 
     def build(self, out_path, write_components=True, tts=True):

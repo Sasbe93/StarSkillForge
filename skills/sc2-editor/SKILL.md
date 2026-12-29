@@ -8,7 +8,7 @@ description: Use for technical StarCraft II map file work with StarSkillForge - 
 # SC2 Editor technical work (StarSkillForge)
 
 ## Loading screens
-Every map needs an embedded loading screen (`GEN-LOADING-01`). When editing an archive file dictionary directly, finish the terrain, object and string edits, then call `sc2forge.loading_screen.apply(files, kind='mission', ...)` before writing the archive. It embeds a DDS DXT1 image and sets MapInfo and the English `LoadingScreen/...` strings. A standalone mod has no loading screen of its own; add one to every map that uses the mod. Do not replace MapInfo or GameStrings afterwards with older copies, because that removes the loading screen wiring. See the [loading screen API](../../docs/api.md#loading-screens-gen-loading-01).
+Every map needs an embedded loading screen (`GEN-LOADING-01`). When editing an archive file dictionary directly, finish the terrain, object and string edits, then call `sc2forge.loading_screen.apply(files, kind='mission', ...)` before writing the archive to a new output file; never overwrite the input archive. `apply` removes stale MPQ `(listfile)` and `(attributes)` entries, which `mpq.write` generates again. It embeds a DDS DXT1 image and sets MapInfo and the English `LoadingScreen/...` strings. A standalone mod has no loading screen of its own; add one to every map that uses the mod. Do not replace MapInfo or GameStrings afterwards with older copies, because that removes the loading screen wiring. See the [loading screen API](../../docs/api.md#loading-screens-gen-loading-01).
 
 - Start with `docs/format/README.md` (what the editor needs), then `components.md`, `terrain.md`, `objects.md`,
   `triggers.md` and `editor-invisibility.md` in `docs/format/`.

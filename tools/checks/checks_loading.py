@@ -96,6 +96,21 @@ def _ladder_errors(c, decoded, path, data):
     return errors
 
 
+def _override_errors(recorded, path, data):
+    from sc2forge import loading_screen as L
+    override = recorded.get('override')
+    errors = L.override_problems(override)
+    if errors: return errors
+    if recorded.get('source') != override['source']:
+        errors.append('loading screen override source %r differs from the recorded image source %r'
+                      % (override['source'], recorded.get('source')))
+    rp = recorded.get('path')
+    if not isinstance(rp, str) or rp.lower() != (path or '').lower() or data is None \
+            or recorded.get('sha256') != hashlib.sha256(data).hexdigest():
+        errors.append('override loading image differs from the image recorded at build time; rebuild the loading screen')
+    return errors
+
+
 @check('loading_screen', ['GEN-LOADING-01'], 'structural')
 def loading_screen(c):
     mi = c.mi; errors = []
@@ -120,7 +135,14 @@ def loading_screen(c):
         else:
             errs, decoded = _image_errors(data, path); errors += errs
 
-    if decoded is not None and c.kind == 'ladder':
+    recorded = c.manifest.get('loading_screen') if isinstance(c.manifest, dict) else None
+    declared = isinstance(recorded, dict) and 'override' in recorded
+    valid_override = False
+    if declared:
+        override_errors = _override_errors(recorded, path, data)
+        errors += override_errors
+        valid_override = not override_errors
+    if decoded is not None and c.kind == 'ladder' and not valid_override:
         errors += _ladder_errors(c, decoded, path, data)
 
     raw = _lookup(c.files, STRINGS)

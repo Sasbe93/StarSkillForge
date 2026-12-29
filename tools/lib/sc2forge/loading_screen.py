@@ -16,6 +16,8 @@ BACKGROUND = (18, 21, 27)
 FIELDS = {'title': 'LoadingScreen/Title', 'body': 'LoadingScreen/TextBody', 'tip': 'LoadingScreen/Tip',
           'restart_tip': 'LoadingScreen/TipRestart'}
 MELEE_KINDS = ('ladder', 'melee', 'ranked')
+# MPQ bookkeeping files: the archive writer generates them again.
+ARCHIVE_METADATA = ('(listfile)', '(attributes)')
 DEFAULT_TIPS = {
     'ladder': 'Scout early and keep every worker gathering while you expand.',
     'mission': 'Read your objectives on the left and defend your starting base while you gather resources.',
@@ -310,13 +312,32 @@ def _shorten(text, limit):
     return (cut or text[:limit - 3]) + '...'
 
 
+def override_problems(override):
+    """Problems with an explicit loading-screen override declaration."""
+    if not isinstance(override, dict):
+        return ["loading screen override must be an object with 'source' and 'reason'"]
+    errors = []
+    if override.get('source') not in ('composed', 'custom'):
+        errors.append("loading screen override source must be 'composed' or 'custom'")
+    reason = override.get('reason')
+    if not isinstance(reason, str) or not reason.strip():
+        errors.append('loading screen override needs a non-empty reason')
+    unknown = sorted(str(k) for k in set(override) - {'source', 'reason'})
+    if unknown:
+        errors.append('loading screen override has unknown fields: %s' % ', '.join(unknown))
+    return errors
+
+
 def apply(files, image=None, kind=None, title=None, tip=None, body=None, restart_tip=None,
-          size=DEFAULT_SIZE, fit='contain'):
+          size=DEFAULT_SIZE, fit='contain', override=None):
     """Add or replace the loading screen in an archive file dictionary, in place; return the embedded image path.
 
     image: PNG/JPEG/TGA/DDS path, bytes or PIL Image for a mod or campaign map. Without it, a ladder map gets its own
     top-down map and any other map gets a composition made from this map. kind defaults to the forge manifest.
+    override: dict(source='composed' or 'custom', reason='...'), recorded in the forge manifest; allows composed or
+    custom artwork on a map of any kind.
     Call it after the final terrain and objects are in files and before writing the archive.
+    Removes stale MPQ (listfile) and (attributes) entries, which the archive writer regenerates.
     """
     size = _valid_size(size)
     info_key = _find(files, 'MapInfo')
@@ -325,8 +346,18 @@ def apply(files, image=None, kind=None, title=None, tip=None, body=None, restart
     mkey = next((d + 'manifest.json' for d in reader.FORGE_DIRS if d + 'manifest.json' in files), None)
     meta = json.loads(files[mkey]) if mkey else {}
     kind = kind or meta.get('kind') or 'mission'
-    if kind in MELEE_KINDS and image is not None:
-        raise ValueError('loading screen: ladder and melee maps use their own top-down map; omit image (GEN-LOADING-01)')
+    if override is not None:
+        problems = override_problems(override)
+        if problems: raise ValueError('loading screen: ' + '; '.join(problems))
+        if not mkey:
+            raise ValueError('loading screen: an override needs a forge manifest (StarSkillForge\\manifest.json) to record it')
+        if override['source'] == 'custom' and image is None:
+            raise ValueError("loading screen: a 'custom' override requires image")
+        if override['source'] == 'composed' and image is not None:
+            raise ValueError("loading screen: a 'composed' override does not take image; use 'custom'")
+        override = dict(source=override['source'], reason=override['reason'].strip())
+    elif kind in MELEE_KINDS and image is not None:
+        raise ValueError('loading screen: ladder and melee maps use their own top-down map; omit image or declare an explicit override with a reason (GEN-LOADING-01)')
     skey = _find(files, STRINGS_PATH) or STRINGS_PATH
     existing = _parse_strings(files.get(skey, b''))
     given = dict(title=title, tip=tip, body=body, restart_tip=restart_tip)
@@ -355,8 +386,9 @@ def apply(files, image=None, kind=None, title=None, tip=None, body=None, restart
         canvas = fit_image(image, size, fit); source = 'custom'
     else:
         plain_title = re.sub(r'<[^>]*>', '', updates['LoadingScreen/Title']).strip()
-        canvas = compose_map(files, kind, plain_title, size)
-        source = 'minimap' if kind in MELEE_KINDS else 'composed'
+        compose_kind = 'mod' if override is not None else kind
+        canvas = compose_map(files, compose_kind, plain_title, size)
+        source = 'minimap' if kind in MELEE_KINDS and override is None else 'composed'
     dds = encode_dds(canvas)
 
     old = mi.get('loading_image', '')
@@ -380,5 +412,10 @@ def apply(files, image=None, kind=None, title=None, tip=None, body=None, restart
     files[skey] = _merge_strings(files.get(skey, b''), updates, remove)
     if mkey:
         meta['loading_screen'] = dict(path=ARCHIVE_PATH, source=source, size=list(size), sha256=hashlib.sha256(dds).hexdigest())
+        if override is not None:
+            meta['loading_screen']['override'] = override
         files[mkey] = json.dumps(meta, indent=1).encode()
+    # The writer refuses or would copy stale bookkeeping files; drop them so it regenerates them.
+    for name in [n for n in files if n.lower() in ARCHIVE_METADATA]:
+        del files[name]
     return ARCHIVE_PATH

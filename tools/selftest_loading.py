@@ -1,5 +1,5 @@
 """Loading screen mutation tests and build-helper tests (GEN-LOADING-01)."""
-import io, json, os, shutil, struct, sys, tempfile, types
+import hashlib, io, json, os, shutil, struct, sys, tempfile, types
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 for _p in ('tools', os.path.join('tools', 'checks'), os.path.join('tools', 'lib')):
@@ -108,6 +108,30 @@ def ladder_mutations(c):
     out['ladder loading screen shows another image'] = ('loading_screen', change_image)
     out['unrecorded ladder loading screen shows another image'] = ('loading_screen', change_unrecorded)
     out['ladder loading screen is stale after map change'] = ('loading_screen', change_terrain)
+
+    def artwork(override='absent', tamper=False):
+        def fn():
+            change_image()
+            ip = os.path.join(c, *L.ARCHIVE_PATH.split('\\'))
+            with open(ip, 'rb') as f: data = f.read()
+            mp = os.path.join(c, 'StarSkillForge', 'manifest.json')
+            with open(mp, encoding='utf-8') as f: d = json.load(f)
+            rec = dict(path=L.ARCHIVE_PATH, source='custom', size=[512, 256], sha256=hashlib.sha256(data).hexdigest())
+            if override != 'absent': rec['override'] = override
+            d['loading_screen'] = rec
+            with open(mp, 'w', encoding='utf-8') as f: json.dump(d, f)
+            if tamper:
+                im = Image.new('RGB', (512, 256), (80, 200, 20))
+                ImageDraw.Draw(im).rectangle((0, 0, 255, 255), fill=(20, 20, 200))
+                with open(ip, 'wb') as f: f.write(L.encode_dds(im))
+        return fn
+
+    out['ladder loading screen artwork has no override'] = ('loading_screen', artwork())
+    out['ladder loading screen override has no reason'] = ('loading_screen', artwork({'source': 'custom', 'reason': ' '}))
+    out['ladder loading screen override has an invalid source'] = ('loading_screen', artwork({'source': 'other', 'reason': 'Mod artwork.'}))
+    out['ladder loading screen override source differs'] = ('loading_screen', artwork({'source': 'composed', 'reason': 'Mod artwork.'}))
+    out['ladder loading screen override image was changed'] = (
+        'loading_screen', artwork({'source': 'custom', 'reason': 'Mod artwork.'}, tamper=True))
     return out
 
 
@@ -174,12 +198,162 @@ def run_tests(ok, comp, lcomp):
             except Exception as e:
                 ok(False, 'ladder loading screen at %dx%d: %r' % (size + (e,)))
 
+        try:
+            mk = next(d + 'manifest.json' for d in reader.FORGE_DIRS if d + 'manifest.json' in ladder)
+
+            def edit_manifest(files, fn):
+                out = dict(files)
+                meta = json.loads(out[mk]); fn(meta)
+                out[mk] = json.dumps(meta).encode()
+                return out
+
+            reason = 'This melee map is part of a mod and uses the mod artwork.'
+            for name, base in (('ladder', ladder), ('mission', mission)):
+                for source in ('composed', 'custom'):
+                    f = dict(base)
+                    L.apply(f, image=custom if source == 'custom' else None, size=(512, 256),
+                            override=dict(source=source, reason=reason))
+                    rec = json.loads(f[mk])['loading_screen']
+                    good, res = passed(f)
+                    ok(good and rec.get('source') == source and rec.get('override') == dict(source=source, reason=reason)
+                       and json.loads(f[mk]).get('kind') == json.loads(base[mk]).get('kind'),
+                       '%s map accepts an explicit %s loading-screen override %s' % (name, source, res))
+                    blank = dict(f)
+                    blank[L.ARCHIVE_PATH] = L.encode_dds(Image.new('RGB', (512, 256), (10, 10, 10)))
+                    bh = hashlib.sha256(blank[L.ARCHIVE_PATH]).hexdigest()
+                    blank = edit_manifest(blank, lambda m: m['loading_screen'].update(sha256=bh))
+                    ok(not passed(blank)[0], '%s %s override does not allow a blank loading image' % (name, source))
+                    if name == 'ladder':
+                        none = edit_manifest(f, lambda m: m['loading_screen'].pop('override'))
+                        ok(not passed(none)[0], 'ladder %s loading image without an override fails' % source)
+                        for bad in (None, True, {}, {'source': source}, {'source': source, 'reason': ''},
+                                    {'source': source, 'reason': 3}, {'source': 'minimap', 'reason': reason},
+                                    {'source': ['custom'], 'reason': reason}):
+                            changed = edit_manifest(f, lambda m, bad=bad: m['loading_screen'].update(override=bad))
+                            try:
+                                res = result(changed)
+                                failed = any(st == 'FAIL' for st, _ in res)
+                            except Exception as e:
+                                failed = False; print('  crash: %r' % e)
+                            ok(failed, 'ladder loading screen fails on invalid override %r' % (bad,))
+                        L.apply(f, size=(512, 256))
+                        rec = json.loads(f[mk])['loading_screen']
+                        good, res = passed(f)
+                        ok(good and rec['source'] == 'minimap' and 'override' not in rec,
+                           'reapplying without an override restores the ladder minimap %s' % res)
+            good, res = passed(ladder)
+            ok(good and json.loads(ladder[mk])['loading_screen']['source'] == 'minimap',
+               'default ladder loading screen shows its own minimap without an override %s' % res)
+            for name, (chk, _) in ladder_mutations(lcomp).items():
+                if 'override' not in name: continue
+                d = os.path.join(tmp, 'ladder_override_mutation')
+                shutil.rmtree(d, ignore_errors=True); shutil.copytree(lcomp, d)
+                ladder_mutations(d)[name][1]()
+                try:
+                    res = K.REGISTRY[chk]['fn'](K.Ctx(d))
+                    failed = any(st == 'FAIL' for st, _ in res)
+                except Exception as e:
+                    failed = False; print('  crash: %r' % e)
+                ok(failed, 'ladder loading screen reports a failure without crashing on "%s"' % name)
+        except Exception as e:
+            ok(False, 'loading screen override checks: %r' % e)
+
+        try:
+            from sc2forge import mpq
+            with open(os.path.join(ROOT, 'docs', 'api.md'), encoding='utf-8') as f:
+                doc = f.read()
+            fence = chr(96) * 3
+            snippets = [b.split(fence, 1)[0] for b in doc.split(fence + 'python\n')[1:]
+                        if "from sc2forge import loading_screen, mpq, reader" in b.split(fence, 1)[0]]
+            assert len(snippets) == 1, 'expected one existing-archive example in docs/api.md'
+            storm = reader._stormlib()
+            writers = [False] + ([True] if storm is not None else [])
+            for n, use_storm in enumerate(writers):
+                adir = os.path.join(tmp, 'archive_%d' % n)
+                source = os.path.join(adir, 'output', 'MyMap', 'MyMap.SC2Map')
+                target = os.path.join(adir, 'output', 'MyMap', 'MyMap_WithLoadingScreen.SC2Map')
+                os.makedirs(os.path.dirname(source))
+                initial = {k: v for k, v in mission.items() if k not in L.ARCHIVE_METADATA}
+                mpq.write(source, initial, prefer_stormlib=use_storm)
+                with open(source, 'rb') as f: before = f.read()
+                orig_read, orig_write = reader.read_map, mpq.write
+
+                def read_with_metadata(path):
+                    m = orig_read(path)
+                    if storm is not None and use_storm:
+                        m = reader.Map(reader._read_storm(storm, os.fspath(path)), m.path)
+                    else:
+                        m.files.setdefault('(listfile)', ('\r\n'.join(sorted(m.files)) + '\r\n').encode())
+                        m.files.setdefault('(attributes)', b'stale attributes')
+                    return m
+
+                observed = read_with_metadata(source).files
+                has_metadata = all(k in observed for k in L.ARCHIVE_METADATA)
+                direct = dict(observed)
+                L.apply(direct, size=(512, 256))
+                ok(has_metadata and not any(k in direct for k in L.ARCHIVE_METADATA),
+                   'loading screen helper removes stale MPQ bookkeeping files (StormLib=%s)' % use_storm)
+
+                old_cwd = os.getcwd()
+
+                def write_selected(path, files, prefer_stormlib=True):
+                    return orig_write(path, files, prefer_stormlib=use_storm)
+
+                reader.read_map = read_with_metadata
+                mpq.write = write_selected
+                try:
+                    os.chdir(adir)
+                    exec(compile(snippets[0], 'docs/api.md', 'exec'), {'__name__': '__main__'})
+                    with open(target, 'rb') as f: first_output = f.read()
+                    refused = False
+                    try:
+                        exec(compile(snippets[0], 'docs/api.md', 'exec'), {'__name__': '__main__'})
+                    except FileExistsError:
+                        refused = True
+                    same = snippets[0].replace('output/MyMap/MyMap_WithLoadingScreen.SC2Map', 'output/MyMap/MyMap.SC2Map')
+                    refused_same = False
+                    try:
+                        exec(compile(same, 'docs/api.md', 'exec'), {'__name__': '__main__'})
+                    except FileExistsError:
+                        refused_same = True
+                finally:
+                    os.chdir(old_cwd)
+                    reader.read_map, mpq.write = orig_read, orig_write
+
+                with open(source, 'rb') as f: after = f.read()
+                with open(target, 'rb') as f: target_after = f.read()
+                written = reader._read_storm(storm, target) if use_storm else reader.read_map(target).files
+                listing = set(written.get('(listfile)', b'').decode().splitlines())
+                good, res = passed(reader.read_map(target).files)
+                unchanged = all(written.get(k) == v for k, v in initial.items()
+                                if k not in (L.ARCHIVE_PATH, 'MapInfo', L.STRINGS_PATH)
+                                and not k.endswith('manifest.json'))
+                ok(before == after and refused and refused_same and first_output == target_after,
+                   'documented loading-screen example writes a new archive and never overwrites an existing one (StormLib=%s)' % use_storm)
+                bookkeeping = ((use_storm and '(attributes)' in written and '(listfile)' in written
+                                and written['(attributes)'] != observed.get('(attributes)'))
+                               or (not use_storm and '(attributes)' not in written))
+                listed = all(k in listing for k in written if k not in L.ARCHIVE_METADATA) if (use_storm or listing) else True
+                ok(good and unchanged and L.ARCHIVE_PATH in written and bookkeeping and listed,
+                   'documented loading-screen example regenerates archive bookkeeping and keeps other files (StormLib=%s) %s' % (use_storm, res))
+        except Exception as e:
+            ok(False, 'loading screen for an existing archive: %r' % e)
+
         def rejected(label, fn):
             try: fn()
             except (ValueError, FileNotFoundError): ok(True, label); return
             ok(False, label)
 
         rejected('loading screen helper refuses unrelated artwork on a ladder map', lambda: L.apply(dict(ladder), image=custom, kind='ladder'))
+        rejected('loading screen helper refuses an override without a reason',
+                 lambda: L.apply(dict(ladder), image=custom, override={'source': 'custom', 'reason': ''}))
+        rejected('loading screen helper refuses a custom override without an image',
+                 lambda: L.apply(dict(ladder), override={'source': 'custom', 'reason': 'Mod artwork.'}))
+        rejected('loading screen helper refuses a composed override with an image',
+                 lambda: L.apply(dict(ladder), image=custom, override={'source': 'composed', 'reason': 'Mod artwork.'}))
+        rejected('loading screen helper refuses an override that cannot be recorded',
+                 lambda: L.apply({k: v for k, v in ladder.items() if k not in [d + 'manifest.json' for d in reader.FORGE_DIRS]},
+                                 image=custom, override={'source': 'custom', 'reason': 'Mod artwork.'}))
         rejected('loading screen helper refuses overlong text', lambda: L.apply(dict(mission), title='Long title ' * 10))
         rejected('loading screen helper refuses a missing custom image', lambda: L.apply(dict(mission), image=os.path.join(tmp, 'missing.png')))
         rejected('loading screen helper refuses an undersized custom image', lambda: L.apply(dict(mission), image=Image.new('RGB', (256, 256))))

@@ -27,7 +27,7 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 - [ ] If Blender was used, the [Blender workflow](../knowledge/blender-workflow.md) and its checklist were followed; `python3 tools/lint_blender_addons.py --selftest` passes, and final previews come from the re-imported exported file and were viewed.
 
 ## Loading screens
-- [ ] The final map embeds its own loading screen, including test maps; a ladder or melee map shows its current top-down view. After any post-build changes to terrain or objects, the loading screen was regenerated. The blocking `loading_screen` check passes, and the embedded DDS decoded from the delivered archive and the title and tip were reviewed: fitting image, no stretching, no cut-off text, English and no story spoilers. The loading screen is listed for the in-game test until it has been seen in game (`GEN-LOADING-01`).
+- [ ] The final map embeds its own loading screen, including test maps; a ladder or melee map shows its current top-down view, unless the forge manifest declares a `loading_screen.override` whose source and reason were reviewed. After any post-build changes to terrain or objects, the loading screen was regenerated. The blocking `loading_screen` check passes, and the embedded DDS decoded from the delivered archive and the title and tip were reviewed: fitting image, no stretching, no cut-off text, English and no story spoilers. The loading screen is listed for the in-game test until it has been seen in game (`GEN-LOADING-01`).
 
 ## Custom AI (`docs/rules/ai.md`)
 

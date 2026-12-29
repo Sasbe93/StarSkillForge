@@ -82,31 +82,45 @@ m.set_loading_screen(title='My Map', tip='Build an expansion early.')
 m.set_loading_screen('output/MyMap/loading.png', title='My Map', tip='Build an expansion early.',
                      body='Secure the northern ridge.', restart_tip='Fortify the ramps before advancing.')
 
-# Ladder or melee map: the image always comes from this map itself.
+# Ladder or melee map: by default the image comes from this map itself.
 m.set_loading_screen(title='My Ladder Map', tip='Scout early and take your natural expansion.')
+
+# Explicit exception, for example a melee map that belongs to a mod.
+m.set_loading_screen('output/MyMap/loading.png', title='My Mod Map',
+                     override={'source': 'custom', 'reason': 'This melee map is part of a mod and uses the mod artwork.'})
 ```
 
 | Call | Effect |
 |---|---|
-| `m.set_loading_screen(image=None, title=None, tip=None, body=None, restart_tip=None, size=(1920, 1080), fit='contain')` | Configures the loading screen written by `build()` and returns the project. Calling it again replaces the previous configuration. |
-| `sc2forge.loading_screen.apply(files, image=None, kind=None, title=None, tip=None, body=None, restart_tip=None, size=(1920, 1080), fit='contain')` | Adds or replaces the loading screen in an archive file dictionary, in place; returns the embedded image path. `files` maps backslash-separated archive paths to bytes. |
+| `m.set_loading_screen(image=None, title=None, tip=None, body=None, restart_tip=None, size=(1920, 1080), fit='contain', override=None)` | Configures the loading screen written by `build()` and returns the project. Calling it again replaces the previous configuration. |
+| `sc2forge.loading_screen.apply(files, image=None, kind=None, title=None, tip=None, body=None, restart_tip=None, size=(1920, 1080), fit='contain', override=None)` | Adds or replaces the loading screen in an archive file dictionary, in place; returns the embedded image path. `files` maps backslash-separated archive paths to bytes. |
 
-- Ladder, melee and ranked maps use their own top-down view, north up, showing the playable area, starting locations, minerals and Vespene gas. Passing a custom `image` for one of these maps raises `ValueError`.
+- Ladder, melee and ranked maps use their own top-down view, north up, showing the playable area, starting locations, minerals and Vespene gas. Passing a custom `image` for one of these maps without an override raises `ValueError`.
+- `override={'source': 'custom', 'reason': '...'}` or `override={'source': 'composed', 'reason': '...'}` declares a different image for a map of any kind, for example a melee map that belongs to a mod. The reason must be non-empty English text. `'custom'` requires `image`; `'composed'` takes no image and creates the same composition as a mod map. Both helpers record it under `loading_screen.override` in `StarSkillForge\manifest.json`, together with the image path and SHA-256. An override cannot be recorded without a forge manifest, so `apply` raises `ValueError` in that case. To return to the default, call the helper again without `override`. The check still requires a valid image, title and tip, and the image must match the recorded override. A ladder map without an override must still show its own minimap.
 - Missions, campaign maps and maps that use a mod get a composed image from the map by default, or a custom composed or generated image. `image` is a PNG/JPEG/TGA/DDS path, bytes or a PIL image (Pillow must be able to read it), at least 512x256.
 - `fit='contain'` (default) shows the whole custom image and fills unused areas with a dark background. `fit='cover'` fills the canvas and crops the edges. Neither stretches the image. Custom images are not overlaid with text; the game displays the title and tip from the strings.
 - `size` defaults to (1920, 1080). Width must be 512 to 4096 and height 256 to 4096; both must be multiples of 4.
 - Text is written to the English `GameStrings.txt` (`enUS.SC2Data\LocalizedData\GameStrings.txt`) as `LoadingScreen/Title`, `LoadingScreen/Tip`, and optionally `LoadingScreen/TextBody` (`body`) and `LoadingScreen/TipRestart` (`restart_tip`). Write English text without story spoilers. The title is one line of at most 60 characters; each other field has at most 300 characters and 5 lines. These are forge limits, not measured engine limits.
 - Omitted text keeps existing loading-screen text. Otherwise the title comes from the map name and the tip is a default for the map kind. Pass an empty string to remove an optional body or restart tip.
-- For `apply`, `kind` is `'mission'`, `'mod'`, `'ladder'`, `'melee'` or `'ranked'`; it defaults to the forge manifest kind, or `'mission'` if there is none. Changing `kind` does not bypass the check: a ladder map is still checked as a ladder map.
+- For `apply`, `kind` is `'mission'`, `'mod'`, `'ladder'`, `'melee'` or `'ranked'`; it defaults to the forge manifest kind, or `'mission'` if there is none. Changing `kind` does not bypass the check: a ladder map is still checked as a ladder map unless it declares an `override`.
 
 ```python
+import os
 from sc2forge import loading_screen, mpq, reader
 
-files = reader.read_map('output/MyMap/MyMap.SC2Map').files
+source = 'output/MyMap/MyMap.SC2Map'
+target = 'output/MyMap/MyMap_WithLoadingScreen.SC2Map'
+# Never overwrite the input archive or any other existing file.
+if os.path.lexists(target):
+    raise FileExistsError('choose a new output file: ' + target)
+files = dict(reader.read_map(source).files)
 # Finish all terrain, object and GameStrings edits first.
-loading_screen.apply(files, kind='mission', title='My Map', tip='Build an expansion early.')
-mpq.write('output/MyMap/MyMap.SC2Map', files)
+# apply removes the MPQ bookkeeping files (listfile) and (attributes); mpq.write generates them again.
+loading_screen.apply(files, title='My Map', tip='Build an expansion early.')
+mpq.write(target, files)
 ```
+
+`apply` removes stale root-level `(listfile)` and `(attributes)` entries from `files`. StormLib generates both again when writing; the pure-Python writer generates a new `(listfile)` and omits `(attributes)`. Other files are kept. Omit `kind` to use the kind recorded in the forge manifest.
 
 A standalone mod archive has no MapInfo and raises `ValueError` in `apply`; add the loading screen to each map that uses the mod.
 If the archive has no forge manifest, `apply` cannot record which image it wrote, and calling it again on the processed dictionary raises an error. Keep the original dictionary and start each run from a copy, or remove only the previously generated loading image after confirming its path.
