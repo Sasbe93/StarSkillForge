@@ -786,6 +786,11 @@
         "custom_content"
       ]
     },
+    "GEN-SOUND-01": {
+      "checks": [
+        "attack_sounds"
+      ]
+    },
     "MIS-AREA-BUFF-01": {
       "checks": [
         "area_buffs"

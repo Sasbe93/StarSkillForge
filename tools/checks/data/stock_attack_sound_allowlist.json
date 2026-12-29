@@ -1,0 +1,848 @@
+{
+ "note": "Stock calibration only: unchanged stock data. Custom weapons never use this allowlist.",
+ "categories": {
+  "missing stock id": "The stock actor references a sound id that does not exist in stock data, and no other sound resolves.",
+  "suicide": "Suicide weapon: the explosion or death plays a single sound.",
+  "non-damage": "The weapon deals no damage itself; it launches units, issues orders, or modifies units.",
+  "dummy": "Dummy, fake or tracking weapon used to start or display another action.",
+  "critter": "Critter or civilian weapon without a complete stock sound wiring.",
+  "model-event": "Part of the attack sound is a model animation event; the stock wiring has no separate sound for the other phase.",
+  "beam": "Beam or breath weapon with a start, loop, end or impact sound, without a full pair.",
+  "single impact": "Stock action actor plays a single sound in the impact slot, as many melee weapons do.",
+  "single launch": "Stock wiring plays a single launch or loop sound.",
+  "no stock sound": "Unchanged stock weapon with no attack sound wired in the stock catalogs."
+ },
+ "counts": {
+  "both": 438,
+  "one": 74,
+  "none": 24
+ },
+ "entries": [
+  {
+   "unit": "Sheep",
+   "weapon": "Sheep",
+   "status": "none",
+   "category": "critter",
+   "sounds": []
+  },
+  {
+   "unit": "Carrier",
+   "weapon": "InterceptorLaunch",
+   "status": "none",
+   "category": "non-damage",
+   "sounds": []
+  },
+  {
+   "unit": "SCV",
+   "weapon": "FusionCutter",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "SCV_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "SiegeTank",
+   "weapon": "90mmCannonsFake",
+   "status": "none",
+   "category": "dummy",
+   "sounds": [],
+   "occurrences": 2
+  },
+  {
+   "unit": "ThorAP",
+   "weapon": "LanceMissileLaunchers",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "250mmStrikeCannonsSound",
+    "Thor_HighImpactArtilleryOff_Armament1",
+    "Thor_HighImpactArtilleryOff_Armament2",
+    "Thor_HighImpactArtilleryOn_Armament1",
+    "Thor_HighImpactArtilleryOn_Armament2"
+   ]
+  },
+  {
+   "unit": "Baneling",
+   "weapon": "HotSBanelingExplode",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide"
+   ]
+  },
+  {
+   "unit": "Baneling",
+   "weapon": "VolatileBurstBuilding",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide"
+   ],
+   "occurrences": 4
+  },
+  {
+   "unit": "Baneling",
+   "weapon": "HotSBanelingExplodeBuilding",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide"
+   ]
+  },
+  {
+   "unit": "Queen",
+   "weapon": "AcidSpines",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "AcidSpines_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "AutoTestAttacker",
+   "weapon": "AutoTestAttackerWeapon",
+   "status": "none",
+   "category": "dummy",
+   "sounds": []
+  },
+  {
+   "unit": "NydusCanalCreeper",
+   "weapon": "DigesterCreepSprayWeapon",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Spell_CreepSpray_Loop",
+    "Spell_CreepSpray_NydusCreepSpoutBirth"
+   ]
+  },
+  {
+   "unit": "WarHound",
+   "weapon": "WarHoundMelee",
+   "status": "one",
+   "category": "single impact",
+   "sounds": [
+    "WarHound_MeleeAttackLaunch"
+   ]
+  },
+  {
+   "unit": "LurkerMPBurrowed",
+   "weapon": "LurkerMP",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "Lurker_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "Moopy",
+   "weapon": "MoopyStick",
+   "status": "none",
+   "category": "critter",
+   "sounds": []
+  },
+  {
+   "unit": "Replicant",
+   "weapon": "ReplicantWeapon",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "Probe_AttackImpact"
+   ]
+  },
+  {
+   "unit": "LocustMPFlying",
+   "weapon": "LocustMPFlyingSwoopWeapon",
+   "status": "none",
+   "category": "non-damage",
+   "sounds": [],
+   "occurrences": 2
+  },
+  {
+   "unit": "ScourgeMP",
+   "weapon": "ScourgeMPWeapon",
+   "status": "one",
+   "category": "single impact",
+   "sounds": [
+    "ScourgeMP_AttackImpact"
+   ]
+  },
+  {
+   "unit": "SlaynElemental",
+   "weapon": "SlaynElementalWeapon",
+   "status": "none",
+   "category": "no stock sound",
+   "sounds": []
+  },
+  {
+   "unit": "BypassArmorDrone",
+   "weapon": "BypassArmorDroneWeapon",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "Terran_FireSmall"
+   ],
+   "occurrences": 2
+  },
+  {
+   "unit": "Lurker",
+   "weapon": "Lurker",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "Lurker_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "LurkerBurrowed",
+   "weapon": "Lurker",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "Lurker_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "SS_TerraTron",
+   "weapon": "SS_TerraTronHeadTracking",
+   "status": "none",
+   "category": "dummy",
+   "sounds": []
+  },
+  {
+   "unit": "Scourge",
+   "weapon": "Suicide",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Scourge_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "SporeCannon",
+   "weapon": "SporeCannon",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "SporeCannon_AttackChargeUp0",
+    "SporeCannon_AttackChargeUp1",
+    "SporeCannon_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "TychusCommando",
+   "weapon": "TychusCommandoChaingun",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "Raven_AutoTurretAttackLaunch"
+   ]
+  },
+  {
+   "unit": "Selendis",
+   "weapon": "Selendis",
+   "status": "none",
+   "category": "non-damage",
+   "sounds": []
+  },
+  {
+   "unit": "SpiderMine",
+   "weapon": "VultureSpiderMines",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "VultureSpiderMineAttackImpact"
+   ]
+  },
+  {
+   "unit": "Omegalisk",
+   "weapon": "OmegaliskHeadAttack",
+   "status": "one",
+   "category": "single impact",
+   "sounds": [
+    "OmegaliskHeadAttackImpact"
+   ]
+  },
+  {
+   "unit": "Diamondback",
+   "weapon": "Diamondback",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "Diamondback_AttackImpact"
+   ]
+  },
+  {
+   "unit": "TestHero",
+   "weapon": "FusionCutter",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "SCV_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "HotSHunter",
+   "weapon": "HotSBanelingExplode",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide",
+    "VoidKerriganBaneling_Suicide"
+   ]
+  },
+  {
+   "unit": "HotSHunter",
+   "weapon": "HotSBanelingExplodeBuilding",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide",
+    "VoidKerriganBaneling_Suicide"
+   ]
+  },
+  {
+   "unit": "HotSHunter",
+   "weapon": "HotSBanelingLaunch",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "BanelingHunter_JumpLaunch"
+   ]
+  },
+  {
+   "unit": "HotSHunter",
+   "weapon": "HotSBanelingLaunchBuilding",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "BanelingHunter_JumpLaunch"
+   ]
+  },
+  {
+   "unit": "HotSSplitterlingBig",
+   "weapon": "HotSBanelingExplode",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide"
+   ]
+  },
+  {
+   "unit": "HotSSplitterlingBig",
+   "weapon": "HotSBanelingExplodeBuilding",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide"
+   ]
+  },
+  {
+   "unit": "HotSSplitterlingMedium",
+   "weapon": "HotSBanelingExplodeSmall",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide"
+   ]
+  },
+  {
+   "unit": "HotSSplitterlingMedium",
+   "weapon": "HotSBanelingExplodeBuildingSmall",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Baneling_Suicide"
+   ]
+  },
+  {
+   "unit": "KorhalPalaceTurret",
+   "weapon": "KorhalPalaceGate",
+   "status": "one",
+   "category": "single impact",
+   "sounds": [
+    "VikingFighter_AttackImpact"
+   ]
+  },
+  {
+   "unit": "MengskDiamondback",
+   "weapon": "MengskDiamondback",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "Diamondback_AttackImpact"
+   ]
+  },
+  {
+   "unit": "SpacePrisoner",
+   "weapon": "SpacePrisoner",
+   "status": "none",
+   "category": "critter",
+   "sounds": []
+  },
+  {
+   "unit": "SpacePrisonerBig",
+   "weapon": "SpacePrisonerBig",
+   "status": "none",
+   "category": "critter",
+   "sounds": []
+  },
+  {
+   "unit": "LeapingCritter",
+   "weapon": "LeapingCritter",
+   "status": "one",
+   "category": "single impact",
+   "sounds": [
+    "Hydralisk_MeleeAttackLaunch"
+   ]
+  },
+  {
+   "unit": "MengskWraith",
+   "weapon": "MengskWraithG",
+   "status": "one",
+   "category": "single impact",
+   "sounds": [
+    "Wraith_GroundAttackImpact"
+   ]
+  },
+  {
+   "unit": "UmojanLabMicrobot",
+   "weapon": "UmojanLabMicrobot",
+   "status": "one",
+   "category": "single launch",
+   "sounds": [
+    "Microbot_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "SpacePrisonerSpecial",
+   "weapon": "SpacePrisonerBig",
+   "status": "none",
+   "category": "critter",
+   "sounds": []
+  },
+  {
+   "unit": "Yeti",
+   "weapon": "YetiClaws",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Hydralisk_MeleeAttackLaunch",
+    "SnowBeast_AttackImpact"
+   ]
+  },
+  {
+   "unit": "YetiMomma",
+   "weapon": "YetiMommaClaws",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Hydralisk_MeleeAttackLaunch",
+    "SnowBeast_AttackImpact"
+   ]
+  },
+  {
+   "unit": "GiantYeti",
+   "weapon": "GiantYetiClaws",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "SnowBeast_AttackImpact"
+   ]
+  },
+  {
+   "unit": "ZurvanCore",
+   "weapon": "ZurvanDummy",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Zurvan_LB_WeaponCharge"
+   ]
+  },
+  {
+   "unit": "TitanMechAssault",
+   "weapon": "TitanMechGun",
+   "status": "one",
+   "category": "single impact",
+   "sounds": [
+    "TitanMech_ShootImpact"
+   ]
+  },
+  {
+   "unit": "TitanMechAssault",
+   "weapon": "TitanMechMissile",
+   "status": "none",
+   "category": "dummy",
+   "sounds": []
+  },
+  {
+   "unit": "SentryMine",
+   "weapon": "SentryMine",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "Terran_ExplosionSmall"
+   ]
+  },
+  {
+   "unit": "ZerusAlienTreeViper",
+   "weapon": "ZerusAlienTreeViper",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "TreeViper_attack"
+   ]
+  },
+  {
+   "unit": "SwarmHost",
+   "weapon": "LocustLaunch",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHost",
+   "weapon": "LocustLaunchPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostBurrowed",
+   "weapon": "LocustLaunch",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostBurrowed",
+   "weapon": "LocustLaunchPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostRooted",
+   "weapon": "LocustLaunch",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostRooted",
+   "weapon": "LocustLaunchPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitA",
+   "weapon": "LocustFlyingLaunch",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitA",
+   "weapon": "LocustFlyingLaunchPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitABurrowed",
+   "weapon": "LocustFlyingLaunch",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitABurrowed",
+   "weapon": "LocustFlyingLaunchPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitARooted",
+   "weapon": "LocustFlyingLaunch",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitARooted",
+   "weapon": "LocustFlyingLaunchPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitB",
+   "weapon": "LocustLaunchCreeper",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitB",
+   "weapon": "LocustLaunchCreeperPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitBBurrowed",
+   "weapon": "LocustLaunchCreeper",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitBBurrowed",
+   "weapon": "LocustLaunchCreeperPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitBRooted",
+   "weapon": "LocustLaunchCreeper",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "SwarmHostSplitBRooted",
+   "weapon": "LocustLaunchCreeperPressurizedGlands",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Infestor_InfestedTerranAttackLaunch",
+    "SwarmHost_SpawnLaunch"
+   ]
+  },
+  {
+   "unit": "Talis",
+   "weapon": "Talis",
+   "status": "none",
+   "category": "missing stock id",
+   "sounds": []
+  },
+  {
+   "unit": "AmonAetherMawEpilogue03",
+   "weapon": "AetherMawAetherStormDummyWeapon",
+   "status": "none",
+   "category": "dummy",
+   "sounds": []
+  },
+  {
+   "unit": "MothershipAiur06",
+   "weapon": "MothershipAiur06Weapon",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "Mothership_AttackLaunch"
+   ]
+  },
+  {
+   "unit": "SOAPurifierBeamUnit",
+   "weapon": "SOAPurifierBeamWeapon",
+   "status": "none",
+   "category": "non-damage",
+   "sounds": []
+  },
+  {
+   "unit": "KaraxChampion",
+   "weapon": "ServitorStrike",
+   "status": "none",
+   "category": "dummy",
+   "sounds": []
+  },
+  {
+   "unit": "KaraxServitorWeaponA",
+   "weapon": "ServitorStrikeA",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "Karax_Servitor_BeamLoop",
+    "ServitorWeaponBeamA"
+   ]
+  },
+  {
+   "unit": "KaraxServitorWeaponB",
+   "weapon": "ServitorStrikeB",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "ServitorWeaponBeamB"
+   ]
+  },
+  {
+   "unit": "HybridGeneral",
+   "weapon": "HybridGeneral",
+   "status": "none",
+   "category": "no stock sound",
+   "sounds": []
+  },
+  {
+   "unit": "DisruptionWard",
+   "weapon": "DisruptorWeapon",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "Disruptor_AttackImpact"
+   ]
+  },
+  {
+   "unit": "FenixChampion",
+   "weapon": "FenixChampionWhirlwind",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "FenixChampionJumpImpact"
+   ]
+  },
+  {
+   "unit": "FenixSOA",
+   "weapon": "FenixChampionWhirlwind",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "FenixChampionJumpImpact"
+   ]
+  },
+  {
+   "unit": "Monitor",
+   "weapon": "MonitorFakeWeapon",
+   "status": "one",
+   "category": "beam",
+   "sounds": [
+    "SentryMonitor_TargetLock_Loop",
+    "SentryMonitor_TargetLock_On",
+    "SentryMonitor_TargetLock_Ping"
+   ]
+  },
+  {
+   "unit": "XelNagaConstruct",
+   "weapon": "XelNagaConstructAir",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "Colossus_AttackLaunch",
+    "XelNagaConstructBeam_AttackLaunch",
+    "XelNagaConstruct_AttackLaunch_A",
+    "XelNagaConstruct_AttackLaunch_B",
+    "XelNagaConstruct_AttackLaunch_C"
+   ]
+  },
+  {
+   "unit": "XelNagaConstruct",
+   "weapon": "XelNagaConstructWhirlwind",
+   "status": "one",
+   "category": "model-event",
+   "sounds": [
+    "XelNagaConstruct_AttackLaunch_A",
+    "XelNagaConstruct_AttackLaunch_B",
+    "XelNagaConstruct_AttackLaunch_C"
+   ]
+  },
+  {
+   "unit": "SOASuperTimeWarpUnit",
+   "weapon": "SOASuperTimeWarpMissileDefense",
+   "status": "none",
+   "category": "non-damage",
+   "sounds": []
+  },
+  {
+   "unit": "CarrierAiur",
+   "weapon": "InterceptorAiurLaunch",
+   "status": "none",
+   "category": "non-damage",
+   "sounds": []
+  },
+  {
+   "unit": "CarrierTaldarim",
+   "weapon": "InterceptorTaldarimLaunch",
+   "status": "none",
+   "category": "non-damage",
+   "sounds": []
+  },
+  {
+   "unit": "TechTreeCarrier",
+   "weapon": "InterceptorLaunch",
+   "status": "none",
+   "category": "non-damage",
+   "sounds": []
+  },
+  {
+   "unit": "InfestedExploder",
+   "weapon": "HotSBanelingExplode",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "InfestedCivilian_Explode"
+   ]
+  },
+  {
+   "unit": "InfestedExploder",
+   "weapon": "HotSBanelingExplodeBuilding",
+   "status": "one",
+   "category": "suicide",
+   "sounds": [
+    "InfestedCivilian_Explode"
+   ]
+  }
+ ]
+}

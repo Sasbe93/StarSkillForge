@@ -2066,3 +2066,11 @@ import checks_waves  # noqa: E402,F401
 import checks_coherence  # noqa: E402,F401
 import checks_ai  # noqa: E402,F401
 import checks_loading  # noqa: E402,F401
+import checks_attack_sound  # noqa: E402,F401
+
+@check('attack_sounds', ['GEN-SOUND-01'], 'static')
+def attack_sounds(c):
+    """GEN-SOUND-01: every custom weapon resolves a launch/swing sound and an impact sound, or inherits stock wiring
+    unchanged, or has an ATTACK_SOUND_OK note; silent typos, missing actors and model-event-only sounds without a note FAIL.
+    Static only."""
+    return checks_attack_sound.check_map(c)

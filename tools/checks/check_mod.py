@@ -380,6 +380,9 @@ def run(path):
     if sorted(deps) != sorted(components.DEPENDENCIES): F('mod dependencies are not exactly the multiplayer stack: %s' % deps)
     else: P('mod depends on the multiplayer stack only (Liberty, Swarm, Void, Void Multi)')
     out += sound_checks(files, prefix)
+    # ---- GEN-SOUND-01 custom weapon attack sounds (launch/swing plus impact)
+    sys.path.insert(0, HERE); import checks_attack_sound as CAS
+    out += CAS.check_files(files, CAS.notes_near(path, files))
     return out
 
 
