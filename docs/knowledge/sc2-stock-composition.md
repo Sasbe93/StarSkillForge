@@ -18,6 +18,12 @@ Proof level: derived from static data checks and Blender previews of composed un
   - at **cliff edges, ramps or terrain height changes** hidden parts can show;
   - **Walk, Attack, Birth, Death or breathing** can push hidden parts out through the cover; review every animation and prefer calm poses for hidden parts;
   - **shadow and selection bounds follow the whole model**, including hidden geometry; check the shadow and set the radii to the visible footprint.
+- Verified editor-only part control (`GEN-COMPOSE-02`):
+  - no stock actor message targets a single bone or region; SetVisibility, SetOpacity, SetScale, ModelSwap, TextureSelect*, ModelMaterialApply, AnimSetPaused and AnimSetTime act on the whole actor;
+  - a custom `CModel` can give one texture of a stock model its own slot (`TextureDeclares`) and swap only that texture; this **recolours** a part but does **not hide** it when the part's material is opaque (no alpha blend/test): a transparent replacement texture then shows as solid team colour, because opaque diffuse alpha drives team colour;
+  - `TextureSelectByMatch` fills a slot with the matching texture of another slot (for example a normal map); it does not search and replace a named texture;
+  - a part disappears without import only if the stock model already has an animation that hides it (for example a cover or deploy animation that removes a shield); check the model's sequences and visibility tracks before promising it;
+  - before claiming a part can or cannot be hidden, check the model's regions, materials (blend mode, alpha test) and sequences; say "only partly possible" and show alternatives (use the host's own moving parts, a whole other stock model, or an imported part).
 
 ## 2. Choosing the host and the parts
 
