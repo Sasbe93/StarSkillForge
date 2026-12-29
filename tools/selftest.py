@@ -600,6 +600,15 @@ def main():
             ok(rs3.returncode == 0, 'M3 structural check selftest (tools/selftest_m3_struct.py): %s' % ('; '.join(bad)[:300] or rs3.stderr[-300:]))
         else:
             print('SKIP M3 structural check selftest (tools/selftest_m3_struct.py): m3studio io_m3.py not found')
+        # 5f. sc2forge catalog output: no entry class may be dropped silently (CTurret was lost before)
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'lib'))
+        from sc2forge.custom import Catalog as _Cat
+        _c = _Cat(); _c._add('CTurret', 'VSF_SelftestTurret', None, ['<YawArc value="120"/>'])
+        ok('Base.SC2Data\\GameData\\TurretData.xml' in _c.files(), 'sc2forge writes CTurret entries to TurretData.xml')
+        _c = _Cat(); _c._add('CUnknownThing', 'VSF_SelftestUnknown', None, [])
+        try: _c.files(); _raised = False
+        except ValueError: _raised = True
+        ok(_raised, 'sc2forge raises on a catalog class without a file mapping instead of dropping it')
         # 6. repository
         for n in ('repo_clean', 'rules_traceability'):
             res = K.REGISTRY[n]['fn'](None); ok(all(s != 'FAIL' for s, _ in res), 'repository check %s: %s' % (n, '; '.join(m for s, m in res if s == 'FAIL')[:300]))

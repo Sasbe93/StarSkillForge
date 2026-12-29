@@ -19,7 +19,9 @@ SITES = {'Origin': 'SOpAttachOrigin', 'Center': 'SOpAttachCenter', 'Overhead': '
 FILES = {'CUnit': 'UnitData', 'CAbil': 'AbilData', 'CEffect': 'EffectData', 'CBehavior': 'BehaviorData', 'CButton': 'ButtonData',
          'CActor': 'ActorData', 'CModel': 'ModelData', 'CWeapon': 'WeaponData', 'CUpgrade': 'UpgradeData',
          'CValidator': 'ValidatorData', 'CRequirement': 'RequirementData', 'CRequirementNode': 'RequirementNodeData',
-         'CFootprint': 'FootprintData', 'CSound': 'SoundData', 'CTexture': 'TextureData'}
+         'CFootprint': 'FootprintData', 'CSound': 'SoundData', 'CTexture': 'TextureData', 'CTurret': 'TurretData',
+         'CMover': 'MoverData', 'CAccumulator': 'AccumulatorData', 'CTargetFind': 'TargetFindData', 'CItem': 'ItemData',
+         'CLoot': 'LootData', 'CAlert': 'AlertData', 'CDecalPack': 'DecalPackData'}
 
 def _family(cls):
     # requirement NODES (CRequirementOr, CRequirementCountUpgrade, ...) live in their own catalog (RequirementNodeData)
@@ -412,6 +414,9 @@ class Catalog:
 
     def files(self):
         out = {}
+        # GEN-CUSTOM: never drop an entry silently; a class without a catalog file mapping is a build error
+        lost = sorted({e[0] for e in self.entries if _family(e[0]) not in FILES} | {o[0] for o in self.overrides if _family(o[0]) not in FILES})
+        if lost: raise ValueError('no catalog file mapping for %s; add it to sc2forge.custom.FILES' % ', '.join(lost))
         for prefix, fname in FILES.items():
             ents = [e for e in self.entries if _family(e[0]) == prefix]
             ovs0 = [o for o in self.overrides if _family(o[0]) == prefix]

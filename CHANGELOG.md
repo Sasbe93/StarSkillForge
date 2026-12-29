@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- `sc2forge.custom`: catalog entries of classes without a file mapping (for example `CTurret`) were silently dropped; they now raise a build error, and `CTurret`, `CMover`, `CAccumulator`, `CTargetFind`, `CItem`, `CLoot`, `CAlert` and `CDecalPack` are mapped.
 - Isolating one stock part as its own small imported attachment model and the single-sided mirroring risk (`docs/knowledge/sc2-stock-composition.md`).
 - Verified limits of editor-only part control on stock models (`GEN-COMPOSE-02`, `docs/knowledge/sc2-stock-composition.md`): no per-bone actor messages, per-texture slots recolour but do not hide opaque parts, `TextureSelectByMatch` semantics, built-in hiding animations only.
 - Custom SC2 AI behaviour quality standards (`GEN-AI-01` to `GEN-AI-19` in `docs/rules/ai.md`, `data/rules.json`, `docs/checklists/pre-build.md`, `docs/checklists/pre-delivery.md`, `docs/knowledge/sc2-campaign-ai.md`, campaign, ladder, quality-gate and feedback skills): minerals before gas, refilling gas buildings, worker permissions, repeated strength-based attacks, restricted defense, finishing weakened enemies, detection and whole-game AI logging, each with a measurable check. New map checks in `tools/checks/checks_ai.py`: `ai_unit_permissions`, `ai_logging` and `ai_defense_readiness`, with synthetic fixtures in `tools/selftest_ai.py`.
