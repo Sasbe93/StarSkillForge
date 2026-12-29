@@ -1,7 +1,8 @@
 """Custom AI quality checks: faction unit permissions, whole-game snapshot logs, defense and attack readiness.
 
-Only recognized patterns are judged. Permission conflicts and hard snapshot limits FAIL; unfiltered defense returns FAIL unless the design note documents
-AI_DEFENSE_OK; attack-readiness findings only WARN. Scripts without these patterns pass.
+Only recognized patterns are judged. Permission conflicts and hard snapshot limits FAIL; heuristic defense and
+attack-readiness findings only WARN. Scripts without these patterns pass.
+Unfiltered defense that returns from the AI update also fails, unless the design note documents AI_DEFENSE_OK.
 
   python3 tools/checks/checks_ai.py script.galaxy [more.galaxy]
 """
