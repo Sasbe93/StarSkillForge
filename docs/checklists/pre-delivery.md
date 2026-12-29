@@ -45,3 +45,6 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] No frequent periodic trigger iterates unbounded whole-map unit groups; AI players are staggered and bank saves are separate from heavy AI steps (`ai_periodic_budget`, `GEN-AI-22`).
 - [ ] The AI logs every wave launch, target choice, defense trigger and hold with a reason code; snapshots and important events cover the whole game, not only the last N events (`ai_decision_log`, `ai_logging`, `GEN-AI-23`).
 - [ ] The AI result is reported with its proof level: evaluated logged game, or static checks only (`GEN-AI-19`).
+- [ ] **BLOCKING:** The build ships an in-game unit test map that asserts the actually built features (unit data, weapons, abilities, AI behaviour) and logs PASS/FAIL for every assertion to a bank (GEN-TEST-01).
+- [ ] **BLOCKING:** Every assertion in the new and existing tests matches the current design decisions; no test asserts a superseded state (GEN-TEST-02).
+- [ ] **BLOCKING:** Every custom worker carrying resources returns them when right-clicking a drop-off, also when it is not gathering automatically; the unit test map covers this (GEN-WORKER-01).

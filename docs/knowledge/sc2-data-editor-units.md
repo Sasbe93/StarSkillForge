@@ -78,3 +78,6 @@ Every visual that marks a state change (a behaviour turning on or off: creep arm
 - Check: `tools/checks/check_mod.py` GEN-MOD-10 fails a behaviour-driven look change without an Off event, without a 0.5-1 s blend back, or with an onset attachment that is never destroyed.
 - Proof level: static. Whether `Behavior.<id>.On/Off` fire on validator enable/disable (not only on create/destroy) is unverified until seen in game.
 
+## In-game unit tests and worker cargo
+
+Every mod or map build ships an in-game unit test map under GEN-TEST-01; its assertions follow the current design decisions under GEN-TEST-02. Custom workers return their cargo when the player right-clicks a drop-off under GEN-WORKER-01 (docs/rules/general.md).

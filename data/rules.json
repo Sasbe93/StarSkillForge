@@ -1447,6 +1447,15 @@
         "ai_decision_log"
       ],
       "partial": "The check warns about missing decision reason codes and fails on recognized event logs that discard events. Completeness of every decision record is verified from a logged game."
+    },
+    "GEN-TEST-01": {
+      "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank."
+    },
+    "GEN-TEST-02": {
+      "manual": "Blocking manual delivery item: the reviewer compares every assertion, including earlier automated tests, with the current design decisions and removes assertions of superseded states."
+    },
+    "GEN-WORKER-01": {
+      "manual": "Blocking manual delivery item: custom workers carrying resources return them when right-clicking a drop-off, also when not gathering automatically; verified by a script and data review and an in-game unit test."
     }
   }
 }
