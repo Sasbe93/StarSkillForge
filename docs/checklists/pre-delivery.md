@@ -52,3 +52,8 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** Every verifier ran a strict Galaxy compile check on the final build and cross-checked every UnitCreate call: unit id in UnitData and ActorData, existing player, point inside the playable bounds (galaxy_script, GEN-GALAXY-02).
 - [ ] **BLOCKING:** Every data fact stated about this build was read from the exact build file being delivered; unverified facts are marked as such (GEN-PROOF-01).
 - [ ] **BLOCKING:** Every WARN from every checker was fixed or is listed with a specific reason in Self_Review.md and in the delivery report; no warning was ignored or delivered silently (GEN-WARN-01).
+- [ ] **BLOCKING:** Each added detail was checked at in-game portrait size for what a viewer would read it as; no detail reads as anatomy the design lacks (GEN-PORTRAIT-34).
+- [ ] **BLOCKING:** Every portrait delivery reports the storage of the model plus its textures, read from the delivered files (GEN-PORTRAIT-35).
+- [ ] **BLOCKING:** Every test map, not only portrait test maps, has a loading/minimap preview, no auto-select, one change per unit, no known-broken variants and large visible labels (GEN-PORTRAIT-10).
+- [ ] **BLOCKING:** Comparison images for all UI art (portraits, icons, wireframes, buttons, dialogs, loading screens and other interface graphics) show the real stock reference side by side with an honest quality verdict (GEN-PORTRAIT-11).
+- [ ] **BLOCKING:** If an alternative was requested, the approved version is still present and unchanged alongside it (GEN-ALT-01).

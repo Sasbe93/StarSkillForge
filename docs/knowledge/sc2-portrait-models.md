@@ -99,9 +99,9 @@ Reference range observed in stock unit portraits (approximate):
 Portraits count toward map/mod publishing size limits (`GEN-MODELSIZE-01`..`04`, `docs/knowledge/sc2-custom-model-size-budget.md`).
 - **Static check:** `portrait_check.py` emits `WARN` when a portrait exceeds the default thresholds (**120 bones**, **8,000 vertices**, or **1.5 MB**; configurable via `--max-bones`, `--max-verts`, `--max-bytes`).
 
-## 10. Portrait test maps (`GEN-PORTRAIT-10`)
+## 10. All test maps, including portrait test maps (`GEN-PORTRAIT-10`)
 
-When packaging a test map for portrait verification:
+When packaging any test map, including test maps for portraits, models, animations, units and abilities:
 - Include a **loading/minimap preview image** so the map displays a preview while loading.
 - Do **not auto-select** the unit at map start (so a selection-triggered crash does not occur before the tester chooses a unit).
 - For crash isolation, put **one change per unit** so each suspect is tested independently.
@@ -110,7 +110,8 @@ When packaging a test map for portrait verification:
 
 ## 11. Comparison images and honest quality review (`GEN-PORTRAIT-11`)
 
-- Comparison images for custom portraits, icons, and wireframes must show the **real stock reference** side by side (fetched as reference only — **never** embedded in shipped maps, mods, or public repositories). Never use a placeholder silhouette.
+- Comparison images for custom portraits, icons, wireframes, and all other UI art (including buttons, dialogs and loading screens) must show the **real stock reference** side by side (fetched as reference only — **never** embedded in shipped maps, mods, or public repositories). Never use a placeholder silhouette.
+- All UI art matches the visual style of the stock StarCraft II interface in framing, lighting, colour, readability and size.
 - Look directly at the rendered comparison images and write an **honest quality verdict** comparing framing, lighting, contrast, material read, and silhouette against the stock reference before delivering.
 
 ## 12. Portrait teeth and mouth detail (`GEN-PORTRAIT-12`)
@@ -203,7 +204,7 @@ python3 tools/selftest_portrait.py
 - [ ] All `SD*` tracks end at their sequence's `anim_ms_end` (`GEN-PORTRAIT-07`).
 - [ ] `CameraPortrait` (+ `CameraAvatar`) is zoomed in on the face like stock unit portraits (for example the Hydralisk): the head fills most of the tall frame (about 152:232), the face (eyes, mouth or teeth) is readable in a slight half-profile and not hidden by crests or horns, it is not a wide head-and-torso shot, the whole head silhouette is inside the frame and centred, the background is still readable around it, the head's share of the frame was measured against the stock render, and head detail was raised for the bigger head (texel density, eye glow only if the design has eyes, anchored teeth rows), the empty headroom above the head was measured on a tall-aspect render against a stock portrait at the same aspect (at most about 5% of the frame height, fix above about 8%, head reaching the top edge like the stock Hydralisk portrait) and no top corner has a large empty square (side 25% or more of the frame height) (`GEN-PORTRAIT-08`).
 - [ ] Bone count, vertex count, and file size are checked against stock range (~60 bones, ~2.2–2.6k verts, ~0.4–0.6 MB) and map size budget (`GEN-PORTRAIT-09`).
-- [ ] Test map has a loading/minimap preview image, no auto-select, one change per unit for crash isolation, no known-broken variants, and big visible labels (`GEN-PORTRAIT-10`).
+- [ ] Every test map has a loading/minimap preview image, no auto-select, one change per unit for crash isolation, no known-broken variants, and big visible labels (`GEN-PORTRAIT-10`).
 - [ ] Comparison images show real stock reference art (reference only, never embedded), and delivery includes an honest self-reviewed verdict and states that static checks are not in-game proof (`GEN-PORTRAIT-11`).
 - [ ] Teeth are visibly anchored in a jaw/gum line, arranged in rows, and match the mouth's brightness/lighting; a close-up mouth crop in several idle frames was compared side by side with the stock reference, any mouth defect is named, and the verdict explicitly covers eyes, mouth/teeth, head silhouette, and framing centre (manual review, `GEN-PORTRAIT-12`).
 - [ ] Framing matches stock portraits and the user's reference, and a technical fix pass kept the accepted look: compared against the original user reference AND the last accepted version (not only the stock reference), with any regression (framing, background, mouth, skin colour/material) named in the verdict (manual review, `GEN-PORTRAIT-08`, `GEN-PORTRAIT-13`).
@@ -227,3 +228,9 @@ python3 tools/selftest_portrait.py
 - [ ] Flipbook/video portrait: talk sequences start with idle-like frames, no closing frame goes past the idle pose (for example a jaw or mandibles pinched tighter than idle), and the relevant spread was measured per frame through the ending and the loop wrap; over-closed frames were replaced with real source frames at idle width (manual review, `GEN-PORTRAIT-31`).
 - [ ] Flipbook/video portrait lip sync measured, not assumed: per-frame mouth-open curve cross-correlated with the audio RMS envelope (about 10 ms steps), discrete events (bites, roar onsets) checked against audio onsets, residual 40 ms or less per line; a retiming shifts only by the measured offset; if the source video is in sync with its own audio, its timing is kept 1:1 (manual review, `GEN-PORTRAIT-32`).
 - [ ] Flipbook/video portrait: no talk sequence splices frames from a different source clip inside the line; the source clip's own continuation is used even if it needs extra atlas cells; source clip per frame listed and frame-to-frame visual distance checked for spikes (manual checklist item, `GEN-PORTRAIT-33`).
+
+## Additional portrait and alternative rules (GEN-PORTRAIT-34, GEN-PORTRAIT-35, GEN-ALT-01)
+
+- [ ] **Readable details (GEN-PORTRAIT-34):** view each added detail at the actual in-game portrait size and decide what a viewer would read it as. Remove or redesign any detail that reads as anatomy the reference design does not have.
+- [ ] **Storage report (GEN-PORTRAIT-35):** every portrait delivery states the size of the model plus its textures and the total, measured from the delivered files; report each portrait type separately.
+- [ ] **Alternatives (GEN-ALT-01):** when an alternative is requested, keep the approved version unchanged alongside it under a distinct name.

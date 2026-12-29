@@ -1263,10 +1263,10 @@
       "manual": "portrait bone/vertex/file-size budget vs stock reference (docs/knowledge/sc2-portrait-models.md); warned by standalone tools/sc2model/portrait_check.py and tracked with check_size_budget.py"
     },
     "GEN-PORTRAIT-10": {
-      "manual": "portrait test map setup (loading/minimap preview, no auto-select, one change per unit, no known-broken variants, big visible labels); manual review against docs/knowledge/sc2-portrait-models.md"
+      "manual": "setup of every test map, including portrait, model, animation, unit and ability test maps (loading/minimap preview, no auto-select, one change per unit, no known-broken variants, big visible labels); manual review against docs/knowledge/sc2-portrait-models.md"
     },
     "GEN-PORTRAIT-11": {
-      "manual": "portrait/icon/wireframe comparison images show real stock reference (reference only, never embedded) with honest self-review; manual review against docs/knowledge/sc2-portrait-models.md"
+      "manual": "comparison images for custom portraits, icons, wireframes and all other UI art show real stock reference (reference only, never embedded) in a consistent stock style, with honest self-review; manual review against docs/knowledge/sc2-portrait-models.md"
     },
     "GEN-PORTRAIT-12": {
       "manual": "portrait teeth anchored in a jaw/gum line, arranged in rows, brightness matching the mouth lighting; close-up mouth crop review in several idle frames against the stock reference, mouth defects named, verdict covers every visible facial feature (docs/knowledge/sc2-portrait-models.md); manual review"
@@ -1468,6 +1468,15 @@
     },
     "GEN-WARN-01": {
       "manual": "Blocking manual delivery item: every WARN is fixed or listed with a specific reason in the self-review and the delivery report."
+    },
+    "GEN-PORTRAIT-34": {
+      "manual": "Blocking manual delivery item: each added detail is viewed at in-game portrait size and compared with the reference design to exclude fake anatomy."
+    },
+    "GEN-PORTRAIT-35": {
+      "manual": "Blocking manual delivery item: every portrait delivery report states the storage of the model plus its textures, measured from the delivered files."
+    },
+    "GEN-ALT-01": {
+      "manual": "Blocking manual delivery item: an alternative requested by the user is delivered alongside the unchanged approved version, and both remain available."
     }
   }
 }

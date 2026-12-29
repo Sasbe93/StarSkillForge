@@ -38,3 +38,5 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Every custom worker keeps a harvest and return-cargo command, and every intended drop-off accepts its resources (GEN-WORKER-01).
 - [ ] Galaxy code in build scripts is planned as raw strings or separate script files, never non-raw string literals (GEN-GALAXY-01).
 - [ ] Facts used to plan changes to an existing build were read from that exact build file (GEN-PROOF-01).
+- [ ] If an alternative was requested, the approved version is planned to remain alongside the new alternative (GEN-ALT-01).
+- [ ] New portrait details match the reference design and add no invented anatomy (GEN-PORTRAIT-34); every test map is planned under GEN-PORTRAIT-10, and all UI art is planned against real stock references under GEN-PORTRAIT-11.
