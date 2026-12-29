@@ -89,6 +89,8 @@ void vsf_MissionStart () {
     vsf_trigWaves = TriggerCreate("vsf_Waves");
     TriggerExecute(vsf_trigWaves, true, false);
 }''' % (outro, c, f, d, intro))
+    m.set_loading_screen(title='Glass Dunes Holdout', tip='Fortify the ramps before the next wave arrives.',
+                         body='Hold the temple plateau for twelve minutes.')
     return m
 
 if __name__ == '__main__':

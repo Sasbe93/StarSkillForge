@@ -6,6 +6,7 @@
 import os, sys, json, argparse, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checks as K
+import checks_loading  # noqa: E402,F401  (blocking loading screen on every map, GEN-LOADING-01)
 
 def run(map_path, scopes=('map', 'delivery', 'repo')):
     rows = []

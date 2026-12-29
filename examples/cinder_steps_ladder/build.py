@@ -27,6 +27,7 @@ def make():
     m.sym_doodads(['RedstoneRockSpires', 'RedstoneRockSpiresNoBase', 'Rock', 'RockLarge'], 1000, 'edges', min_dist=1.5)
     m.sym_doodads(['RedstoneLavafall', 'RedstoneFlameGeyser', 'RockGiant', 'RedstoneCurtain'], 600, 'low', min_dist=2.2)
     m.sym_doodads(['RedstonePlant', 'RedstoneTree', 'RockSmall'], 1000, 'open', min_dist=3.0)
+    m.set_loading_screen(title='Cinder Steps', tip='Take the natural expansion near your start and scout the central area.')
     return m
 
 if __name__ == '__main__':

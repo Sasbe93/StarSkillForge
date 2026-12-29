@@ -725,6 +725,11 @@
         "doodad_types"
       ]
     },
+    "GEN-LOADING-01": {
+      "checks": [
+        "loading_screen"
+      ]
+    },
     "GEN-UI-01": {
       "checks": [
         "ui_layout_refs"

@@ -90,6 +90,8 @@ void vsf_MissionStart () {
     vsf_trigCheck = TriggerCreate("vsf_CheckEnd");
     TriggerAddEventTimePeriodic(vsf_trigCheck, 2.0, c_timeGame);
 }''' % (mid1, mid2, mid3, outro, intro))
+    m.set_loading_screen(title='Ash Ridge', tip='Gather resources, then cross the central hill with your army.',
+                         body='Destroy the brood holding the far ridge.')
     return m
 
 if __name__ == '__main__':

@@ -327,6 +327,7 @@ def mutations(c):
     d.update(__import__('selftest_hero').mutations(c, sub, rewrite))    # hero, infiltration and cave missions (tools/selftest_hero.py)
     d.update(__import__('selftest_tech').mutations(c, sub, rewrite))    # tech per mission and chapter (tools/selftest_tech.py)
     d.update(__import__('selftest_ai').mutations(c, sub, rewrite))    # custom AI permissions, logging, defense and attacks
+    d.update(__import__('selftest_loading').mutations(c, sub, rewrite))   # loading screens
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     return d
 
@@ -448,6 +449,7 @@ def ladder_mutations(c):
                     open(O, 'w').write(o); return
         raise AssertionError('no open spot for the bare pit mutation')
     return {
+        **__import__('selftest_loading').ladder_mutations(c),
         'ladder map denies a unit (ranked maps use full tech)': ('ranked_full_tech', lambda: open(os.path.join(c, 'MapScript.galaxy'), 'a', encoding='utf-8').write('\nvoid vsf_TestTech () { TechTreeUnitAllow(1, "Marine", false); }\n')),
         'solid doodads in the main build space (Rimegate LE)': ('main_restraint', main_rubble),
         'central routes narrowed to one 5-cell lane (Rimegate LE)': ('central_routes', narrow_lanes),
@@ -507,6 +509,7 @@ def main():
         # 2b. ladder mutations (on the ladder example)
         lad = os.path.join(tmp, 'lad', 'Example.SC2Map'); load(os.path.join(ROOT, 'examples', 'cinder_steps_ladder', 'build.py')).make().build(lad)
         lcomp = lad[:-len('.SC2Map')] + '_components'
+        __import__('selftest_loading').run_tests(ok, comp, lcomp)
         for name, (chk, fn) in ladder_mutations(lcomp).items():
             d = os.path.join(tmp, 'lmut', re.sub(r'\W+', '_', name)); shutil.copytree(lcomp, d)
             ok(not fails(d, chk)[0], 'check %s passes on the unmutated ladder example' % chk)

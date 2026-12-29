@@ -91,4 +91,5 @@ bool vsf_Expire_relief (bool testConds, bool runActions) {
     GameOver(1, c_gameOverVictory, true, true);
     return true;
 }''' % (intro, cnt['show'], cd['start']('600.0'), field['start'], rv['watch'], tint, cnt['set']('1'), r1 + '\n    ' + line, outro))
+    m.set_loading_screen(title='Fixture Basin', tip='Hold the basin until help arrives.')
     return m
