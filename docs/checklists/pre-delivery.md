@@ -50,3 +50,5 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** Every custom worker carrying resources returns them when right-clicking a drop-off, also when it is not gathering automatically; the unit test map covers this (GEN-WORKER-01).
 - [ ] **BLOCKING:** The build script embeds Galaxy code through raw strings or files, and the generated final script contains no string literal broken by a real newline (GEN-GALAXY-01).
 - [ ] **BLOCKING:** Every verifier ran a strict Galaxy compile check on the final build and cross-checked every UnitCreate call: unit id in UnitData and ActorData, existing player, point inside the playable bounds (galaxy_script, GEN-GALAXY-02).
+- [ ] **BLOCKING:** Every data fact stated about this build was read from the exact build file being delivered; unverified facts are marked as such (GEN-PROOF-01).
+- [ ] **BLOCKING:** Every WARN from every checker was fixed or is listed with a specific reason in Self_Review.md and in the delivery report; no warning was ignored or delivered silently (GEN-WARN-01).

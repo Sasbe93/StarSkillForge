@@ -85,3 +85,7 @@ Technical checks can pass while a mission still feels incoherent: overlapping re
 ## Galaxy embedding and verification
 
 Embed Galaxy code only through raw strings or files (GEN-GALAXY-01). Every verifier runs the strict Galaxy compile check and the UnitCreate cross-checks (GEN-GALAXY-02); see docs/rules/general.md.
+
+## Build facts and checker warnings
+
+Read every data fact from the exact build file (GEN-PROOF-01). Fix every WARN or list it with a specific reason before delivery (GEN-WARN-01); see docs/rules/general.md.

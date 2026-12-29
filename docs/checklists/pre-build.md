@@ -37,3 +37,4 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] An in-game unit test map is planned for this mod or map build, covering the features being built; every changed design decision has its old assertions marked for replacement (GEN-TEST-01, GEN-TEST-02).
 - [ ] Every custom worker keeps a harvest and return-cargo command, and every intended drop-off accepts its resources (GEN-WORKER-01).
 - [ ] Galaxy code in build scripts is planned as raw strings or separate script files, never non-raw string literals (GEN-GALAXY-01).
+- [ ] Facts used to plan changes to an existing build were read from that exact build file (GEN-PROOF-01).

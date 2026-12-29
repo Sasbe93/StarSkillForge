@@ -1462,6 +1462,12 @@
     },
     "GEN-GALAXY-02": {
       "manual": "Blocking manual delivery item: every verifier runs a strict Galaxy compile check and cross-checks the unit, actor, player and playable bounds of every UnitCreate call."
+    },
+    "GEN-PROOF-01": {
+      "manual": "Blocking manual delivery item: the reviewer confirms that every data fact in the delivery report was read from the exact delivered build file."
+    },
+    "GEN-WARN-01": {
+      "manual": "Blocking manual delivery item: every WARN is fixed or listed with a specific reason in the self-review and the delivery report."
     }
   }
 }

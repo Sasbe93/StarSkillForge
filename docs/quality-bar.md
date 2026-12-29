@@ -28,3 +28,7 @@ self-review and by the user.
 - Standard ladder structure: main on high ground with one ramp, natural with a defensible choke, more bases with
   rising risk, symmetric for fairness, rush distance in the measured band.
 - Watchtowers, destructible rocks and paths placed for decisions, not decoration.
+
+## Build facts and checker warnings
+
+Data facts about a build are read from the exact build file and never assumed (GEN-PROOF-01). Checker warnings must be fixed or explicitly reported with a reason; none may be ignored or delivered silently (GEN-WARN-01).
