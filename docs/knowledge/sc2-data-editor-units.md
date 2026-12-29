@@ -100,3 +100,4 @@ Every mod or map build ships an in-game unit test map under GEN-TEST-01; its ass
 
 - Clamp the displayed supply maximum to the supply limit; the provided supply itself can exceed that limit (GEN-SUPPLY-01).
 - Cloning an actor can carry over creation events that name the parent unit or another ability. Check the effective Create events of every morph and build target, including inherited events, and test through the actual morph or build ability in game (GEN-MORPH-01).
+- A building that morphs or upgrades into another building must keep its tech aliases: requirement nodes usually count TechAliasArray values, not the unit id. For example, Hatchery, Lair and Hive share Alias_Hatchery. Also keep the old building's research and training abilities on the new form (GEN-MORPH-02).

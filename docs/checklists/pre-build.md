@@ -47,3 +47,4 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Internal helper behaviours are planned as hidden; every visible behaviour has a planned name, tooltip and icon (GEN-BUFF-01).
 - [ ] Custom supply and resource displays are planned to match the stock UI; the shown supply maximum is the minimum of provided supply and the supply limit (GEN-SUPPLY-01).
 - [ ] Every custom morph and build has planned actor creation wiring or verified stock creation terms for each target, and an in-game actor assertion (GEN-MORPH-01).
+- [ ] Every building morph or upgrade is planned to keep the previous building's production, research and tech unlocks, and any moved research has a documented destination (GEN-MORPH-02).

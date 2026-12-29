@@ -67,3 +67,4 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** behavior_display passes: internal behaviours are hidden, every visible behaviour has a name, tooltip and icon, and the buff bar shows no Unknown entry (GEN-BUFF-01).
 - [ ] **BLOCKING:** supply_display_cap passes: every custom supply or resource display matches the stock UI, and the shown supply maximum is min(supply provided, supply limit) for all displayed players (GEN-SUPPLY-01).
 - [ ] **BLOCKING:** morph_actor_creation passes, every warning is fixed or documented, and in-game unit tests assert that an actor exists after each custom morph and build (GEN-MORPH-01).
+- [ ] **BLOCKING:** morph_keeps_unlocks passes, every warning is fixed or documented, and in-game unit tests assert after each actual building morph that the previous building's production, research and tech unlocks still work (GEN-MORPH-02).

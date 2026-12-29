@@ -2070,6 +2070,7 @@ import checks_loading  # noqa: E402,F401
 import checks_attack_sound  # noqa: E402,F401
 import checks_unit_content  # noqa: E402,F401
 import checks_display_morph  # noqa: E402,F401
+import checks_morph_unlocks  # noqa: E402,F401
 
 @check('attack_sounds', ['GEN-SOUND-01'], 'static')
 def attack_sounds(c):

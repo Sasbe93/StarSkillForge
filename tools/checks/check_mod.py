@@ -387,6 +387,8 @@ def run(path):
     out += CUC.mod_findings(files, path)
     import checks_display_morph as CDM
     out += CDM.mod_findings(files, path)
+    import checks_morph_unlocks as CMU
+    out += CMU.mod_findings(files, path)
     return out
 
 
