@@ -81,3 +81,11 @@ Every visual that marks a state change (a behaviour turning on or off: creep arm
 ## In-game unit tests and worker cargo
 
 Every mod or map build ships an in-game unit test map under GEN-TEST-01; its assertions follow the current design decisions under GEN-TEST-02. Custom workers return their cargo when the player right-clicks a drop-off under GEN-WORKER-01 (docs/rules/general.md).
+
+## Galaxy, catalog references, state changes and test timing
+
+- Galaxy: put every local declaration at the top of its function block and forward-declare helpers used before their definition; compile the library and the embedded MapScript separately with strict plaxtony (EDITOR-08, GEN-MOD-07, GEN-GALAXY-02).
+- Generated build scripts must preserve \n inside Galaxy string literals (GEN-GALAXY-01).
+- Effect actors and buttons reference only stock ids verified against the multiplayer catalog stack, or their own prefixed entries (GEN-MOD-02, GEN-MOD-04, GEN-MOD-09).
+- A behaviour Off event reverts with a 0.5 to 1.0 s blend even when the On event uses no tint (GEN-MOD-10).
+- In-game tests compare numeric catalog values with StringToFixed and an epsilon; timed tests start harvesting at t=0 and check asynchronous side effects in a later phase (GEN-TEST-01).

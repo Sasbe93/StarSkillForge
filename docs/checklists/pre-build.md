@@ -40,3 +40,5 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Facts used to plan changes to an existing build were read from that exact build file (GEN-PROOF-01).
 - [ ] If an alternative was requested, the approved version is planned to remain alongside the new alternative (GEN-ALT-01).
 - [ ] New portrait details match the reference design and add no invented anatomy (GEN-PORTRAIT-34); every test map is planned under GEN-PORTRAIT-10, and all UI art is planned against real stock references under GEN-PORTRAIT-11.
+- [ ] Stock ids planned for effect actors and buttons are verified against the multiplayer catalog stack; all others get their own prefixed entries (GEN-MOD-02, GEN-MOD-04, GEN-MOD-09).
+- [ ] Timed in-game tests are planned to start harvesting at t=0 and to check asynchronous trigger side effects in a later phase (GEN-TEST-01).

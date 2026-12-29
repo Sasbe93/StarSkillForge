@@ -39,7 +39,8 @@
     "EDITOR-08": {
       "checks": [
         "galaxy_script"
-      ]
+      ],
+      "partial": "Local declarations at the top of the function block and forward declarations for helpers used earlier are also reviewed before delivery."
     },
     "GEN-ANTICIPATE-THE-PLAYER": {
       "manual": "Exported rule, judged by the author and reviewer: Objective-shortcut checks per player ability."
@@ -1087,13 +1088,13 @@
       "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
     },
     "GEN-MOD-02": {
-      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also verify manually that stock ids referenced by effect actors and buttons exist in the multiplayer catalog stack; other ids need their own prefixed entries."
     },
     "GEN-MOD-03": {
       "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
     },
     "GEN-MOD-04": {
-      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Stock button ids are verified against the multiplayer catalog stack."
     },
     "GEN-MOD-05": {
       "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
@@ -1102,16 +1103,16 @@
       "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
     },
     "GEN-MOD-07": {
-      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also compile the library and the embedded MapScript separately with strict plaxtony."
     },
     "GEN-MOD-08": {
       "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
     },
     "GEN-MOD-09": {
-      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Stock effect actor ids are verified against the multiplayer catalog stack."
     },
     "GEN-MOD-10": {
-      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also review that every behaviour Off event reverts with a 0.5 to 1.0 s blend, including when the On event uses no tint."
     },
     "GEN-MOD-11": {
       "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
@@ -1449,7 +1450,7 @@
       "partial": "The check warns about missing decision reason codes and fails on recognized event logs that discard events. Completeness of every decision record is verified from a logged game."
     },
     "GEN-TEST-01": {
-      "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank."
+      "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase."
     },
     "GEN-TEST-02": {
       "manual": "Blocking manual delivery item: the reviewer compares every assertion, including earlier automated tests, with the current design decisions and removes assertions of superseded states."
@@ -1458,10 +1459,10 @@
       "manual": "Blocking manual delivery item: custom workers carrying resources return them when right-clicking a drop-off, also when not gathering automatically; verified by a script and data review and an in-game unit test."
     },
     "GEN-GALAXY-01": {
-      "manual": "Blocking manual delivery item: build scripts embed Galaxy code through raw strings or files, and the reviewer checks the build script and the generated script for broken string literals."
+      "manual": "Blocking manual delivery item: build scripts embed Galaxy code through raw strings or files, and the reviewer checks the build script and the generated script for broken string literals. This includes generated build scripts."
     },
     "GEN-GALAXY-02": {
-      "manual": "Blocking manual delivery item: every verifier runs a strict Galaxy compile check and cross-checks the unit, actor, player and playable bounds of every UnitCreate call."
+      "manual": "Blocking manual delivery item: every verifier runs a strict Galaxy compile check and cross-checks the unit, actor, player and playable bounds of every UnitCreate call. Both the library and the embedded MapScript are compiled separately with strict plaxtony."
     },
     "GEN-PROOF-01": {
       "manual": "Blocking manual delivery item: the reviewer confirms that every data fact in the delivery report was read from the exact delivered build file."

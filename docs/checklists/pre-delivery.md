@@ -57,3 +57,8 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** Every test map, not only portrait test maps, has a loading/minimap preview, no auto-select, one change per unit, no known-broken variants and large visible labels (GEN-PORTRAIT-10).
 - [ ] **BLOCKING:** Comparison images for all UI art (portraits, icons, wireframes, buttons, dialogs, loading screens and other interface graphics) show the real stock reference side by side with an honest quality verdict (GEN-PORTRAIT-11).
 - [ ] **BLOCKING:** If an alternative was requested, the approved version is still present and unchanged alongside it (GEN-ALT-01).
+- [ ] **BLOCKING:** Every local declaration is at the top of its function block, every helper used before its definition has a forward declaration, and both the library and the embedded MapScript pass strict plaxtony (EDITOR-08, GEN-MOD-07, GEN-GALAXY-02).
+- [ ] **BLOCKING:** In-game tests compare numeric CatalogFieldValueGet values with StringToFixed and an epsilon; timed tests start harvesting at t=0 and check asynchronous side effects in a later phase (GEN-TEST-01).
+- [ ] **BLOCKING:** Effect actors and buttons reference only stock ids verified against the multiplayer catalog stack or their own prefixed entries (GEN-MOD-02, GEN-MOD-04, GEN-MOD-09).
+- [ ] **BLOCKING:** Every behaviour Off event reverts with a 0.5 to 1.0 s blend, even when the On event uses no tint (GEN-MOD-10).
+- [ ] **BLOCKING:** No generated build script expanded an escape sequence \n inside a Galaxy string literal into a real newline (GEN-GALAXY-01).
