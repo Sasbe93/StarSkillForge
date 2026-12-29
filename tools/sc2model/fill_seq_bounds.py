@@ -73,9 +73,12 @@ def main():
     if not d:
         print('ERROR: m3studio not found (install the add-on, see DEPENDENCIES.md, or pass --m3studio DIR)'); return 1
     try:
-        addon_utils.enable('m3studio', default_set=False)
+        addon = addon_utils.enable('m3studio', default_set=False)
     except Exception:
-        pass
+        addon = None
+    if addon is None or not hasattr(bpy.types.Object, 'm3_animation_groups'):
+        print('ERROR: m3studio add-on did not load (use the Blender version it is installed for; on headless Linux run under xvfb-run -a without -b)', flush=True)
+        return 1
     io = C.load_io_m3(d)
 
     # round-trip safety check

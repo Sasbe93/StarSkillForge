@@ -43,9 +43,12 @@ def build(a):
     out = os.path.abspath(a.out)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     try:
-        addon_utils.enable('m3studio', default_set=False)
+        addon = addon_utils.enable('m3studio', default_set=False)
     except Exception:
-        pass
+        addon = None
+    if addon is None or not hasattr(bpy.types.Object, 'm3_animation_groups'):
+        print('ERROR: m3studio add-on did not load (use the Blender version it is installed for; on headless Linux run under xvfb-run -a without -b)', flush=True)
+        return 1
     if not hasattr(bpy.types.Object, 'm3_animation_groups'):
         print('ERROR: m3studio add-on not enabled/installed (see DEPENDENCIES.md)')
         return 1

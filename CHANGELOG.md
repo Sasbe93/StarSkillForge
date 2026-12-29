@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- New Blender workflow quality standard (`docs/knowledge/blender-workflow.md`: add-ons, headless viewing, textures, cameras, measurements, comparison sheets, videos, import and export), linked from `docs/README.md`, both checklists and the model skills. New `tools/lint_blender_addons.py --selftest` fails when a Blender add-on is enabled without checking the result and stopping on failure; it runs in `tools/selftest_examples.py` and CI. Problem: three model tools could continue after the M3 add-on silently failed to load. Fix: `tools/sc2model/make_sample.py`, `tools/sc2model/fill_seq_bounds.py` and `tools/sc2model/preview_video.py` now stop with an error.
 - `sc2forge.custom`: catalog entries of classes without a file mapping (for example `CTurret`) were silently dropped; they now raise a build error, and `CTurret`, `CMover`, `CAccumulator`, `CTargetFind`, `CItem`, `CLoot`, `CAlert` and `CDecalPack` are mapped.
 - Isolating one stock part as its own small imported attachment model and the single-sided mirroring risk (`docs/knowledge/sc2-stock-composition.md`).
 - Verified limits of editor-only part control on stock models (`GEN-COMPOSE-02`, `docs/knowledge/sc2-stock-composition.md`): no per-bone actor messages, per-texture slots recolour but do not hide opaque parts, `TextureSelectByMatch` semantics, built-in hiding animations only.

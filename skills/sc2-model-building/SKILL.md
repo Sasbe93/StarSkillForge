@@ -7,6 +7,8 @@ description: Use when the user asks to model, build or animate a new StarCraft I
 
 # StarCraft II: building an .m3 model (StarSkillForge)
 
+For Blender viewing, texture inspection, previews, measurements, import and export, follow the [Blender workflow](../../docs/knowledge/blender-workflow.md).
+
 Wiring an imported model into a map (actors, model links, imports folder): see `skills/sc2-custom-models/SKILL.md`.
 Detailed animation rules and pitfalls: `docs/knowledge/sc2-m3-animation-design.md`. Tool usage: `tools/sc2model/README.md`.
 Unit size references: simplified Zergling, Hydralisk and Ultralisk silhouettes in `docs/knowledge/sc2-unit-size-proxies.md`.

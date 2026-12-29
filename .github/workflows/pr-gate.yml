@@ -45,4 +45,5 @@ jobs:
           python3 tools/selftest_examples.py
           python3 tools/selftest_safety.py
           python3 tools/feedback/selftest_feedback.py
+          python3 tools/lint_blender_addons.py --selftest
           python3 tools/gen_tools_overview.py --check
