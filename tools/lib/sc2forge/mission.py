@@ -951,6 +951,14 @@ class MapProject:
             code = code.replace('@DUR_%s@' % ln['id'], '%.2f' % max(1.0, ln.get('duration') or len(ln['text']) / 14.0))
         return code
 
+    def set_loading_screen(self, image=None, title=None, tip=None, body=None, restart_tip=None,
+                           size=(1920, 1080), fit='contain'):
+        """Configure the loading screen written by build() (GEN-LOADING-01). image: PNG/JPEG/TGA/DDS path or PIL Image
+        for a mod or campaign map. Ladder maps always use their own top-down map. Text is English."""
+        self.loading_screen_options = dict(image=image, title=title, tip=tip, body=body, restart_tip=restart_tip,
+                                           size=size, fit=fit)
+        return self
+
     def build(self, out_path, write_components=True, tts=True):
         os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
         W, H = self.terrain.W, self.terrain.H
@@ -1011,6 +1019,9 @@ class MapProject:
                         speakers=list(self.speakers.values()), safety=self.safety, wave_paths=self.wave_paths, remake=self.remake, wave_budget=self.wave_budget)
         if self.lines: files['StarSkillForge\\Dialogue_Script.md'] = self.dialogue_script().encode()
         files['StarSkillForge\\manifest.json'] = json.dumps(manifest, indent=1).encode()
+        from . import loading_screen
+        loading_kind = 'ladder' if getattr(self, '_melee', False) else self.kind
+        loading_screen.apply(files, kind=loading_kind, **getattr(self, 'loading_screen_options', {}))
         kind = mpq.write(out_path, files)
         if write_components:
             cdir = out_path[:-len('.SC2Map')] + '_components'
