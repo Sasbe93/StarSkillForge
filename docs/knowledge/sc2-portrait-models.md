@@ -145,7 +145,7 @@ All six checks below run in portrait mode of `tools/sc2model/portrait_check.py` 
 
 ---
 
-## 15. Flipbook/video portrait talk animations (`GEN-PORTRAIT-30`, `GEN-PORTRAIT-31`)
+## 15. Flipbook/video portrait talk animations (`GEN-PORTRAIT-30`..`GEN-PORTRAIT-33`)
 
 A video cannot be played directly as a unit portrait; a video-based portrait is built as a flipbook: the video frames are stored in texture atlases and played back by the portrait model's `Stand` and `Talk` sequences. The portrait rules above (looping sequences, framing, accepted look) also apply to flipbook portraits.
 
@@ -159,6 +159,17 @@ A video cannot be played directly as a unit portrait; a video-based portrait is 
   - **Never let a closing frame go past the idle pose** (for example a jaw or mandibles pinched tighter than idle): the following idle frame then reads as a brief reopening.
   - **Measure** the relevant spread (mouth, jaw or mandible opening) per frame through the ending and the wrap into the first frames, and **replace over-closed frames with real source frames at idle width**.
   - **Manual review** of the per-frame measurements and the preview; there is no static check.
+
+- **Lip sync is measured, not assumed (`GEN-PORTRAIT-32`):** after building or retiming a talk sequence, measure the sync instead of trusting the plan.
+  - **Measure:** compute a per-frame mouth-open curve of the played frames (mouth, jaw or mandible opening) and the audio RMS envelope in about 10 ms steps, and cross-correlate the two curves to get the offset. Also check discrete events (bites, snaps, roar onsets) against the matching audio onsets or bursts.
+  - **Target:** a residual offset of **40 ms or less**. Report the measured residual per line.
+  - **Fix only by the measured offset:** when a line is reported as "the animation is too late" (or too early), shift it by the measured offset, not by an estimate. A deliberate 4-frame (167 ms) pull-forward once overshot, so the whole line then ran about 170 ms early.
+  - **Check the source first:** check whether the source video is in sync with its own audio. If it is, keep the source timing 1:1 in the flipbook and do not retime it by eye or by a guessed offset.
+  - **Manual review** of the measured curves and the preview with audio; there is no static check.
+- **No cross-clip splices inside one talk line (`GEN-PORTRAIT-33`):** every frame of one talk sequence comes from that line's own source clip.
+  - Splicing frames from a different clip in the middle of a line causes a head-pose jump, and the inserted motion no longer belongs to the audio, which breaks the sync.
+  - Use the source clip's own continuation, even if the extra frames need more atlas cells or another atlas. Report the added cells and storage.
+  - **Manual checklist item:** for every talk sequence, list the source clip of each frame and confirm that it is one clip (the idle lead-in and the idle end frame excepted), and check the frame-to-frame visual distance inside the sequence for spikes well above the normal frame step, which indicate a pose jump. `portrait_check.py` reads only the built model, which does not record which source clip a flipbook cell came from, and there is no flipbook plan checker in this repository, so this is not checked automatically.
 
 ---
 
@@ -214,3 +225,5 @@ python3 tools/selftest_portrait.py
 - [ ] Structural integrity: `python3 tools/sc2model/m3_struct_check.py <Portrait>.m3` exits `0`. A portrait can pass `portrait_check.py` and still crash the game when its unit is selected: `STC` anim_ref type indices by name (`SDFG` 11, `SDMB` 12), one `0xFFFF` `cameras_addon` entry per camera, `geometry_visible` on `MAT_` v17+, skinned flag `0x800` on bone lookup bones, `REGN.root_bone` = first lookup entry, no bone scale of exactly 0 (about 0.001 instead); after a crash, diff every section against the last model that worked in game (`docs/knowledge/sc2-m3-animation-design.md` section 12).
 - [ ] Flipbook/video portrait: one talk sequence per voice line with unique names (`Talk`, `Talk B`, `Talk C`, ...; numbered names like `Talk 01` are random variants), each at most the sound length minus 0.1 s, ending on the idle frame, mouth openings aligned to the audio peaks, and each line's `SoundData` asset wired via `FacialAnim`/`PortraitAnim` to its sequence; `portrait_check.py <Portrait>.m3 --sound-data <SoundData.xml | folder | archive>` reports no `GEN-PORTRAIT-30` WARN. The cut at the sound end was observed in game; per-line sequences are not yet confirmed in game (`GEN-PORTRAIT-30`).
 - [ ] Flipbook/video portrait: talk sequences start with idle-like frames, no closing frame goes past the idle pose (for example a jaw or mandibles pinched tighter than idle), and the relevant spread was measured per frame through the ending and the loop wrap; over-closed frames were replaced with real source frames at idle width (manual review, `GEN-PORTRAIT-31`).
+- [ ] Flipbook/video portrait lip sync measured, not assumed: per-frame mouth-open curve cross-correlated with the audio RMS envelope (about 10 ms steps), discrete events (bites, roar onsets) checked against audio onsets, residual 40 ms or less per line; a retiming shifts only by the measured offset; if the source video is in sync with its own audio, its timing is kept 1:1 (manual review, `GEN-PORTRAIT-32`).
+- [ ] Flipbook/video portrait: no talk sequence splices frames from a different source clip inside the line; the source clip's own continuation is used even if it needs extra atlas cells; source clip per frame listed and frame-to-frame visual distance checked for spikes (manual checklist item, `GEN-PORTRAIT-33`).

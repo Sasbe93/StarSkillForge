@@ -1326,6 +1326,12 @@
     },
     "GEN-PORTRAIT-31": {
       "manual": "Flipbook/video portrait talk endings: portrait sequences must loop, so in the gap between the sequence end and the sound end the first frames of the sequence play again. Start talk sequences with idle-like frames, and never let a closing frame go past the idle pose (for example a jaw or mandibles pinched tighter than idle), because the following idle frame then reads as a brief reopening. Measure the relevant spread (mouth, jaw or mandible opening) per frame through the ending and the wrap into the first frames, and replace over-closed frames with real source frames at idle width. Manual review of per-frame measurements and the preview."
+    },
+    "GEN-PORTRAIT-32": {
+      "manual": "Flipbook/video portrait lip sync is measured, not assumed: after building or retiming a talk sequence, cross-correlate the per-frame mouth-open curve with the audio RMS envelope (about 10 ms steps) and check discrete events (bites, roar onsets) against audio onsets. Target residual 40 ms or less. Shift only by the measured offset when fixing a late or early line. If the source video is in sync with its own audio, keep the source timing 1:1. Manual review."
+    },
+    "GEN-PORTRAIT-33": {
+      "manual": "Flipbook/video portrait: no cross-clip splices inside one talk line. Splicing frames from a different clip mid-line causes a head-pose jump and breaks the sync with the audio; use the source clip's own continuation, even if it costs extra atlas cells. Manual checklist item (source clip per frame, frame-to-frame visual distance spikes)."
     }
   }
 }
