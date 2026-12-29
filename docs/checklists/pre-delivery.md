@@ -24,3 +24,15 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 - [ ] If shipping a flipbook/video portrait, every voice line has its own talk sequence (unique names `Talk`, `Talk B`, `Talk C`, ...), at most the sound length minus 0.1 s, ending on the idle frame, with mouth openings aligned to the audio peaks, and its `SoundData` asset wired via `FacialAnim`/`PortraitAnim`; `portrait_check.py <Portrait>.m3 --sound-data ...` reports no `GEN-PORTRAIT-30` WARN (per-line sequences not yet confirmed in game). Talk sequences start with idle-like frames, no closing frame goes past the idle pose, and the spread was measured per frame through the ending and the loop wrap (`GEN-PORTRAIT-31`).
 - [ ] Flipbook/video portrait lip sync measured, not assumed: per-frame mouth-open curve cross-correlated with the audio RMS envelope (about 10 ms steps), discrete events (bites, roar onsets) checked against audio onsets, residual 40 ms or less per line; a retiming shifts only by the measured offset; if the source video is in sync with its own audio, its timing is kept 1:1 (manual review, `GEN-PORTRAIT-32`).
 - [ ] Flipbook/video portrait: no talk sequence splices frames from a different source clip inside the line; the source clip's own continuation is used even if it needs extra atlas cells; source clip per frame listed and frame-to-frame visual distance checked for spikes (manual checklist item, `GEN-PORTRAIT-33`).
+
+## Custom AI (`docs/rules/ai.md`)
+
+Tick these lines when the map has a custom AI; otherwise mark the section as not applicable in the self-review.
+
+- [ ] Every AI faction can produce its worker, and shared units are allowed for every faction that lists them (`ai_unit_permissions`, `GEN-AI-05`).
+- [ ] The AI puts workers on minerals before building gas, adds gas only when existing gas buildings are staffed, refills non-depleted gas buildings without exceeding 3 workers per team building, and keeps workers from sitting idle (`GEN-AI-01` to `GEN-AI-04`).
+- [ ] The AI launches repeated waves based on army strength, retargets and regroups after an attack or a retreat; defense ignores harmless units and does not stop the rest of the AI update (`ai_defense_readiness`, `GEN-AI-06` to `GEN-AI-09`).
+- [ ] The AI finishes weakened enemies and does not idle at a staging point for more than 90 seconds when it knows enemy positions and has a sufficient force (`GEN-AI-10` to `GEN-AI-12`).
+- [ ] Every AI team has detection, sends mobile detectors with attacks and builds or sends detection against cloaked and burrowed enemies (`GEN-AI-13` to `GEN-AI-15`).
+- [ ] AI logs cover the whole game: minute snapshots without a fixed cap, worker activity, gas buildings, income, build orders, every attack wave, detectors, AI states and decision reasons (`ai_logging`, `GEN-AI-16` to `GEN-AI-18`).
+- [ ] The AI result is reported with its proof level: evaluated logged game, or static checks only (`GEN-AI-19`).

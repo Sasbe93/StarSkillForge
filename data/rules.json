@@ -1332,6 +1332,75 @@
     },
     "GEN-PORTRAIT-33": {
       "manual": "Flipbook/video portrait: no cross-clip splices inside one talk line. Splicing frames from a different clip mid-line causes a head-pose jump and breaks the sync with the audio; use the source clip's own continuation, even if it costs extra atlas cells. Manual checklist item (source clip per frame, frame-to-frame visual distance spikes)."
+    },
+    "GEN-AI-01": {
+      "manual": "Log every gas construction order with time, player, current mineral workers, total workers and stored minerals; flag any first gas order below the threshold. Static script review: every gas-construction branch depends on mineral worker counts."
+    },
+    "GEN-AI-02": {
+      "manual": "At each additional gas construction order, check the logged occupancy of all existing gas buildings with gas remaining. Each must have at least 2 workers, or the log must state an explicit exception reason."
+    },
+    "GEN-AI-03": {
+      "manual": "No completed gas building with gas remaining has 0 workers for more than 15 seconds while the team has at least 6 mineral workers and the base is safe; no gas building exceeds 3 assigned workers across the team. Check the per-building occupancy and remaining gas in the log."
+    },
+    "GEN-AI-04": {
+      "manual": "In each minute's log, the total number of workers equals the sum of mutually exclusive activity categories. Flag an AI that has more than one worker idle for longer than 10 seconds in two consecutive minutes."
+    },
+    "GEN-AI-05": {
+      "checks": [
+        "ai_unit_permissions"
+      ],
+      "partial": "The check simulates recognized faction permission tables, unrolled faction restrictions and removal lists. Worker recovery and other permission schemes need a logged game."
+    },
+    "GEN-AI-06": {
+      "manual": "Static script review confirms that the attack routine stores wave state and returns to regrouping or retargeting. In the log, every launched wave has a unique id and eventually exactly one outcome, or a final state when the game ends."
+    },
+    "GEN-AI-07": {
+      "checks": [
+        "ai_defense_readiness"
+      ],
+      "partial": "The check warns when a recognized attack routine decides readiness from a raw unit count without a strength measure. Repeated launches and timeouts are measured in the log."
+    },
+    "GEN-AI-08": {
+      "manual": "Log every retarget with wave id, time, target and reason. Wave units are not idle in enemy territory for more than 10 seconds while known targets remain."
+    },
+    "GEN-AI-09": {
+      "checks": [
+        "ai_defense_readiness"
+      ],
+      "partial": "The check warns when a recognized defense branch uses an unfiltered unit group and returns from the update. The response to harmless units is verified in a runtime test."
+    },
+    "GEN-AI-10": {
+      "manual": "Log the weakened flag, its reason and the time it became true. An attack or reinforcement starts within 30 seconds if the forces exist."
+    },
+    "GEN-AI-11": {
+      "manual": "Flag any AI whose combat units remain idle at staging for more than 90 seconds while known enemy positions exist and its army meets the minimum force, unless it is defending against a real threat."
+    },
+    "GEN-AI-12": {
+      "manual": "Fill the intelligence memory with minor structures in a test and confirm that a newly discovered hall is still remembered. With the whole map explored and no enemy known, the AI still chooses a patrol or search target."
+    },
+    "GEN-AI-13": {
+      "manual": "Static review of every possible AI team composition confirms at least one detector that the team is allowed to produce and whose prerequisites it can build. In a runtime log, a mobile detector exists within 120 seconds after the team reaches the required technology."
+    },
+    "GEN-AI-14": {
+      "manual": "In a runtime test with a hidden enemy attacking, a detector reaches the location or static detection covers it within 60 seconds. Log the suspicion, the evidence and the time from suspicion to detection."
+    },
+    "GEN-AI-15": {
+      "manual": "Log the number of detectors per AI player and team every minute, and the detector count of every wave. At least 90% of waves launched after the team owns a mobile detector include one. A team without any detector may launch, but the missing detector must be logged."
+    },
+    "GEN-AI-16": {
+      "checks": [
+        "ai_logging"
+      ],
+      "partial": "The check finds recognized fixed limits on snapshot logging. The presence and correctness of all logged fields, including the final record, are verified from a logged game."
+    },
+    "GEN-AI-17": {
+      "manual": "Every wave start has a matching end or final-state record; every build order has a timestamp and a result. Repeated status events are logged only on change. Overflow counters remain zero or are reported."
+    },
+    "GEN-AI-18": {
+      "manual": "Loading two consecutive games produces no leftover keys from the first. Metadata identifies every AI player, and a deliberately rejected AI order increases the failed-order counter."
+    },
+    "GEN-AI-19": {
+      "manual": "Before delivery, evaluate at least one complete logged game against GEN-AI-01 to GEN-AI-18 and report which checks ran in game and which were static only. If no in-game test was possible, state that the AI is untested in game."
     }
   }
 }

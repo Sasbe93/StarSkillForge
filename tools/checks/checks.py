@@ -2064,3 +2064,4 @@ import checks_tech  # noqa: E402,F401
 import checks_safety  # noqa: E402,F401
 import checks_waves  # noqa: E402,F401
 import checks_coherence  # noqa: E402,F401
+import checks_ai  # noqa: E402,F401

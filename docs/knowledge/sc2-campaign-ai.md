@@ -23,3 +23,7 @@ computer slots (which builds and expands on its own) and `MapProject.scripted()`
 - expand: melee AI computer slot and a free expansion nearer to it than to the player;
 - rebuild: computer slot with AI;
 - static / static_waves: scripted player (no melee AI); static_waves also needs scripted waves or drops from that player.
+
+## Custom scripted AI
+
+For a custom AI that manages its own economy and armies, see `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-19`).

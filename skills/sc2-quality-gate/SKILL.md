@@ -19,3 +19,5 @@ Files: `docs/quality-system.md`, `docs/quality-bar.md`, `docs/checklists/pre-bui
 7. Report honestly: structural, static, or seen in the editor or game. The build box cannot run StarCraft II, so list what the user must test.
 
 Decisions (when a FAIL blocks, what counts as proof): `docs/decision-logic.md`.
+
+Custom AI: tick the custom AI section of `docs/checklists/pre-delivery.md` against a logged game (`docs/rules/ai.md`, `GEN-AI-01` to `GEN-AI-19`). Read every WARN from `ai_unit_permissions`, `ai_logging` and `ai_defense_readiness`; resolve it or explain in the self-review why it does not apply.

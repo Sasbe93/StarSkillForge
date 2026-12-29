@@ -40,3 +40,14 @@ Feedback: game rule -> `docs/rules/*.md` with an id; measurable -> a check and f
 - Mineral lines have their back against a cliff or chasm; geyser and town-hall footprints stay fully buildable (`GEN-BASE-03`, `GEN-RES-06`, `docs/knowledge/sc2-mineral-backing.md`).
 - Never read a timer that may not exist: `vsf_TimerLeft` / `vsf_CountdownLeft` (`MIS-TIMER-02`, check `timer_guards`).
 - Examples (`examples/good-vs-bad`) are learned from, never copied; The Molt's failures are bad cases there.
+
+## Custom AI behaviour
+
+When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-19`):
+
+- Minerals come first: build gas only after enough workers mine minerals, and refill every gas building that still has gas.
+- Every faction must be able to produce its worker, including workers shared by several factions.
+- Launch repeated waves by army strength, retarget and regroup, finish weakened enemies, and defend only against real threats.
+- Send mobile detectors with attacks and respond to cloaked and burrowed enemies with detection.
+- Log the AI every minute for the whole game, with build orders, every attack wave and the reasons for decisions.
+- Run the map checks; `ai_unit_permissions`, `ai_logging` and `ai_defense_readiness` in `tools/checks/checks_ai.py` cover part of these rules. Confirm behaviour with a logged game before claiming it works.

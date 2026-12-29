@@ -8,6 +8,7 @@ is not linked to a rule.
 |---|---|
 | `general.md` | Every SC2 map: editor openability, resources, terrain, delivery |
 | `missions.md` | Campaign missions: difficulty, AI, voice, pacing, story, objectives |
+| `ai.md` | Custom scripted AI: economy, permissions, attacks, defense, detection and logging |
 | `ladder-maps.md` | Ladder / melee maps: layout, bases, distances, symmetry |
 | `memory_import/` | Placeholder for rules exported from the maintainer's agent memory. Files dropped here are merged into the three files above with new ids; nothing in `memory_import/` counts as a rule until merged. |
 

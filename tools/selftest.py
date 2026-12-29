@@ -326,6 +326,7 @@ def mutations(c):
     d.update(__import__('selftest_units').mutations(c, sub, rewrite))   # unit data, start setup, stacks (tools/selftest_units.py)
     d.update(__import__('selftest_hero').mutations(c, sub, rewrite))    # hero, infiltration and cave missions (tools/selftest_hero.py)
     d.update(__import__('selftest_tech').mutations(c, sub, rewrite))    # tech per mission and chapter (tools/selftest_tech.py)
+    d.update(__import__('selftest_ai').mutations(c, sub, rewrite))    # custom AI permissions, logging, defense and attacks
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     return d
 
@@ -483,6 +484,7 @@ def main():
                 f, why = fails(d, chk); ok(f, 'check %s fails on "%s"' % (chk, name))
             stray = os.path.join(tmp, 'mut', 'Design_Brief.md')   # a mutation may write a brief beside its map; never leak it into the next one
             if os.path.exists(stray): os.remove(stray)
+        __import__('selftest_ai').run_tests(ok)
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
         nbd = os.path.join(tmp, 'nobase', 'comp'); shutil.copytree(comp, nbd); _strip_bases(nbd, False)
         open(os.path.join(tmp, 'nobase', 'Design_Brief.md'), 'w', encoding='utf-8').write('NO_BASE: ' + NB_REASON + '\n')
