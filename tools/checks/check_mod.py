@@ -385,6 +385,8 @@ def run(path):
     out += CAS.check_files(files, CAS.notes_near(path, files))
     import checks_unit_content as CUC
     out += CUC.mod_findings(files, path)
+    import checks_display_morph as CDM
+    out += CDM.mod_findings(files, path)
     return out
 
 

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- Custom supply displays (GEN-SUPPLY-01, check supply_display_cap). Problem: a custom display could show provided supply above the supply limit, unlike the stock UI. Fix: custom displays show min(supply provided, supply limit), and the new check fails on uncapped supplied supply in the UI.
+- Actors after custom morphs and builds (GEN-MORPH-01, check morph_actor_creation). Problem: a custom morph or build could create a unit or building without creating its visible actor. Fix: actor Create events must cover the custom ability, the new check fails clear misses and warns about unknown sources or conditions, and in-game unit tests assert the actor after each custom morph.
 - Complete restoration of stock size (GEN-SIZE-01, check restored_stock_size). Problem: restoring only the model scale could leave a custom larger footprint in place. Fix: every size-related field must be restored together, the new check fails when a unit declared restored keeps a custom footprint or placement footprint, and size tests check both footprints.
 - Force attacks on friendly targets (GEN-FORCE-01, check force_attack_filters). Problem: custom weapons could exclude friendly targets and prevent force attacks that stock units allow. Fix: weapon filters must keep friendly targets available, the new check warns about filters that exclude them without documentation, and unit tests include a force-attack-on-own-unit check.
 - Behaviour display (GEN-BUFF-01, check behavior_display). Problem: visible internal behaviours could appear in the buff bar as Unknown entries. Fix: internal behaviours must be hidden, and every visible behaviour must have a name, a tooltip and an icon.

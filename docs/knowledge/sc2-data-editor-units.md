@@ -95,3 +95,8 @@ Every mod or map build ships an in-game unit test map under GEN-TEST-01; its ass
 - Restore all size-related fields together and compare them with the stock data; inherited values also count (GEN-SIZE-01).
 - Keep stock-style weapon TargetFilters so the player can force-attack friendly units and structures (GEN-FORCE-01).
 - Hide internal marker and timer behaviours; give every visible behaviour a name, tooltip and icon (GEN-BUFF-01).
+
+## Supply displays and actor creation
+
+- Clamp the displayed supply maximum to the supply limit; the provided supply itself can exceed that limit (GEN-SUPPLY-01).
+- Cloning an actor can carry over creation events that name the parent unit or another ability. Check the effective Create events of every morph and build target, including inherited events, and test through the actual morph or build ability in game (GEN-MORPH-01).

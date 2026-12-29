@@ -329,6 +329,7 @@ def mutations(c):
     d.update(__import__('selftest_ai').mutations(c, sub, rewrite))    # custom AI permissions, logging, defense and attacks
     d.update(__import__('selftest_loading').mutations(c, sub, rewrite))   # loading screens
     d.update(__import__('selftest_unit_content').mutations(c, sub, rewrite))
+    d.update(__import__('selftest_display_morph').mutations(c, sub, rewrite))
     d.update(__import__('selftest_attack_sound').mutations(c, sub, rewrite))    # GEN-SOUND-01 silent custom attacks
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     return d
@@ -492,6 +493,7 @@ def main():
             if os.path.exists(stray_note): os.remove(stray_note)
         __import__('selftest_ai').run_tests(ok)
         __import__('selftest_unit_content').run_tests(ok)
+        __import__('selftest_display_morph').run_tests(ok)
         __import__('selftest_attack_sound').run_tests(ok)
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
         nbd = os.path.join(tmp, 'nobase', 'comp'); shutil.copytree(comp, nbd); _strip_bases(nbd, False)

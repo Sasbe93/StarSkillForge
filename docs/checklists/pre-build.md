@@ -45,3 +45,5 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Restoring a unit or building to stock size is planned for model scale, footprint, placement footprint and every radius together (GEN-SIZE-01).
 - [ ] Custom weapons allow force attacks on own and allied targets like stock weapons (GEN-FORCE-01).
 - [ ] Internal helper behaviours are planned as hidden; every visible behaviour has a planned name, tooltip and icon (GEN-BUFF-01).
+- [ ] Custom supply and resource displays are planned to match the stock UI; the shown supply maximum is the minimum of provided supply and the supply limit (GEN-SUPPLY-01).
+- [ ] Every custom morph and build has planned actor creation wiring or verified stock creation terms for each target, and an in-game actor assertion (GEN-MORPH-01).

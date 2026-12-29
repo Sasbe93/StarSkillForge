@@ -1450,7 +1450,7 @@
       "partial": "The check warns about missing decision reason codes and fails on recognized event logs that discard events. Completeness of every decision record is verified from a logged game."
     },
     "GEN-TEST-01": {
-      "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase. Size tests must also cover footprint and placement size, and custom attacking units need a force-attack-on-own-unit test."
+      "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase. Size tests must also cover footprint and placement size, and custom attacking units need a force-attack-on-own-unit test. Every custom morph and build is tested in game for an existing visible unit actor, and custom supply displays are compared with the stock UI."
     },
     "GEN-TEST-02": {
       "manual": "Blocking manual delivery item: the reviewer compares every assertion, including earlier automated tests, with the current design decisions and removes assertions of superseded states."
@@ -1495,6 +1495,18 @@
       "checks": [
         "behavior_display"
       ]
+    },
+    "GEN-SUPPLY-01": {
+      "checks": [
+        "supply_display_cap"
+      ],
+      "partial": "The check follows supplied supply in Galaxy scripts to recognized UI functions. Other resource values and unusual script data flows are compared manually with the stock UI."
+    },
+    "GEN-MORPH-01": {
+      "checks": [
+        "morph_actor_creation"
+      ],
+      "partial": "An unknown source unit or an unknown actor condition gives a warning; a clear miss fails. In-game unit tests assert that the actor exists after every custom morph and build."
     }
   }
 }
