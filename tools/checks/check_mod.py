@@ -398,6 +398,8 @@ def run(path):
     out += CMS.check_files(files)
     import checks_ability_requirements as CAR
     out += CAR.mod_findings(files, path)
+    import checks_ability_commands as CAC
+    out += CAC.check_files(files)
     import checks_command_cards as CCC
     out += CCC.check_files(files, CCC.notes_for(path, files))
     return out

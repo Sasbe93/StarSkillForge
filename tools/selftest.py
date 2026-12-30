@@ -507,6 +507,7 @@ def main():
         __import__('selftest_upgrade_icons').run_tests(ok)
         __import__('selftest_missiles').run_tests(ok)
         __import__('selftest_ability_requirements').run_tests(ok)
+        __import__('selftest_ability_commands').run_tests(ok)
         __import__('selftest_command_cards').run_tests(ok)
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
         nbd = os.path.join(tmp, 'nobase', 'comp'); shutil.copytree(comp, nbd); _strip_bases(nbd, False)

@@ -63,3 +63,4 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Every custom unit's weapon and armor info icons belong to the upgrade line that applies to it, the level upgrades switch the icons, and the attack and armor upgrades raise its weapon damage and armor, burrowed forms included (GEN-UPGRADE-01).
 - [ ] Before cloning a projectile, look up the stock CModel, CActorMissile, CEffectLaunchMissile and CActorAction ids in the target dependency stack (GEN-MISSILE-01).
 - [ ] For every ability cloned from another ability, the inherited Requirements and Validators are listed and the ones to clear or replace are decided (GEN-CLONE-01).
+- [ ] Every scripted AbilityCommand uses the index from the official command constants of its ability class; unloading a transport at a point uses UnloadAt = 2 (GEN-MOD-16).

@@ -2,6 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
+- Ability command indices (GEN-MOD-16, check ability_command_indices). Problem: scripts could use an existing ability with the wrong command index, for example loading or single-passenger commands instead of unloading a transport at a point. Fix: command indices are checked against the official command list of each ability class, including the target type of transport orders.
 - Scripting m3studio (Blender workflow). Problem: scripted m3studio work could break the import, lose material links, read the wrong animation data or leave Blender processes running. Fix: the workflow documents scene setup, material links through handle strings, the mapping from sequences to animation collections, and quitting and cleaning up Blender processes.
 - Placement ghosts of composed buildings (GEN-COMPOSE-11). Problem: a composed building's placement ghost could show only the host or the inherited parent building, without the attached parts. Fix: when the ghost must show the finished look, PlacementModel uses one merged model of all visible finished parts and is compared in game.
 - Inherited buttons of cloned units (GEN-UI-03). Problem: cloned units could keep stock buttons that do not apply, and a documented exception could be mistaken for a way to silence the check. Fix: inapplicable inherited buttons must be removed from every form; PASSIVE_OK remains limited to genuine, documented intent, and the existing check is unchanged.

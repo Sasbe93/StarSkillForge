@@ -170,3 +170,4 @@ Every visual that marks a state change (a behaviour turning on or off: creep arm
 - Check: `tools/checks/check_mod.py` GEN-MOD-10 fails a behaviour-driven look change without an Off event, without a 0.5-1 s blend back, or with an onset attachment that is never destroyed.
 - Proof level: static. Whether `Behavior.<id>.On/Off` fire on validator enable/disable (not only on create/destroy) is unverified until seen in game.
 - Review the cloned ability's own Requirements and Validators, which may require the original caster's form or behaviour (GEN-CLONE-01, check inherited_ability_requirements).
+- Verify scripted AbilityCommand indices against TriggerLibs/GameData/Abil.galaxy. CAbilTransport: 0 Load, 1 UnloadAll, 2 UnloadAt, 3 UnloadUnit, 4 LoadAll; use index 2 with OrderTargetingPoint to unload at a point (GEN-MOD-16, check ability_command_indices).

@@ -2114,9 +2114,15 @@ def missile_data(c):
     return checks_missiles.check_map(c)
 
 import checks_ability_requirements  # noqa: E402,F401
+import checks_ability_commands  # noqa: E402,F401
 
 
 @check('inherited_ability_requirements', ['GEN-CLONE-01'], 'static')
 def inherited_ability_requirements(c):
     '''GEN-CLONE-01: cloned abilities are reviewed for inherited requirements tied to the original caster.'''
     return checks_ability_requirements.check_map(c)
+
+@check('ability_command_indices', ['GEN-MOD-16'], 'static')
+def ability_command_indices(c):
+    """GEN-MOD-16: ability command indices match the command list and the order target."""
+    return checks_ability_commands.check_map(c)

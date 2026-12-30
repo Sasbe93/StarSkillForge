@@ -1145,7 +1145,10 @@
       "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
     },
     "GEN-MOD-16": {
-      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+      "checks": [
+        "ability_command_indices"
+      ],
+      "partial": "The check verifies resolvable AbilityCommand indices and transport order targets in maps and mods. The remaining role-AI and ability-id checks run in tools/checks/check_mod.py; dynamic commands need review, and the unit test verifies the effect in game."
     },
     "GEN-MOD-17": {
       "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
