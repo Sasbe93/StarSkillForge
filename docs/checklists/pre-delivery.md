@@ -46,6 +46,7 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] Attack waves repeat for the whole game, based on army strength; waves retarget and finish weakened enemies (`ai_wave_terminal`, `ai_defense_readiness`, `GEN-AI-20`).
 - [ ] The custom AI does not stall in gathering or defense: it attacks when superior or at maximum supply, retargets when the target is gone, and logs launches, retreats, targets, strength ratios and holds (ai_attack_liveness, GEN-AI-26).
 - [ ] Every active ability of every AI-trained caster is autocast or issued by the script, and appears on the command card (`ai_caster_abilities`, `GEN-AI-21`).
+- [ ] Every AI timed-life combat spawn attacks the nearest suitable enemy immediately, is excluded from wave strength, rally and defense, and attacks again when idle; a logged game confirms this (`ai_timed_life_attack`, `GEN-AI-28`).
 - [ ] No frequent periodic trigger iterates unbounded whole-map unit groups; AI players are staggered and bank saves are separate from heavy AI steps (`ai_periodic_budget`, `GEN-AI-22`).
 - [ ] The AI logs every wave launch, target choice, defense trigger and hold with a reason code; snapshots and important events cover the whole game, not only the last N events (`ai_decision_log`, `ai_logging`, `GEN-AI-23`).
 - [ ] AI expansions build town halls at the intended base spot, on the same cliff level as all of that base's resources and with balanced access; occupied bases are skipped and decisions are logged (`ai_expansion_placement`, `GEN-AI-25`).

@@ -626,6 +626,12 @@ def register():
                 fixed.append(r[:2])
         return result(fixed, 'no unfiltered defense return or count-only attack readiness found')
 
+    @check('ai_timed_life_attack', ['GEN-AI-28'], 'static', kinds=('mission', 'ladder', 'mod'))
+    def ai_timed_life_attack(c):
+        """AI timed-life combat spawns receive dedicated attack orders."""
+        import checks_ai_timed_life as T
+        return T.check_map(c)
+
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:

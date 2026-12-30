@@ -53,6 +53,7 @@ When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-A
 - Every faction must be able to produce its worker, including workers shared by several factions.
 - Above ideal mineral saturation (two workers per patch), the AI fills gas (three per building), then expands and transfers surplus workers once the new base finishes; pause or redirect worker production when all bases are saturated. Log per-base workers versus ideal and flag more than about 60 seconds above ideal (GEN-AI-24).
 - AI expansions build the town hall at the intended base spot: same cliff level as the base's minerals and geysers, standard gap and balanced access to all of them; cache bases at initialization and log the choice (GEN-AI-25).
+- AI timed-life combat spawns attack the nearest suitable enemy immediately, stay out of wave strength, rallies and defense, and attack again when idle; never put them into the normal army, where they wait at the rally point until they expire (`ai_timed_life_attack`, `GEN-AI-28`).
 - Enable pushing between allied players in both directions with c_allianceIdPushable; idle allied units make way for passing allies unless they hold position, attack, gather or build (MIS-TEAM-02).
 - Launch repeated waves by army strength, retarget and regroup, finish weakened enemies, and defend only against real threats.
 - Send mobile detectors with attacks and respond to cloaked and burrowed enemies with detection.

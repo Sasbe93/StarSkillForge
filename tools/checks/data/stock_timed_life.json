@@ -1,0 +1,814 @@
+{
+ "apply_effects": {
+  "AdeptPhaseShiftTimerSpawnAB": "AdeptPhaseShiftTimer",
+  "AutoturretTimedLife": "AutoTurretTimedLife",
+  "BroodlingTimedLife": "BroodlingFate",
+  "BroodlingTimedLifeBroodLord": "BroodlingFate",
+  "CalldownMULETimedLife": "MULETimedLife",
+  "ChangelingTimedLife": "Changeling",
+  "DefilerMPConsumeApplyBehavior": "DefilerMPConsume",
+  "DigesterCreepSprayTimedLifeApplyBehavior": "DigesterCreepSprayUnitTimedLife",
+  "ForceFieldTimedLife": "ForceFieldFate",
+  "HallucinationCreateUnitBTimer": "HallucinationTimedLife",
+  "HyperjumpTeleportOutTargetAB": "HyperjumpTeleportOutTargetSuppressCollision",
+  "InfestedTerransTimedLife": "InfestedTerranTimedLife",
+  "InfestorEnsnareDelayedRemove": "InfestorEnsnareDelayedRemove",
+  "LocustMPTimedLife": "LocustMPTimedLife",
+  "ParasiticBombDelayTimedLife": "ParasiticBombDelayTimedLife",
+  "PointDefenseDroneTimedLife": "PointDefenseDroneTimedLife",
+  "PurificationNovaTargettedSpawnAB": "PurificationNovaTargettedTarget",
+  "RavenRepairDroneTimedLife": "RavenRepairDroneTimedLife",
+  "ReaperKD8ChargeFateAB": "KD8ChargeFate",
+  "ReleaseInterceptorsApplyTimedLife": "ReleaseInterceptorsTimedLife",
+  "ReleaseInterceptorsBeaconAB": "ReleaseInterceptorsBeacon",
+  "ResourceStunRenewTimer": "ResourceBlocker",
+  "WidowMineDelayRemoveAB": "WidowMineDelayRemoveAB"
+ },
+ "arrays": {
+  "Unit": {
+   "BypassArmorDrone": {
+    "BehaviorArray": [
+     "BypassArmorDroneTimedLife"
+    ]
+   },
+   "DigesterCreepSprayTargetUnit": {
+    "BehaviorArray": [
+     "DigesterCreepSprayUnitTimedLife"
+    ]
+   },
+   "MapmakerNeutralUnitGameStartModifierDecrease": {
+    "BehaviorArray": [
+     "MapmakerNeutralUnitGameStartModifier"
+    ]
+   },
+   "MultiKillObject": {
+    "BehaviorArray": [
+     "MultiKillObjectTimedLife"
+    ]
+   },
+   "OracleStasisTrap": {
+    "BehaviorArray": [
+     "StasisWardTimedLife"
+    ]
+   },
+   "ParasiticBombDummy": {
+    "BehaviorArray": [
+     "ParasiticBombUnitKU"
+    ]
+   },
+   "ResourceBlocker": {
+    "BehaviorArray": [
+     "ResourceBlocker"
+    ]
+   },
+   "SnowGlazeStarterMP": {
+    "BehaviorArray": [
+     "SnowGlazeStarterMP"
+    ]
+   }
+  }
+ },
+ "classes": {
+  "Behavior": {
+   "AdeptPhaseShiftTimer": "CBehaviorBuff",
+   "AutoTurretTimedLife": "CBehaviorBuff",
+   "BroodlingFate": "CBehaviorBuff",
+   "BypassArmorDroneTimedLife": "CBehaviorBuff",
+   "Changeling": "CBehaviorBuff",
+   "DefilerMPConsume": "CBehaviorBuff",
+   "DestructibleStatueRubbleTimedLife": "CBehaviorBuff",
+   "DigesterCreepSprayUnitTimedLife": "CBehaviorBuff",
+   "ForceFieldFate": "CBehaviorBuff",
+   "HallucinationTimedLife": "CBehaviorBuff",
+   "HyperjumpTeleportOutTargetSuppressCollision": "CBehaviorBuff",
+   "InfestedTerranTimedLife": "CBehaviorBuff",
+   "InfestorEnsnareDelayedRemove": "CBehaviorBuff",
+   "KD8ChargeFate": "CBehaviorBuff",
+   "LocustMPTimedLife": "CBehaviorBuff",
+   "MULETimedLife": "CBehaviorBuff",
+   "MapmakerNeutralUnitGameStartModifier": "CBehaviorBuff",
+   "MultiKillObjectTimedLife": "CBehaviorBuff",
+   "ParasiticBombDelayTimedLife": "CBehaviorBuff",
+   "ParasiticBombUnitKU": "CBehaviorBuff",
+   "PointDefenseDroneTimedLife": "CBehaviorBuff",
+   "PrivateTimedLife": "CBehaviorBuff",
+   "PublicTimedLife": "CBehaviorBuff",
+   "PurificationNovaTargettedTarget": "CBehaviorBuff",
+   "RavenRepairDroneTimedLife": "CBehaviorBuff",
+   "ReleaseInterceptorsBeacon": "CBehaviorBuff",
+   "ReleaseInterceptorsTimedLife": "CBehaviorBuff",
+   "ResourceBlocker": "CBehaviorBuff",
+   "SmokeScreenTimedLife": "CBehaviorBuff",
+   "SnowGlazeStarterMP": "CBehaviorBuff",
+   "StasisWardTimedLife": "CBehaviorBuff",
+   "TimedLife": "CBehaviorBuff",
+   "WidowMineDelayRemoveAB": "CBehaviorBuff"
+  },
+  "Effect": {
+   "AdeptPhaseShiftCU": "CEffectCreateUnit",
+   "AdeptPhaseShiftKillDummy": "CEffectDamage",
+   "AdeptPhaseShiftSpawnSet": "CEffectSet",
+   "AdeptPhaseShiftTeleportSet": "CEffectSet",
+   "AdeptPhaseShiftTimerSpawnAB": "CEffectApplyBehavior",
+   "AutoTurretRelease": "CEffectCreateUnit",
+   "AutoTurretSet": "CEffectSet",
+   "AutoturretTimedLife": "CEffectApplyBehavior",
+   "BroodlingEscortCU": "CEffectCreateUnit",
+   "BroodlingEscortImpact": "CEffectSet",
+   "BroodlingEscortImpactA": "CEffectCreateUnit",
+   "BroodlingEscortImpactB": "CEffectSet",
+   "BroodlingEscortLaunch": "CEffectSet",
+   "BroodlingEscortLaunchB": "CEffectSet",
+   "BroodlingTimedLife": "CEffectApplyBehavior",
+   "BroodlingTimedLifeBroodLord": "CEffectApplyBehavior",
+   "BypassArmorCU": "CEffectCreateUnit",
+   "CalldownMULECreatePersistent": "CEffectCreatePersistent",
+   "CalldownMULECreateSet": "CEffectSet",
+   "CalldownMULECreateUnit": "CEffectCreateUnit",
+   "CalldownMULEFinalSet": "CEffectSet",
+   "CalldownMULETimedLife": "CEffectApplyBehavior",
+   "ChangelingSpawnEffectSet": "CEffectSet",
+   "ChangelingTimedLife": "CEffectApplyBehavior",
+   "CloneSet": "CEffectSet",
+   "CollapsiblePurifierTowerRubbleRemoveCaster": "CEffectDamage",
+   "CollapsibleRockTowerDiagonalCPFinalSet": "CEffectSet",
+   "CollapsibleRockTowerRubbleDamageRampLeftSet": "CEffectSet",
+   "CollapsibleRockTowerRubbleDamageRampLeftSetGreen": "CEffectSet",
+   "CollapsibleRockTowerRubbleDamageRampRightGreenSet": "CEffectSet",
+   "CollapsibleRockTowerRubbleDamageRampRightSet": "CEffectSet",
+   "CollapsibleRockTowerRubbleDamageSet": "CEffectSet",
+   "CollapsibleRockTowerRubbleRemoveCaster": "CEffectDamage",
+   "CollapsibleRockTowerRubbleRemoveCasterRampLeft": "CEffectDamage",
+   "CollapsibleRockTowerRubbleRemoveCasterRampLeftGreen": "CEffectDamage",
+   "CollapsibleRockTowerRubbleRemoveCasterRampRight": "CEffectDamage",
+   "CollapsibleRockTowerRubbleRemoveCasterRampRightGreen": "CEffectDamage",
+   "CollapsibleTerranTowerRubbleDamageRampLeftSet": "CEffectSet",
+   "CollapsibleTerranTowerRubbleDamageRampRightSet": "CEffectSet",
+   "CollapsibleTerranTowerRubbleDamageSet": "CEffectSet",
+   "CollapsibleTerranTowerRubbleRemoveCaster": "CEffectDamage",
+   "CollapsibleTerranTowerRubbleRemoveCasterRampLeft": "CEffectDamage",
+   "CollapsibleTerranTowerRubbleRemoveCasterRampRight": "CEffectDamage",
+   "DefilerMPConsumeApplyBehavior": "CEffectApplyBehavior",
+   "DefilerMPConsumeSet": "CEffectSet",
+   "DestructibleStatueRubbleSet": "CEffectSet",
+   "DigesterCreepInitialCreateUnit": "CEffectCreateUnit",
+   "DigesterCreepInitialSecondarySet": "CEffectSet",
+   "DigesterCreepSecondaryCreateUnit": "CEffectCreateUnit",
+   "DigesterCreepSecondarySet": "CEffectSet",
+   "DigesterCreepSprayCreateTargetUnit": "CEffectCreateUnit",
+   "DigesterCreepSprayTimedLifeApplyBehavior": "CEffectApplyBehavior",
+   "DigesterCreepSprayWeaponAttackSet": "CEffectSet",
+   "DisguiseEx3FinalSet": "CEffectSet",
+   "DisguiseEx3RemoveCaster": "CEffectDamage",
+   "EMPForceFieldKill": "CEffectDamage",
+   "ForceField": "CEffectCreateUnit",
+   "ForceFieldTimedLife": "CEffectApplyBehavior",
+   "GrappleCreatePlaceholderRemove": "CEffectDamage",
+   "GrappleCreatePlaceholderSet": "CEffectSet",
+   "GrappleImpactSet": "CEffectSet",
+   "GrappleLaunchCasterImpactSet": "CEffectSet",
+   "GrappleLaunchCasterSwitch": "CEffectSwitch",
+   "HallucinationCreateAdept": "CEffectCreateUnit",
+   "HallucinationCreateArchon": "CEffectCreateUnit",
+   "HallucinationCreateColossus": "CEffectCreateUnit",
+   "HallucinationCreateDisruptor": "CEffectCreateUnit",
+   "HallucinationCreateHighTemplar": "CEffectCreateUnit",
+   "HallucinationCreateImmortal": "CEffectCreateUnit",
+   "HallucinationCreateOracle": "CEffectCreateUnit",
+   "HallucinationCreatePhoenix": "CEffectCreateUnit",
+   "HallucinationCreateProbe": "CEffectCreateUnit",
+   "HallucinationCreateStalker": "CEffectCreateUnit",
+   "HallucinationCreateUnitB": "CEffectSet",
+   "HallucinationCreateUnitBTimer": "CEffectApplyBehavior",
+   "HallucinationCreateVoidRay": "CEffectCreateUnit",
+   "HallucinationCreateWarpPrism": "CEffectCreateUnit",
+   "HallucinationCreateZealot": "CEffectCreateUnit",
+   "HyperjumpCreatePrecursor": "CEffectCreateUnit",
+   "HyperjumpTeleportOutABSet": "CEffectSet",
+   "HyperjumpTeleportOutTargetAB": "CEffectApplyBehavior",
+   "InfestedTerransTimedLife": "CEffectApplyBehavior",
+   "InfestorEnsnareDelayedRemove": "CEffectApplyBehavior",
+   "InfestorEnsnareLaunchTargetToAPathableLocationRU": "CEffectDamage",
+   "InfestorEnsnareReheightSourceStartSet": "CEffectSet",
+   "KD8Charge": "CEffectCreateUnit",
+   "KD8ChargeInitialSet": "CEffectSet",
+   "KD8ChargeLaunch": "CEffectSet",
+   "Kill": "CEffectDamage",
+   "KillCaster": "CEffectDamage",
+   "KillHallucination": "CEffectDamage",
+   "KillRemove": "CEffectDamage",
+   "KillSource": "CEffectDamage",
+   "KillTargetDeathNormal": "CEffectDamage",
+   "KillXelnagaRangeDummyUnit": "CEffectDamage",
+   "LocustMPCreateLMImpactSetA": "CEffectSet",
+   "LocustMPCreateLMImpactSetB": "CEffectSet",
+   "LocustMPReady": "CEffectSet",
+   "LocustMPStun": "CEffectApplyBehavior",
+   "LocustMPTimedLife": "CEffectApplyBehavior",
+   "LurkerMPSearchSet": "CEffectSet",
+   "MULEFate": "CEffectDamage",
+   "MapmakerNeutralUnitGameStartModifierSet": "CEffectSet",
+   "MassiveKnockover": "CEffectSet",
+   "NexusDeathKillMothershipCore": "CEffectDamage",
+   "NukeSuicide": "CEffectDamage",
+   "OracleStasisTrapCU": "CEffectCreateUnit",
+   "ParasiticBombCU": "CEffectCreateUnit",
+   "ParasiticBombCUDodge": "CEffectCreateUnit",
+   "ParasiticBombCURelay": "CEffectCreateUnit",
+   "ParasiticBombCURelayDodge": "CEffectCreateUnit",
+   "ParasiticBombDelayTimedLife": "CEffectApplyBehavior",
+   "ParasiticBombOrderRelayDodgeSet": "CEffectSet",
+   "ParasiticBombOrderRelaySet": "CEffectSet",
+   "PhaseShiftTimerCancelSet": "CEffectSet",
+   "PickupKill": "CEffectDamage",
+   "PointDefenseDroneReleaseCreateUnit": "CEffectCreateUnit",
+   "PointDefenseDroneReleaseSet": "CEffectSet",
+   "PointDefenseDroneTimedLife": "CEffectApplyBehavior",
+   "PurificationNovaTargettedCU": "CEffectCreateUnit",
+   "PurificationNovaTargettedSearchSet": "CEffectSet",
+   "PurificationNovaTargettedSpawnAB": "CEffectApplyBehavior",
+   "PurificationNovaTargettedSpawnSet": "CEffectSet",
+   "QueenMPSpawnBroodlingsCreate": "CEffectCreateUnit",
+   "QueenMPSpawnBroodlingsDamage": "CEffectDamage",
+   "QueenMPSpawnBroodlingsSet": "CEffectSet",
+   "RagdollDeathFarKU": "CEffectDamage",
+   "RavagerCorrosiveBileForceFieldKill": "CEffectDamage",
+   "RavagerCorrosiveBileSet": "CEffectSet",
+   "RavenRepairDroneCreateUnit": "CEffectCreateUnit",
+   "RavenRepairDroneReleaseSet": "CEffectSet",
+   "RavenRepairDroneTimedLife": "CEffectApplyBehavior",
+   "RavenShredderMissileSuicide": "CEffectDamage",
+   "ReaperKD8ChargeFateAB": "CEffectApplyBehavior",
+   "ReleaseInterceptorsApplyTimedLife": "CEffectApplyBehavior",
+   "ReleaseInterceptorsReleaseSet": "CEffectSet",
+   "ReleaseInterceptorsRemoveBeacon": "CEffectDamage",
+   "RemoveCommandCenterCargo": "CEffectDamage",
+   "ResourceStunCreateUnit": "CEffectCreateUnit",
+   "ResourceStunFinalSet": "CEffectSet",
+   "ResourceStunRenewSet": "CEffectSet",
+   "ResourceStunRenewTimer": "CEffectApplyBehavior",
+   "RockCrushDamage": "CEffectDamage",
+   "Sacrifice": "CEffectDamage",
+   "SalvageBaneling": "CEffectSet",
+   "SalvageDeath": "CEffectDamage",
+   "SalvageDrone": "CEffectSet",
+   "SalvageHydralisk": "CEffectSet",
+   "SalvageInfestor": "CEffectSet",
+   "SalvageQueen": "CEffectSet",
+   "SalvageRoach": "CEffectSet",
+   "SalvageSwarmHost": "CEffectSet",
+   "SalvageUltralisk": "CEffectSet",
+   "SalvageZergling": "CEffectSet",
+   "ScourgeMPWeaponSet": "CEffectSet",
+   "SeekerMissileSuicide": "CEffectDamage",
+   "SeekerMissileSuicideSet": "CEffectSet",
+   "SlaynElementalKillGrabUnit": "CEffectDamage",
+   "SnowGlazeStarterMPSet": "CEffectSet",
+   "SpawnChangeling": "CEffectCreateUnit",
+   "SpawnInfestedMarines": "CEffectCreateUnit",
+   "Suicide": "CEffectDamage",
+   "SuicideRemove": "CEffectDamage",
+   "TimedLifeFate": "CEffectDamage",
+   "VolatileBurst": "CEffectSet",
+   "VortexDamage": "CEffectDamage",
+   "VortexEffect": "CEffectSet",
+   "VortexKillForceField": "CEffectDamage",
+   "YoinkImpactSet": "CEffectSet",
+   "YoinkImpactSetSiegeTank": "CEffectSet",
+   "YoinkImpactSetVikingAir": "CEffectSet",
+   "YoinkImpactSetVikingGround": "CEffectSet",
+   "ZergBuildingSpawnBroodling6": "CEffectCreateUnit",
+   "ZergBuildingSpawnBroodling9": "CEffectCreateUnit"
+  }
+ },
+ "fields": {
+  "Behavior": {
+   "AdeptPhaseShiftTimer": {
+    "ExpireEffect": "AdeptPhaseShiftTeleportSet",
+    "FinalEffect": "PhaseShiftTimerCancelSet"
+   },
+   "AutoTurretTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "BroodlingFate": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "BypassArmorDroneTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "Changeling": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "DefilerMPConsume": {
+    "ExpireEffect": "DefilerMPConsumeSet"
+   },
+   "DestructibleStatueRubbleTimedLife": {
+    "ExpireEffect": "DestructibleStatueRubbleSet"
+   },
+   "DigesterCreepSprayUnitTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "ForceFieldFate": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "HallucinationTimedLife": {
+    "ExpireEffect": "KillHallucination"
+   },
+   "HyperjumpTeleportOutTargetSuppressCollision": {
+    "ExpireEffect": "SuicideRemove"
+   },
+   "InfestedTerranTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "InfestorEnsnareDelayedRemove": {
+    "FinalEffect": "SuicideRemove"
+   },
+   "KD8ChargeFate": {
+    "ExpireEffect": "KD8ChargeInitialSet"
+   },
+   "LocustMPTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "MULETimedLife": {
+    "ExpireEffect": "MULEFate"
+   },
+   "MapmakerNeutralUnitGameStartModifier": {
+    "FinalEffect": "MapmakerNeutralUnitGameStartModifierSet"
+   },
+   "MultiKillObjectTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "ParasiticBombDelayTimedLife": {
+    "FinalEffect": "Suicide"
+   },
+   "ParasiticBombUnitKU": {
+    "FinalEffect": "Suicide"
+   },
+   "PointDefenseDroneTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "PrivateTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "PublicTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "PurificationNovaTargettedTarget": {
+    "ExpireEffect": "PurificationNovaTargettedSearchSet",
+    "FinalEffect": "Suicide"
+   },
+   "RavenRepairDroneTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "ReleaseInterceptorsBeacon": {
+    "FinalEffect": "ReleaseInterceptorsRemoveBeacon"
+   },
+   "ReleaseInterceptorsTimedLife": {
+    "ExpireEffect": "TimedLifeFate",
+    "FinalEffect": "ReleaseInterceptorsBeaconRB",
+    "InitialEffect": "ReleaseInterceptorsBeaconAB"
+   },
+   "ResourceBlocker": {
+    "FinalEffect": "ResourceStunFinalSet"
+   },
+   "SmokeScreenTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "SnowGlazeStarterMP": {
+    "FinalEffect": "SnowGlazeStarterMPSet"
+   },
+   "StasisWardTimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "TimedLife": {
+    "ExpireEffect": "TimedLifeFate"
+   },
+   "WidowMineDelayRemoveAB": {
+    "FinalEffect": "SuicideRemove"
+   }
+  },
+  "Effect": {
+   "AdeptPhaseShiftCU": {
+    "SpawnEffect": "AdeptPhaseShiftSpawnSet",
+    "SpawnUnit": "AdeptPhaseShift"
+   },
+   "AutoTurretRelease": {
+    "SpawnEffect": "AutoTurretSet",
+    "SpawnUnit": "AutoTurret"
+   },
+   "BroodlingEscortCU": {
+    "SpawnEffect": "BroodlingEscortLaunch",
+    "SpawnUnit": "Broodling"
+   },
+   "BroodlingEscortImpactA": {
+    "SpawnEffect": "BroodlingEscortLaunchB",
+    "SpawnUnit": "Broodling"
+   },
+   "BypassArmorCU": {
+    "SpawnEffect": "BypassArmorDroneMove",
+    "SpawnUnit": "BypassArmorDrone"
+   },
+   "CalldownMULECreateUnit": {
+    "SpawnEffect": "CalldownMULECreateSet",
+    "SpawnUnit": "MULE"
+   },
+   "DigesterCreepInitialCreateUnit": {
+    "SpawnEffect": "DigesterCreepInitialSecondarySet",
+    "SpawnUnit": "DigesterCreepSprayUnit"
+   },
+   "DigesterCreepSecondaryCreateUnit": {
+    "SpawnEffect": "DigesterCreepSecondarySet",
+    "SpawnUnit": "DigesterCreepSprayUnit"
+   },
+   "DigesterCreepSprayCreateTargetUnit": {
+    "SpawnEffect": "DigesterCreepSprayAttackOrder",
+    "SpawnUnit": "DigesterCreepSprayTargetUnit"
+   },
+   "ForceField": {
+    "SpawnEffect": "ForceFieldTimedLife",
+    "SpawnUnit": "ForceField"
+   },
+   "HallucinationCreateAdept": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Adept"
+   },
+   "HallucinationCreateArchon": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Archon"
+   },
+   "HallucinationCreateColossus": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Colossus"
+   },
+   "HallucinationCreateDisruptor": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Disruptor"
+   },
+   "HallucinationCreateHighTemplar": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "HighTemplar"
+   },
+   "HallucinationCreateImmortal": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Immortal"
+   },
+   "HallucinationCreateOracle": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Oracle"
+   },
+   "HallucinationCreatePhoenix": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Phoenix"
+   },
+   "HallucinationCreateProbe": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Probe"
+   },
+   "HallucinationCreateStalker": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Stalker"
+   },
+   "HallucinationCreateVoidRay": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "VoidRay"
+   },
+   "HallucinationCreateWarpPrism": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "WarpPrism"
+   },
+   "HallucinationCreateZealot": {
+    "SpawnEffect": "HallucinationCreateUnitB",
+    "SpawnUnit": "Zealot"
+   },
+   "HyperjumpCreatePrecursor": {
+    "SpawnEffect": "HyperjumpTeleportOutABSet",
+    "SpawnUnit": "Battlecruiser"
+   },
+   "KD8Charge": {
+    "SpawnEffect": "KD8ChargeLaunch",
+    "SpawnUnit": "KD8Charge"
+   },
+   "OracleStasisTrapCU": {
+    "SpawnUnit": "OracleStasisTrap"
+   },
+   "ParasiticBombCU": {
+    "SpawnEffect": "ParasiticBombCUSpawnSwitch",
+    "SpawnUnit": "ParasiticBombDummy"
+   },
+   "ParasiticBombCUDodge": {
+    "SpawnEffect": "ParasiticBombCUDodgeSpawnSet",
+    "SpawnUnit": "ParasiticBombDummy"
+   },
+   "ParasiticBombCURelay": {
+    "SpawnEffect": "ParasiticBombOrderRelaySet",
+    "SpawnUnit": "ParasiticBombRelayDummy"
+   },
+   "ParasiticBombCURelayDodge": {
+    "SpawnEffect": "ParasiticBombOrderRelayDodgeSet",
+    "SpawnUnit": "ParasiticBombRelayDummy"
+   },
+   "PointDefenseDroneReleaseCreateUnit": {
+    "SpawnEffect": "PointDefenseDroneReleaseSet",
+    "SpawnUnit": "PointDefenseDrone"
+   },
+   "PurificationNovaTargettedCU": {
+    "SpawnEffect": "PurificationNovaTargettedSpawnSet",
+    "SpawnUnit": "DisruptorPhased"
+   },
+   "QueenMPSpawnBroodlingsCreate": {
+    "SpawnEffect": "BroodlingTimedLife",
+    "SpawnUnit": "Broodling"
+   },
+   "RavenRepairDroneCreateUnit": {
+    "SpawnEffect": "RavenRepairDroneReleaseSet",
+    "SpawnUnit": "RavenRepairDrone"
+   },
+   "ResourceStunCreateUnit": {
+    "SpawnUnit": "ResourceBlocker"
+   },
+   "SpawnChangeling": {
+    "SpawnEffect": "ChangelingSpawnEffectSet",
+    "SpawnUnit": "Changeling"
+   },
+   "SpawnInfestedMarines": {
+    "SpawnEffect": "InfestedTerransTimedLife",
+    "SpawnUnit": "InfestorTerran"
+   },
+   "ZergBuildingSpawnBroodling6": {
+    "SpawnEffect": "BroodlingTimedLife",
+    "SpawnUnit": "Broodling"
+   },
+   "ZergBuildingSpawnBroodling9": {
+    "SpawnEffect": "BroodlingTimedLife",
+    "SpawnUnit": "Broodling"
+   }
+  }
+ },
+ "lethal_effects": [
+  "AdeptPhaseShiftKillDummy",
+  "AdeptPhaseShiftTeleportSet",
+  "BroodlingEscortImpact",
+  "BroodlingEscortImpactB",
+  "CloneSet",
+  "CollapsiblePurifierTowerRubbleRemoveCaster",
+  "CollapsibleRockTowerDiagonalCPFinalSet",
+  "CollapsibleRockTowerRubbleDamageRampLeftSet",
+  "CollapsibleRockTowerRubbleDamageRampLeftSetGreen",
+  "CollapsibleRockTowerRubbleDamageRampRightGreenSet",
+  "CollapsibleRockTowerRubbleDamageRampRightSet",
+  "CollapsibleRockTowerRubbleDamageSet",
+  "CollapsibleRockTowerRubbleRemoveCaster",
+  "CollapsibleRockTowerRubbleRemoveCasterRampLeft",
+  "CollapsibleRockTowerRubbleRemoveCasterRampLeftGreen",
+  "CollapsibleRockTowerRubbleRemoveCasterRampRight",
+  "CollapsibleRockTowerRubbleRemoveCasterRampRightGreen",
+  "CollapsibleTerranTowerRubbleDamageRampLeftSet",
+  "CollapsibleTerranTowerRubbleDamageRampRightSet",
+  "CollapsibleTerranTowerRubbleDamageSet",
+  "CollapsibleTerranTowerRubbleRemoveCaster",
+  "CollapsibleTerranTowerRubbleRemoveCasterRampLeft",
+  "CollapsibleTerranTowerRubbleRemoveCasterRampRight",
+  "DefilerMPConsumeSet",
+  "DestructibleStatueRubbleSet",
+  "DigesterCreepSprayWeaponAttackSet",
+  "DisguiseEx3FinalSet",
+  "DisguiseEx3RemoveCaster",
+  "EMPForceFieldKill",
+  "GrappleCreatePlaceholderRemove",
+  "GrappleCreatePlaceholderSet",
+  "GrappleImpactSet",
+  "GrappleLaunchCasterImpactSet",
+  "GrappleLaunchCasterSwitch",
+  "InfestorEnsnareLaunchTargetToAPathableLocationRU",
+  "KD8ChargeInitialSet",
+  "Kill",
+  "KillCaster",
+  "KillHallucination",
+  "KillRemove",
+  "KillSource",
+  "KillTargetDeathNormal",
+  "KillXelnagaRangeDummyUnit",
+  "LurkerMPSearchSet",
+  "MULEFate",
+  "MapmakerNeutralUnitGameStartModifierSet",
+  "MassiveKnockover",
+  "NexusDeathKillMothershipCore",
+  "NukeSuicide",
+  "PhaseShiftTimerCancelSet",
+  "PickupKill",
+  "PurificationNovaTargettedSearchSet",
+  "QueenMPSpawnBroodlingsDamage",
+  "QueenMPSpawnBroodlingsSet",
+  "RagdollDeathFarKU",
+  "RavagerCorrosiveBileForceFieldKill",
+  "RavagerCorrosiveBileSet",
+  "RavenShredderMissileSuicide",
+  "ReleaseInterceptorsRemoveBeacon",
+  "RemoveCommandCenterCargo",
+  "ResourceStunFinalSet",
+  "RockCrushDamage",
+  "Sacrifice",
+  "SalvageBaneling",
+  "SalvageDeath",
+  "SalvageDrone",
+  "SalvageHydralisk",
+  "SalvageInfestor",
+  "SalvageQueen",
+  "SalvageRoach",
+  "SalvageSwarmHost",
+  "SalvageUltralisk",
+  "SalvageZergling",
+  "ScourgeMPWeaponSet",
+  "SeekerMissileSuicide",
+  "SeekerMissileSuicideSet",
+  "SlaynElementalKillGrabUnit",
+  "SnowGlazeStarterMPSet",
+  "Suicide",
+  "SuicideRemove",
+  "TimedLifeFate",
+  "VolatileBurst",
+  "VortexDamage",
+  "VortexEffect",
+  "VortexKillForceField",
+  "YoinkImpactSet",
+  "YoinkImpactSetSiegeTank",
+  "YoinkImpactSetVikingAir",
+  "YoinkImpactSetVikingGround"
+ ],
+ "note": "Derived stock facts only: timed-life behaviour, lethal expiration effect and spawn relationships from the merged StarCraft II data (Core, Liberty, Swarm, Void, VoidMulti).",
+ "spawn_effects": {
+  "AdeptPhaseShiftSpawnSet": [
+   "AdeptPhaseShiftTimer"
+  ],
+  "AdeptPhaseShiftTimerSpawnAB": [
+   "AdeptPhaseShiftTimer"
+  ],
+  "AutoTurretSet": [
+   "AutoTurretTimedLife"
+  ],
+  "AutoturretTimedLife": [
+   "AutoTurretTimedLife"
+  ],
+  "BroodlingEscortLaunch": [
+   "BroodlingFate"
+  ],
+  "BroodlingEscortLaunchB": [
+   "BroodlingFate"
+  ],
+  "BroodlingTimedLife": [
+   "BroodlingFate"
+  ],
+  "BroodlingTimedLifeBroodLord": [
+   "BroodlingFate"
+  ],
+  "CalldownMULECreatePersistent": [
+   "MULETimedLife"
+  ],
+  "CalldownMULECreateSet": [
+   "MULETimedLife"
+  ],
+  "CalldownMULEFinalSet": [
+   "MULETimedLife"
+  ],
+  "CalldownMULETimedLife": [
+   "MULETimedLife"
+  ],
+  "ChangelingSpawnEffectSet": [
+   "Changeling"
+  ],
+  "ChangelingTimedLife": [
+   "Changeling"
+  ],
+  "DefilerMPConsumeApplyBehavior": [
+   "DefilerMPConsume"
+  ],
+  "DigesterCreepInitialSecondarySet": [
+   "DigesterCreepSprayUnitTimedLife"
+  ],
+  "DigesterCreepSecondarySet": [
+   "DigesterCreepSprayUnitTimedLife"
+  ],
+  "DigesterCreepSprayTimedLifeApplyBehavior": [
+   "DigesterCreepSprayUnitTimedLife"
+  ],
+  "ForceFieldTimedLife": [
+   "ForceFieldFate"
+  ],
+  "HallucinationCreateUnitB": [
+   "HallucinationTimedLife"
+  ],
+  "HallucinationCreateUnitBTimer": [
+   "HallucinationTimedLife"
+  ],
+  "HyperjumpTeleportOutABSet": [
+   "HyperjumpTeleportOutTargetSuppressCollision"
+  ],
+  "HyperjumpTeleportOutTargetAB": [
+   "HyperjumpTeleportOutTargetSuppressCollision"
+  ],
+  "InfestedTerransTimedLife": [
+   "InfestedTerranTimedLife"
+  ],
+  "InfestorEnsnareDelayedRemove": [
+   "InfestorEnsnareDelayedRemove"
+  ],
+  "InfestorEnsnareReheightSourceStartSet": [
+   "InfestorEnsnareDelayedRemove"
+  ],
+  "KD8ChargeLaunch": [
+   "KD8ChargeFate"
+  ],
+  "LocustMPCreateLMImpactSetA": [
+   "LocustMPTimedLife"
+  ],
+  "LocustMPCreateLMImpactSetB": [
+   "LocustMPTimedLife"
+  ],
+  "LocustMPReady": [
+   "LocustMPTimedLife"
+  ],
+  "LocustMPStun": [
+   "LocustMPTimedLife"
+  ],
+  "LocustMPTimedLife": [
+   "LocustMPTimedLife"
+  ],
+  "ParasiticBombDelayTimedLife": [
+   "ParasiticBombDelayTimedLife"
+  ],
+  "ParasiticBombOrderRelayDodgeSet": [
+   "ParasiticBombDelayTimedLife"
+  ],
+  "ParasiticBombOrderRelaySet": [
+   "ParasiticBombDelayTimedLife"
+  ],
+  "PointDefenseDroneReleaseSet": [
+   "PointDefenseDroneTimedLife"
+  ],
+  "PointDefenseDroneTimedLife": [
+   "PointDefenseDroneTimedLife"
+  ],
+  "PurificationNovaTargettedSpawnAB": [
+   "PurificationNovaTargettedTarget"
+  ],
+  "PurificationNovaTargettedSpawnSet": [
+   "PurificationNovaTargettedTarget"
+  ],
+  "RavenRepairDroneReleaseSet": [
+   "RavenRepairDroneTimedLife"
+  ],
+  "RavenRepairDroneTimedLife": [
+   "RavenRepairDroneTimedLife"
+  ],
+  "ReaperKD8ChargeFateAB": [
+   "KD8ChargeFate"
+  ],
+  "ReleaseInterceptorsApplyTimedLife": [
+   "ReleaseInterceptorsTimedLife"
+  ],
+  "ReleaseInterceptorsReleaseSet": [
+   "ReleaseInterceptorsTimedLife"
+  ],
+  "ResourceStunRenewSet": [
+   "ResourceBlocker"
+  ],
+  "ResourceStunRenewTimer": [
+   "ResourceBlocker"
+  ]
+ },
+ "timed_behaviors": {
+  "AdeptPhaseShiftTimer": "expires",
+  "AutoTurretTimedLife": "expires",
+  "BroodlingFate": "expires",
+  "BypassArmorDroneTimedLife": "expires",
+  "Changeling": "expires",
+  "DefilerMPConsume": "expires",
+  "DestructibleStatueRubbleTimedLife": "expires",
+  "DigesterCreepSprayUnitTimedLife": "expires",
+  "ForceFieldFate": "expires",
+  "HallucinationTimedLife": "expires",
+  "HyperjumpTeleportOutTargetSuppressCollision": "expires",
+  "InfestedTerranTimedLife": "expires",
+  "InfestorEnsnareDelayedRemove": "expires",
+  "KD8ChargeFate": "expires",
+  "LocustMPTimedLife": "expires",
+  "MULETimedLife": "expires",
+  "MapmakerNeutralUnitGameStartModifier": "expires",
+  "MultiKillObjectTimedLife": "expires",
+  "ParasiticBombDelayTimedLife": "expires",
+  "ParasiticBombUnitKU": "expires",
+  "PointDefenseDroneTimedLife": "expires",
+  "PrivateTimedLife": "expires",
+  "PublicTimedLife": "expires",
+  "PurificationNovaTargettedTarget": "expires",
+  "RavenRepairDroneTimedLife": "expires",
+  "ReleaseInterceptorsBeacon": "expires",
+  "ReleaseInterceptorsTimedLife": "expires",
+  "ResourceBlocker": "expires",
+  "SmokeScreenTimedLife": "expires",
+  "SnowGlazeStarterMP": "expires",
+  "StasisWardTimedLife": "expires",
+  "TimedLife": "expires",
+  "WidowMineDelayRemoveAB": "expires"
+ }
+}

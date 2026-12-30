@@ -1590,6 +1590,12 @@
     "GEN-AI-24": {
       "manual": "Script review and analysis of a logged game: flag any AI base above ideal mineral or gas worker counts for more than about 60 seconds."
     },
+    "GEN-AI-28": {
+      "checks": [
+        "ai_timed_life_attack"
+      ],
+      "partial": "Static check ai_timed_life_attack fails when map or mod data defines a timed-life combat unit that a custom AI can spawn and the AI script has no recognized behaviour check or unit-type selection connected to an attack order. Exclusion from waves, rallies and defense, target choice and re-ordering idle units are confirmed by script review and a logged game."
+    },
     "MIS-TEAM-02": {
       "manual": "Blocking manual review: allied players can push each other in both directions; an in-game test confirms idle allied units make way and units with conflicting orders are preserved."
     },

@@ -31,5 +31,6 @@ When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-A
 - Every faction must be able to produce its worker, including workers shared by several factions.
 - Launch repeated waves by army strength, retarget and regroup, finish weakened enemies, and defend only against real threats.
 - Send mobile detectors with attacks and respond to cloaked and burrowed enemies with detection.
+- AI timed-life combat spawns attack the nearest suitable enemy immediately, stay out of wave strength, rallies and defense, and attack again when idle (GEN-AI-28).
 - Log the AI every minute for the whole game, with build orders, every attack wave and the reasons for decisions.
 - Run the map checks; `ai_unit_permissions`, `ai_logging` and `ai_defense_readiness` in `tools/checks/checks_ai.py` cover part of these rules. Confirm behaviour with a logged game before claiming it works.

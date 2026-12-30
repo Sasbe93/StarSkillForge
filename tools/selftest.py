@@ -327,6 +327,7 @@ def mutations(c):
     d.update(__import__('selftest_hero').mutations(c, sub, rewrite))    # hero, infiltration and cave missions (tools/selftest_hero.py)
     d.update(__import__('selftest_tech').mutations(c, sub, rewrite))    # tech per mission and chapter (tools/selftest_tech.py)
     d.update(__import__('selftest_ai').mutations(c, sub, rewrite))    # custom AI permissions, logging, defense and attacks
+    d.update(__import__('selftest_ai_timed_life').mutations(c, sub, rewrite))   # timed-life AI spawns
     d.update(__import__('selftest_loading').mutations(c, sub, rewrite))   # loading screens
     d.update(__import__('selftest_unit_content').mutations(c, sub, rewrite))
     d.update(__import__('selftest_display_morph').mutations(c, sub, rewrite))
@@ -503,6 +504,7 @@ def main():
             stray_note = os.path.join(tmp, 'mut', 'Design_Note.md')
             if os.path.exists(stray_note): os.remove(stray_note)
         __import__('selftest_ai').run_tests(ok)
+        __import__('selftest_ai_timed_life').run_tests(ok)
         __import__('selftest_unit_content').run_tests(ok)
         __import__('selftest_display_morph').run_tests(ok)
         __import__('selftest_morph_unlocks').run_tests(ok)

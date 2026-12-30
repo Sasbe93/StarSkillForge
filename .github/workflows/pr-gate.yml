@@ -42,6 +42,7 @@ jobs:
       - name: Run selftests
         run: |
           python3 tools/selftest.py
+          python3 tools/selftest_ai_timed_life.py
           python3 tools/selftest_examples.py
           python3 tools/selftest_safety.py
           python3 tools/feedback/selftest_feedback.py
