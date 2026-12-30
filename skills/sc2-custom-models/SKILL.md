@@ -118,6 +118,7 @@ Proof level: static only; the visual result needs the editor and in-game view by
 - Site operation order changes the result; a missing attach query puts the part at 0,0,0.
 - Wrong tint syntax (braces) taken from a third-party file.
 - Attachment points differ per model: a head/weapon site may not exist on the base model.
+- Use defined attach methods in LaunchAttachQuery and site operations (AMFilterWeaponLeft, not WeaponLeft); plant attached parts on the host body mesh and run tools/checks/checks_attachment_return.py (GEN-COMPOSE-12, GEN-COMPOSE-13).
 - Forgetting the portrait or death model.
 - Repeating the same doodads and giant rock formations everywhere.
 - Visual rocks that are passable.

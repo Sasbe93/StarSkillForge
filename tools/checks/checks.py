@@ -2152,6 +2152,26 @@ def custom_unit_assets(c):
     CUSTOM_ASSET_OK note gives a specific reason. Static only."""
     return checks_custom_assets.check_map(c)
 
+import checks_attachment_return  # noqa: E402,F401
+
+
+@check('attach_methods', ['GEN-COMPOSE-12'], 'static')
+def attach_methods(c):
+    """GEN-COMPOSE-12: attach queries name defined attach methods or existing model attachment points."""
+    return checks_attachment_return.check_map(c, checks_attachment_return.R_ATTACH)
+
+
+@check('morph_return_buttons', ['GEN-MORPH-06'], 'static')
+def morph_return_buttons(c):
+    """GEN-MORPH-06: reversible morph and burrow forms have one working return button and rebind inherited buttons."""
+    return checks_attachment_return.check_map(c, checks_attachment_return.R_RETURN)
+
+
+@check('attached_parts_on_mesh', ['GEN-COMPOSE-13'], 'static')
+def attached_parts_on_mesh(c):
+    """GEN-COMPOSE-13: attached visual parts sit on the host body mesh."""
+    return checks_attachment_return.check_map(c, checks_attachment_return.R_MESH)
+
 
 import checks_unit_models  # noqa: E402,F401
 

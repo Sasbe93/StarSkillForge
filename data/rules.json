@@ -1703,6 +1703,24 @@
         "morph_attachment_cleanup"
       ],
       "partial": "Checks local custom and overridden morph data together with derived stock morph events. Scripted actor changes and morphs that appear to share one actor need manual review; every morph is tested in game."
+    },
+    "GEN-COMPOSE-12": {
+      "checks": [
+        "attach_methods"
+      ],
+      "partial": "Checks attach query names against stock and project data, and checks launch and host queries against imported host models when those models and m3studio are available."
+    },
+    "GEN-COMPOSE-13": {
+      "checks": [
+        "attached_parts_on_mesh"
+      ],
+      "partial": "Measures ModelAddition host points against imported body meshes in Stand when m3studio is available. Stock host models and other animations need visual review."
+    },
+    "GEN-MORPH-06": {
+      "checks": [
+        "morph_return_buttons"
+      ],
+      "partial": "Merges command cards of custom units and checks reversible morph commands, ability presence and overlapping buttons. Commands granted dynamically by script need an in-game test."
     }
   }
 }

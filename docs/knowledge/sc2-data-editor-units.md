@@ -111,3 +111,7 @@ Every mod or map build ships an in-game unit test map under GEN-TEST-01; its ass
 - Gate the build with `python3 tools/checks/check_unittest_coverage.py <mod> --test <unit test map>`. If the embedded mod code was rewritten in the test map, pass the dedicated test script; identical copied mod code is ignored automatically (GEN-TEST-03).
 - Read AI behaviour from the main map's normal game logs instead of shipping a separate opaque observer map (GEN-TEST-07).
 - For mods, run `tools/checks/check_mod.py` and also run `unit_actor_wiring` on the unit test map that embeds the mod. Trace every custom burrowed form and FX attachment to a creation event that actually occurs (GEN-TEST-08).
+
+## Burrow and morph return buttons
+
+When a custom unit replaces a stock burrow or morph ability, rebind the inherited command card button by index on both forms. Find that index on the merged final command card by matching the stock ability's AbilCmd. Do not append another button on the same cell: the inherited button would still point to the removed ability. sc2forge.custom.Catalog.custom_unit detects these indices automatically and fails when it cannot find them. Do not later remove a rebound slot (GEN-MORPH-06).

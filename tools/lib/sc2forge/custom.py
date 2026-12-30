@@ -65,6 +65,23 @@ def Attach(model, site='Overhead', scale=1.0, tint=None):
     assert site in SITES, 'unknown attach site %s' % site
     return dict(model=model, site=site, scale=scale, tint=tint)
 
+_CARDS = None
+def stock_card_button_index(unit, abil):
+    """Index of the button whose AbilCmd is <abil>,Execute on the merged final multiplayer command card (card 0) of a
+    stock unit, or None. Later subgroup/multi-selection copies of other units' burrow buttons are ignored because only
+    the unit's own ability id is matched, and the first (own) occurrence wins."""
+    global _CARDS
+    if _CARDS is None:
+        import gzip
+        path = os.path.join(os.path.dirname(__file__), '..', '..', 'checks', 'data', 'stock_command_cards.json.gz')
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            _CARDS = json.load(f)['stacks']['multiplayer']['units']
+    cards = (_CARDS.get(unit) or {}).get('cards') or []
+    for i, b in enumerate(cards[0] if cards else []):
+        if b and b.get('AbilCmd') == abil + ',Execute':
+            return i
+    return None
+
 def _num(v): return ('%.6f' % v).rstrip('0').rstrip('.') if isinstance(v, float) else str(v)
 
 class Catalog:
@@ -128,23 +145,29 @@ class Catalog:
             self.strings['Abil/Name/' + down] = 'Burrow'; self.strings['Abil/Name/' + up] = 'Unburrow'
             abilities.append(down)
             # the stock card already has a Burrow button bound to the removed stock morph: re-bind that slot by index
-            # (a second button on the same row/column would stack two faces); without a known index append one
+            # (a second button on the same row/column would stack two faces); detect the index on the merged card
             bdown = b.get('button_index'); bup = b.get('form_button_index')
-            if bdown is None: buttons.append(('BurrowDown', down + ',Execute', b['row'], b['col']))
-            else: rebind.append((bdown, down + ',Execute'))
+            if bdown is None:
+                # rebind the inherited stock Burrow button instead of stacking a second button on the same cell
+                bdown = stock_card_button_index(parent, b['down'])
+            assert bdown is not None, 'unit %s: no inherited %s button found on the merged card of %s' % (uid, b['down'], parent)
+            rebind.append((bdown, down + ',Execute'))
             extra_events = ['<On Terms="UnitBirth.%s" Send="Create"/>' % form,
                             '<On Terms="UnitBirth.%s" Send="AnimBracketStart Burrow Burrow IGNORE Unburrow ClosingFull,OpeningPlayForever,Instant"/>' % form,
                             '<On Terms="AbilMorph.*.Cancel; MorphFrom %s; MorphTo %s" Send="AnimClear Burrow"/>' % (uid, form),
                             '<On Terms="AbilMorph.*.Finish; MorphTo %s; MorphFrom %s" Send="AnimBracketStop Burrow"/>' % (uid, form),
                             '<On Terms="AbilMorph.*.Finish; MorphTo %s; MorphFrom %s" Send="AnimClear Burrow"/>' % (uid, form)]
+            if bup is None:
+                # the burrowed form inherits the stock Unburrow button (bound to the removed stock up ability): rebind it
+                bup = stock_card_button_index(b['stock_form'], b['up'])
+            assert bup is not None, 'unit %s: no inherited %s button found on the merged card of %s' % (form, b['up'], b['stock_form'])
             fl = abil_arrays().get(b['stock_form']) or []
             assert b['up'] in fl, '%s is not on %s (%s)' % (b['up'], b['stock_form'], fl)
             fbody = ['<Name value="Unit/Name/%s"/>' % uid, '<Description value="Button/Tooltip/%s"/>' % uid]
             fbody += ['<%s value="%s"/>' % (k, uid) for k in ('LeaderAlias', 'HotkeyAlias', 'SelectAlias', 'SubgroupAlias', 'ReviveType')]
             if heroic: fbody.append('<Attributes index="Heroic" value="1"/>')
             fbody += ['<AbilArray index="%d" removed="1"/>' % fl.index(b['up']), '<AbilArray Link="%s"/>' % up,
-                      '<CardLayouts index="0">', ('    <LayoutButtons index="%d" AbilCmd="%s,Execute"/>' % (bup, up) if bup is not None else
-                      '    <LayoutButtons Face="BurrowUp" Type="AbilCmd" AbilCmd="%s,Execute" Row="%d" Column="%d"/>' % (up, b['row'], b['col'])), '</CardLayouts>']
+                      '<CardLayouts index="0">', '    <LayoutButtons index="%d" AbilCmd="%s,Execute"/>' % (bup, up), '</CardLayouts>']
             self._add('CUnit', form, b['stock_form'], fbody)
             self.meta.append(dict(kind='unit', id=form, parent=b['stock_form'], morph_of=uid, role='burrowed form of %s (shares its actor)' % uid,
                                   removed_abilities=[[fl.index(b['up']), b['up']]], scale=1.0, behaviors=[], removed_behaviors=[]))

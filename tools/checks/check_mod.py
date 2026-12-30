@@ -406,6 +406,8 @@ def run(path):
     out += CRI.check_files(files, CRI.notes_for(path, files))
     import checks_custom_assets as CCA
     out += CCA.check_files(files, CCA.notes_near(path, files))
+    import checks_attachment_return as CATR
+    out += CATR.mod_findings(files, path)
     import checks_command_cards as CCC
     out += CCC.check_files(files, CCC.notes_for(path, files))
     import checks_ai_liveness as CAL

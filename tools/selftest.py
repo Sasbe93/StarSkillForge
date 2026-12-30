@@ -334,6 +334,7 @@ def mutations(c):
     d.update(__import__('selftest_morph_unlocks').mutations(c, sub, rewrite))
     d.update(__import__('selftest_attack_sound').mutations(c, sub, rewrite))    # GEN-SOUND-01 silent custom attacks
     d.update(__import__('selftest_unittest_display').mutations(c, sub, rewrite))  # GEN-TEST-09 unit test display
+    d.update(__import__('selftest_attachment_return').mutations(c, sub, rewrite))  # attachments and return buttons
     d.update(__import__('selftest_unittest_parallel').mutations(c, sub, rewrite))  # GEN-TEST-10 parallel unit test cells
     d.update(__import__('selftest_ai_liveness').mutations(c, sub, rewrite))    # GEN-AI-26 AI attack liveness
     d.update(__import__('selftest_visual_fixtures').mutations(c, sub, rewrite))
@@ -516,6 +517,7 @@ def main():
         __import__('selftest_morph_unlocks').run_tests(ok)
         __import__('selftest_unittest_coverage').run_tests(ok)
         __import__('selftest_unittest_display').run_tests(ok)
+        __import__('selftest_attachment_return').run_tests(ok)
         __import__('selftest_unittest_parallel').run_tests(ok)
         __import__('selftest_ai_liveness').run_tests(ok)
         __import__('selftest_attack_sound').run_tests(ok)
