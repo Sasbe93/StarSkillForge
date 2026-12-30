@@ -42,6 +42,7 @@ A:
 19. Does every variant of a known stock object keep its silhouette, and does the side-by-side preview show it distinct from its siblings (GEN-COMPOSE-10)?
 A:
 20. Does the AI log show every base's mineral and gas workers versus ideal, and was any base above ideal for more than about 60 seconds (GEN-AI-24)?
+21. Does a logged game show that the superior AI keeps attacking, retargets destroyed targets and records every hold reason (GEN-AI-26)?
 A:
 21. If the map has allied players, do idle allied units make way without interrupting units that hold position, attack, gather or build (MIS-TEAM-02)?
 A:

@@ -2067,6 +2067,7 @@ import checks_coherence  # noqa: E402,F401
 import checks_ai  # noqa: E402,F401
 import checks_ai_lessons  # noqa: E402,F401
 import checks_ai_expansion  # noqa: E402,F401
+import checks_ai_liveness  # noqa: E402,F401
 import checks_loading  # noqa: E402,F401
 import checks_attack_sound  # noqa: E402,F401
 import checks_unit_content  # noqa: E402,F401

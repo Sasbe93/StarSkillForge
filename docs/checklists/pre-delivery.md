@@ -44,6 +44,7 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] Every AI team has detection, sends mobile detectors with attacks and builds or sends detection against cloaked and burrowed enemies (`GEN-AI-13` to `GEN-AI-15`).
 - [ ] AI logs cover the whole game: minute snapshots without a fixed cap, worker activity, gas buildings, income, build orders, every attack wave, detectors, AI states and decision reasons (`ai_logging`, `GEN-AI-16` to `GEN-AI-18`).
 - [ ] Attack waves repeat for the whole game, based on army strength; waves retarget and finish weakened enemies (`ai_wave_terminal`, `ai_defense_readiness`, `GEN-AI-20`).
+- [ ] The custom AI does not stall in gathering or defense: it attacks when superior or at maximum supply, retargets when the target is gone, and logs launches, retreats, targets, strength ratios and holds (ai_attack_liveness, GEN-AI-26).
 - [ ] Every active ability of every AI-trained caster is autocast or issued by the script, and appears on the command card (`ai_caster_abilities`, `GEN-AI-21`).
 - [ ] No frequent periodic trigger iterates unbounded whole-map unit groups; AI players are staggered and bank saves are separate from heavy AI steps (`ai_periodic_budget`, `GEN-AI-22`).
 - [ ] The AI logs every wave launch, target choice, defense trigger and hold with a reason code; snapshots and important events cover the whole game, not only the last N events (`ai_decision_log`, `ai_logging`, `GEN-AI-23`).

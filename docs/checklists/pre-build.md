@@ -34,6 +34,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] The design note states every periodic AI and trigger interval and its per-tick work limit; players are staggered, whole-map scans are cached or bounded, and bank saves run apart from heavy AI steps (`GEN-AI-22`).
 - [ ] AI decision logs with reason codes for wave launches, targets, defense and holds, and whole-game snapshots and event logs, are planned (`GEN-AI-16`, `GEN-AI-17`, `GEN-AI-23`).
 - [ ] AI saturation limits per base and per-base mineral and gas worker logging are planned (GEN-AI-24).
+- [ ] If the map has a custom AI, plan bounded gathering and defense, launches when superior or at maximum supply, retargeting and scouting, and complete attack decision logs (GEN-AI-26).
 - [ ] AI expansions use stock town locations or a resource-cluster solver cached at initialization, with same-level footprints, the standard resource gap and balanced access to every resource (`GEN-AI-25`).
 - [ ] Maps with allied players enable pushing between allies, and idle allied units make way (MIS-TEAM-02).
 - [ ] If I use Blender to view, build or measure a model, texture or map, I read the [Blender workflow](../knowledge/blender-workflow.md), chose a Blender version and add-ons that work together, and planned the render time, disk use and target camera aspect.

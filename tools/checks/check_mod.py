@@ -404,6 +404,8 @@ def run(path):
     out += CUM.check_files(files, CUM.notes_for(path, files))
     import checks_command_cards as CCC
     out += CCC.check_files(files, CCC.notes_for(path, files))
+    import checks_ai_liveness as CAL
+    out += CAL.mod_findings(files, path)
     return out
 
 

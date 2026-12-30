@@ -47,6 +47,7 @@ Feedback: game rule -> `docs/rules/*.md` with an id; measurable -> a check and f
 ## Custom AI behaviour
 
 When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-25`):
+- Custom AI armies leave gathering and defense after a bounded time, attack when superior or at maximum supply, retreat only after comparing the whole army, retarget destroyed targets and log decisions (GEN-AI-26).
 
 - Minerals come first: build gas only after enough workers mine minerals, and refill every gas building that still has gas. When reassigning a worker carrying resources, make it return the cargo to a nearby drop-off first, then queue the new gather order (GEN-AI-04).
 - Every faction must be able to produce its worker, including workers shared by several factions.

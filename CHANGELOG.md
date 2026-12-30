@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Continuous custom AI attacks (GEN-AI-26). Problem: a custom AI could repeatedly recall a superior army because its retreat compared the enemy with only the units already near the target, and its logs did not explain why it held. Fix: the AI must leave gathering and defense after a bounded time, attack when superior or at maximum supply, retarget destroyed targets and log every attack decision; ai_attack_liveness reports missing parts.
+
 - AI expansion placement (GEN-AI-25, check ai_expansion_placement). Problem: an AI could offset its expansion hall from a single mineral toward home, building on another cliff level and repeating the mistake because the base still appeared free. Fix: expansions use stock town locations or a cached solver that clusters each base's resources, checks the whole footprint's cliff level and resource gap, balances distances to all resources, skips occupied bases and logs decisions; a static check flags the single-resource pattern, and tools/scan_expansion_spots.py evaluates a map offline.
 - Self-contained map deliveries (GEN-PKG-01, check selfcontained_delivery). Problem: delivered maps could ship a separate mod although the player should only copy one map. Fix: delivery ZIPs with a separate mod and maps with non-Blizzard dependencies fail, and the delivery tool checks the finished ZIP.
 - Placement and placeholder models (GEN-MOD-12b). Problem: an imported model that an actor uses only as PlacementModel or PlaceholderModel was reported as unused. Fix: both fields count as model usage; unused models still fail.

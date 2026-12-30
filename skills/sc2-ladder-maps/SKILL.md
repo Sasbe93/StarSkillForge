@@ -24,6 +24,7 @@ Every ladder, melee and ranked map shows its own top-down view on the loading sc
 ## Custom AI behaviour
 
 When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-25`):
+- Custom AI armies leave gathering and defense after a bounded time, attack when superior or at maximum supply, retreat only after comparing the whole army, retarget destroyed targets and log decisions (GEN-AI-26).
 
 - AI expansions build the town hall at the intended base spot: same cliff level as the base's minerals and geysers, standard gap and balanced access to all of them; cache bases at initialization and log the choice (GEN-AI-25).
 - Minerals come first: build gas only after enough workers mine minerals, and refill every gas building that still has gas.
