@@ -1584,6 +1584,12 @@
         "missile_data"
       ],
       "partial": "The check verifies projectile catalog links and inherited defaults. Whether the projectile is visibly drawn is verified in the in-game unit test."
+    },
+    "GEN-CLONE-01": {
+      "checks": [
+        "inherited_ability_requirements"
+      ],
+      "partial": "The check warns about inherited requirements tied to a caster unit form or behaviour. Other inherited requirements and validators need review, and the unit test casts the ability."
     }
   }
 }

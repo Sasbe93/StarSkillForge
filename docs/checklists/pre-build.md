@@ -61,3 +61,4 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Maps with logging plan to record script-side failures, with reason and location, in the same bank log; engine errors are checked separately with the Editor's Trigger Debugger (Show Errors) and the per-launch ScriptError.txt and Alerts.txt files in Documents\StarCraft II\GameLogs (GEN-LOG-01).
 - [ ] Every custom unit's weapon and armor info icons belong to the upgrade line that applies to it, the level upgrades switch the icons, and the attack and armor upgrades raise its weapon damage and armor, burrowed forms included (GEN-UPGRADE-01).
 - [ ] Before cloning a projectile, look up the stock CModel, CActorMissile, CEffectLaunchMissile and CActorAction ids in the target dependency stack (GEN-MISSILE-01).
+- [ ] For every ability cloned from another ability, the inherited Requirements and Validators are listed and the ones to clear or replace are decided (GEN-CLONE-01).

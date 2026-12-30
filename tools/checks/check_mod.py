@@ -396,6 +396,8 @@ def run(path):
     out += CUI.check_files(files, CUI.notes_near(path, files))
     import checks_missiles as CMS
     out += CMS.check_files(files)
+    import checks_ability_requirements as CAR
+    out += CAR.mod_findings(files, path)
     import checks_command_cards as CCC
     out += CCC.check_files(files, CCC.notes_for(path, files))
     return out

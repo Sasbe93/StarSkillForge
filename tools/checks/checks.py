@@ -2112,3 +2112,11 @@ import checks_missiles  # noqa: E402,F401
 def missile_data(c):
     """GEN-MISSILE-01: custom projectiles resolve their missile actor, model, launch unit and attack action."""
     return checks_missiles.check_map(c)
+
+import checks_ability_requirements  # noqa: E402,F401
+
+
+@check('inherited_ability_requirements', ['GEN-CLONE-01'], 'static')
+def inherited_ability_requirements(c):
+    '''GEN-CLONE-01: cloned abilities are reviewed for inherited requirements tied to the original caster.'''
+    return checks_ability_requirements.check_map(c)

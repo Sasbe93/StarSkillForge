@@ -49,3 +49,4 @@ A:
 A:
 23. Does every damaging custom unit or building show its damage in the unit info panel's weapon slot (GEN-UI-04)?
 A:
+- Were all inherited Requirements and Validators of cloned abilities reviewed, and was every cloned ability cast from each intended unit form (GEN-CLONE-01)?
