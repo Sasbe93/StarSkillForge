@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Script-side failure logging (GEN-LOG-01). Problem: a logged map could silently ignore rejected orders, failed spawns, and morphs or research that did not start, or scatter such failures across files. Fix: logged maps write the reason and location of these failures into the same bank log; engine errors, which a bank cannot capture, are checked with the Editor's Trigger Debugger and the per-launch ScriptError.txt and Alerts.txt game logs, and reported in the same analysis.
+
 - Readable unit test display (GEN-TEST-09, check unittest_display; GEN-TEST-06 updated). Problem: the unit test summary and detailed result text could overlap on screen, and long per-check messages could flood the screen. Fix: the summary and a compact, bounded result list use separate areas, full measured values go only to the log and bank, and a blocking static check fails overlapping panels and verbose per-check output.
 - Parallel unit test checks (GEN-TEST-10; GEN-TEST-04 and GEN-TEST-05 updated). Problem: unit test checks were required to run strictly one after another, which made test runs unnecessarily long. Fix: independent checks run simultaneously in isolated lanes, checks that change player-wide state use separate staged batches or test players, and the test plan states the expected total runtime.
 

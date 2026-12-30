@@ -1541,6 +1541,9 @@
     "GEN-TEST-10": {
       "manual": "Blocking manual delivery item: independent unit test checks run simultaneously in isolated arena lanes; checks that change player-wide state use separate staged batches or test players; the test plan states the expected total runtime."
     },
+    "GEN-LOG-01": {
+      "manual": "Blocking manual delivery item: maps with logging detect rejected orders, failed spawns, and morphs or research that do not start, and write the reason and location into the same bank log; engine errors are checked with the Editor Trigger Debugger and the per-launch ScriptError.txt and Alerts.txt files, analyzed together with the bank log."
+    },
     "GEN-UPGRADE-01": {
       "checks": [
         "upgrade_icons"
