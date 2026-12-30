@@ -3,13 +3,22 @@
 No Blizzard file is copied.
 
   python3 tools/scan_command_cards.py [/path/to/sc2/ref]
+
+Stock layers come from the clean extracts under <ref>/sdt (mods core, liberty, libertymulti, swarm, swarmmulti, void,
+voidmulti, and balancemulti on top for multiplayer; core, liberty and campaigns/liberty.sc2campaign for the Liberty
+campaign). <ref>/gd_extra is not used: its copies differ from the clean extracts and its voidmulti UnitData.xml adds
+card entries that no clean layer has (see tools/checks/data/README.md).
+
+Card merge for the stock table: an indexed LayoutButtons edits that slot. An unindexed LayoutButtons appends, unless the
+card already holds a button with the same Face, Type, AbilCmd and Behavior; later stock layers repeat such additions
+(sometimes with a new position or requirement), so the later entry replaces the earlier button in its slot instead of
+adding a duplicate. Map data is merged with merge_cards, which keeps plain append semantics.
 """
 import copy, gzip, io, json, os, sys
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, 'checks'), os.path.join(HERE, 'lib')]
-import scan_unit_actors as S
 
 OUT = os.path.join(HERE, 'checks', 'data', 'stock_command_cards.json.gz')
 FIELDS = ('Face', 'Type', 'AbilCmd', 'Row', 'Column', 'Requirements', 'SubmenuCardId', 'Behavior')
@@ -55,6 +64,66 @@ def merge_cards(cards, elem):
     return cards
 
 
+def _identity(b):
+    return tuple(b.get(k) or '' for k in ('Face', 'Type', 'AbilCmd', 'Behavior'))
+
+
+def merge_stock_cards(cards, elem):
+    """merge_cards, but an unindexed button that repeats an existing button replaces it in its slot."""
+    for c in elem.findall('CardLayouts'):
+        ci = c.get('index')
+        if ci is None:
+            cards.append([])
+            idx = len(cards) - 1
+        else:
+            idx = index(ci)
+            while len(cards) <= idx:
+                cards.append([])
+        if c.get('removed') == '1':
+            cards[idx] = []
+            continue
+        card = cards[idx]
+        for b in c.findall('LayoutButtons'):
+            bi = b.get('index')
+            if bi is None:
+                nb = {k: b.get(k) for k in FIELDS if b.get(k) is not None}
+                same = [j for j, x in enumerate(card) if x and _identity(x) == _identity(nb)]
+                if same and nb.get('Face'):
+                    card[same[0]] = nb
+                else:
+                    card.append(nb)
+                continue
+            j = index(bi)
+            while len(card) <= j:
+                card.append(None)
+            if b.get('removed') == '1':
+                card[j] = None
+            else:
+                cur = dict(card[j] or {})
+                for k in FIELDS:
+                    if b.get(k) is not None:
+                        cur[k] = b.get(k)
+                card[j] = cur
+    return cards
+
+
+def dedupe_stock_cards(cards):
+    """Drop an earlier slot that holds the same button as a later slot at the same position.
+
+    A later layer can write a button into a new index while the same button, appended earlier, stays in its old slot
+    (Oracle OracleWeaponOn, Raven Detector). The later slot is the effective one."""
+    for ci, card in enumerate(cards):
+        for j, b in enumerate(card):
+            if not b or not b.get('Face') or b.get('Face') in ('Cancel', 'CancelBuilding'):
+                continue
+            for k in range(j + 1, len(card)):
+                o = card[k]
+                if o and _identity(o) == _identity(b) and (o.get('Row', '0'), o.get('Column', '0')) == (b.get('Row', '0'), b.get('Column', '0')):
+                    card[j] = None
+                    break
+    return cards
+
+
 def merge_abilities(abils, elem):
     for a in elem.findall('AbilArray'):
         idx = a.get('index')
@@ -94,7 +163,8 @@ def scan(layers):
             if i not in units:
                 p = e.get('parent')
                 units[i] = copy.deepcopy(units.get(p, {'cards': [], 'abils': []})) if p else {'cards': [], 'abils': []}
-            merge_cards(units[i]['cards'], e)
+            merge_stock_cards(units[i]['cards'], e)
+            dedupe_stock_cards(units[i]['cards'])
             merge_abilities(units[i]['abils'], e)
         # Abilities granted by behaviours are not listed on the unit itself.
         gd = os.path.dirname(path)
@@ -116,9 +186,21 @@ def scan(layers):
     return {'units': {i: d for i, d in units.items() if d['cards'] or d['abils']}, 'granted': sorted(extra)}
 
 
+def stock_layers(ref, name):
+    """Clean stock layers (ref/sdt) in dependency order; never ref/gd_extra."""
+    sdt = os.path.join(ref, 'sdt')
+    mod = lambda m: os.path.join(sdt, 'mods', m + '.sc2mod')
+    if name == 'liberty_campaign':
+        return [mod('core'), mod('liberty'), os.path.join(sdt, 'campaigns', 'liberty.sc2campaign')]
+    return [mod(m) for m in ('core', 'liberty', 'libertymulti', 'swarm', 'swarmmulti', 'void', 'voidmulti', 'balancemulti')]
+
+
+STOCK_STACKS = ('multiplayer', 'liberty_campaign')
+
+
 def main():
     ref = sys.argv[1] if len(sys.argv) > 1 else '/workspace/starcraft2/ref'
-    stacks = {name: scan(fn(ref)) for name, fn in S.STACK_LAYERS.items()}
+    stacks = {name: scan(stock_layers(ref, name)) for name in STOCK_STACKS}
     raw = json.dumps({'note': 'Derived stock command-card positions and unit abilities; rebuild with tools/scan_command_cards.py.',
                       'stacks': stacks}, separators=(',', ':'), sort_keys=True).encode()
     buf = io.BytesIO()
@@ -313,7 +395,7 @@ _base_main = main
 def main():
     _base_main()
     ref = sys.argv[1] if len(sys.argv) > 1 else '/workspace/starcraft2/ref'
-    stacks = {name: scan_info(fn(ref)) for name, fn in S.STACK_LAYERS.items()}
+    stacks = {name: scan_info(stock_layers(ref, name)) for name in STOCK_STACKS}
     raw = json.dumps({'note': 'Derived stock unit behaviours, behaviour display fields and damage links; rebuild with tools/scan_command_cards.py.',
                       'stacks': stacks}, separators=(',', ':'), sort_keys=True).encode()
     buf = io.BytesIO()

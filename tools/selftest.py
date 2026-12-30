@@ -521,6 +521,7 @@ def main():
         __import__('selftest_model_usage').run_tests(ok)
         __import__('selftest_selfcontained').run_tests(ok)
         __import__('selftest_command_cards').run_tests(ok)
+        __import__('selftest_stock_cards').run_tests(ok)  # stock command-card table from the clean layers
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
         nbd = os.path.join(tmp, 'nobase', 'comp'); shutil.copytree(comp, nbd); _strip_bases(nbd, False)
         open(os.path.join(tmp, 'nobase', 'Design_Brief.md'), 'w', encoding='utf-8').write('NO_BASE: ' + NB_REASON + '\n')
