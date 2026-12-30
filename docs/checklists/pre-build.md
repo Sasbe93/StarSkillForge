@@ -48,3 +48,5 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Custom supply and resource displays are planned to match the stock UI; the shown supply maximum is the minimum of provided supply and the supply limit (GEN-SUPPLY-01).
 - [ ] Every custom morph and build has planned actor creation wiring or verified stock creation terms for each target, and an in-game actor assertion (GEN-MORPH-01).
 - [ ] Every building morph or upgrade is planned to keep the previous building's production, research and tech unlocks, and any moved research has a documented destination (GEN-MORPH-02).
+- [ ] The mod unit test map is planned as an isolated arena without melee start, AI opponents or victory/defeat, with sequential cleaned steps on separate pads; AI behaviour is recorded by the main map's normal logs (GEN-TEST-03, GEN-TEST-04, GEN-TEST-05, GEN-TEST-07).
+- [ ] Every test compares measured values with an expected-values table of the current design, and the test map shows a live HUD, a final summary and chat commands (GEN-TEST-06).

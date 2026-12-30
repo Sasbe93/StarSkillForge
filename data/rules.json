@@ -1513,6 +1513,24 @@
         "morph_keeps_unlocks"
       ],
       "partial": "The check reads catalog data for building morphs. Scripted replacements and queued production during a morph are reviewed manually. In-game unit tests assert that the old unlocks still work after the morph."
+    },
+    "GEN-TEST-03": {
+      "manual": "Blocking build gate: tools/checks/check_unittest_coverage.py compares the mod catalogs with the unit test scripts and fails the build on any untested id without a reasoned allowlist entry; selftest in tools/selftest_unittest_coverage.py."
+    },
+    "GEN-TEST-04": {
+      "manual": "Blocking manual delivery item: the unit test map is an isolated arena without melee start, AI opponents, victory or defeat, and it never ends by itself."
+    },
+    "GEN-TEST-05": {
+      "manual": "Blocking manual delivery item: sequential isolated steps measure every custom unit, building, morph, weapon, ability, upgrade, behaviour and shared mechanic, and conditional mechanics in both states."
+    },
+    "GEN-TEST-06": {
+      "manual": "Blocking manual delivery item: every result compares a measured value with the current expected-values table and is logged to screen, log and bank; no hardcoded PASS; live HUD, final summary and chat commands."
+    },
+    "GEN-TEST-07": {
+      "manual": "Blocking manual delivery item: no opaque observer autotest maps are shipped; AI behaviour is captured through the main map's normal game logs."
+    },
+    "GEN-TEST-08": {
+      "manual": "Blocking manual delivery item: custom burrowed forms and FX attachments have actors that are actually created; unit_actor_wiring on the embedding test map and the mod checks are run, and the in-game test asserts visibility."
     }
   }
 }

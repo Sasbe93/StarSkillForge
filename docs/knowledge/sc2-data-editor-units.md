@@ -101,3 +101,11 @@ Every mod or map build ships an in-game unit test map under GEN-TEST-01; its ass
 - Clamp the displayed supply maximum to the supply limit; the provided supply itself can exceed that limit (GEN-SUPPLY-01).
 - Cloning an actor can carry over creation events that name the parent unit or another ability. Check the effective Create events of every morph and build target, including inherited events, and test through the actual morph or build ability in game (GEN-MORPH-01).
 - A building that morphs or upgrades into another building must keep its tech aliases: requirement nodes usually count TechAliasArray values, not the unit id. For example, Hatchery, Lair and Hive share Alias_Hatchery. Also keep the old building's research and training abilities on the new form (GEN-MORPH-02).
+
+## Isolated mod unit test arena
+
+- Build a separate isolated arena; a normal match with a few phase checks is not a unit test (GEN-TEST-04).
+- Test every custom catalog entry and shared mechanic with measured results, and both states of conditional mechanics (GEN-TEST-05, GEN-TEST-06).
+- Gate the build with `python3 tools/checks/check_unittest_coverage.py <mod> --test <unit test map>`. If the embedded mod code was rewritten in the test map, pass the dedicated test script; identical copied mod code is ignored automatically (GEN-TEST-03).
+- Read AI behaviour from the main map's normal game logs instead of shipping a separate opaque observer map (GEN-TEST-07).
+- For mods, run `tools/checks/check_mod.py` and also run `unit_actor_wiring` on the unit test map that embeds the mod. Trace every custom burrowed form and FX attachment to a creation event that actually occurs (GEN-TEST-08).

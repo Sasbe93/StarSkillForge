@@ -14,6 +14,9 @@ designed onset, steady state and removal: an On event with a blended change and 
 0.5-1 s blend (GEN-MOD-10); no stock harvest ability is overridden for everybody (team rules are per-player upgrades,
 GEN-MOD-11).
 
+  python3 tools/checks/check_mod.py <mod> --unittest <UnitTest.SC2Map> [--unittest-allowlist <allowlist.json>]
+Checks that the unit test covers every mod-added id (GEN-TEST-03).
+
   python3 tools/checks/check_mod.py <mod> --map <test.SC2Map>   also checks the test map (GEN-MOD-12): it either EMBEDS the
 mod (depends on the multiplayer stack only and carries every mod GameData entry, asset, string and library function,
 so it opens with nothing else installed) or depends on the stack plus exactly this local mod, which must then be
@@ -628,6 +631,18 @@ def main():
         except StockDataError as e: print('FAIL %s' % e); sys.exit(2)
     path = args[0]; rows = run(path)
     if '--map' in args: rows += run_map(path, args[args.index('--map') + 1])
+    if '--unittest' in args:
+        i = args.index('--unittest')
+        if i + 1 >= len(args): print('FAIL --unittest needs a unit test map or test script'); sys.exit(2)
+        allow = None
+        if '--unittest-allowlist' in args:
+            j = args.index('--unittest-allowlist')
+            if j + 1 >= len(args): print('FAIL --unittest-allowlist needs a JSON file'); sys.exit(2)
+            allow = args[j + 1]
+        sys.path.insert(0, HERE); import check_unittest_coverage as UTC
+        rows += UTC.rows_for(path, args[i + 1], allowlist=allow)
+    elif '--unittest-allowlist' in args:
+        print('FAIL --unittest-allowlist requires --unittest'); sys.exit(2)
     for st, m in rows: print('%-4s %s' % (st, m))
     nf = sum(s == 'FAIL' for s, _ in rows); nw = sum(s == 'WARN' for s, _ in rows)
     print('\n%d FAIL, %d WARN, %d PASS. Static passes do not prove the mod works in the editor or in game.' % (nf, nw, len(rows) - nf - nw))
