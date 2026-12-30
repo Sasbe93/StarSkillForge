@@ -8,3 +8,5 @@ the single entry point for every agent. Non-negotiable summary (AGENTS.md is aut
 - This repository is StarCraft II only. Never commit Blizzard files.
 
 Task skills are in `skills/`, decisions in `docs/decision-logic.md`, step lists in `docs/workflows.md`, the knowledge index in `docs/README.md`. Examples (`examples/good-vs-bad/`) are for learning, never for copying.
+
+Every agent changing rules, checks, tools or docs must load and follow `skills/skillforge-updates/SKILL.md` before changing anything.

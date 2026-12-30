@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+
+- Contributor skill `skills/skillforge-updates/SKILL.md`, required for every agent that changes rules, checks, tools or docs. Problem: the contribution workflow was not available inside the repository. Fix: added the skill and linked it from the agent entry points and the skills index.
 - Isolated, comprehensive mod unit test maps (GEN-TEST-03 to GEN-TEST-08). Problem: a map labelled as a unit test could start a normal match with only a few phase checks, untested mod entries could go unnoticed, and separate observer autotest maps showed the user nothing. Fix: unit tests now require an isolated arena, measured tests of every custom entry and conditional state, and reported expected and measured values; the build gate tools/checks/check_unittest_coverage.py fails on untested ids; AI behaviour is read from the main map's normal logs; burrowed forms and FX attachments must have actors that are actually created.
 - Unlocks after building morphs (GEN-MORPH-02, check morph_keeps_unlocks). Problem: a building that morphed or upgraded into another building could lose the production, research and tech unlocks of its previous form. Fix: the new form must satisfy the same requirements and keep the old research, and the new check fails when production or construction is lost and warns about other losses.
 - Custom supply displays (GEN-SUPPLY-01, check supply_display_cap). Problem: a custom display could show provided supply above the supply limit, unlike the stock UI. Fix: custom displays show min(supply provided, supply limit), and the new check fails on uncapped supplied supply in the UI.

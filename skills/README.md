@@ -15,6 +15,7 @@ agents that load skills. Each skill is short and points to the guides, rules, to
 | [`sc2-quality-gate`](sc2-quality-gate/SKILL.md) | self-review, the delivery gate, provenance and honest reporting |
 | [`sc2-tech-tree-layout`](sc2-tech-tree-layout/SKILL.md) | drawing, laying out, reviewing or fixing a StarCraft II tech tree chart (tiers, placement, researches, badges, requirement edges, self-review checklist) |
 | [`sc2-feedback-and-learning`](sc2-feedback-and-learning/SKILL.md) | handling playtest feedback, learning mode, keeping examples current |
+| [`skillforge-updates`](skillforge-updates/SKILL.md) | changing, fixing or reviewing the rules, checks, tools or docs of this repository (mandatory before any such change) |
 
 **Rule for every skill: examples are for learning, never for copying.** Do not copy layout, terrain, story, names,
 numbers or triggers from any example mission, design brief or good/bad case. Take only the principle. Accidentally
