@@ -2126,3 +2126,11 @@ def inherited_ability_requirements(c):
 def ability_command_indices(c):
     """GEN-MOD-16: ability command indices match the command list and the order target."""
     return checks_ability_commands.check_map(c)
+
+import checks_unit_models  # noqa: E402,F401
+
+
+@check('imported_unit_models', ['GEN-PORTRAIT-01', 'GEN-MODEL-BURROW-01', 'GEN-MODEL-SYMMETRY-01'], 'static', kinds=('mission', 'ladder', 'mod'))
+def imported_unit_models(c):
+    '''Imported unit and building models pass the unit-model animation checks.'''
+    return checks_unit_models.check_map(c)

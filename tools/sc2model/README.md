@@ -108,6 +108,7 @@ python3 tools/sc2model/portrait_check.py model.m3 [more.m3 ...] [--unit] [--json
 Static checker for unit portrait models (`GEN-PORTRAIT-01`..`09`). With `--unit`, relaxes portrait-only rules
 (keeps `Stand` looping, emissive `uv_source_related`, layer aliasing/zeroed copies, and track `fend`).
 Also checks visible burrow poses and symmetric mode-switch animations (`GEN-MODEL-BURROW-01`, `GEN-MODEL-SYMMETRY-01`). A designed asymmetry recorded in the design note can be passed with `--allow-asymmetry "<left bone>/<right bone> :: <specific reason>"`. Selftest: `python3 tools/selftest_unit_poses.py` (needs m3studio).
+The main checks tools/checks/run_all.py and tools/checks/check_mod.py run this unit mode automatically on imported unit and building models.
 Exit 0 = no FAIL (WARN allowed), 1 = any FAIL or load error, 2 = m3studio not found.
 Selftest (synthetic fixtures, no m3studio/Blender required): `python3 tools/selftest_portrait.py`.
 

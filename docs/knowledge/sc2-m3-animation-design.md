@@ -66,7 +66,7 @@ recognisable part above the ground, as stock units do.
   deliberately one-sided limb. Record the affected parts and the reason in the design note.
 - The same two commands above compare mirrored bone pairs at five points of every mode-switch sequence. Pairs are found
   by left/right bone names or by mirrored initial positions across `x = 0`. The check warns about asymmetric positions
-  or deformations. Pass a documented exception as `--allow-asymmetry "<left bone>/<right bone> :: <specific reason>"`;
+  or deformations. The main map and mod checks run the same check automatically and read exceptions from this build's Design_Brief.md or Design_Note.md: write one line per pair as MODE_ASYMMETRY: <model asset path> | <left bone>/<right bone> :: <specific reason>. For a standalone run, pass a documented exception as `--allow-asymmetry "<left bone>/<right bone> :: <specific reason>"`;
   it is then printed as information. Never use an exception just to silence a finding.
 - Some stock animations deliberately vary between sides too, so findings are warnings for review. Unmatched bones and
   mesh weights still need front and top-down renders.

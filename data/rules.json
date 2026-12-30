@@ -1240,7 +1240,10 @@
       "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
     },
     "GEN-PORTRAIT-01": {
-      "manual": "portrait and unit Stand looping standard (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+      "checks": [
+        "imported_unit_models"
+      ],
+      "partial": "The main map and mod checks run portrait_check.py --unit on imported unit and building models. Portraits are checked separately with portrait_check.py; m3studio is required."
     },
     "GEN-PORTRAIT-02": {
       "manual": "portrait background pattern and crash anti-pattern (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
@@ -1598,10 +1601,16 @@
       "manual": "compare the placement ghost with the finished composed building in game; geometry of imported merged models needs visual review"
     },
     "GEN-MODEL-BURROW-01": {
-      "manual": "visible burrow pose; standalone tools/sc2model/portrait_check.py --unit and tools/sc2model/unit_pose_check.py warn about fully hidden or mostly exposed burrow poses (selftest: tools/selftest_unit_poses.py); fragments, footprint and continuity need visual review"
+      "checks": [
+        "imported_unit_models"
+      ],
+      "partial": "The main map and mod checks warn about fully hidden or mostly exposed burrow poses of imported models when m3studio is installed. Fragments, footprint and continuity need visual review."
     },
     "GEN-MODEL-SYMMETRY-01": {
-      "manual": "symmetric mode switches; standalone tools/sc2model/portrait_check.py --unit and tools/sc2model/unit_pose_check.py warn about asymmetric mirrored bone pairs (selftest: tools/selftest_unit_poses.py); front and top-down renders are reviewed, exceptions are recorded in the design note"
+      "checks": [
+        "imported_unit_models"
+      ],
+      "partial": "The main map and mod checks warn about asymmetric mirrored bone pairs in imported models when m3studio is installed. Front and top-down renders are reviewed; exceptions are recorded in the design note."
     }
   }
 }

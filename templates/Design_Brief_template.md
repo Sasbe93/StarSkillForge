@@ -62,7 +62,7 @@ BUILDING_MORPH_VISUALS: <each building morph and the cocoon or morph animation s
 MODEL_VARIANTS: <each variant of a stock object, the stock namesake model it uses, and the side-by-side preview with the namesake and siblings> (GEN-COMPOSE-10)
 PLACEMENT_MODELS: <optional: composed buildings and the merged model their placement ghost uses, or the documented difference> (GEN-COMPOSE-11)
 BURROW_LOOK: <optional: which part remains visible while burrowed and the stock model used for comparison> (GEN-MODEL-BURROW-01)
-MODE_ASYMMETRY: <optional: model, bone pair or part :: reason for a designed asymmetry such as mutation or damage> (GEN-MODEL-SYMMETRY-01)
+MODE_ASYMMETRY: <optional: model asset path> | <left bone>/<right bone> :: <reason for a designed asymmetry such as mutation or damage> (GEN-MODEL-SYMMETRY-01)
 
 ## AI saturation and allied movement
 AI_SATURATION: <mineral and gas worker limits per base, transfer to expansions, and worker production when all bases are saturated> (GEN-AI-24)

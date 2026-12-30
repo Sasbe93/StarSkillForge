@@ -631,6 +631,12 @@ def main():
             ok(rp.returncode == 0, 'unit pose selftest (tools/selftest_unit_poses.py): %s' % ('; '.join(bad)[:300] or rp.stderr[-300:]))
         else:
             print('SKIP unit pose selftest (tools/selftest_unit_poses.py): m3studio io_m3.py not found')
+        if __import__('m3common').find_m3studio():
+            ru = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_unit_models_main.py')], capture_output=True, text=True)
+            bad = [l.strip() for l in ru.stdout.splitlines() if l.strip().startswith('FAIL')]
+            ok(ru.returncode == 0, 'main unit-model check selftest (tools/selftest_unit_models_main.py): %s' % ('; '.join(bad)[:300] or ru.stderr[-300:]))
+        else:
+            print('SKIP main unit-model check selftest (tools/selftest_unit_models_main.py): m3studio io_m3.py not found')
         # 5f. sc2forge catalog output: no entry class may be dropped silently (CTurret was lost before)
         sys.path.insert(0, os.path.join(ROOT, 'tools', 'lib'))
         from sc2forge.custom import Catalog as _Cat

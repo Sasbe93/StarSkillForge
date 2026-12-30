@@ -14,6 +14,7 @@ Applies when building, modifying, or validating an imported StarCraft II unit po
 - **Every** portrait sequence (`Stand`, `Stand` variants such as `Stand 01`, `Talk` variants) must loop (`flags & 0x1 == 0`, typically `flags == 0`).
 - A non-looping `Stand` variant with high frequency causes the portrait idle animation to play once and freeze.
 - On **unit** models, `Stand` sequences (`Stand`, `Stand 01`, etc.) must also loop.
+- The main map check (tools/checks/run_all.py) and the main mod check (tools/checks/check_mod.py) automatically run portrait_check.py --unit on imported unit and building models (check imported_unit_models). Portraits referenced only as PortraitModel are checked separately with portrait_check.py. If m3studio is missing, each affected model is reported as a warning and must still be checked before delivery.
 - **Static check:** `tools/sc2model/portrait_check.py` emits `FAIL` if any portrait sequence has bit `0x1` set (or, with `--unit`, if any `Stand` sequence has bit `0x1` set).
 
 ## 2. Portrait background (`GEN-PORTRAIT-02`)
