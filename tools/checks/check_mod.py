@@ -392,6 +392,8 @@ def run(path):
     out += CDM.mod_findings(files, path)
     import checks_morph_unlocks as CMU
     out += CMU.mod_findings(files, path)
+    import checks_upgrade_icons as CUI
+    out += CUI.check_files(files, CUI.notes_near(path, files))
     return out
 
 

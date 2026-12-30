@@ -2071,6 +2071,7 @@ import checks_attack_sound  # noqa: E402,F401
 import checks_unit_content  # noqa: E402,F401
 import checks_display_morph  # noqa: E402,F401
 import checks_morph_unlocks  # noqa: E402,F401
+import checks_upgrade_icons  # noqa: E402,F401
 
 @check('attack_sounds', ['GEN-SOUND-01'], 'static')
 def attack_sounds(c):
@@ -2078,3 +2079,11 @@ def attack_sounds(c):
     unchanged, or has an ATTACK_SOUND_OK note; silent typos, missing actors and model-event-only sounds without a note FAIL.
     Static only."""
     return checks_attack_sound.check_map(c)
+
+
+@check('upgrade_icons', ['GEN-UPGRADE-01'], 'static')
+def upgrade_icons(c):
+    """GEN-UPGRADE-01: weapon and armor info icons of custom units match an upgrade line and change with each level, and
+    the attack/armor upgrades of that line raise the custom weapon damage and the unit armor (burrowed forms included),
+    unless a UPGRADE_ICON_OK note gives a specific reason. Static only."""
+    return checks_upgrade_icons.check_map(c)

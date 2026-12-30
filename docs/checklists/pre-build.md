@@ -50,3 +50,4 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Every building morph or upgrade is planned to keep the previous building's production, research and tech unlocks, and any moved research has a documented destination (GEN-MORPH-02).
 - [ ] The mod unit test map is planned as an isolated arena without melee start, AI opponents or victory/defeat, with sequential cleaned steps on separate pads; AI behaviour is recorded by the main map's normal logs (GEN-TEST-03, GEN-TEST-04, GEN-TEST-05, GEN-TEST-07).
 - [ ] Every test compares measured values with an expected-values table of the current design, and the test map shows a live HUD, a final summary and chat commands (GEN-TEST-06).
+- [ ] Every custom unit's weapon and armor info icons belong to the upgrade line that applies to it, the level upgrades switch the icons, and the attack and armor upgrades raise its weapon damage and armor, burrowed forms included (GEN-UPGRADE-01).

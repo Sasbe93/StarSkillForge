@@ -1531,6 +1531,11 @@
     },
     "GEN-TEST-08": {
       "manual": "Blocking manual delivery item: custom burrowed forms and FX attachments have actors that are actually created; unit_actor_wiring on the embedding test map and the mod checks are run, and the in-game test asserts visibility."
+    },
+    "GEN-UPGRADE-01": {
+      "checks": [
+        "upgrade_icons"
+      ]
     }
   }
 }

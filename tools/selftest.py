@@ -332,6 +332,7 @@ def mutations(c):
     d.update(__import__('selftest_display_morph').mutations(c, sub, rewrite))
     d.update(__import__('selftest_morph_unlocks').mutations(c, sub, rewrite))
     d.update(__import__('selftest_attack_sound').mutations(c, sub, rewrite))    # GEN-SOUND-01 silent custom attacks
+    d.update(__import__('selftest_upgrade_icons').mutations(c, sub, rewrite))  # GEN-UPGRADE-01 weapon and armor upgrade icons
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     return d
 
@@ -498,6 +499,7 @@ def main():
         __import__('selftest_morph_unlocks').run_tests(ok)
         __import__('selftest_unittest_coverage').run_tests(ok)
         __import__('selftest_attack_sound').run_tests(ok)
+        __import__('selftest_upgrade_icons').run_tests(ok)
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
         nbd = os.path.join(tmp, 'nobase', 'comp'); shutil.copytree(comp, nbd); _strip_bases(nbd, False)
         open(os.path.join(tmp, 'nobase', 'Design_Brief.md'), 'w', encoding='utf-8').write('NO_BASE: ' + NB_REASON + '\n')

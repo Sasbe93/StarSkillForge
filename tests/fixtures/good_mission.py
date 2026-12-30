@@ -28,6 +28,14 @@ def make():
     m.custom_unit('VSF_FixtureWarden', 'Sentry', 'Fixture Warden', model='VSF_FixtureWardenModel', fields={'LifeMax': 120}, remove_abilities=['ForceField'],
                   abilities=['VSF_FixturePulseAbil'], buttons=[('VSF_FixturePulseAbil', 'VSF_FixturePulseAbil,Execute', 2, 3)], role='caster',
                   stats='life 120 (stock Sentry 40), armour stock, weapons stock, speed stock, cost stock; abilities: Force Field removed, Fixture Pulse added (fixture only)')
+    # GEN-UPGRADE-01: the warden keeps the armor and shield upgrades of its stock parent, with the icon of every level
+    why = 'Fixture Warden keeps the armor and shield upgrades of its stock parent Sentry'
+    m.custom.override('CUpgrade', 'ProtossGroundArmors', why, ['<EffectArray Reference="Unit,VSF_FixtureWarden,LifeArmorLevel" Value="1"/>', '<EffectArray Reference="Unit,VSF_FixtureWarden,LifeArmor" Value="1"/>', '<AffectedUnitArray value="VSF_FixtureWarden"/>'], default=True)
+    m.custom.override('CUpgrade', 'ProtossShields', why, ['<EffectArray Reference="Unit,VSF_FixtureWarden,ShieldArmorLevel" Value="1"/>', '<EffectArray Reference="Unit,VSF_FixtureWarden,ShieldArmor" Value="1"/>', '<AffectedUnitArray value="VSF_FixtureWarden"/>'], default=True)
+    m.custom.override('CUpgrade', 'ProtossGroundWeapons', why.replace('armor and shield', 'weapon'), ['<AffectedUnitArray value="VSF_FixtureWarden"/>'], default=True)
+    for n in (1, 2, 3):
+        m.custom.override('CUpgrade', 'ProtossGroundArmorsLevel%d' % n, why, ['<EffectArray Operation="Set" Reference="Actor,VSF_FixtureWarden,LifeArmorIcon" Value="Assets\\Textures\\btn-upgrade-protoss-groundarmorlevel%d.dds"/>' % n])
+        m.custom.override('CUpgrade', 'ProtossShieldsLevel%d' % n, why, ['<EffectArray Operation="Set" Reference="Actor,VSF_FixtureWarden,ShieldArmorIcon" Value="Assets\\Textures\\btn-upgrade-protoss-shieldslevel%d.dds"/>' % n])
     warden = m.unit('VSF_FixtureWarden', 26.0, 66.0, 1)
     m.tech(1, deny_units=['Stargate'], deny_upgrades=['WarpGateResearch'])
     m.tech(2, add_levels={'TerranInfantryWeaponsLevel1': 1})
