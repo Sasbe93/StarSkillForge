@@ -66,6 +66,7 @@ Proof level: derived from static data checks and Blender previews of composed un
 - Compare the building with **the most similar stock building of its race** (one comparison image, not a lineup of all race buildings) in **every phase**: construction, stand/idle, death and decay, from the game camera.
 - An intentional variant of a known stock unit or building keeps the namesake's silhouette and uses that namesake's stock model. Render it side by side with the stock namesake and its siblings; siblings must be distinguishable at a glance (GEN-COMPOSE-10).
 - Use the race's **stock construction sequence** (for Zerg the stock Zerg build cocoon) and keep finished parts hidden until construction finishes, so no parts float in the cocoon.
+- If the placement ghost must show the finished look, set the building actor's `PlacementModel` to a merged model of the finished host and its visible parts (GEN-COMPOSE-11). Attached actor parts are not included automatically. Use a licensed imported model; an import-free build documents how its stock placement ghost differs.
 - Building-to-building morphs also show a cocoon or morph animation until they finish, never an instant model swap (GEN-MORPH-03).
 - Use a **real stock death model** of a similar building instead of a pure fade, followed by the stock **decay** of the remains; parts may sink or play their own death sequence; clean up attachments on death (`ActorOrphan -> Destroy`). If only a fade is possible, say so.
 - Check the **height** against comparable stock buildings of the same race.
@@ -92,4 +93,5 @@ Proof level: derived from static data checks and Blender previews of composed un
 - [ ] Portrait vs world-model tint noted.
 - [ ] Silhouette reads as a new creature; seams hidden; parts look grown in; spike and limb directions consistent; no sail or wing misread.
 - [ ] Buildings: one comparison with the most similar stock race building in construction, stand, death and decay; stock construction sequence; real stock death model; height, saturation, centre mass, material read, creep and organic ground.
+- [ ] Buildings: placement ghost compared in game with the finished building; where it must show the finished look, PlacementModel is a merged model of all visible parts (GEN-COMPOSE-11).
 - [ ] Delivery states that checks are static and previews are Blender renders, not editor or in-game tests.

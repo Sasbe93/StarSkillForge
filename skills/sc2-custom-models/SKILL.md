@@ -157,6 +157,7 @@ Building a new look **purely in the editor from stock models, with nothing impor
 - Keep the parts **inside the selection radius** (and the footprint for buildings), so the visible shape and the selection match.
 - Asymmetric stock parts cannot always be mirrored (negative scale can invert normals); check left/right silhouettes.
 - Variants of known stock objects use the stock model of their namesake (scaled or squashed as needed) and keep its silhouette; render a side-by-side preview with the namesake and the siblings from the same morph chain (GEN-COMPOSE-10).
+- If a composed building's placement ghost must show the finished look, set its CActorUnit PlacementModel to a single merged, licensed model containing every visible finished part, at the same origin, facing and scale (GEN-COMPOSE-11).
 - Reuse the **stock Build/Birth, Death and Portrait models** of a similar stock building or unit, and clean up attachments on death (`ActorOrphan -> Destroy`). If no fitting death model exists, say that the preview only fades out.
 
 ### Animation

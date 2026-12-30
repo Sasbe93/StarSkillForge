@@ -54,6 +54,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Passive abilities are planned as passive buttons in command-card Row 1, and non-weapon damage has a planned display-only weapon (GEN-UI-03, GEN-UI-04). For cloned units, decide which inherited stock buttons to remove.
 - [ ] Every building morph has a planned cocoon or morph animation (GEN-MORPH-03).
 - [ ] Every custom variant of a known stock object names the stock model of its namesake as its base (GEN-COMPOSE-10).
+- [ ] For a composed building whose placement ghost must show the finished look, a merged licensed PlacementModel is planned (GEN-COMPOSE-11).
 - [ ] The mod unit test map is planned as an isolated arena without melee start, AI opponents or victory/defeat, with parallel isolated lanes that are cleaned up (GEN-TEST-10); AI behaviour is recorded by the main map's normal logs (GEN-TEST-03, GEN-TEST-04, GEN-TEST-05, GEN-TEST-07).
 - [ ] Every test compares measured values with an expected-values table of the current design, and the test map shows a live HUD, a final summary and chat commands (GEN-TEST-06).
 - [ ] The unit test display is planned with a separate summary and a compact, scrolling or paged result list; full values stay in log and bank, and the layout will be verified by screenshot or design note (GEN-TEST-09).

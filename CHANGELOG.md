@@ -2,6 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
+- Placement ghosts of composed buildings (GEN-COMPOSE-11). Problem: a composed building's placement ghost could show only the host or the inherited parent building, without the attached parts. Fix: when the ghost must show the finished look, PlacementModel uses one merged model of all visible finished parts and is compared in game.
 - Inherited buttons of cloned units (GEN-UI-03). Problem: cloned units could keep stock buttons that do not apply, and a documented exception could be mistaken for a way to silence the check. Fix: inapplicable inherited buttons must be removed from every form; PASSIVE_OK remains limited to genuine, documented intent, and the existing check is unchanged.
 - Inherited requirements of cloned abilities (GEN-CLONE-01, check inherited_ability_requirements). Problem: a cloned ability could keep a condition tied to the original caster and never work on the new unit. Fix: inherited ability conditions must be reviewed and cleared or replaced when they do not fit; a warning reports retained caster-specific requirements.
 - Projectile data links (GEN-MISSILE-01, check missile_data). Problem: a projectile model could inherit from a nonexistent model, or a projectile could lack its launch unit or attack-action link, leaving the projectile invisible. Fix: custom projectile models, actors, launch effects and attack actions must resolve to existing entries of the correct catalog, including default AmmoUnit values.

@@ -60,6 +60,7 @@ UNIT_TEST_RUNTIME: <expected total runtime of the unit test> (GEN-TEST-10)
 COMMAND_CARDS: <visible buttons per player or hero for each shared command card, ordered by tech tier; declare hidden or visible buttons with COMMAND_CARD_HIDDEN / COMMAND_CARD_VISIBLE> (GEN-UI-02)
 BUILDING_MORPH_VISUALS: <each building morph and the cocoon or morph animation shown while it runs> (GEN-MORPH-03)
 MODEL_VARIANTS: <each variant of a stock object, the stock namesake model it uses, and the side-by-side preview with the namesake and siblings> (GEN-COMPOSE-10)
+PLACEMENT_MODELS: <optional: composed buildings and the merged model their placement ghost uses, or the documented difference> (GEN-COMPOSE-11)
 
 ## AI saturation and allied movement
 AI_SATURATION: <mineral and gas worker limits per base, transfer to expansions, and worker production when all bases are saturated> (GEN-AI-24)
