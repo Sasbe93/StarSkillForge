@@ -2,6 +2,7 @@
 
 Tick every line before you build a map. Each line points to the rule docs in `docs/rules/`.
 
+- [ ] Every delivered map is planned as a self-contained map with all mod content embedded (GEN-PKG-01).
 - [ ] I read `AGENTS.md`, `docs/quality-bar.md`, `docs/rules/general.md` and the StarCraft II rule files.
 - [ ] I build only what was asked; any extra idea goes into the report as a proposal (GEN-BUILD-ONLY-WHAT-WAS-ASKED).
 - [ ] The design brief exists from `templates/Design_Brief_template.md` (saved as `output/<name>/Design_Brief.md`) with TARGET_DURATION, POWER_BUDGET, FIRST_CONTACT and

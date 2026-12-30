@@ -2,6 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
+- Self-contained map deliveries (GEN-PKG-01, check selfcontained_delivery). Problem: delivered maps could ship a separate mod although the player should only copy one map. Fix: delivery ZIPs with a separate mod and maps with non-Blizzard dependencies fail, and the delivery tool checks the finished ZIP.
 - Placement and placeholder models (GEN-MOD-12b). Problem: an imported model that an actor uses only as PlacementModel or PlaceholderModel was reported as unused. Fix: both fields count as model usage; unused models still fail.
 - Stock sound overrides (GEN-SOUND-01). Problem: the attack sound check crashed when a map or mod overrode a stock sound stored by id only. Fix: the override becomes the first catalog entry and later overrides merge into it; missing and misspelled sounds still fail.
 

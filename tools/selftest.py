@@ -338,6 +338,7 @@ def mutations(c):
     d.update(__import__('selftest_ability_requirements').mutations(c, sub, rewrite))  # GEN-CLONE-01 inherited ability requirements
     d.update(__import__('selftest_ability_commands').mutations(c, sub, rewrite))  # GEN-MOD-16 ability command indices
     d.update(__import__('selftest_unit_models_main').mutations(c, sub, rewrite))  # GEN-PORTRAIT-01 imported unit models
+    d.update(__import__('selftest_selfcontained').mutations(c, sub, rewrite))  # GEN-PKG-01 self-contained deliveries
     d.update(__import__('selftest_command_cards').mutations(c, sub, rewrite))  # GEN-UI-02 command cards per player
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     return d
@@ -511,6 +512,7 @@ def main():
         __import__('selftest_ability_requirements').run_tests(ok)
         __import__('selftest_ability_commands').run_tests(ok)
         __import__('selftest_model_usage').run_tests(ok)
+        __import__('selftest_selfcontained').run_tests(ok)
         __import__('selftest_command_cards').run_tests(ok)
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
         nbd = os.path.join(tmp, 'nobase', 'comp'); shutil.copytree(comp, nbd); _strip_bases(nbd, False)

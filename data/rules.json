@@ -847,6 +847,11 @@
         "scale_justified"
       ]
     },
+    "GEN-PKG-01": {
+      "checks": [
+        "selfcontained_delivery"
+      ]
+    },
     "GEN-DEPS-02": {
       "checks": [
         "dependency_stack"

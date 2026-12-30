@@ -2134,3 +2134,11 @@ import checks_unit_models  # noqa: E402,F401
 def imported_unit_models(c):
     '''Imported unit and building models pass the unit-model animation checks.'''
     return checks_unit_models.check_map(c)
+
+import checks_selfcontained  # noqa: E402,F401
+
+
+@check('selfcontained_delivery', ['GEN-PKG-01'], 'structural')
+def selfcontained_delivery(c):
+    """GEN-PKG-01: a delivered map depends only on Blizzard data and embeds all custom mod content."""
+    return checks_selfcontained.check_map(c)

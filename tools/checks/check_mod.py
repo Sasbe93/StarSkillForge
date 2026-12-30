@@ -542,6 +542,8 @@ def run_map(mod_path, map_path):
         miss = [l for l in libs if 'include "TriggerLibs/%s"' % l not in sc]
         if not libs or miss: F('test map MapScript does not include the mod library %s' % (miss or 'none in the mod'))
     else: F('test map dependencies %s are neither the multiplayer stack (embedded mod) nor the stack plus file:Mods/%s' % (deps, mod))
+    sys.path.insert(0, HERE); import checks_selfcontained as CSP
+    out.extend(CSP.check_files(mfiles, os.path.basename(map_path)))
     # GEN-MOD-12b (playtest feedback, delivered mode playtest feedback): every imported model of the mod is shipped where the map reads it and is
     # used. Embedded mode (stack-only map): the model is IN THE MAP, a map CModel names it, a map actor uses that CModel
     # and every custom texture it names is in the map. Delivered mode (map depends on file:Mods/<mod>, mod shipped beside
