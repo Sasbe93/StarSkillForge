@@ -394,14 +394,26 @@ def hero_card_positions(c):
     (data/card_positions.json 'heroes', e.g. BurrowDown Row 2 Column 4 like K5Kerrigan), else on the Liberty base card
     (Hollin Reach v2: Venn's Burrow sat on column 3, the VoidMulti multiplayer slot; Sasbe: 'x=3 statt x=4')."""
     cat = _cat(c); P_ = card_positions(); out = []; n = 0
+    compact = None
     for u, el in cat['units'].items():
+        card_of = {}
+        for ci, card in enumerate(el.findall('CardLayouts')):
+            idx = card.get('index')
+            for bb in card.findall('LayoutButtons'):
+                card_of[id(bb)] = int(idx) if idx is not None and idx.isdigit() else ci
         for b in el.iter('LayoutButtons'):
             f, r, k = b.get('Face'), b.get('Row'), b.get('Column')
             if f is None or r is None or k is None: continue
             ref = P_['heroes'].get(f) or P_['base'].get(f)
             if not ref: continue
             n += 1
-            if [int(r), int(k)] != list(ref): out.append(F('%s: button %s at row %s column %s; Blizzard places it at row %d column %d' % (u, f, r, k, ref[0], ref[1])))
+            if [int(r), int(k)] != list(ref):
+                if compact is None:
+                    import checks_command_cards
+                    compact = checks_command_cards.compacted_cards(c)
+                if (u, card_of.get(id(b), -1)) in compact:
+                    continue  # GEN-UI-02: moved to close gaps left by buttons some players cannot see
+                out.append(F('%s: button %s at row %s column %s; Blizzard places it at row %d column %d' % (u, f, r, k, ref[0], ref[1])))
     return out or [P('%d custom buttons at Blizzard positions' % n)]
 
 

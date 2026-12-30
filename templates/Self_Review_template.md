@@ -35,3 +35,13 @@ A:
 A:
 16. Do independent unit test checks run in parallel without interfering, and what is the expected total runtime (GEN-TEST-10)?
 A:
+17. Is every command card compact, free of overlapping buttons and ordered by tech tier for each player and hero that can see it (GEN-UI-02)?
+A:
+18. Does every building morph show a cocoon or morph animation instead of an instant model swap (GEN-MORPH-03)?
+A:
+19. Does every variant of a known stock object keep its silhouette, and does the side-by-side preview show it distinct from its siblings (GEN-COMPOSE-10)?
+A:
+20. Does the AI log show every base's mineral and gas workers versus ideal, and was any base above ideal for more than about 60 seconds (GEN-AI-24)?
+A:
+21. If the map has allied players, do idle allied units make way without interrupting units that hold position, attack, gather or build (MIS-TEAM-02)?
+A:

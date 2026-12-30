@@ -156,6 +156,7 @@ Building a new look **purely in the editor from stock models, with nothing impor
 - Shape the result with **scale** (per axis), **rotation and local offsets**, **tint**, **model swaps** and **particle add-ons**. Keep the host at scale 1 where possible so children inherit no unintended distortion; otherwise account for inherited scale.
 - Keep the parts **inside the selection radius** (and the footprint for buildings), so the visible shape and the selection match.
 - Asymmetric stock parts cannot always be mirrored (negative scale can invert normals); check left/right silhouettes.
+- Variants of known stock objects use the stock model of their namesake (scaled or squashed as needed) and keep its silhouette; render a side-by-side preview with the namesake and the siblings from the same morph chain (GEN-COMPOSE-10).
 - Reuse the **stock Build/Birth, Death and Portrait models** of a similar stock building or unit, and clean up attachments on death (`ActorOrphan -> Destroy`). If no fitting death model exists, say that the preview only fades out.
 
 ### Animation

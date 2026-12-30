@@ -2096,3 +2096,11 @@ import checks_unittest_display  # noqa: E402,F401
 def unittest_display(c):
     """GEN-TEST-09: unit test maps show a compact result list and a summary in separate, non-overlapping areas."""
     return checks_unittest_display.check_map(c)
+
+import checks_command_cards  # noqa: E402,F401
+
+
+@check('command_card_layout', ['GEN-UI-02'], 'static')
+def command_card_layout(c):
+    """GEN-UI-02: every player's visible command card is compact and no two visible buttons share a slot."""
+    return checks_command_cards.check_map(c)

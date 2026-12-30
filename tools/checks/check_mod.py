@@ -394,6 +394,8 @@ def run(path):
     out += CMU.mod_findings(files, path)
     import checks_upgrade_icons as CUI
     out += CUI.check_files(files, CUI.notes_near(path, files))
+    import checks_command_cards as CCC
+    out += CCC.check_files(files, CCC.notes_for(path, files))
     return out
 
 

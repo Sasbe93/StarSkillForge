@@ -56,5 +56,14 @@ UNIT_TEST_LAYOUT: <summary area and compact result area: positions, sizes and sp
 UNIT_TEST_LANES: <parallel isolated lanes and their separation; staged batches or separate test players for checks that change player-wide state> (GEN-TEST-10)
 UNIT_TEST_RUNTIME: <expected total runtime of the unit test> (GEN-TEST-10)
 
+## Command cards, building morphs and model variants
+COMMAND_CARDS: <visible buttons per player or hero for each shared command card, ordered by tech tier; declare hidden or visible buttons with COMMAND_CARD_HIDDEN / COMMAND_CARD_VISIBLE> (GEN-UI-02)
+BUILDING_MORPH_VISUALS: <each building morph and the cocoon or morph animation shown while it runs> (GEN-MORPH-03)
+MODEL_VARIANTS: <each variant of a stock object, the stock namesake model it uses, and the side-by-side preview with the namesake and siblings> (GEN-COMPOSE-10)
+
+## AI saturation and allied movement
+AI_SATURATION: <mineral and gas worker limits per base, transfer to expansions, and worker production when all bases are saturated> (GEN-AI-24)
+ALLIED_MOVEMENT: <how allied players push each other, and any scripted move-aside for idle units; or none> (MIS-TEAM-02)
+
 ## Exceptions
 <!-- Only real, map-specific reasons. Format: RULE_OK: <rule id> - <reason naming places of this map>. At most 3. -->

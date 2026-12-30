@@ -50,6 +50,8 @@ When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-A
 
 - Minerals come first: build gas only after enough workers mine minerals, and refill every gas building that still has gas. When reassigning a worker carrying resources, make it return the cargo to a nearby drop-off first, then queue the new gather order (GEN-AI-04).
 - Every faction must be able to produce its worker, including workers shared by several factions.
+- Above ideal mineral saturation (two workers per patch), the AI fills gas (three per building), then expands and transfers surplus workers once the new base finishes; pause or redirect worker production when all bases are saturated. Log per-base workers versus ideal and flag more than about 60 seconds above ideal (GEN-AI-24).
+- Enable pushing between allied players in both directions with c_allianceIdPushable; idle allied units make way for passing allies unless they hold position, attack, gather or build (MIS-TEAM-02).
 - Launch repeated waves by army strength, retarget and regroup, finish weakened enemies, and defend only against real threats.
 - Send mobile detectors with attacks and respond to cloaked and burrowed enemies with detection.
 - Log the AI every minute for the whole game, with build orders, every attack wave and the reasons for decisions.

@@ -2,6 +2,13 @@
 
 ## 0.1.0 (unreleased)
 
+- AI base saturation (GEN-AI-24). Problem: the AI could assign many more workers to a base than its mineral line or gas buildings ideally support, and the logs did not show this per base. Fix: surplus workers fill gas and then transfer to another base or a finished expansion, worker production pauses or redirects when all bases are saturated, and log analysis flags any base above ideal for more than about 60 seconds.
+- Allied units make way (MIS-TEAM-02). Problem: idle allied units could block allied units in narrow passages. Fix: enable pushing between allies in both directions with c_allianceIdPushable and the CUnit push priority fields, with a short scripted move-aside for idle blockers as a fallback; units with conflicting orders keep them.
+
+- Tidy command cards for every player (GEN-UI-02, check command_card_layout). Problem: a shared command card could leave one player's button alone below or beside empty slots reserved for other players' buttons, or stack buttons visible to the same player. Fix: each player's visible buttons are grouped compactly and ordered by tech tier; a static check evaluates every player's visible button set and reports gaps and overlapping buttons.
+- Visible building morphs (GEN-MORPH-03). Problem: a building could swap instantly to its upgraded model when morphing. Fix: every building morph shows a build/morph cocoon or a morph animation during the morph.
+- Silhouettes of stock variants (GEN-COMPOSE-10). Problem: a custom variant of a known stock object could use another object's model and look like a sibling structure. Fix: variants keep the namesake's silhouette by using its stock model, siblings remain distinguishable, and a side-by-side preview is rendered before delivery.
+
 - AI workers return carried resources before reassignment (GEN-AI-04). Problem: the AI economy rule did not specify how to move a worker that is carrying resources, such as one chased off an extractor with gas, to a different resource. Fix: when a drop-off is nearby, the AI first orders the worker to return its cargo and then queues the new gather order; the delivery checklist includes this review.
 
 - Script-side failure logging (GEN-LOG-01). Problem: a logged map could silently ignore rejected orders, failed spawns, and morphs or research that did not start, or scatter such failures across files. Fix: logged maps write the reason and location of these failures into the same bank log; engine errors, which a bank cannot capture, are checked with the Editor's Trigger Debugger and the per-launch ScriptError.txt and Alerts.txt game logs, and reported in the same analysis.

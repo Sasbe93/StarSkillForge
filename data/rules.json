@@ -1548,6 +1548,24 @@
       "checks": [
         "upgrade_icons"
       ]
+    },
+    "GEN-UI-02": {
+      "checks": [
+        "command_card_layout"
+      ],
+      "partial": "The check reads command cards, literal script restrictions, Show requirements and declared per-player availability. Dynamic availability must be declared; tech order without declared tiers and the in-game view are reviewed manually."
+    },
+    "GEN-MORPH-03": {
+      "manual": "Blocking manual review: every building morph shows a cocoon or morph animation during the morph, and completion and cancellation are checked."
+    },
+    "GEN-COMPOSE-10": {
+      "manual": "Blocking manual review: a side-by-side preview shows the variant, its stock namesake and its siblings; the variant keeps the namesake silhouette and siblings are distinguishable."
+    },
+    "GEN-AI-24": {
+      "manual": "Script review and analysis of a logged game: flag any AI base above ideal mineral or gas worker counts for more than about 60 seconds."
+    },
+    "MIS-TEAM-02": {
+      "manual": "Blocking manual review: allied players can push each other in both directions; an in-game test confirms idle allied units make way and units with conflicting orders are preserved."
     }
   }
 }
