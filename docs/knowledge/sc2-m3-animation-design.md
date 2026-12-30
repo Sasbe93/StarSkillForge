@@ -27,16 +27,49 @@ Practical rules and pitfalls distilled from building and validating custom StarC
 - `Acid` is not a core animation token in `bl_enum.anim_tokens`; export acid-melt deaths as **`Death Alternate`** and map `DeathArray[Acid]` to `AnimProps="Death,Alternate"`.
 - Standard verified tokens for full-featured melee/mobile units:
   - Core: `Stand`, `Stand 01`, `Stand 02`, `Walk`, `Walk Spell`, `Attack`, `Attack 01`, `Attack 02`, `Spell`, `Dance`, `Birth`.
-  - Burrow: `Burrow`, `Stand Burrow`, `Unburrow` (verify all burrowed vertices satisfy `max_z < 0`).
+  - Burrow: `Burrow`, `Stand Burrow`, `Unburrow` (the burrowed unit stays partly visible, GEN-MODEL-BURROW-01).
   - Cliff jump: `Jump Start`, `Jump`, `Jump End`, plus **`Death Jump`** for midair deaths.
   - Deaths: `Death`, `Death 01` (e.g. Eviscerate/halving), `Death Fire`, `Death Electrocute`, `Death Freeze`, `Death Blast`, `Death Disintegrate`, `Death Alternate` (Acid), `Death Squish`, `Death Jump`.
 
 ## 4. Pose Continuity & Seamless Joins
 
 - **Ground sequences** (`Stand 01/02`, `Attack*`, `Spell`, `Dance`, ground `Death*`) must match `Stand` frame 0 with **`0.000000` vertex distance** at frame 0.
-- Non-death one-shots (`Stand 01/02`, `Spell`, `Attack*`) and loops (`Stand`, `Walk`, `Dance`) must also return to their join/loop pose with `0.000000` difference at the final frame.
+- Non-death one-shots (`Spell`, `Attack*`) and loops (`Stand`, `Stand 01`, `Stand 02`, `Stand Burrow`, `Walk`, `Dance`) must also return to their join/loop pose with `0.000000` difference at the final frame.
+- Numbered variants such as `Stand 01` and `Stand 02` are looping idle variants, not one-shots: clear bit 0 of `SEQS.flags`
+  (`flags & 0x1 == 0`). For example, stock Zergling `Stand 01` and Hydralisk `Stand 02` loop.
 - **Midair deaths (`Death Jump`)** must join **`Jump` frame 0** (at airborne jump height, e.g. `min_z > 0.4`), **not** `Stand` frame 0 — otherwise the unit teleports to the ground for one frame before falling.
 - **Split-rig synchronization**: If a rig uses a split-waist bone (e.g. `LowerPelvis` alongside `Bone_000` for an Eviscerate halving death), synchronize `LowerPelvis.matrix = Bone_000.matrix` on every frame of every non-halving animation so the waist seam stays invisible.
+
+### Visible burrow poses (GEN-MODEL-BURROW-01)
+
+Do not sink a burrowed unit entirely below `z = 0`. The burrowed pose hides most of the body but leaves a compact,
+recognisable part above the ground, as stock units do.
+
+- Measure the skinned vertices of the exported `.m3`. Aim for roughly **20-35% of vertices above `z = 0`** and a highest
+  point of roughly **+0.15 to +0.4**. These values are guidance: stock Roach `Stand Burrow` has about 34% above the ground
+  (highest point +0.29), the last pose of stock Hydralisk `Burrow` about 23% (+0.27), Drone about 33% (+0.21) and
+  Zergling about 39% (+0.14). Vertex density affects the percentage, so always compare renders as well.
+- Keep the visible part in one compact group. No isolated claws, spikes or limbs protrude away from it, and the visible
+  footprint stays compact around the unit origin.
+- `Burrow` starts at `Stand` frame 0 and ends at `Stand Burrow` frame 0. `Unburrow` starts at `Stand Burrow` and ends at
+  `Stand` frame 0. `Stand Burrow` loops without a seam.
+- Render side and top-down views next to a comparable stock unit, with a ground plane or a line at `z = 0`.
+- Run `python3 tools/sc2model/portrait_check.py <Unit>.m3 --unit` (or `python3 tools/sc2model/unit_pose_check.py <Unit>.m3`).
+  It samples `Stand Burrow` (or, if absent, the end of `Burrow` or the start of `Unburrow`) and warns when 0% or more than 50% of the vertices are above the ground. Review each warning.
+
+### Symmetric mode switches (GEN-MODEL-SYMMETRY-01)
+
+- A symmetric body stays symmetric throughout mode switches and in the resulting poses: burrow, unburrow, siege, morph,
+  transform, uproot, root, lift-off, landing and similar changes. Mirror both the positions and the rotations of paired
+  limbs. For winged units, fold **both** wings symmetrically against the back in burrow poses.
+- One-sided changes are allowed only when the design explains the asymmetry, for example a mutation, damage or a
+  deliberately one-sided limb. Record the affected parts and the reason in the design note.
+- The same two commands above compare mirrored bone pairs at five points of every mode-switch sequence. Pairs are found
+  by left/right bone names or by mirrored initial positions across `x = 0`. The check warns about asymmetric positions
+  or deformations. Pass a documented exception as `--allow-asymmetry "<left bone>/<right bone> :: <specific reason>"`;
+  it is then printed as information. Never use an exception just to silence a finding.
+- Some stock animations deliberately vary between sides too, so findings are warnings for review. Unmatched bones and
+  mesh weights still need front and top-down renders.
 
 ## 5. Ground Contact, Leg IK & Avoiding Foot Sliding
 
@@ -66,7 +99,7 @@ Practical rules and pitfalls distilled from building and validating custom StarC
   2. All expected sequences present with non-zero bounding sphere volume and radius.
   3. `layer_diff.color_channels == 1` (`ARGB`) and expected `Assets\Textures\...` paths.
   4. `tools/sc2model/facing_check.py` passes with 0 FAIL (forward `-Y`, visible from above, no alpha-hidden regions).
-  5. Re-import round-trip into a clean Blender scene succeeds (verify bone count, vertex/tri count, attachment points, cameras, and burrowed `max_z < 0`).
+  5. Re-import round-trip into a clean Blender scene succeeds (verify bone count, vertex/tri count, attachment points, cameras, the partly visible burrow pose of GEN-MODEL-BURROW-01, and symmetric mode switches of GEN-MODEL-SYMMETRY-01).
 
 ## 9. Frame-by-Frame Self-Review & Preview Video Standards
 

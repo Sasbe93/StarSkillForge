@@ -1741,7 +1741,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0], epilog=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('models', nargs='+', help='.m3 file(s)')
-    ap.add_argument('--unit', action='store_true', help='unit-model mode (only checks Stand looping, emissive uv_source_related, aliasing/zeroed layers, track fend)')
+    ap.add_argument('--unit', action='store_true', help='unit-model mode (checks Stand looping, emissive uv_source_related, aliasing/zeroed layers, track fend, burrow visibility and mode-switch symmetry)')
     ap.add_argument('--json', action='store_true', help='print JSON instead of text')
     ap.add_argument('--max-bones', type=int, default=120)
     ap.add_argument('--max-verts', type=int, default=8000)
@@ -1752,9 +1752,14 @@ def main(argv=None):
                          'sound asset names (FacialAnim/PortraitAnim) a sequence of the model that is longer than the sound minus 0.1 s')
     ap.add_argument('--sounds-dir', default=None,
                     help='optional folder that holds the audio files named in --sound-data (when they are not beside it)')
+    ap.add_argument('--allow-asymmetry', action='append', default=[], metavar='LEFT/RIGHT :: REASON',
+                    help='unit mode: documented designed asymmetry of one bone pair (GEN-MODEL-SYMMETRY-01)')
     C.add_m3studio_arg(ap)
     a = ap.parse_args(argv)
     io = C.load_io_m3(a.m3studio)
+    if a.allow_asymmetry and not a.unit:
+        print('--allow-asymmetry needs --unit')
+        return 1
 
     sound_source = None
     if a.sound_data:
@@ -1776,6 +1781,9 @@ def main(argv=None):
             rows = check_portrait(sl, model, file_size=os.path.getsize(p), unit_mode=a.unit,
                                   max_bones=a.max_bones, max_verts=a.max_verts, max_bytes=a.max_bytes,
                                   model_path=p, textures_dir=a.textures_dir, io_m3=io)
+            if a.unit:
+                import unit_pose_check
+                rows = list(rows) + unit_pose_check.run(io, p, sl=sl, model=model, exceptions=a.allow_asymmetry)
             if sound_source is not None:
                 rows = list(rows) + talk_length_rows(sl, model, lambda ref: C.text(ref, sl), sound_source)
             nf = sum(s == 'FAIL' for s, _, _ in rows)

@@ -48,7 +48,8 @@ To try the tools without any asset, generate a small sample with `tools/sc2model
 - Thin surfaces (wings, membranes, fins) need a **two-sided** material, otherwise the top-down camera culls them.
 
 ## Animation sequences
-- Required for a mobile unit: **`Stand`**, **`Walk`**, **`Attack`**, **`Death`**, **`Birth`**. Optional: **`Burrow`**, `Stand Burrow`, `Unburrow` (burrowed vertices below z = 0), plus further variants the user asks for (e.g. `Stand 01`, `Attack 01`, special deaths).
+- Required for a mobile unit: **`Stand`**, **`Walk`**, **`Attack`**, **`Death`**, **`Birth`**. Optional: **`Burrow`**, `Stand Burrow`, `Unburrow` (burrowed unit remains partly visible, GEN-MODEL-BURROW-01), plus further variants the user asks for (e.g. `Stand 01`, `Attack 01`, special deaths).
+- **Burrow and mode switches:** keep a compact part of a burrowed unit visible (roughly 20-35% of vertices above z = 0) and join Burrow and Unburrow continuously to the neighbouring poses (GEN-MODEL-BURROW-01). A symmetric body changes symmetrically in every mode switch; both wings of a winged unit fold symmetrically against its back. Only a designed asymmetry recorded in the design note is an exception (GEN-MODEL-SYMMETRY-01). `Stand 01` and `Stand 02` are looping idles. Run `python3 tools/sc2model/portrait_check.py <Unit>.m3 --unit` and review side, front and top-down renders (docs/knowledge/sc2-m3-animation-design.md).
 - **No `Dance` sequence unless the user asks for one.**
 - Sequence names must use valid StarCraft II animation tokens (space-separated), otherwise the game may not find them.
 - One-shot sequences and loops should start and end in the `Stand` pose so transitions do not pop. Stand and Walk loop; Attack, Death and Birth play once.

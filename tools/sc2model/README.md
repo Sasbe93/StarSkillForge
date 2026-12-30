@@ -22,6 +22,7 @@ Blender themselves. All checks are static: they do not replace a test in StarCra
 | `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with simplified Zergling, Hydralisk and Ultralisk silhouettes (`docs/knowledge/sc2-unit-size-proxies.md`) |
 | `check_size_budget.py` | Python | archive size of a map or mod, largest imported files, warning above a configurable budget (default 30 MB) (`docs/knowledge/sc2-custom-model-size-budget.md`, `GEN-MODELSIZE-01`..`04`) |
 | `portrait_check.py` | Python | static checks for SC2 `.m3` unit portraits: looping, background quad, team colour, lights, unique anim IDs, layer aliasing/zeroed copies, track end, camera, budget (`docs/knowledge/sc2-portrait-models.md`, `GEN-PORTRAIT-01`..`09`) |
+| `unit_pose_check.py` | Python | warnings for visible burrow poses and asymmetric mirrored bones in mode-switch animations, also run by `portrait_check.py --unit` (`GEN-MODEL-BURROW-01`, `GEN-MODEL-SYMMETRY-01`) |
 | `m3_struct_check.py` | Python | structural integrity of hand-built or procedurally edited `.m3` models: `STC` anim_ref type indices, track references, `cameras_addon`, `MAT_` `geometry_visible`, skinned bones, `REGN.root_bone`, zero bone scales, mesh and sequence consistency (`docs/knowledge/sc2-m3-animation-design.md` section 12) |
 
 ## make_sample.py
@@ -106,6 +107,7 @@ python3 tools/sc2model/portrait_check.py model.m3 [more.m3 ...] [--unit] [--json
 
 Static checker for unit portrait models (`GEN-PORTRAIT-01`..`09`). With `--unit`, relaxes portrait-only rules
 (keeps `Stand` looping, emissive `uv_source_related`, layer aliasing/zeroed copies, and track `fend`).
+Also checks visible burrow poses and symmetric mode-switch animations (`GEN-MODEL-BURROW-01`, `GEN-MODEL-SYMMETRY-01`). A designed asymmetry recorded in the design note can be passed with `--allow-asymmetry "<left bone>/<right bone> :: <specific reason>"`. Selftest: `python3 tools/selftest_unit_poses.py` (needs m3studio).
 Exit 0 = no FAIL (WARN allowed), 1 = any FAIL or load error, 2 = m3studio not found.
 Selftest (synthetic fixtures, no m3studio/Blender required): `python3 tools/selftest_portrait.py`.
 

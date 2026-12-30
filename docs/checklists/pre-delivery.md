@@ -77,6 +77,8 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** Every building morph shows a build/morph cocoon or morph animation during the morph; completion and cancellation clean it up (GEN-MORPH-03).
 - [ ] **BLOCKING:** Every custom variant of a known stock object keeps its recognisable silhouette; a side-by-side preview with the stock namesake and its siblings was inspected, and siblings are distinguishable at a glance (GEN-COMPOSE-10).
 - [ ] **BLOCKING:** Every composed building's placement ghost was compared with the finished building; where it must show the finished look, PlacementModel is the merged finished model (GEN-COMPOSE-11).
+- [ ] **BLOCKING:** Every burrowed custom model shows one compact part above the ground in side and top-down renders beside a stock unit, and its transitions are continuous (GEN-MODEL-BURROW-01).
+- [ ] **BLOCKING:** Every symmetric custom model changes symmetrically in all mode switches, including both wings; any asymmetry is explained in the design note (GEN-MODEL-SYMMETRY-01).
 - [ ] Blender runs for the exported models linked materials and sequences as described in docs/knowledge/blender-workflow.md; all Blender processes started for them have quit.
 - [ ] **BLOCKING:** The mod unit test map starts an isolated arena: no melee start, no AI opponents, no victory or defeat; only owner, ally and enemy-dummy players and dedicated test players for isolated lanes; the map never ends by itself (GEN-TEST-04).
 - [ ] **BLOCKING:** tools/checks/check_unittest_coverage.py passes with every mod-added id tested or allowlisted with a reason (GEN-TEST-03).

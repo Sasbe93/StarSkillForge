@@ -95,3 +95,8 @@ Proof level: derived from static data checks and Blender previews of composed un
 - [ ] Buildings: one comparison with the most similar stock race building in construction, stand, death and decay; stock construction sequence; real stock death model; height, saturation, centre mass, material read, creep and organic ground.
 - [ ] Buildings: placement ghost compared in game with the finished building; where it must show the finished look, PlacementModel is a merged model of all visible parts (GEN-COMPOSE-11).
 - [ ] Delivery states that checks are static and previews are Blender renders, not editor or in-game tests.
+
+- When a composed model burrows, keep a compact part visible above the ground without isolated protruding attachments
+  (GEN-MODEL-BURROW-01). Review every mode-switch animation and its held pose: symmetric composed models change
+  symmetrically, and both wings fold symmetrically against the back, unless the design note explains the asymmetry
+  (GEN-MODEL-SYMMETRY-01).

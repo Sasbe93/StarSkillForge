@@ -1596,6 +1596,12 @@
     },
     "GEN-COMPOSE-11": {
       "manual": "compare the placement ghost with the finished composed building in game; geometry of imported merged models needs visual review"
+    },
+    "GEN-MODEL-BURROW-01": {
+      "manual": "visible burrow pose; standalone tools/sc2model/portrait_check.py --unit and tools/sc2model/unit_pose_check.py warn about fully hidden or mostly exposed burrow poses (selftest: tools/selftest_unit_poses.py); fragments, footprint and continuity need visual review"
+    },
+    "GEN-MODEL-SYMMETRY-01": {
+      "manual": "symmetric mode switches; standalone tools/sc2model/portrait_check.py --unit and tools/sc2model/unit_pose_check.py warn about asymmetric mirrored bone pairs (selftest: tools/selftest_unit_poses.py); front and top-down renders are reviewed, exceptions are recorded in the design note"
     }
   }
 }
