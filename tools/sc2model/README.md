@@ -22,6 +22,7 @@ Blender themselves. All checks are static: they do not replace a test in StarCra
 | `size_proxies.py` | Python (+ Pillow for PNG) | size sheets with simplified Zergling, Hydralisk and Ultralisk silhouettes (`docs/knowledge/sc2-unit-size-proxies.md`) |
 | `check_size_budget.py` | Python | archive size of a map or mod, largest imported files, warning above a configurable budget (default 30 MB) (`docs/knowledge/sc2-custom-model-size-budget.md`, `GEN-MODELSIZE-01`..`04`) |
 | `portrait_check.py` | Python | static checks for SC2 `.m3` unit portraits: looping, background quad, team colour, lights, unique anim IDs, layer aliasing/zeroed copies, track end, camera, budget (`docs/knowledge/sc2-portrait-models.md`, `GEN-PORTRAIT-01`..`09`) |
+| `portrait_loop_check.py` | Python + ffmpeg/ffprobe | generated portrait idle loops: loop seam, motion, colour drift and audio streams (GEN-PORTRAIT-36..39) |
 | `unit_pose_check.py` | Python | warnings for visible burrow poses and asymmetric mirrored bones in mode-switch animations, also run by `portrait_check.py --unit` (`GEN-MODEL-BURROW-01`, `GEN-MODEL-SYMMETRY-01`) |
 | `m3_struct_check.py` | Python | structural integrity of hand-built or procedurally edited `.m3` models: `STC` anim_ref type indices, track references, `cameras_addon`, `MAT_` `geometry_visible`, skinned bones, `REGN.root_bone`, zero bone scales, mesh and sequence consistency (`docs/knowledge/sc2-m3-animation-design.md` section 12) |
 

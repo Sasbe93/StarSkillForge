@@ -62,6 +62,7 @@ COMMAND_CARDS: <visible buttons per player or hero for each shared command card,
 BUILDING_MORPH_VISUALS: <each building morph and the cocoon or morph animation shown while it runs> (GEN-MORPH-03)
 MODEL_VARIANTS: <each variant of a stock object, the stock namesake model it uses, and the side-by-side preview with the namesake and siblings> (GEN-COMPOSE-10)
 MODEL_PREVIEWS: <preview render engine and lighting, render sanity check result, and right-facing icons and wireframes compared with stock images> (GEN-RENDER-01, GEN-ICON-FACING-01)
+PORTRAIT_CREATION_ROUTES: <for each flipbook/video portrait: options offered to the user, chosen still route, chosen video route or hybrid; approved still and loop method; measured loop seam and motion, audio removal and visual review> (GEN-PORTRAIT-40, GEN-PORTRAIT-36..39)
 PLACEMENT_MODELS: <optional: composed buildings and the merged model their placement ghost uses, or the documented difference> (GEN-COMPOSE-11)
 RANGE_INDICATORS: <optional: each custom range indicator, the structures it belongs to and when it is shown> (GEN-RANGE-01)
 RANGE_INDICATOR_STOCK: <actor> | <stock indicator> :: <reason why this indicator matches the stock one> (GEN-RANGE-01)

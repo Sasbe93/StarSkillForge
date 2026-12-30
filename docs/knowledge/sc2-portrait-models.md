@@ -2,6 +2,8 @@
 
 Rule ids: `GEN-PORTRAIT-01`..`13` (`docs/rules/general.md`). Skill: `skills/sc2-model-building/SKILL.md`, section "Portrait models". Checker: `tools/sc2model/portrait_check.py`.
 
+For a new flipbook/video portrait, first offer the user the creation routes in [section 15](#15-flipbookvideo-portraits-creation-routes-and-animations-gen-portrait-30gen-portrait-33-gen-portrait-36gen-portrait-40) (GEN-PORTRAIT-40).
+
 Applies when building, modifying, or validating an imported StarCraft II unit portrait model (`.m3`), its background quad, its portrait test map, or its visual comparison images.
 
 **Evidence and proof level:** Structural field patterns were derived by inspecting stock `HydraliskPortrait.m3` and `ZerglingPortrait.m3` locally as reference only (no Blizzard files or extracted data are included in this repository) and from in-game crash-isolation tests. Static checks do **not** prove a portrait works in StarCraft II. In particular, the fatal crash on selection associated with the emissive background anti-pattern (section 2) is **strongly indicated** by crash-isolation testing, **not 100 % proven** as the sole engine cause.
@@ -147,9 +149,64 @@ All six checks below run in portrait mode of `tools/sc2model/portrait_check.py` 
 
 ---
 
-## 15. Flipbook/video portrait talk animations (`GEN-PORTRAIT-30`..`GEN-PORTRAIT-33`)
+## 15. Flipbook/video portraits: creation routes and animations (`GEN-PORTRAIT-30`..`GEN-PORTRAIT-33`, `GEN-PORTRAIT-36`..`GEN-PORTRAIT-40`)
 
-A video cannot be played directly as a unit portrait; a video-based portrait is built as a flipbook: the video frames are stored in texture atlases and played back by the portrait model's `Stand` and `Talk` sequences. The portrait rules above (looping sequences, framing, accepted look) also apply to flipbook portraits.
+A video cannot be played directly as a unit portrait; a video-based portrait is built as a flipbook: the video frames are stored in texture atlases and played back by the portrait model's `Stand` and `Talk` sequences. The portrait rules above (looping sequences, framing, accepted look) also apply to flipbook portraits. Start by letting the user choose the creation routes below (GEN-PORTRAIT-40); the corresponding rules are in [general rules](../rules/general.md).
+
+### Choosing how to create the still and the video (GEN-PORTRAIT-40)
+
+When the user asks for a flipbook/video portrait, show them the options for both stages separately and wait for their choice before creating anything. Do not silently pick a route. If the user has already explicitly chosen the route for one stage, follow it and offer options for the other stage. Mark routes as unavailable when their prerequisites are missing: image and video generators are optional and are never assumed. A recommendation may be added, but the user decides. Record the choice for each stage in the design note.
+
+**Stage 1: still image (starting and approved frame)**
+
+| Criterion | (a) Render from the unit's own model | (b) AI image generator, if available | (c) User-supplied image |
+|---|---|---|---|
+| Method | Render in Blender or another renderer with engine-like lighting and a portrait camera, using face-zoom framing (GEN-PORTRAIT-08, section 8) | Use renders of the real model as references and forbid invented parts (GEN-PORTRAIT-24, GEN-PORTRAIT-34) | Use the image the user provides and adjust only its crop or size as agreed |
+| Prerequisites | The unit's model with textures, a renderer, a portrait camera and lighting | An available image generator and renders of the real model as references; no particular generator is required | An image supplied by the user at sufficient resolution |
+| Fidelity to the in-game model | Highest: same geometry, textures and colours | Medium: can resemble the model but may change shapes, materials or colours | Depends on the supplied image; compare it with the in-game model |
+| Control | High: camera, pose, lighting and framing are set directly | Medium: controlled through references and prompts; results vary | Limited to what the supplied image already shows; reframing may crop away content |
+| Invented-detail risk | Low | Medium to high: may add eyes, mouths or other parts | Depends on the source; check against the model |
+| Loop seam | Very good starting point for a self-animated loop; the seam itself is determined by the video stage | Neutral: the still does not close the loop; fine generated texture can make later compression differences more visible | Neutral: the still does not close the loop; check cropping and aspect ratio |
+| Consistency between idle and talk | High: the same model, camera and lighting can be reused | Medium: reuse the same approved still for every clip, because regenerating can change the look | High only if every clip starts from that same supplied image |
+| Licensing/originality | Depends on the rights to the model and its textures | Check the generator's terms of use and the rights to all reference images | The user confirms that they may use and redistribute the image |
+
+**Stage 2: video (idle and talk clips)**
+
+| Criterion | (a) Animate the model yourself | (b) AI video generator, if available | (c) User-supplied video |
+|---|---|---|---|
+| Method | Render the model's own animations or a procedural idle, for example in Blender; identical first and last poses | If the available video generator supports first- and last-frame conditioning, use the approved still as both; if it does not, generate image-to-video and build the loop another way (e.g. ping-pong the forward clip or crossfade the tail into the head) and verify the seam (GEN-PORTRAIT-36) | Cut and adapt the user's video to the portrait framing and required clip length |
+| Prerequisites | Animated or rigged model, or a procedural animation setup; renderer | An available video generator and the approved still; check which conditioning modes that generator actually supports | Video files supplied by the user |
+| Fidelity to the in-game model | Highest | Medium: appearance can drift during the clip | Depends on the supplied video |
+| Control | High: exact poses, timing and mouth movement | Medium to low: motion strength and secondary movement vary between generations | Low after delivery of the file; limited to trimming, cropping and post-processing |
+| Invented-detail risk | Low | Medium to high: may invent anatomy or effects, or change lighting | Depends on the source; inspect frames across the whole clip |
+| Loop seam | Seamless by construction when first and last poses are identical; still measure it | Conditioning both ends constrains the seam; without it, ping-pong reverses motion visibly and a crossfade can show double images; always measure | Unknown until measured; may need trimming, ping-pong or a crossfade |
+| Consistency between idle and talk | High: same scene, camera and lighting; mouth timing can follow the voice | Variable: generate every clip from the same approved still and compare transitions between idle and talk | Variable: separate supplied clips may differ in framing, lighting or style |
+| Licensing/originality | Depends on the rights to the model, textures and animations | Check the generator's terms of use and the rights to the input still | The user confirms that they may use and redistribute the video and any associated audio |
+
+**Hybrid routes**
+
+- **Self-rendered still + AI video:** the approved starting image matches the in-game model, and the generated video adds organic secondary motion. It needs both a renderer and an available video generator; the motion still carries the risk of invented details and drift.
+- **AI still + self-made 2.5D/parallax motion:** animate the approved AI image with layers, masks or a deformation mesh and return to the identical starting deformation. It needs an available image generator once and no video generator; the loop and camera are fully controlled, but large head turns and talking movements are limited by the flat image.
+- Hybrids combine the prerequisites and licensing questions of both stages. For any hybrid, compare the result with the approved still and the in-game model.
+
+### Loop construction and quality checks for every route (GEN-PORTRAIT-36..39)
+
+Every idle loop must start and end in the same pose, matching the approved still. If the available video generator supports first- and last-frame conditioning, use the approved still as both; if it does not, build the loop another way (e.g. generate forward and ping-pong, or crossfade the tail into the head) and verify the seam. A self-made animation closes the loop with identical first and last poses. Apply the following checks to every route from GEN-PORTRAIT-40, including self-made, AI-generated, user-supplied and hybrid clips.
+
+The checks below apply to any MP4 regardless of its origin. Before converting the video into a flipbook, run:
+
+    python3 tools/sc2model/portrait_loop_check.py <idle.mp4> --still <approved.png> --report-dir <new directory>
+
+- The report directory receives report.json, diff_max.png, diff_loop.png (differences amplified four times) and contact_sheet.png. Report the measured first-to-last difference and the differences at several timestamps. Measurements take precedence over an automated visual review.
+- To remove audio, add --strip-audio <new idle.mp4>. The tool writes a separate copy and then checks that copy. The original file is kept.
+- Exit code 0 means no measured failure; exit code 1 means a failure or an unreadable input. Warnings still need review (GEN-WARN-01).
+- Review the contact sheet and frames manually for unchanged anatomy, a locked camera, flicker and colour drift, and name which body parts move. If the motion is only a slight head bob, flag the clip as possibly too static and offer a stronger-motion variant.
+- The limits are offline screening values. These checks are static and do not prove how the portrait looks in game.
+- Selftest: python3 tools/selftest_portrait_loop.py
+
+For talk clips, measure lip sync on the original source first (GEN-PORTRAIT-32), then strip the audio from the portrait copy. Check the transitions between idle and talk as described for talk endings (GEN-PORTRAIT-31).
+
+### Talk animations
 
 - **Talk sequence per voice line (`GEN-PORTRAIT-30`):** the engine cuts a portrait's talk animation when the voice sound ends. Build **one talk sequence per voice line**, with **unique sequence names** (`Talk`, `Talk B`, `Talk C`, ...). Numbered names such as `Talk 01` are random variants of the same animation, not separate per-line animations.
   - Each talk sequence is **at most the sound length minus 0.1 s**, **ends on the idle frame**, and has its **mouth openings aligned to the audio peaks** of that line.

@@ -54,3 +54,6 @@ A:
 - Were all inherited Requirements and Validators of cloned abilities reviewed, and was every cloned ability cast from each intended unit form (GEN-CLONE-01)?
 
 - [ ] Range indicators: checked with the owner, an ally and an enemy; selection and building placement show and remove them correctly, creep tumor placement does not show them, and they are absent from the minimap (GEN-RANGE-01).
+
+- [ ] Flipbook/video portraits: the user chose the still and video routes from the options offered, and the recorded choices were followed (GEN-PORTRAIT-40).
+- [ ] Portrait idle loops, every route: both ends match the approved still; measured loop seam and motion reported; no audio in the portrait copy; anatomy unchanged, camera locked, no flicker or colour drift; stronger-motion variant offered if too static (GEN-PORTRAIT-36..39).

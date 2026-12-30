@@ -1721,6 +1721,33 @@
         "morph_return_buttons"
       ],
       "partial": "Merges command cards of custom units and checks reversible morph commands, ability presence and overlapping buttons. Commands granted dynamically by script need an in-game test."
+    },
+    "GEN-PORTRAIT-36": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/portrait_loop_check.py checks any MP4 regardless of origin: it measures the loop seam and compares both ends with the approved still; the author chooses a suitable loop construction method."
+    },
+    "GEN-PORTRAIT-37": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/portrait_loop_check.py measures motion and writes frame differences and a contact sheet; the author reports the measurements."
+    },
+    "GEN-PORTRAIT-38": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/portrait_loop_check.py detects and removes audio streams and flags colour changes; anatomy and a locked camera require manual review."
+    },
+    "GEN-PORTRAIT-39": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/portrait_loop_check.py detects clips with little pixel change; the author reviews which body parts move and offers a stronger-motion variant when needed."
+    },
+    "GEN-PORTRAIT-40": {
+      "manual": "Blocking manual planning step: offer the user the creation routes for the still image and the video separately, and record both chosen routes in the design note."
     }
   }
 }
