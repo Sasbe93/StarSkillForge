@@ -148,6 +148,8 @@ scene.display.shading.show_cavity = True
 ```
 
 Workbench does not show the full node material. Use Cycles when the question is about transparency, emission, normal
+
+**Black previews (GEN-RENDER-01):** The default Blender setup can render M3 previews black. In the Workbench setup above, load the model's own diffuse texture and make that image texture node the active node of the material, or use EEVEE with lights aimed at the model. Check every rendered image and every video frame with `python3 tools/sc2model/render_sanity.py <paths>`; render again if it fails.
 maps or highlights, and state which engine made each image.
 
 **Colour management:** the default view transform in the tested scenes was `AgX`. It changes how colours look. Use
@@ -404,6 +406,7 @@ def world_bounds(objects):
 - [ ] Comparisons use the real stock reference, the user's reference and the last accepted version at the same scale.
 - [ ] Every final image was viewed; no title or caption is cut off; each image has a verdict.
 - [ ] Videos decode, have the expected frames and timing, and are under 25 MB.
+- [ ] Every preview image and video frame passes `tools/sc2model/render_sanity.py` (GEN-RENDER-01).
 - [ ] Render time and disk use stayed within budget; only the agent's own temporary files were cleaned up.
 - [ ] Every Blender process started for this work, and its virtual display, has quit; no leftover processes remain.
 - [ ] The delivery says that renders are previews and whether the asset was tested in game; unverified points are marked.

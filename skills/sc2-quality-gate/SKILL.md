@@ -23,3 +23,5 @@ Files: `docs/quality-system.md`, `docs/quality-bar.md`, `docs/checklists/pre-bui
 Decisions (when a FAIL blocks, what counts as proof): `docs/decision-logic.md`.
 
 Custom AI: tick the custom AI section of `docs/checklists/pre-delivery.md` against a logged game (`docs/rules/ai.md`, `GEN-AI-01` to `GEN-AI-25`). Read every WARN from `ai_unit_permissions`, `ai_logging` and `ai_defense_readiness`; resolve it or explain in the self-review why it does not apply. Check ai_attack_liveness for stalled attack cycles (GEN-AI-26).
+
+Before building changes from several independent patches, apply all of them together and compile every resulting Galaxy script with `tools/check_combined_galaxy.py` (GEN-GALAXY-03). Before testing custom AI attack or retreat logic in game, run the offline timeline with `tools/ai_attack_timeline.py` (GEN-AI-SIM-01). Check model previews with `tools/sc2model/render_sanity.py` (GEN-RENDER-01).

@@ -1661,6 +1661,27 @@
         "custom_unit_assets"
       ],
       "partial": "The check verifies that custom units and buildings ship their own icons, wireframes, portraits, sounds and strings. Visual style, animation quality and sound quality are reviewed manually against stock assets."
+    },
+    "GEN-RENDER-01": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/render_sanity.py rejects near-black, empty and unreadable preview frames and videos; the author still inspects the images."
+    },
+    "GEN-ICON-FACING-01": {
+      "manual": "Blocking manual visual review: compare every custom icon and wireframe side by side with stock images, which face right, and record the verdict."
+    },
+    "GEN-GALAXY-03": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/check_combined_galaxy.py applies all patches to a copy and strictly compiles every resulting Galaxy script before the build."
+    },
+    "GEN-AI-SIM-01": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/ai_attack_timeline.py evaluates an offline simulation tied to the current scripts; the in-game test remains required."
     }
   }
 }

@@ -73,3 +73,5 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Before cloning a projectile, look up the stock CModel, CActorMissile, CEffectLaunchMissile and CActorAction ids in the target dependency stack (GEN-MISSILE-01).
 - [ ] For every ability cloned from another ability, the inherited Requirements and Validators are listed and the ones to clear or replace are decided (GEN-CLONE-01).
 - [ ] Every scripted AbilityCommand uses the index from the official command constants of its ability class; unloading a transport at a point uses UnloadAt = 2 (GEN-MOD-16).
+- [ ] When several independent patches change the source, all patches were applied together and every resulting Galaxy script compiled with tools/check_combined_galaxy.py (GEN-GALAXY-03).
+- [ ] Custom AI attack and retreat logic was simulated offline over at least ten minutes with superior and inferior armies (tools/ai_attack_timeline.py, GEN-AI-SIM-01).

@@ -38,6 +38,7 @@ SIGNATURE_MECHANICS: <the mechanics that define this mission, comma separated, e
 PREVIOUS_MISSION_BRIEF: <repo-relative path of the previous chapter's Design_Brief.md, or "none (first chapter)">
 MECHANIC_REPEAT: <only when a signature mechanic of the previous chapter returns: <family> :: <story reason, 40+ characters>; else leave out>
 AI_PLAN: P<n> :: <expand | rebuild | static | static_waves> :: <story and gameplay reason, 25+ characters>   (one line per computer or scripted player)
+AI_TIMELINE: <offline attack and retreat simulation: scenarios, retreats and destroyed targets> (GEN-AI-SIM-01)
 KEY_TARGETS: <unit> :: <destroyable-early | invulnerable-until-<phase>> :: <why / consequence or reward>   (one line per key enemy unit; destroyable early is preferred)
 
 ## Layout
@@ -60,6 +61,7 @@ UNIT_TEST_RUNTIME: <expected total runtime of the unit test> (GEN-TEST-10)
 COMMAND_CARDS: <visible buttons per player or hero for each shared command card, ordered by tech tier; declare hidden or visible buttons with COMMAND_CARD_HIDDEN / COMMAND_CARD_VISIBLE> (GEN-UI-02) Production and construction buttons: balanced block over the first two rows.
 BUILDING_MORPH_VISUALS: <each building morph and the cocoon or morph animation shown while it runs> (GEN-MORPH-03)
 MODEL_VARIANTS: <each variant of a stock object, the stock namesake model it uses, and the side-by-side preview with the namesake and siblings> (GEN-COMPOSE-10)
+MODEL_PREVIEWS: <preview render engine and lighting, render sanity check result, and right-facing icons and wireframes compared with stock images> (GEN-RENDER-01, GEN-ICON-FACING-01)
 PLACEMENT_MODELS: <optional: composed buildings and the merged model their placement ghost uses, or the documented difference> (GEN-COMPOSE-11)
 RANGE_INDICATORS: <optional: each custom range indicator, the structures it belongs to and when it is shown> (GEN-RANGE-01)
 RANGE_INDICATOR_STOCK: <actor> | <stock indicator> :: <reason why this indicator matches the stock one> (GEN-RANGE-01)

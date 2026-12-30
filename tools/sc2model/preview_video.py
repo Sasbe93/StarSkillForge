@@ -130,6 +130,7 @@ def main():
             tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
             tex.image = img
             mat.node_tree.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+            mat.node_tree.nodes.active = tex
             print('DIFFUSE', diffuse, flush=True)
         except Exception as e:
             print('WARN diffuse not loaded:', e, flush=True); diffuse = None
@@ -239,6 +240,24 @@ def main():
             idx += 1
         segments.append((g.name, start, idx - 1))
         print(f'  rendered {g.name!r}: frames {f0}-{f1}, {idx - start} video frames', flush=True)
+
+    # GEN-RENDER-01: check the raw frames before captions are added, so a bright caption cannot hide a black frame.
+    sanity = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'render_sanity.py')
+    pythons = [os.environ.get('STARSKILLFORGE_PYTHON'), 'python3', 'python']
+    checked = None
+    for py in pythons:
+        if not py or not shutil.which(py):
+            continue
+        probe = subprocess.run([py, '-c', 'import PIL, numpy'], capture_output=True)
+        if probe.returncode == 0:
+            checked = subprocess.run([py, sanity, frames_dir], capture_output=False)
+            break
+    if checked is None:
+        print('PREVIEW FAIL: GEN-RENDER-01 needs a system Python with Pillow and numpy; set STARSKILLFORGE_PYTHON to it')
+        return 1
+    if checked.returncode:
+        print('PREVIEW FAIL: GEN-RENDER-01 preview frames are not readable')
+        return 1
 
     vf = []
     if not a.no_captions:

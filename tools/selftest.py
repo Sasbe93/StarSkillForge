@@ -526,6 +526,7 @@ def main():
         __import__('selftest_producible').run_tests(ok)
         __import__('selftest_model_usage').run_tests(ok)
         __import__('selftest_selfcontained').run_tests(ok)
+        __import__('selftest_proven_workflows').run_tests(ok)
         __import__('selftest_command_cards').run_tests(ok)
         __import__('selftest_stock_cards').run_tests(ok)  # stock command-card table from the clean layers
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
