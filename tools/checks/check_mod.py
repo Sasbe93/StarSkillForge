@@ -659,6 +659,8 @@ def main():
         rows += UTC.rows_for(path, args[i + 1], allowlist=allow)
         import checks_unittest_display as UTD
         rows += UTD.rows_for(args[i + 1], mod=path)
+        import checks_unittest_parallel as UTP
+        rows += UTP.rows_for(args[i + 1], mod=path)
     elif '--unittest-allowlist' in args:
         print('FAIL --unittest-allowlist requires --unittest'); sys.exit(2)
     for st, m in rows: print('%-4s %s' % (st, m))

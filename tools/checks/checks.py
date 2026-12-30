@@ -2097,6 +2097,14 @@ def unittest_display(c):
     """GEN-TEST-09: unit test maps show a compact result list and a summary in separate, non-overlapping areas."""
     return checks_unittest_display.check_map(c)
 
+import checks_unittest_parallel  # noqa: E402,F401
+
+
+@check('unittest_parallel', ['GEN-TEST-10'], 'static')
+def unittest_parallel(c):
+    """GEN-TEST-10: unit test maps run independent checks in parallel isolated cells (up to 6) with cell-scoped regions."""
+    return checks_unittest_parallel.check_map(c)
+
 import checks_command_cards  # noqa: E402,F401
 
 

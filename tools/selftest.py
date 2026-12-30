@@ -333,6 +333,7 @@ def mutations(c):
     d.update(__import__('selftest_morph_unlocks').mutations(c, sub, rewrite))
     d.update(__import__('selftest_attack_sound').mutations(c, sub, rewrite))    # GEN-SOUND-01 silent custom attacks
     d.update(__import__('selftest_unittest_display').mutations(c, sub, rewrite))  # GEN-TEST-09 unit test display
+    d.update(__import__('selftest_unittest_parallel').mutations(c, sub, rewrite))  # GEN-TEST-10 parallel unit test cells
     d.update(__import__('selftest_upgrade_icons').mutations(c, sub, rewrite))  # GEN-UPGRADE-01 weapon and armor upgrade icons
     d.update(__import__('selftest_missiles').mutations(c, sub, rewrite))  # GEN-MISSILE-01 projectile data
     d.update(__import__('selftest_ability_requirements').mutations(c, sub, rewrite))  # GEN-CLONE-01 inherited ability requirements
@@ -506,6 +507,7 @@ def main():
         __import__('selftest_morph_unlocks').run_tests(ok)
         __import__('selftest_unittest_coverage').run_tests(ok)
         __import__('selftest_unittest_display').run_tests(ok)
+        __import__('selftest_unittest_parallel').run_tests(ok)
         __import__('selftest_attack_sound').run_tests(ok)
         __import__('selftest_upgrade_icons').run_tests(ok)
         __import__('selftest_missiles').run_tests(ok)

@@ -1550,7 +1550,10 @@
       "partial": "The check reads Galaxy scripts of unit test maps for overlapping dialogs, titles and labels, per-check message output, full measurement text on screen, long lines and unbounded accumulation. Dynamic layouts and relative positions may be unresolved. Contrast, font size and the rendered layout are verified with a screenshot or a layout description in the design note."
     },
     "GEN-TEST-10": {
-      "manual": "Blocking manual delivery item: independent unit test checks run simultaneously in isolated arena lanes; checks that change player-wide state use separate staged batches or test players; the test plan states the expected total runtime."
+      "checks": [
+        "unittest_parallel"
+      ],
+      "partial": "The check reads Galaxy scripts of unit test maps to verify parallel cell scheduling (independent triggers or a multi-cell loop, up to 6 cells), per-cell state arrays, per-cell regions and the absence of RegionEntireMap() unit-group scans or clears. Player-wide state batching, spatial interference and in-game runtime are still verified by review and in-game runs."
     },
     "GEN-LOG-01": {
       "manual": "Blocking manual delivery item: maps with logging detect rejected orders, failed spawns, and morphs or research that do not start, and write the reason and location into the same bank log; engine errors are checked with the Editor Trigger Debugger and the per-launch ScriptError.txt and Alerts.txt files, analyzed together with the bank log."
