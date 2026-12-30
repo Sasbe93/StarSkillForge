@@ -2138,6 +2138,17 @@ def ability_command_indices(c):
     """GEN-MOD-16: ability command indices match the command list and the order target."""
     return checks_ability_commands.check_map(c)
 
+import checks_custom_assets  # noqa: E402,F401
+
+
+@check('custom_unit_assets', ['GEN-ASSET-01'], 'static', kinds=('mission', 'ladder', 'mod'))
+def custom_unit_assets(c):
+    """GEN-ASSET-01: every custom unit or building has its own button icon, wireframe, group icon, portrait, responses,
+    death sound and strings (buildings also placement model, construction model and footprint), unless a
+    CUSTOM_ASSET_OK note gives a specific reason. Static only."""
+    return checks_custom_assets.check_map(c)
+
+
 import checks_unit_models  # noqa: E402,F401
 
 

@@ -32,7 +32,7 @@ def fixture(positions, extra='', requirements=None, script='', declaration=None)
     return files
 
 
-ROW = [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (1, 0)]
+ROW = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]
 
 
 def show(i, node, mode='Show'):

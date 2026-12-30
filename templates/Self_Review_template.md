@@ -35,7 +35,7 @@ A:
 A:
 16. Do independent unit test checks run in parallel without interfering, and what is the expected total runtime (GEN-TEST-10)?
 A:
-17. Is every command card compact, free of overlapping buttons and ordered by tech tier for each player and hero that can see it (GEN-UI-02)?
+17. Is every command card compact, free of overlapping buttons and ordered by tech tier for each player and hero that can see it (GEN-UI-02)? Are production and construction buttons in a balanced block over the first two rows?
 A:
 18. Does every building morph show a cocoon or morph animation instead of an instant model swap (GEN-MORPH-03)?
 A:
@@ -46,7 +46,7 @@ A:
 A:
 21. If the map has allied players, do idle allied units make way without interrupting units that hold position, attack, gather or build (MIS-TEAM-02)?
 A:
-22. Are all passive abilities shown as passive buttons in Row 1, and do buff icons appear only for active temporary effects (GEN-UI-03)? Were inherited buttons that do not apply removed, and does every PASSIVE_OK entry document genuine intent?
+22. Are all passive abilities shown as passive buttons in Row 1, and do buff icons appear only for active temporary effects (GEN-UI-03)? Were inherited buttons that do not apply removed, and does every PASSIVE_OK entry document genuine intent? Does every custom model have its own button icon, wireframe and portrait (GEN-ASSET-01), and do its weapon and armor icons fit its race and attack type (GEN-UPGRADE-01)?
 A:
 23. Does every damaging custom unit or building show its damage in the unit info panel's weapon slot (GEN-UI-04)?
 A:

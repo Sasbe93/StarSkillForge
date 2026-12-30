@@ -55,8 +55,9 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Custom supply and resource displays are planned to match the stock UI; the shown supply maximum is the minimum of provided supply and the supply limit (GEN-SUPPLY-01).
 - [ ] Every custom morph and build has planned actor creation wiring or verified stock creation terms for each target, and an in-game actor assertion (GEN-MORPH-01).
 - [ ] Every building morph or upgrade is planned to keep the previous building's production, research and tech unlocks, and any moved research has a documented destination (GEN-MORPH-02).
-- [ ] Command cards are planned for each player or hero that can see them, with compact buttons ordered by tech tier (GEN-UI-02).
-- [ ] Passive abilities are planned as passive buttons in command-card Row 1, and non-weapon damage has a planned display-only weapon (GEN-UI-03, GEN-UI-04). For cloned units, decide which inherited stock buttons to remove.
+- [ ] Every custom unit and building has planned own assets: button icon, wireframe and group icon, portrait, unit responses and death sound (GEN-ASSET-01).
+- [ ] Command cards are planned for each player or hero that can see them, with compact buttons ordered by tech tier (GEN-UI-02). Production and construction buttons use a balanced block over the first two rows (5 as 3+2, 8 as 4+4).
+- [ ] Passive abilities are planned as passive buttons in command-card Row 1, and non-weapon damage has a planned display-only weapon (GEN-UI-03, GEN-UI-04). For cloned units, decide which inherited stock buttons to remove. Include custom upgrades and scripted traits.
 - [ ] Every building morph has a planned cocoon or morph animation (GEN-MORPH-03).
 - [ ] Every custom variant of a known stock object names the stock model of its namesake as its base (GEN-COMPOSE-10).
 - [ ] For a composed building whose placement ghost must show the finished look, a merged licensed PlacementModel is planned (GEN-COMPOSE-11).
@@ -67,7 +68,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] The unit test display is planned with a separate summary and a compact, scrolling or paged result list; full values stay in log and bank, and the layout will be verified by screenshot or design note (GEN-TEST-09).
 - [ ] The unit test plan lists the parallel lanes, the isolation between them, the staged batches or separate test players for player-wide state changes, and the expected total runtime (GEN-TEST-10).
 - [ ] Maps with logging plan to record script-side failures, with reason and location, in the same bank log; engine errors are checked separately with the Editor's Trigger Debugger (Show Errors) and the per-launch ScriptError.txt and Alerts.txt files in Documents\StarCraft II\GameLogs (GEN-LOG-01).
-- [ ] Every custom unit's weapon and armor info icons belong to the upgrade line that applies to it, the level upgrades switch the icons, and the attack and armor upgrades raise its weapon damage and armor, burrowed forms included (GEN-UPGRADE-01).
+- [ ] Every custom unit's weapon and armor info icons belong to the upgrade line that applies to it, the level upgrades switch the icons, and the attack and armor upgrades raise its weapon damage and armor, burrowed forms included (GEN-UPGRADE-01). The line fits the race and attack type.
 - [ ] Before cloning a projectile, look up the stock CModel, CActorMissile, CEffectLaunchMissile and CActorAction ids in the target dependency stack (GEN-MISSILE-01).
 - [ ] For every ability cloned from another ability, the inherited Requirements and Validators are listed and the ones to clear or replace are decided (GEN-CLONE-01).
 - [ ] Every scripted AbilityCommand uses the index from the official command constants of its ability class; unloading a transport at a point uses UnloadAt = 2 (GEN-MOD-16).

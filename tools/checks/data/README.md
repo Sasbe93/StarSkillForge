@@ -52,3 +52,5 @@ buttons and the merge semantics.
 `stock_missiles.json.gz`, `stock_morph_actors.json.gz` and the actor tables in `tools/lib/sc2forge/data/` are still
 generated through `scan_unit_actors.layers`, which reads `ref/gd_extra`; they hold actor events and projectile links,
 not command cards.
+
+stock_unit_assets.json.gz (tools/scan_unit_assets.py) and stock_unit_traits.json.gz (tools/scan_unit_traits.py) are also generated from the clean sdt layers above.

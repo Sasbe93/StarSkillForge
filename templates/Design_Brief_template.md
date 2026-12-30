@@ -57,7 +57,7 @@ UNIT_TEST_LANES: <parallel isolated lanes and their separation; staged batches o
 UNIT_TEST_RUNTIME: <expected total runtime of the unit test> (GEN-TEST-10)
 
 ## Command cards, building morphs and model variants
-COMMAND_CARDS: <visible buttons per player or hero for each shared command card, ordered by tech tier; declare hidden or visible buttons with COMMAND_CARD_HIDDEN / COMMAND_CARD_VISIBLE> (GEN-UI-02)
+COMMAND_CARDS: <visible buttons per player or hero for each shared command card, ordered by tech tier; declare hidden or visible buttons with COMMAND_CARD_HIDDEN / COMMAND_CARD_VISIBLE> (GEN-UI-02) Production and construction buttons: balanced block over the first two rows.
 BUILDING_MORPH_VISUALS: <each building morph and the cocoon or morph animation shown while it runs> (GEN-MORPH-03)
 MODEL_VARIANTS: <each variant of a stock object, the stock namesake model it uses, and the side-by-side preview with the namesake and siblings> (GEN-COMPOSE-10)
 PLACEMENT_MODELS: <optional: composed buildings and the merged model their placement ghost uses, or the documented difference> (GEN-COMPOSE-11)
@@ -75,7 +75,8 @@ AI_RESEARCH: <weapon, armor and unit upgrades the AI researches for its units, r
 AI_TIMED_LIFE: <timed-life combat units the AI can spawn and how they attack immediately, independently of waves, rallies and defense> (GEN-AI-28)
 ALLIED_MOVEMENT: <how allied players push each other, and any scripted move-aside for idle units; or none> (MIS-TEAM-02)
 
-PASSIVE_ABILITIES: <passive abilities per unit and their Row 1 buttons; declare each hidden passive with PASSIVE_ABILITY if needed> (GEN-UI-03) PASSIVE_OK only for genuine, documented intent.
+PASSIVE_ABILITIES: <passive abilities per unit and their Row 1 buttons; declare each hidden passive with PASSIVE_ABILITY if needed> (GEN-UI-03) PASSIVE_OK only for genuine, documented intent. Include custom upgrades and scripted traits.
+CUSTOM_ASSETS: <own button icon, wireframe, group icon, portrait, responses and death sound per custom unit or building; CUSTOM_ASSET_OK only for genuine, documented intent> (GEN-ASSET-01)
 DAMAGE_DISPLAY: <damage from behaviours, periodic effects or abilities and the display-only weapons that show it> (GEN-UI-04)
 
 ## Exceptions

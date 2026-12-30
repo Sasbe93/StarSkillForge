@@ -371,6 +371,9 @@ def check_files(files, note_texts=()):
     rows = [('FAIL', '%s GameData XML does not parse: %s' % (RULE, e)) for e in errs]
     res, n = judge(cat, note_texts)
     rows += res
+    fit, nf = fit_findings(cat, files, note_texts)
+    rows += fit
+    n += nf
     if not any(s == 'FAIL' for s, _ in rows):
         rows.append(('PASS', '%s %d weapon/armor icon entries of custom units checked' % (RULE, n)))
     return rows
@@ -410,6 +413,155 @@ def main():
     nf = sum(s == 'FAIL' for s, _ in rows)
     print('%d FAIL. Static only: does not prove icons or upgrade effects in game.' % nf)
     sys.exit(1 if nf else 0)
+
+
+
+# GEN-UPGRADE-01 race and attack-type fit.
+TRAITS = os.path.join(HERE, 'data', 'stock_unit_traits.json.gz')
+BUILDING_ARMOR = {'btn-armor-zerg-building.dds', 'btn-upgrade-terran-buildingarmor.dds', 'btn-armor-protoss-buildingplating.dds'}
+
+
+class Traits:
+    def __init__(self, files):
+        t = json.loads(gzip.decompress(open(TRAITS, 'rb').read()).decode())
+        self.units = {k: dict(v) for k, v in t['units'].items()}
+        self.weapons = {k: dict(v) for k, v in t['weapons'].items()}
+        for n, b in sorted(files.items()):
+            nn = n.replace('/', '\\')
+            if not (nn.startswith('Base.SC2Data\\GameData\\') and nn.endswith('.xml')):
+                continue
+            try:
+                root = ET.fromstring(b)
+            except ET.ParseError:
+                continue
+            for e in root:
+                i = e.get('id')
+                if not i or not (e.tag == 'CUnit' or e.tag.startswith('CWeapon')):
+                    continue
+                store = self.units if e.tag == 'CUnit' else self.weapons
+                d = store.setdefault(i, {})
+                if e.get('parent'):
+                    d['p'] = e.get('parent')
+                for c in e:
+                    if c.tag == 'Race' and c.get('value'):
+                        d['race'] = c.get('value')
+                    elif c.tag == 'Attributes' and c.get('index'):
+                        d.setdefault('attr', {})[c.get('index')] = c.get('value') == '1'
+                    elif c.tag == 'PlaneArray' and c.get('index'):
+                        d.setdefault('plane', {})[c.get('index')] = c.get('value') == '1'
+                    elif c.tag == 'FlagArray' and c.get('index') == 'Structure':
+                        d['structure'] = c.get('value') == '1'
+                    elif c.tag == 'Options' and c.get('index') == 'Melee':
+                        d['melee'] = c.get('value') == '1'
+
+    def get(self, store, i, key):
+        seen = set()
+        while i and i not in seen:
+            seen.add(i)
+            d = store.get(i)
+            if d is None:
+                return None
+            if key in d:
+                return d[key]
+            i = d.get('p')
+        return None
+
+    def merged(self, store, i, key):
+        out, chain, seen = {}, [], set()
+        while i and i not in seen and i in store:
+            seen.add(i)
+            chain.append(store[i])
+            i = store[i].get('p')
+        for d in reversed(chain):
+            out.update(d.get(key) or {})
+        return out
+
+
+def expected_lines(tr, uid, wid):
+    """Expected weapon line and armor line (or 'building') for a unit, from race, plane, attributes and weapon melee."""
+    race = tr.get(tr.units, uid, 'race')
+    plane = tr.merged(tr.units, uid, 'plane')
+    attr = tr.merged(tr.units, uid, 'attr')
+    building = bool(tr.get(tr.units, uid, 'structure')) or bool(attr.get('Structure'))
+    flyer = bool(plane.get('Air')) and not plane.get('Ground')
+    melee = bool(tr.get(tr.weapons, wid, 'melee')) if wid else False
+    weapon = armor = None
+    if race == 'Zerg':
+        weapon = 'ZergFlyerWeapons' if flyer else ('ZergMeleeWeapons' if melee else 'ZergMissileWeapons')
+        armor = 'ZergFlyerArmors' if flyer else 'ZergGroundArmors'
+    elif race == 'Prot':
+        weapon = 'ProtossAirWeapons' if flyer else 'ProtossGroundWeapons'
+        armor = 'ProtossAirArmors' if flyer else 'ProtossGroundArmors'
+    elif race == 'Terr':
+        if flyer:
+            weapon, armor = 'TerranShipWeapons', 'TerranShipArmors'
+        elif attr.get('Mechanical') and not attr.get('Biological'):
+            weapon, armor = 'TerranVehicleWeapons', 'TerranVehicleArmors'
+        else:
+            weapon, armor = 'TerranInfantryWeapons', 'TerranInfantryArmors'
+    if building:
+        armor = 'building'
+    return race, weapon, armor, building, flyer
+
+
+def fit_findings(cat, files, note_texts):
+    tr = Traits(files)
+    L, owner = lines(cat)
+    exempt = {}
+    for t in note_texts:
+        for m in NOTE_RE.finditer(t):
+            exempt[m.group(1)] = m.group(2)
+    rows = []
+    n = 0
+
+    def F(msg, ids):
+        if any(x in exempt for x in ids):
+            rows.append(('PASS', '%s exempt by design note: %s' % (RULE, msg)))
+        else:
+            rows.append(('FAIL', '%s %s' % (RULE, msg)))
+
+    for uid in sorted(i for i in cat.local_units if i not in cat.stock_units):
+        if _flag(cat, uid, 'NoDraw') and _flag(cat, uid, 'Unselectable'):
+            continue
+        race, _, armor_want, building, flyer = expected_lines(tr, uid, None)
+        if race not in ('Zerg', 'Prot', 'Terr'):
+            continue
+        for wid in weapons_of(cat, uid):
+            if cat.option('CWeapon', wid, 'Hidden') == '1':
+                continue
+            b = base(cat.field('CWeapon', wid, 'Icon'))
+            lead = owner.get(b)
+            if lead is None:
+                continue   # missing or outside every line: reported by the icon check
+            _, want, _, _, _ = expected_lines(tr, uid, wid)
+            n += 1
+            if want and lead != want:
+                kind = 'air attack' if flyer else ('melee attack' if tr.get(tr.weapons, wid, 'melee') else 'ranged attack')
+                F('unit %s weapon %s is a %s %s%s but shows the %s line; use the %s line'
+                  % (uid, wid, race, kind, ' of a building' if building else '', lead, want), (uid, wid))
+        for aid in actors_for(cat, uid):
+            b = base(cat.field('CActor', aid, 'LifeArmorIcon'))
+            if not b:
+                continue
+            n += 1
+            if armor_want == 'building':
+                if b not in BUILDING_ARMOR:
+                    F('building %s actor %s shows armor icon %s; buildings use the stock building armor icon of their race'
+                      % (uid, aid, b), (uid,))
+                elif race and not {'Zerg': 'zerg', 'Prot': 'protoss', 'Terr': 'terran'}[race] in b:
+                    F('building %s actor %s shows the building armor icon %s of another race' % (uid, aid, b), (uid,))
+                continue
+            if b in BUILDING_ARMOR:
+                F('unit %s actor %s shows a building armor icon but is not a building' % (uid, aid), (uid,))
+                continue
+            lead = owner.get(b)
+            if lead is None:
+                continue
+            if armor_want and lead != armor_want:
+                F('unit %s actor %s is a %s %s unit but shows the %s armor line; use the %s line'
+                  % (uid, aid, race, 'flying' if flyer else 'ground', lead, armor_want), (uid,))
+    return rows, n
+
 
 if __name__ == '__main__':
     main()

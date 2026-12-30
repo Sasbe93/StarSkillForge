@@ -307,3 +307,264 @@ def findings(files, notes, entries, cards, cat):
                     'that never fires, with DisplayEffect="%s", a matching upgrade-line icon, range, period and tooltip'
                     % (beh, dmg, dmg))
     return list(dict.fromkeys(rows))
+
+
+# GEN-UI-03 traits: unit traits implemented without a passive behaviour still need a passive info button.
+TRAIT_NOTE = re.compile(r'^[ \t]*(?:[-*][ \t]+)?PASSIVE_ABILITY:[ \t]*(\S+)[ \t]*::[ \t]*(\S+)[ \t]*::[ \t]*(\S+)[ \t]*$', re.M)
+UPGRADE_LINES = re.compile(r'(Weapons|Armors|Attacks|Carapace|Plating)(Level[1-3])?$', re.I)
+
+
+def _local_entries(files):
+    import xml.etree.ElementTree as ET
+    out = []
+    for name in sorted(files):
+        n = name.replace('\\', '/').lower()
+        if not n.endswith('.xml') or '/gamedata/' not in '/' + n:
+            continue
+        try:
+            out.extend(ET.fromstring(files[name]))
+        except ET.ParseError:
+            continue
+    return out
+
+
+def trait_findings(files, notes, cards):
+    """Custom traits that are not passive behaviours: jump, timed life, periodic hidden helpers, custom upgrades."""
+    import checks_command_cards as C
+    from checks_display_morph import exceptions
+    entries = _local_entries(files)
+    stock_units = set()
+    try:
+        for st in C.stock_data().values():
+            stock_units |= set(st['units'])
+    except Exception:
+        pass
+    beh = {}
+    units = {}
+    upgrades = {}
+    stock_upgrades = set()
+    try:
+        import checks_upgrade_icons as U
+        stock_upgrades = set(json.load(gzip.open(U.TABLE, 'rt', encoding='utf-8'))['upgrades'])
+    except Exception:
+        pass
+    local_units = []
+    for e in entries:
+        i = e.get('id')
+        if not i:
+            continue
+        if e.tag.startswith('CBehavior'):
+            beh[i] = e
+        elif e.tag == 'CUpgrade':
+            upgrades[i] = e
+        elif e.tag == 'CUnit':
+            units.setdefault(i, e)
+            if i not in local_units:
+                local_units.append(i)
+
+    def beh_chain(b):
+        out, seen = [], set()
+        while b and b in beh and b not in seen:
+            seen.add(b)
+            out.append(beh[b])
+            b = beh[b].get('parent')
+        if b:
+            out.append(None)
+            chain_parent = b
+        return out, b
+
+    def unit_behaviors(u):
+        res = []
+        e = units.get(u)
+        chain = []
+        seen = set()
+        while e is not None and e.get('id') not in seen:
+            seen.add(e.get('id'))
+            chain.append(e)
+            p = e.get('parent')
+            e = units.get(p) if p else None
+        for e in reversed(chain):
+            for c in e.findall('BehaviorArray'):
+                if c.get('removed') == '1':
+                    link = c.get('Link')
+                    if c.get('index') is not None and c.get('index').isdigit() and int(c.get('index')) < len(res):
+                        res[int(c.get('index'))] = ''
+                    elif link:
+                        res = ['' if x == link else x for x in res]
+                elif c.get('Link'):
+                    res.append(c.get('Link'))
+        return [x for x in res if x]
+
+    def hidden_unit(u):
+        flags = {}
+        e = units.get(u)
+        seen = set()
+        while e is not None and e.get('id') not in seen:
+            seen.add(e.get('id'))
+            for c in e.findall('FlagArray'):
+                flags.setdefault(c.get('index'), c.get('value') == '1')
+            p = e.get('parent')
+            e = units.get(p) if p else None
+        return flags.get('NoDraw') and flags.get('Unselectable')
+
+    declared = {}
+    for m in TRAIT_NOTE.finditer(notes or ''):
+        declared.setdefault(m.group(1), {})[m.group(2)] = m.group(3)
+    passive_ok = exceptions(notes or '', 'PASSIVE_OK')
+    rows = []
+
+    def report(u, trait, kind):
+        key = '%s/%s' % (u, trait)
+        if key in passive_ok:
+            rows.append(('PASS', '%s %s: documented exception :: %s' % (PASSIVE_RULE, key, passive_ok[key])))
+            return
+        face = declared.get(u, {}).get(trait)
+        buttons = [b for card in cards.get(u, []) for b in card if C.live(b) and b.get('Type') == 'Passive']
+        names = {trait.lower()}
+        if face:
+            names.add(face.lower())
+        for b in buttons:
+            ids = {(b.get('Face') or '').lower(), (b.get('Behavior') or '').lower()}
+            ids |= requirements_links(b.get('Requirements'))
+            ids |= linked_traits(b)
+            if ids & names or any(trait.lower() in x for x in ids if x):
+                if str(b.get('Row', '0')) != '1':
+                    rows.append(('FAIL', '%s %s: passive info button %s for %s %s is in Row %s; place it in the second row (Row="1")'
+                                 % (PASSIVE_RULE, u, C.label(b), kind, trait, b.get('Row', '0'))))
+                return
+        rows.append(('FAIL', '%s %s: %s %s is a unit trait without a passive info button; add LayoutButtons Type="Passive" '
+                     'Row="1" that explains it, or declare PASSIVE_ABILITY: %s :: %s :: <button Face>; or document '
+                     'PASSIVE_OK: %s :: <reason>' % (PASSIVE_RULE, u, kind, trait, u, trait, key)))
+
+    req_links = {}
+
+    def requirements_links(req):
+        return req_links.get(req, set())
+
+    # requirement -> linked ids, from local requirement data
+    nodes = {}
+    reqs = {}
+    for e in entries:
+        if e.tag.startswith('CRequirement') and e.get('id'):
+            if e.tag == 'CRequirement':
+                reqs[e.get('id')] = [c.get('Link') for c in e.findall('NodeArray') if c.get('Link')]
+            else:
+                nodes[e.get('id')] = e
+    for rid, links in reqs.items():
+        found, todo = set(), list(links)
+        while todo:
+            n = todo.pop()
+            node = nodes.get(n)
+            if node is None or n in found:
+                continue
+            found.add(n)
+            for c in node.iter():
+                for k in ('Link', 'value'):
+                    v = c.get(k)
+                    if v and c is not node:
+                        found.add(v)
+                        if v in nodes:
+                            todo.append(v)
+            for c in node:
+                if c.get('Link'):
+                    found.add(c.get('Link'))
+        req_links[rid] = {x.lower() for x in found}
+
+    # Follow existing passive buttons through the behaviours, validators, requirements and effects they depend on.
+    graph = {}
+    reverse_links = {}
+    trait_cache = {}
+    linked_types = ('CBehavior', 'CValidator', 'CRequirement', 'CEffect')
+    skip_attrs = {'id', 'index', 'Color', 'EditorOnly', 'EditorCategories', 'EditorComment'}
+    for e in entries:
+        i = (e.get('id') or '').lower()
+        if not i or not e.tag.startswith(linked_types):
+            continue
+        links = graph.setdefault(i, set())
+        for c in e.iter():
+            for k, v in c.attrib.items():
+                if k in skip_attrs or not v:
+                    continue
+                links.add(v.lower())
+                if k == 'Reference':
+                    links.update(part.lower() for part in v.replace(' ', ',').split(',') if part)
+            if c.text and c.text.strip():
+                links.add(c.text.strip().lower())
+    # Reverse links: an upgrade that modifies or enables a behaviour, effect or button describes that same trait.
+    upgrade_ids = {i.lower() for i in upgrades}
+    for up, e in upgrades.items():
+        for c in e:
+            if c.tag != 'EffectArray':
+                continue
+            parts = [x.strip() for x in (c.get('Reference') or '').split(',')]
+            targets = []
+            if len(parts) >= 2:
+                kind = parts[0].split()[-1] if parts[0].split() else ''
+                if kind in ('Behavior', 'Effect', 'Validator', 'Requirement', 'Button', 'Ability'):
+                    targets.append(parts[1])
+            for t in targets:
+                reverse_links.setdefault(t.lower(), set()).add(up.lower())
+
+
+    def linked_traits(button):
+        starts = [button.get('Behavior') or '', button.get('Face') or '', button.get('Requirements') or '',
+                  (button.get('AbilCmd') or '').partition(',')[0]]
+        key = tuple(x.lower() for x in starts if x)
+        if key not in trait_cache:
+            found, todo = set(), list(key)
+            while todo:
+                n = todo.pop()
+                if not n or n in found:
+                    continue
+                found.add(n)
+                found.update(reverse_links.get(n, ()))
+                if n in upgrade_ids:
+                    continue   # an upgrade is a terminal trait; do not spread to other traits through it
+                for m in graph.get(n, ()):
+                    if (m in graph or m in upgrade_ids or m in reverse_links) and m not in found:
+                        todo.append(m)
+            trait_cache[key] = found
+        return set(trait_cache[key])
+
+    custom = [u for u in local_units if u not in stock_units]
+    for u in custom:
+        if hidden_unit(u):
+            continue
+        for b in dict.fromkeys(unit_behaviors(u)):
+            e = beh.get(b)
+            if e is None:
+                continue
+            chain, stock_parent = beh_chain(b)
+            tags = {x.tag for x in chain if x is not None}
+            parents = {x.get('parent') for x in chain if x is not None} | ({stock_parent} if stock_parent else set())
+            if 'CBehaviorJump' in tags or stock_parent == 'ReaperJump' or 'ReaperJump' in parents:
+                report(u, b, 'jump behaviour')
+                continue
+            if any(p and 'TimedLife' in p for p in parents) or 'TimedLife' in b:
+                report(u, b, 'timed life')
+                continue
+            periodic = any(c.tag == 'PeriodicEffect' and c.get('value') for x in chain if x is not None for c in x)
+            hidden = any(c.tag == 'InfoFlags' and c.get('index') == 'Hidden' and c.get('value') == '1'
+                         for x in chain if x is not None for c in x)
+            icon = any(c.tag == 'InfoIcon' and c.get('value') for x in chain if x is not None for c in x)
+            if periodic and hidden and not icon and b.startswith(tuple({u[:0]})) and e.tag == 'CBehaviorBuff':
+                # permanent hidden periodic helper without an icon: an aura, trap or state trait
+                dur = None
+                for x in chain:
+                    if x is None:
+                        continue
+                    for c in x.findall('Duration'):
+                        dur = c.get('value')
+                if dur in (None, '', '0', '-1') or (number(dur) is not None and number(dur) <= 0):
+                    report(u, b, 'hidden periodic behaviour')
+        for up, e in sorted(upgrades.items()):
+            if UPGRADE_LINES.search(up) or up in stock_upgrades:
+                continue
+            affected = [c.get('value') for c in e.findall('AffectedUnitArray')]
+            if u not in affected:
+                continue
+            refs = ' '.join(c.get('Reference') or '' for c in e.findall('EffectArray'))
+            if refs and all(part.strip().endswith(',Icon') or ',Icon' in part for part in refs.split('  ') if part.strip()) and 'Icon' in refs and not re.search(r'(Amount|Speed|Life|Range|Damage)', refs):
+                continue
+            report(u, up, 'custom upgrade')
+    return list(dict.fromkeys(rows))

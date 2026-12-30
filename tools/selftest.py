@@ -343,6 +343,7 @@ def mutations(c):
     d.update(__import__('selftest_unit_models_main').mutations(c, sub, rewrite))  # GEN-PORTRAIT-01 imported unit models
     d.update(__import__('selftest_selfcontained').mutations(c, sub, rewrite))  # GEN-PKG-01 self-contained deliveries
     d.update(__import__('selftest_range_indicators').mutations(c, sub, rewrite))  # GEN-RANGE-01 range indicators
+    d.update(__import__('selftest_custom_assets').mutations(c, sub, rewrite))  # GEN-ASSET-01 own assets of custom units
     d.update(__import__('selftest_command_cards').mutations(c, sub, rewrite))  # GEN-UI-02 command cards per player
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     return d
@@ -515,6 +516,7 @@ def main():
         __import__('selftest_ai_liveness').run_tests(ok)
         __import__('selftest_attack_sound').run_tests(ok)
         __import__('selftest_upgrade_icons').run_tests(ok)
+        __import__('selftest_custom_assets').run_tests(ok)  # GEN-ASSET-01 and related UI and upgrade checks
         __import__('selftest_missiles').run_tests(ok)
         __import__('selftest_ability_requirements').run_tests(ok)
         __import__('selftest_ability_commands').run_tests(ok)

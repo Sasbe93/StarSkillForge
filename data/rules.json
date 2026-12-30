@@ -1579,13 +1579,14 @@
     "GEN-UPGRADE-01": {
       "checks": [
         "upgrade_icons"
-      ]
+      ],
+      "partial": "The check compares weapon and armor icons with the upgrade line expected from race, attributes, plane and weapon melee option. Custom races and unusual hybrid units need a documented exception or manual review."
     },
     "GEN-UI-02": {
       "checks": [
         "command_card_layout"
       ],
-      "partial": "The check reads command cards, literal script restrictions, Show requirements and declared per-player availability. Dynamic availability must be declared; tech order without declared tiers and the in-game view are reviewed manually."
+      "partial": "The check reads command cards, literal script restrictions, Show requirements and declared per-player availability. Dynamic availability must be declared; tech order without declared tiers and the in-game view are reviewed manually. Custom production and construction cards must also form a balanced block over the first two rows."
     },
     "GEN-MORPH-03": {
       "manual": "Blocking manual review: every building morph shows a cocoon or morph animation during the morph, and completion and cancellation are checked."
@@ -1609,7 +1610,7 @@
       "checks": [
         "command_card_layout"
       ],
-      "partial": "The check reads command cards and behaviours attached to units. Hidden passives without an icon or marker must be declared; script-applied behaviours and removal of timed effects in game are reviewed manually."
+      "partial": "The check reads command cards and behaviours attached to units. Hidden passives without an icon or marker must be declared; script-applied behaviours and removal of timed effects in game are reviewed manually. Jump, timed-life, hidden periodic behaviours and custom upgrades are detected; other scripted traits must be declared."
     },
     "GEN-UI-04": {
       "checks": [
@@ -1648,6 +1649,12 @@
         "imported_unit_models"
       ],
       "partial": "The main map and mod checks warn about asymmetric mirrored bone pairs in imported models when m3studio is installed. Front and top-down renders are reviewed; exceptions are recorded in the design note."
+    },
+    "GEN-ASSET-01": {
+      "checks": [
+        "custom_unit_assets"
+      ],
+      "partial": "The check verifies that custom units and buildings ship their own icons, wireframes, portraits, sounds and strings. Visual style, animation quality and sound quality are reviewed manually against stock assets."
     }
   }
 }

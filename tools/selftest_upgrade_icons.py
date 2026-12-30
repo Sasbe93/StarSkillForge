@@ -23,7 +23,7 @@ def catalog(parts):
 
 def good(weapon_icon=T + 'btn-upgrade-zerg-meleeattacks-level0.dds', armor_icon=T + 'btn-upgrade-zerg-groundcarapace-level0.dds',
           level_icons=True, armor_level_icons=True, damage=True, armor=True, burrow_armor=True, extra_units='', extra_up=''):
-    w = '<CWeaponLegacy id="VSF_TestClaws"><Effect value="VSF_TestClawsHit"/>' + ('<Icon value="%s"/>' % weapon_icon if weapon_icon else '') + '</CWeaponLegacy>'
+    w = '<CWeaponLegacy id="VSF_TestClaws"><Effect value="VSF_TestClawsHit"/><Options index="Melee" value="1"/>' + ('<Icon value="%s"/>' % weapon_icon if weapon_icon else '') + '</CWeaponLegacy>'
     units = ('<CUnit id="VSF_TestFighter" parent="Zergling"><WeaponArray index="0" Link="VSF_TestClaws"/>'
              '<AbilArray Link="VSF_TestBurrowDown"/></CUnit>'
              '<CUnit id="VSF_TestFighterBurrowed" parent="ZerglingBurrowed"/>' + extra_units)

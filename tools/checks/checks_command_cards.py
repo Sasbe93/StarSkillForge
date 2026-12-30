@@ -152,7 +152,61 @@ def comparison(cat, n, positive=True):
     return key, ranges
 
 
-def check_card_layout(buttons, players, tiers=None):
+PRODUCE = ('CAbilTrain', 'CAbilWarpTrain', 'CAbilBuild')
+
+
+def balanced_block(n):
+    """Target slots for n production/build buttons: first two rows split evenly and widened to the right,
+    the third row only above 10 buttons. Returns a list of (row, column)."""
+    if n <= 0:
+        return []
+    if n <= 10:
+        top = (n + 1) // 2
+        counts = [top, n - top]
+    else:
+        counts = [5, 5, n - 10]
+    return [(r, c) for r, k in enumerate(counts) for c in range(k)]
+
+
+def block_text(n):
+    counts = [0, 0, 0]
+    for r, _ in balanced_block(n):
+        counts[r] += 1
+    return '+'.join(str(x) for x in counts if x)
+
+
+def check_production_block(buttons, players):
+    """GEN-UI-02: production/build buttons form a balanced block over the first two rows, per player."""
+    out = []
+    for player in sorted(players, key=str):
+        access = players[player]
+        prod = []
+        for i, b in enumerate(buttons):
+            if not live(b) or is_cancel(b) or b.get('_tag') not in PRODUCE:
+                continue
+            if access is not None and i not in access and not (names_of(b) & set(x for x in access if isinstance(x, str))):
+                continue
+            try:
+                prod.append((position(b), label(b)))
+            except ValueError:
+                continue
+        # Buttons that share a slot because their requirements exclude each other count once.
+        slots = sorted({p for p, _ in prod})
+        n = len(slots)
+        if n < 3:
+            continue
+        want = balanced_block(n)
+        if slots != want:
+            have = [0, 0, 0]
+            for r, _ in slots:
+                have[r] += 1
+            out.append(('block', player, '%d production/build buttons are laid out as %s (%s); use a balanced block over the '
+                        'first two rows, %s, starting top left and ordered by tech tier'
+                        % (n, '+'.join(str(x) for x in have if x), ', '.join(l for _, l in sorted(prod)), block_text(n))))
+    return out
+
+
+def check_card_layout(buttons, players, tiers=None, block_layout=False):
     """Check one 3 x 5 card.
 
     buttons: list of dicts with Face, AbilCmd, Row, Column (LayoutButtons attributes).
@@ -160,6 +214,7 @@ def check_card_layout(buttons, players, tiers=None):
              integer indices into buttons, or a collection of names matched against Face, AbilCmd, target or produced unit.
     Returns a list of (kind, player, message), kind = overlap | gap | row-gap | tier | invalid.
     """
+    balanced_players = set()
     out = []
     for player in sorted(players, key=str):
         access = players[player]
@@ -189,6 +244,9 @@ def check_card_layout(buttons, players, tiers=None):
             by_pos.setdefault(pos, []).append((pos, i, b))
 
         main = [(pos, i, b) for pos, i, b in visible if not is_cancel(b)]
+        prod_slots = sorted({pos for pos, i, b in main if not is_cancel(b) and b.get('_tag') in PRODUCE})
+        if block_layout and 3 <= len(prod_slots) <= 10 and prod_slots == balanced_block(len(prod_slots)):
+            balanced_players.add(player)
         # A slot is full for this player unless every button in it is mutually conditional in a way that leaves it empty.
         occupied = set()
         for pos, items in by_pos.items():
@@ -196,6 +254,9 @@ def check_card_layout(buttons, players, tiers=None):
         for (r, c), i, b in main:
             # GEN-UI-03 dedicates the second row to passive buttons, even when the first row has free slots.
             if b.get('Type') == 'Passive' and r == 1:
+                continue
+            # A balanced production block deliberately puts half of its buttons in the second row.
+            if player in balanced_players and r == 1 and not is_cancel(b) and b.get('_tag') in PRODUCE:
                 continue
             free = [(rr, cc) for rr in range(r) for cc in range(COLS) if (rr, cc) not in occupied]
             if free:
@@ -762,13 +823,18 @@ def _check_files(files, notes, availability, compact=None):
                 rows.append(('PASS', '%s %s: documented exception :: %s' % (RULE, key, reason)))
                 continue
             production = any(b and b.get('_tag') in PRODUCTION for b in bs)
+            if custom or u in changed_layout:
+                for kind, p, msg in check_production_block(bs, players):
+                    who = p if p == 'all players' else 'player/hero ' + str(p)
+                    rows.append(('FAIL', '%s %s card %d, %s: %s; or document COMMAND_CARD_OK: %s :: <reason>'
+                                 % (RULE, u, ci, who, msg, key)))
             distinct = len({tuple(v) for v in players.values()}) > 1
             strict = production or distinct or filtered
             # A stock layout left unchanged, where only availability changed, is reported for review.
             layout_unchanged = not custom and [plain(x) for x in cs if live(x)] == [plain(x) for x in base_cs if live(x)]
             if layout_unchanged:
                 strict = False
-            findings = check_card_layout(bs, players, decl['tiers'])
+            findings = check_card_layout(bs, players, decl['tiers'], block_layout=bool(custom or u in changed_layout))
             if compact is not None and filtered and players and not any(
                     k in ('overlap', 'invalid', 'gap', 'row-gap') for k, _, _ in findings):
                 compact.add((u, ci))
@@ -816,6 +882,7 @@ def _check_files(files, notes, availability, compact=None):
     if compact is None:
         import checks_unit_info_panel
         rows += checks_unit_info_panel.findings(files, notes, entries, cards, cat)
+        rows += checks_unit_info_panel.trait_findings(files, notes, cards)
     if not any(s in ('FAIL', 'WARN') for s, _ in rows):
         rows.append(('PASS', '%s %d command cards checked for %d player/hero view(s)' % (RULE, checked, len(views))))
     return list(dict.fromkeys(rows))

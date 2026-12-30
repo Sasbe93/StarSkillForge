@@ -100,4 +100,84 @@ bool vsf_Expire_relief (bool testConds, bool runActions) {
     return true;
 }''' % (intro, cnt['show'], cd['start']('600.0'), field['start'], rv['watch'], tint, cnt['set']('1'), r1 + '\n    ' + line, outro))
     m.set_loading_screen(title='Fixture Basin', tip='Hold the basin until help arrives.')
+    # GEN-ASSET-01: the custom warden gets its own button icon, wireframe, group icon, portrait, responses and death sound
+    m.custom.override('CActorUnit', 'VSF_FixtureWarden', 'Fixture Warden own assets', [
+        '<UnitIcon value="Assets\\Textures\\btn-unit-protoss-vsffixturewarden.dds"/>',
+        '<Wireframe><Image value="Assets\\Textures\\wireframe-protoss-vsffixturewarden.dds"/></Wireframe>',
+        '<GroupIcon><Image value="Assets\\Textures\\wireframe-protoss-vsffixturewarden.dds"/></GroupIcon>',
+        '<PortraitModel value="VSF_FixtureWardenPortrait"/>'] + [
+        '<SoundArray index="%s" value="VSF_FixtureWarden_%s"/>' % (r, r) for r in ('Ready', 'What', 'Yes', 'Attack', 'Pissed')] + [
+        '<DeathArray index="Normal" SoundLink="VSF_FixtureWarden_Death"/>'])
+    _build = m.build
+
+    def build(out_path, *a, **kw):
+        res = _build(out_path, *a, **kw)
+        _own_assets(out_path)
+        return res
+    m.build = build
     return m
+
+
+def _own_assets(out_path):
+    """Add the fixture's own asset files and their GameData entries to the built map and its components folder."""
+    import io
+    from PIL import Image, ImageDraw
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'lib'))
+    from sc2forge import mpq, reader
+
+    def icon(size, wire=False):
+        im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        k = size // 6
+        if wire:
+            d.ellipse((k, k, size - k, size - k), fill=(200, 200, 200, 255))
+        else:
+            d.ellipse((k, k, size - k, size - k), fill=(60, 120, 220, 255), outline=(230, 240, 255, 255), width=max(2, size // 16))
+            d.ellipse((size // 3, size // 4, size // 2, size // 3), fill=(255, 255, 255, 230))
+        b = io.BytesIO()
+        im.save(b, 'DDS')
+        return b.getvalue()
+
+    B = chr(92)
+    add = {'Assets\\Textures\\btn-unit-protoss-vsffixturewarden.dds': icon(76),
+           'Assets\\Textures\\wireframe-protoss-vsffixturewarden.dds': icon(140, wire=True),
+           'Assets\\Portraits\\Protoss\\VSF_FixtureWardenPortrait\\VSF_FixtureWardenPortrait.m3': b'MD34' + b'\0' * 64}
+    roles = ('Ready', 'What', 'Yes', 'Attack', 'Pissed', 'Death')
+    for r in roles:
+        add['Assets\\Sounds\\Protoss\\VSF_FixtureWarden\\VSF_FixtureWarden_%s0.ogg' % r] = b'OggS' + b'\0' * 64
+    head = '<?xml version="1.0" encoding="utf-8"?>\n<Catalog>\n'
+    add['Base.SC2Data\\GameData\\FixtureSoundData.xml'] = (head + ''.join(
+        '    <CSound id="VSF_FixtureWarden_%s">\n        <AssetArray File="Assets%sSounds%sProtoss%sVSF_FixtureWarden%sVSF_FixtureWarden_%s0.ogg"/>\n    </CSound>\n'
+        % (r, B, B, B, B, r) for r in roles) + '</Catalog>\n').encode()
+    files = reader.read_archive(out_path)
+    files = {k.replace('/', B): v for k, v in files.items() if not k.strip('()').lower() in ('attributes', 'listfile', 'signature')}
+    model_key = B.join(('Base.SC2Data', 'GameData', 'ModelData.xml'))
+    portrait = ('    <CModel id="VSF_FixtureWardenPortrait">\n'
+                '        <Model value="Assets' + B + 'Portraits' + B + 'Protoss' + B + 'VSF_FixtureWardenPortrait' + B
+                + 'VSF_FixtureWardenPortrait.m3"/>\n    </CModel>\n')
+
+    def add_portrait(existing):
+        text = existing.decode('utf-8-sig') if existing else head + '</Catalog>\n'
+        if '</Catalog>' in text:
+            i = text.rfind('</Catalog>')
+            text = text[:i] + portrait + text[i:]
+        elif '<Catalog/>' in text or '<Catalog />' in text:
+            text = text.replace('<Catalog/>', '<Catalog>\n' + portrait + '</Catalog>').replace(
+                '<Catalog />', '<Catalog>\n' + portrait + '</Catalog>')
+        else:
+            raise ValueError('ModelData.xml has no closing Catalog element')
+        return text.encode('utf-8')
+
+    add[model_key] = add_portrait(files.get(model_key))
+    files.update(add)
+    mpq.write(out_path, files)
+    comp = out_path[:-len('.SC2Map')] + '_components'
+    if os.path.isdir(comp):
+        for k, v in add.items():
+            p = os.path.join(comp, *k.split(B))
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            if k == model_key and os.path.isfile(p):
+                with open(p, 'rb') as f:
+                    v = add_portrait(f.read())
+            with open(p, 'wb') as f:
+                f.write(v)

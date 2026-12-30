@@ -35,7 +35,7 @@ static analysis plus the owner's in-game screenshots; the fixed generator output
 ## 4. How to clone a unit properly (sc2forge.custom.custom_unit)
 1. `CUnit id=VSF_X parent=<stock>`; set `Name`, `Description`, `LeaderAlias`, `HotkeyAlias`, `SelectAlias`, `SubgroupAlias`, `ReviveType` to VSF_X.
 2. `CActorUnit id=VSF_X parent=<stock actor> unitName=VSF_X` and `On index=k Terms=...VSF_X...` for every own-unit slot
-   (`data/unit_actor_events.json`, from tools/scan_unit_actors.py). Portrait, wireframe, sounds, death art stay the stock ones.
+   (`data/unit_actor_events.json`, from tools/scan_unit_actors.py). Without overrides, portrait, wireframe, icons, sounds and death art stay the stock ones, because those values are inherited from the parent. Every custom model, imported or composed, must override them with its own button icon, 140x140 wireframe and group icon, portrait, unit responses and death sound (GEN-ASSET-01); weapon and armor info icons come from the race's matching upgrade type (GEN-UPGRADE-01).
 3. Attachments: the unit actor sends `ActorCreation -> Create <attachment>` (Blizzard's main pattern, 332 cases);
    the attachment (`parent="ModelAddition"`, Host `_Selectable`) has `ActorOrphan -> Destroy`.
 4. Abilities: remove by slot from the MERGED stock AbilArray; at most one CAbilAttack and one CAbilMove; remove stock
