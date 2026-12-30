@@ -342,6 +342,7 @@ def mutations(c):
     d.update(__import__('selftest_ability_commands').mutations(c, sub, rewrite))  # GEN-MOD-16 ability command indices
     d.update(__import__('selftest_unit_models_main').mutations(c, sub, rewrite))  # GEN-PORTRAIT-01 imported unit models
     d.update(__import__('selftest_selfcontained').mutations(c, sub, rewrite))  # GEN-PKG-01 self-contained deliveries
+    d.update(__import__('selftest_range_indicators').mutations(c, sub, rewrite))  # GEN-RANGE-01 range indicators
     d.update(__import__('selftest_command_cards').mutations(c, sub, rewrite))  # GEN-UI-02 command cards per player
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     return d
@@ -648,6 +649,9 @@ def main():
             ok(ru.returncode == 0, 'main unit-model check selftest (tools/selftest_unit_models_main.py): %s' % ('; '.join(bad)[:300] or ru.stderr[-300:]))
         else:
             print('SKIP main unit-model check selftest (tools/selftest_unit_models_main.py): m3studio io_m3.py not found')
+        rri = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_range_indicators.py')], capture_output=True, text=True)
+        bad = [l.strip() for l in rri.stdout.splitlines() if l.strip().startswith('FAIL')]
+        ok(rri.returncode == 0, 'range indicator selftest (tools/selftest_range_indicators.py): %s' % ('; '.join(bad)[:300] or rri.stderr[-300:]))
         # 5f. sc2forge catalog output: no entry class may be dropped silently (CTurret was lost before)
         sys.path.insert(0, os.path.join(ROOT, 'tools', 'lib'))
         from sc2forge.custom import Catalog as _Cat

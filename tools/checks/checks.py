@@ -2153,3 +2153,12 @@ import checks_selfcontained  # noqa: E402,F401
 def selfcontained_delivery(c):
     """GEN-PKG-01: a delivered map depends only on Blizzard data and embeds all custom mod content."""
     return checks_selfcontained.check_map(c)
+
+
+import checks_range_indicators  # noqa: E402,F401
+
+
+@check('range_indicators', ['GEN-RANGE-01'], 'static', kinds=('mission', 'ladder', 'mod'))
+def range_indicators(c):
+    '''GEN-RANGE-01: range indicators are temporary, visible only to permitted players and not on the minimap unless documented.'''
+    return checks_range_indicators.check_map(c)

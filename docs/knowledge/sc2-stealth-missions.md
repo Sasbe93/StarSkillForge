@@ -15,8 +15,9 @@ Static proof only: plaxtony type-checks the runtime; how it feels needs a play t
   (line or ping); the runtime pings the alarm point itself. The alert never decays silently.
 - **Visible circle:** a Sensor Tower clone inherits `SensorTowerRadar` (Radar 30 in Liberty, 22 in Void Multi) and the
   stock `CActorRange SensorTowerRadar` that draws that ring. Drop it (`custom_unit(remove_behaviors=['SensorTowerRadar'])`)
-  and add `custom.range_ring(bid, radius)`: a hidden buff and a `CActorRange` parented on the stock ring with the real
-  radius, created on `Behavior.<bid>.On`, visible to all players (FogVisibility Visible, as the stock ring).
+  and add `custom.range_ring(bid, radius, name, tooltip, public=True)`: a hidden buff and a `CActorRange` with the real
+  radius, created on `Behavior.<bid>.On`, visible to all players in the game world but not on the minimap. Document
+  `RANGE_INDICATOR_PUBLIC` for that ring in `Design_Note.md` (GEN-RANGE-01).
 
 ## Lure (`MapProject.lure`) and patrols (`MapProject.patrol`)
 - A point-target ability (`custom.custom_target_ability`, a `CAbilEffectTarget` with Range and a CursorEffect that shows

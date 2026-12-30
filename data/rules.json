@@ -1629,6 +1629,11 @@
       ],
       "partial": "The check warns about inherited requirements tied to a caster unit form or behaviour. Other inherited requirements and validators need review, and the unit test casts the ability."
     },
+    "GEN-RANGE-01": {
+      "checks": [
+        "range_indicators"
+      ]
+    },
     "GEN-COMPOSE-11": {
       "manual": "compare the placement ghost with the finished composed building in game; geometry of imported merged models needs visual review"
     },

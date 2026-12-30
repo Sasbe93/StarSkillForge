@@ -61,6 +61,9 @@ COMMAND_CARDS: <visible buttons per player or hero for each shared command card,
 BUILDING_MORPH_VISUALS: <each building morph and the cocoon or morph animation shown while it runs> (GEN-MORPH-03)
 MODEL_VARIANTS: <each variant of a stock object, the stock namesake model it uses, and the side-by-side preview with the namesake and siblings> (GEN-COMPOSE-10)
 PLACEMENT_MODELS: <optional: composed buildings and the merged model their placement ghost uses, or the documented difference> (GEN-COMPOSE-11)
+RANGE_INDICATORS: <optional: each custom range indicator, the structures it belongs to and when it is shown> (GEN-RANGE-01)
+RANGE_INDICATOR_STOCK: <actor> | <stock indicator> :: <reason why this indicator matches the stock one> (GEN-RANGE-01)
+RANGE_INDICATOR_PUBLIC: <actor> :: <reason why every player must see this alarm ring> (GEN-RANGE-01)
 BURROW_LOOK: <optional: which part remains visible while burrowed and the stock model used for comparison> (GEN-MODEL-BURROW-01)
 MODE_ASYMMETRY: <optional: model asset path> | <left bone>/<right bone> :: <reason for a designed asymmetry such as mutation or damage> (GEN-MODEL-SYMMETRY-01)
 

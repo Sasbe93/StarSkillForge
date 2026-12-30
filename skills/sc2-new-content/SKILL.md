@@ -171,3 +171,6 @@ Every visual that marks a state change (a behaviour turning on or off: creep arm
 - Proof level: static. Whether `Behavior.<id>.On/Off` fire on validator enable/disable (not only on create/destroy) is unverified until seen in game.
 - Review the cloned ability's own Requirements and Validators, which may require the original caster's form or behaviour (GEN-CLONE-01, check inherited_ability_requirements).
 - Verify scripted AbilityCommand indices against TriggerLibs/GameData/Abil.galaxy. CAbilTransport: 0 Load, 1 UnloadAll, 2 UnloadAt, 3 UnloadUnit, 4 LoadAll; use index 2 with OrderTargetingPoint to unload at a point (GEN-MOD-16, check ability_command_indices).
+
+## Range indicators
+- Create structure range rings with custom.range_ring(..., units=(...)): owner-only and only while selected. Additional rings during building placement are driven by the placing player's local placement cursor, exclude creep tumors and disappear when placement ends. Disable the minimap display. See GEN-RANGE-01 for documented exceptions.

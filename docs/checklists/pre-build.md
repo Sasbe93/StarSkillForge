@@ -60,6 +60,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Every building morph has a planned cocoon or morph animation (GEN-MORPH-03).
 - [ ] Every custom variant of a known stock object names the stock model of its namesake as its base (GEN-COMPOSE-10).
 - [ ] For a composed building whose placement ghost must show the finished look, a merged licensed PlacementModel is planned (GEN-COMPOSE-11).
+- [ ] For every custom range indicator, it is planned who sees it and when: owner selection only, or the placing player only while placing buildings other than creep tumors; never on the minimap unless a documented public radar (GEN-RANGE-01).
 - [ ] Custom models with mode switches plan a partly visible burrow pose and symmetric changes; any designed asymmetry is named with its reason (GEN-MODEL-BURROW-01, GEN-MODEL-SYMMETRY-01).
 - [ ] The mod unit test map is planned as an isolated arena without melee start, AI opponents or victory/defeat, with parallel isolated lanes that are cleaned up (GEN-TEST-10); AI behaviour is recorded by the main map's normal logs (GEN-TEST-03, GEN-TEST-04, GEN-TEST-05, GEN-TEST-07).
 - [ ] Every test compares measured values with an expected-values table of the current design, and the test map shows a live HUD, a final summary and chat commands (GEN-TEST-06).

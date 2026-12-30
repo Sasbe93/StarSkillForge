@@ -402,6 +402,8 @@ def run(path):
     out += CAC.check_files(files)
     import checks_unit_models as CUM
     out += CUM.check_files(files, CUM.notes_for(path, files))
+    import checks_range_indicators as CRI
+    out += CRI.check_files(files, CRI.notes_for(path, files))
     import checks_command_cards as CCC
     out += CCC.check_files(files, CCC.notes_for(path, files))
     import checks_ai_liveness as CAL

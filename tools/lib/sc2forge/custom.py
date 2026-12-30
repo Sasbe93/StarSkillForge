@@ -10,7 +10,7 @@ PROOF LEVEL: static only. Whether the SC2 Editor loads generator-written GameDat
 stock actors keep their look, is UNVERIFIED until the owner opens the map in the editor.
 Every id the content links to is checked by check custom_content against the map's own data and the names-only stock list
 data/sc2_catalog_refs.json."""
-import json, os
+import json, os, re
 from xml.sax.saxutils import quoteattr as qa
 
 PREFIX = 'VSF_'
@@ -331,17 +331,44 @@ class Catalog:
         self.hotkeys['Button/Hotkey/' + bid] = hotkey.upper()
         return bid
 
-    def range_ring(self, bid, radius, name, tooltip, icon='Assets\\Textures\\btn-status-radar.dds'):
-        """A visible range ring on a structure, built like the Sensor Tower's: a hidden CBehaviorBuff (no radar, so it
-        reveals nothing) and a CActorRange parented on the stock SensorTowerRadar ring, created on Behavior.<bid>.On and
-        destroyed on .Off, Range = radius, visible to every player (FogVisibility Visible, as the stock ring). Put bid in
-        the unit's behaviors= and remove the stock SensorTowerRadar from a Sensor Tower clone (else the clone also shows
-        the stock 22/30 ring). Returns bid; the actor is <bid>_Ring."""
+    def range_ring(self, bid, radius, name, tooltip, icon='Assets\\Textures\\btn-status-radar.dds', *, units=(), public=False, minimap=False):
+        """A range ring on a structure: a hidden CBehaviorBuff (no radar, so it reveals nothing) and a
+        CActorRange, Range = radius. units lists the structure unit types (CActorUnit ids) that carry it. By default
+        the ring appears only while the owner selects one of those structures and disappears on deselection; it never
+        appears on the minimap (GEN-RANGE-01). Use a separate placement-only indicator to show own and allied ranges
+        while a building is being placed.
+        public=True makes a persistent intentional alarm ring visible to every player in the game world, for example
+        an enemy sensor in a stealth mission; document RANGE_INDICATOR_PUBLIC: <bid>_Ring :: <reason> in Design_Note.md.
+        public=True, minimap=True additionally shows a public radar on the minimap; document
+        RANGE_INDICATOR_STOCK: <bid>_Ring | SensorTowerRadar :: <reason>.
+        Put bid in the unit's behaviors= and remove the stock SensorTowerRadar from a Sensor Tower clone. Returns bid;
+        the actor is <bid>_Ring."""
+        if not isinstance(public, bool) or not isinstance(minimap, bool):
+            raise ValueError('public and minimap must be booleans')
+        if minimap and not public:
+            raise ValueError('a minimap range ring is only for a public radar; use public=True, minimap=True')
+        if isinstance(units, str):
+            units = (units,)
+        units = tuple(units)
+        if not public and not units:
+            raise ValueError('range_ring needs units=(...) to show the ring only while those structures are selected')
+        if any(not isinstance(u, str) or not re.fullmatch(r'[A-Za-z0-9_]+', u) for u in units):
+            raise ValueError('units must contain unit actor ids')
         self._add('CBehaviorBuff', bid, None, ['<InfoIcon value=%s/>' % qa(icon), '<Alignment value="Positive"/>', '<InfoFlags index="Hidden" value="1"/>'])
         self.strings['Behavior/Name/' + bid] = name; self.strings['Behavior/Tooltip/' + bid] = tooltip
-        self._add('CActorRange', bid + '_Ring', 'SensorTowerRadar', ['<Range value="%s"/>' % _num(float(radius)), '<RangeFlags index="Minimap" value="1"/>',
-                  '<On Terms="Behavior.%s.On" Send="Create"/>' % bid, '<On Terms="Behavior.%s.Off" Send="Destroy"/>' % bid,
-                  '<Inherits index="Visibility" value="0"/>', '<FogVisibility value="Visible"/>'])
+        body = ['<Range value="%s"/>' % _num(float(radius)), '<Icon value="Assets\\Textures\\RadarIcon1.dds"/>', '<IconArcLength value="1.5"/>',
+                '<IconTint value="255,255,255,255"/>',
+                '<RangeFlags index="Minimap" value="%d"/>' % int(minimap),
+                '<Inherits index="Visibility" value="0"/>', '<FogVisibility value="Visible"/>']
+        if public:
+            body += ['<On Terms="Behavior.%s.On" Send="Create"/>' % bid, '<On Terms="Behavior.%s.Off" Send="Destroy"/>' % bid]
+        else:
+            for u in units:
+                body += ['<On Terms="SelectionLocalUpdate.%s.Start" Send="Create"/>' % u,
+                         '<On Terms="SelectionLocalUpdate.%s.Stop" Send="Destroy"/>' % u]
+            body += ['<On Terms="Behavior.%s.Off" Send="Destroy"/>' % bid]
+            body += ['<Filter index="%s" value="1"/>' % g for g in ('Ally', 'Neutral', 'Enemy')]
+        self._add('CActorRange', bid + '_Ring', None, body)
         self.meta.append(dict(kind='range_ring', id=bid, radius=float(radius)))
         return bid
 
