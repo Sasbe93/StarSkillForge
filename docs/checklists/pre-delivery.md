@@ -87,6 +87,10 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** Every composed building's placement ghost was compared with the finished building; where it must show the finished look, PlacementModel is the merged finished model (GEN-COMPOSE-11).
 - [ ] **BLOCKING:** Every custom range indicator is off the minimap and hidden from enemies and neutral players; it appears for the owner on selection and, during building placement except creep tumors, for the placing player on own and allied structures, and it disappears afterwards; the range_indicators check passes (GEN-RANGE-01).
 - [ ] **BLOCKING:** Every burrowed custom model shows one compact part above the ground in side and top-down renders beside a stock unit, and its transitions are continuous (GEN-MODEL-BURROW-01).
+- [ ] **BLOCKING:** The version regression check against the previous delivered version has no unlisted differences; every listed change is a user decision (GEN-VERSION-01).
+- [ ] **BLOCKING:** Every actor faded on morph start is destroyed or restored on morph finish and restored on cancel, and the morphed model is correct immediately (GEN-MORPH-04).
+- [ ] **BLOCKING:** Every unit and building morph destroys the old actor and all its attachments, effects and sounds at morph finish, and cancellation restores the source (GEN-MORPH-05).
+- [ ] **BLOCKING:** Every merged model keeps the source skeleton and animations and is compared beside its source (GEN-MODEL-MERGE-01).
 - [ ] **BLOCKING:** Every symmetric custom model changes symmetrically in all mode switches, including both wings; any asymmetry is explained in the design note (GEN-MODEL-SYMMETRY-01).
 - [ ] **BLOCKING:** The main map or mod check ran imported_unit_models; every imported unit model passed tools/sc2model/portrait_check.py --unit and its warnings were reviewed (GEN-PORTRAIT-01).
 - [ ] Blender runs for the exported models linked materials and sequences as described in docs/knowledge/blender-workflow.md; all Blender processes started for them have quit.

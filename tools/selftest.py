@@ -336,6 +336,7 @@ def mutations(c):
     d.update(__import__('selftest_unittest_display').mutations(c, sub, rewrite))  # GEN-TEST-09 unit test display
     d.update(__import__('selftest_unittest_parallel').mutations(c, sub, rewrite))  # GEN-TEST-10 parallel unit test cells
     d.update(__import__('selftest_ai_liveness').mutations(c, sub, rewrite))    # GEN-AI-26 AI attack liveness
+    d.update(__import__('selftest_visual_fixtures').mutations(c, sub, rewrite))
     d.update(__import__('selftest_upgrade_icons').mutations(c, sub, rewrite))  # GEN-UPGRADE-01 weapon and armor upgrade icons
     d.update(__import__('selftest_missiles').mutations(c, sub, rewrite))  # GEN-MISSILE-01 projectile data
     d.update(__import__('selftest_ability_requirements').mutations(c, sub, rewrite))  # GEN-CLONE-01 inherited ability requirements
@@ -645,6 +646,12 @@ def main():
             ok(rs3.returncode == 0, 'M3 structural check selftest (tools/selftest_m3_struct.py): %s' % ('; '.join(bad)[:300] or rs3.stderr[-300:]))
         else:
             print('SKIP M3 structural check selftest (tools/selftest_m3_struct.py): m3studio io_m3.py not found')
+        rm = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_morph_attachments.py')], capture_output=True, text=True)
+        bad = [l.strip() for l in rm.stdout.splitlines() if l.strip().startswith('FAIL')]
+        ok(rm.returncode == 0, 'morph attachment selftest (tools/selftest_morph_attachments.py): %s' % ('; '.join(bad)[:300] or rm.stderr[-500:]))
+        rv = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_visual_preservation.py')], capture_output=True, text=True)
+        bad = [l.strip() for l in rv.stdout.splitlines() if l.strip().startswith('FAIL')]
+        ok(rv.returncode == 0, 'visual preservation selftest (tools/selftest_visual_preservation.py): %s' % ('; '.join(bad)[:300] or rv.stderr[-500:]))
         if __import__('m3common').find_m3studio():
             rp = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_unit_poses.py')], capture_output=True, text=True)
             bad = [l.strip() for l in rp.stdout.splitlines() if l.strip().startswith('FAIL')]

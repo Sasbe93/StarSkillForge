@@ -2069,6 +2069,10 @@ import checks_ai_lessons  # noqa: E402,F401
 import checks_ai_expansion  # noqa: E402,F401
 import checks_ai_liveness  # noqa: E402,F401
 import checks_ai_research  # noqa: E402,F401
+import checks_visual_preservation  # noqa: E402,F401
+checks_visual_preservation.register()
+import checks_morph_attachments  # noqa: E402,F401
+checks_morph_attachments.register()
 import checks_loading  # noqa: E402,F401
 import checks_attack_sound  # noqa: E402,F401
 import checks_unit_content  # noqa: E402,F401

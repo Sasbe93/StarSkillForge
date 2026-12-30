@@ -1682,6 +1682,27 @@
         "selftest"
       ],
       "partial": "tools/ai_attack_timeline.py evaluates an offline simulation tied to the current scripts; the in-game test remains required."
+    },
+    "GEN-VERSION-01": {
+      "manual": "Blocking comparison before delivery: run tools/checks/checks_visual_preservation.py version PREVIOUS NEW --decided decided.json. The previous delivered version is not stored inside the current map. Selftest: tools/selftest_visual_preservation.py"
+    },
+    "GEN-MORPH-04": {
+      "checks": [
+        "morph_actor_cleanup"
+      ],
+      "partial": "Checks local actor data. Inherited stock events and scripted actor changes need manual review; the resulting model is checked in game immediately after the morph."
+    },
+    "GEN-MODEL-MERGE-01": {
+      "checks": [
+        "merged_model_skeleton"
+      ],
+      "partial": "Automatic map and mod checks cover merged models recorded in StarSkillForge/merged_models.json; every merged model is also compared with the standalone merged command and a side-by-side idle render."
+    },
+    "GEN-MORPH-05": {
+      "checks": [
+        "morph_attachment_cleanup"
+      ],
+      "partial": "Checks local custom and overridden morph data together with derived stock morph events. Scripted actor changes and morphs that appear to share one actor need manual review; every morph is tested in game."
     }
   }
 }

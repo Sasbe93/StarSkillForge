@@ -136,3 +136,4 @@ Quality standard: `docs/knowledge/sc2-portrait-models.md` (`GEN-PORTRAIT-01`..`1
 
 - Render M3 previews with Workbench and the model's own diffuse texture or with EEVEE and lights; reject near-black frames with `tools/sc2model/render_sanity.py` (GEN-RENDER-01).
 - Custom icons and wireframes face right, like the stock unit icons and wireframes. Verify this by looking at the stock images, render from the stock-side camera without flipping, prefer dynamic three-quarter poses, match stock lighting and compare side by side before delivery (GEN-ICON-FACING-01).
+- Merged models: keep the full skeleton, skin weights and sequences of the retained source and parent the added part to a suitable bone; run tools/checks/checks_visual_preservation.py merged MERGED.m3 SOURCE.m3 (GEN-MODEL-MERGE-01).

@@ -60,6 +60,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Command cards are planned for each player or hero that can see them, with compact buttons ordered by tech tier (GEN-UI-02). Production and construction buttons use a balanced block over the first two rows (5 as 3+2, 8 as 4+4).
 - [ ] Passive abilities are planned as passive buttons in command-card Row 1, and non-weapon damage has a planned display-only weapon (GEN-UI-03, GEN-UI-04). For cloned units, decide which inherited stock buttons to remove. Include custom upgrades and scripted traits.
 - [ ] Every building morph has a planned cocoon or morph animation (GEN-MORPH-03).
+- [ ] Morph cleanup and the retained skeleton of every merged model are planned (GEN-MORPH-04, GEN-MODEL-MERGE-01).
 - [ ] Every custom variant of a known stock object names the stock model of its namesake as its base (GEN-COMPOSE-10).
 - [ ] For a composed building whose placement ghost must show the finished look, a merged licensed PlacementModel is planned (GEN-COMPOSE-11).
 - [ ] For every custom range indicator, it is planned who sees it and when: owner selection only, or the placing player only while placing buildings other than creep tumors; never on the minimap unless a documented public radar (GEN-RANGE-01).
