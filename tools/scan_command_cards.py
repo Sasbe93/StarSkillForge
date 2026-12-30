@@ -129,5 +129,200 @@ def main():
     print(', '.join('%s: %d units' % (k, len(v['units'])) for k, v in stacks.items()))
 
 
+INFO_OUT = os.path.join(HERE, 'checks', 'data', 'stock_unit_info.json.gz')
+
+EFFECT_FIELDS = {
+    'Effect', 'EffectArray', 'PeriodicEffect', 'PeriodicEffectArray', 'InitialEffect', 'FinalEffect',
+    'ExpireEffect', 'ImpactEffect', 'SpawnEffect', 'LaunchEffect', 'FinishEffect', 'CaseDefault',
+    'AreaArray', 'CaseArray', 'Behavior', 'BehaviorLink', 'BehaviorArray', 'DamageResponse', 'DeathResponse',
+    'Handled', 'DisplayEffect',
+}
+
+
+def links(tag, c):
+    """Typed effect or behaviour links of one catalog child."""
+    out = []
+    if c.tag not in EFFECT_FIELDS:
+        return out
+    for k in ('value', 'Effect', 'Link', 'Handled', 'Behavior'):
+        v = c.get(k)
+        if not v:
+            continue
+        if k == 'Behavior' or c.tag in ('Behavior', 'BehaviorLink', 'BehaviorArray'):
+            kind = 'behavior'
+        else:
+            kind = 'effect'
+        out.append([kind, v])
+    return out
+
+
+def apply_info(d, e):
+    for c in e:
+        if c.tag in ('Duration', 'InfoIcon', 'Name', 'Amount', 'Period', 'EditorCategories', 'Tip', 'Icon'):
+            d[c.tag] = '' if c.get('removed') == '1' else (c.get('value') or '')
+        elif c.tag == 'InfoFlags' and c.get('index') == 'Hidden':
+            d['Hidden'] = c.get('removed') != '1' and c.get('value') == '1'
+        elif c.tag == 'BehaviorFlags' and c.get('index') == 'Permanent':
+            d['Permanent'] = c.get('removed') != '1' and c.get('value') == '1'
+        else:
+            found = links(c.tag, c)
+            if not found:
+                # A removed indexed link still needs to clear its previous slot.
+                if c.tag in EFFECT_FIELDS and c.get('index') is not None and c.get('removed') == '1':
+                    d.setdefault('links', {}).pop(c.tag + '[' + c.get('index') + ']', None)
+                continue
+            ls = d.setdefault('links', {})
+            if c.get('index') is not None:
+                key = c.tag + '[' + c.get('index') + ']'
+            elif c.tag.endswith('Array'):
+                if c.get('removed') == '1':
+                    for key in list(ls):
+                        if key.startswith(c.tag + '[') and ls[key] == found:
+                            del ls[key]
+                    continue
+                n = 0
+                while c.tag + '[%d]' % n in ls:
+                    n += 1
+                key = c.tag + '[%d]' % n
+            else:
+                key = c.tag
+            if c.get('removed') == '1':
+                ls.pop(key, None)
+            else:
+                ls[key] = found
+    return d
+
+
+def family_info(tag):
+    if tag.startswith('CBehavior'):
+        return 'behavior'
+    if tag.startswith('CEffect'):
+        return 'effect'
+    if tag.startswith('CWeapon'):
+        return 'weapon'
+    return None
+
+
+def add_info(store, e, own=None):
+    f = family_info(e.tag)
+    i = e.get('id')
+    if not f or not i:
+        return
+    items = store[f]
+    key = i.lower()
+    if key not in items:
+        p = (e.get('parent') or '').lower()
+        items[key] = copy.deepcopy(items.get(p, {})) if p else {}
+        items[key]['tag'] = e.tag
+        items[key]['id'] = i
+    elif own is not None and (f, key) not in own:
+        items[key] = copy.deepcopy(items[key])
+    if own is not None:
+        own.add((f, key))
+    apply_info(items[key], e)
+
+
+def merge_behaviors(bs, elem):
+    for a in elem.findall('BehaviorArray'):
+        idx = a.get('index')
+        if idx is None:
+            if a.get('removed') == '1':
+                link = a.get('Link')
+                bs[:] = ['' if x == link else x for x in bs]
+            else:
+                bs.append(a.get('Link') or '')
+        else:
+            j = index(idx)
+            while len(bs) <= j:
+                bs.append('')
+            if a.get('removed') == '1':
+                bs[j] = ''
+            elif a.get('Link') is not None:
+                bs[j] = a.get('Link')
+    return bs
+
+
+def scan_info(layers):
+    units = {}
+    store = {'behavior': {}, 'effect': {}, 'weapon': {}}
+    for layer in layers:
+        path = None
+        for folder in ('base.sc2data', 'Base.SC2Data'):
+            candidate = os.path.join(layer, folder, 'GameData')
+            if os.path.isdir(candidate):
+                path = candidate
+                break
+        if not path:
+            continue
+        for fn in ('UnitData.xml', 'BehaviorData.xml', 'EffectData.xml', 'WeaponData.xml'):
+            p = os.path.join(path, fn)
+            if not os.path.isfile(p):
+                continue
+            for e in ET.parse(p).getroot():
+                if e.tag == 'CUnit' and e.get('id'):
+                    i = e.get('id')
+                    if i not in units:
+                        parent = e.get('parent')
+                        units[i] = list(units.get(parent, [])) if parent else []
+                    merge_behaviors(units[i], e)
+                else:
+                    add_info(store, e)
+    # Keep only stock nodes that can lead to damage or provide behaviour display data.
+    store.pop('weapon')
+    memo = {}
+
+    def damages(kind, name, seen):
+        key = (kind, name.lower())
+        if key in memo:
+            return memo[key]
+        if key in seen:
+            return False
+        d = store.get(kind, {}).get(key[1])
+        if not d:
+            return False
+        seen = seen | {key}
+        result = d.get('tag') == 'CEffectDamage'
+        for ls in d.get('links', {}).values():
+            for k, v in ls:
+                if damages(k, v, seen):
+                    result = True
+        memo[key] = result
+        return result
+
+    compact = {'units': {i: b for i, b in units.items()}, 'behavior': {}, 'effect': {}}
+    for f in ('behavior', 'effect'):
+        for key, d in store[f].items():
+            dm = damages(f, d.get('id', key), frozenset())
+            if f == 'effect' and not dm:
+                continue
+            if f == 'behavior' and not dm and not any(d.get(k) for k in ('Duration', 'InfoIcon', 'Hidden', 'Permanent')):
+                continue
+            x = dict(d)
+            if 'links' in x:
+                x['links'] = {k: [[a, b] for a, b in ls if damages(a, b, frozenset())] for k, ls in x['links'].items()}
+                x['links'] = {k: v for k, v in x['links'].items() if v}
+                if not x['links']:
+                    del x['links']
+            compact[f][key] = x
+    return compact
+
+
+_base_main = main
+
+
+def main():
+    _base_main()
+    ref = sys.argv[1] if len(sys.argv) > 1 else '/workspace/starcraft2/ref'
+    stacks = {name: scan_info(fn(ref)) for name, fn in S.STACK_LAYERS.items()}
+    raw = json.dumps({'note': 'Derived stock unit behaviours, behaviour display fields and damage links; rebuild with tools/scan_command_cards.py.',
+                      'stacks': stacks}, separators=(',', ':'), sort_keys=True).encode()
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode='wb', mtime=0) as g:
+        g.write(raw)
+    with open(INFO_OUT, 'wb') as f:
+        f.write(buf.getvalue())
+    print(', '.join('%s info: %d units' % (k, len(v['units'])) for k, v in stacks.items()))
+
+
 if __name__ == '__main__':
     main()

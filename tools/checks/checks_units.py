@@ -408,6 +408,8 @@ def hero_card_positions(c):
             if not ref: continue
             n += 1
             if [int(r), int(k)] != list(ref):
+                if b.get('Type') == 'Passive' and int(r) == 1:
+                    continue  # GEN-UI-03: passive buttons belong in the second row
                 if compact is None:
                     import checks_command_cards
                     compact = checks_command_cards.compacted_cards(c)

@@ -194,13 +194,17 @@ def check_card_layout(buttons, players, tiers=None):
         for pos, items in by_pos.items():
             occupied.add(pos)
         for (r, c), i, b in main:
+            # GEN-UI-03 dedicates the second row to passive buttons, even when the first row has free slots.
+            if b.get('Type') == 'Passive' and r == 1:
+                continue
             free = [(rr, cc) for rr in range(r) for cc in range(COLS) if (rr, cc) not in occupied]
             if free:
                 out.append(('gap', player, 'button %s is visible at row %d column %d while row %d column %d is free for this player; '
                             'fill the card from the top left for each player' % (label(b), r, c, free[0][0], free[0][1])))
         for (r, c), i, b in main:
             holes = [cc for cc in range(c) if (r, cc) not in occupied]
-            if holes and not any((rr, cc) not in occupied for rr in range(r) for cc in range(COLS)):
+            passive_row = b.get('Type') == 'Passive' and r == 1
+            if holes and (passive_row or not any((rr, cc) not in occupied for rr in range(r) for cc in range(COLS))):
                 out.append(('row-gap', player, 'button %s at row %d column %d leaves column %d empty before it; group the buttons without gaps'
                             % (label(b), r, c, holes[0])))
 
@@ -809,6 +813,9 @@ def _check_files(files, notes, availability, compact=None):
         if overlap_candidates:
             rows.append(('WARN', '%s scripts change availability dynamically and some cards reuse button slots; declare every player\'s visible buttons '
                          'in StarSkillForge/command_cards.json or with COMMAND_CARD_HIDDEN / COMMAND_CARD_VISIBLE in the design note' % RULE))
+    if compact is None:
+        import checks_unit_info_panel
+        rows += checks_unit_info_panel.findings(files, notes, entries, cards, cat)
     if not any(s in ('FAIL', 'WARN') for s, _ in rows):
         rows.append(('PASS', '%s %d command cards checked for %d player/hero view(s)' % (RULE, checked, len(views))))
     return list(dict.fromkeys(rows))

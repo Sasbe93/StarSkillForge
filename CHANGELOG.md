@@ -2,6 +2,9 @@
 
 ## 0.1.0 (unreleased)
 
+- Passive buttons and temporary buff icons (GEN-UI-03, check command_card_layout). Problem: passive abilities could appear as permanent buff icons or in inconsistent command-card rows. Fix: passive abilities are passive buttons in Row 1, buff icons show only active temporary effects, and the command-card check flags misplaced or missing passive buttons and visible permanent buff icons.
+- Damage display in the unit info panel (GEN-UI-04, check command_card_layout). Problem: damage dealt by behaviours, periodic effects or abilities could be missing from the unit info panel. Fix: such units and buildings get a display-only weapon with the matching upgrade-line icon, and the command-card check flags custom damage effects from behaviours that no weapon displays.
+
 - AI base saturation (GEN-AI-24). Problem: the AI could assign many more workers to a base than its mineral line or gas buildings ideally support, and the logs did not show this per base. Fix: surplus workers fill gas and then transfer to another base or a finished expansion, worker production pauses or redirects when all bases are saturated, and log analysis flags any base above ideal for more than about 60 seconds.
 - Allied units make way (MIS-TEAM-02). Problem: idle allied units could block allied units in narrow passages. Fix: enable pushing between allies in both directions with c_allianceIdPushable and the CUnit push priority fields, with a short scripted move-aside for idle blockers as a fallback; units with conflicting orders keep them.
 

@@ -71,6 +71,8 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** morph_actor_creation passes, every warning is fixed or documented, and in-game unit tests assert that an actor exists after each custom morph and build (GEN-MORPH-01).
 - [ ] **BLOCKING:** morph_keeps_unlocks passes, every warning is fixed or documented, and in-game unit tests assert after each actual building morph that the previous building's production, research and tech unlocks still work (GEN-MORPH-02).
 - [ ] **BLOCKING:** command_card_layout passes for every player and hero; each visible command card is compact and ordered by tech tier, and every warning is fixed or documented (GEN-UI-02).
+- [ ] **BLOCKING:** Passive abilities are passive buttons in command-card Row 1; buff icons appear only while temporary effects are active (GEN-UI-03).
+- [ ] **BLOCKING:** Every custom unit or building that deals damage shows it in the weapon slot of the unit info panel, with a display-only weapon where the damage does not come from a weapon (GEN-UI-04).
 - [ ] **BLOCKING:** In maps with allied players, allied pushing is enabled in both directions and idle allied units make way, while units holding position, attacking, gathering or building keep their orders (MIS-TEAM-02).
 - [ ] **BLOCKING:** Every building morph shows a build/morph cocoon or morph animation during the morph; completion and cancellation clean it up (GEN-MORPH-03).
 - [ ] **BLOCKING:** Every custom variant of a known stock object keeps its recognisable silhouette; a side-by-side preview with the stock namesake and its siblings was inspected, and siblings are distinguishable at a glance (GEN-COMPOSE-10).

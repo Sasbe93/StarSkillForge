@@ -90,7 +90,8 @@ Check: effect read from the data (not from the tooltip), sense (a real decision)
 - No two visible buttons on one card share an icon. Helper abilities stay off the card.
 - Button positions follow the stock layout (row 0: Move, Stop, Hold, Patrol, Attack; unit abilities in row 2). Set positions explicitly; do not inherit them from a base of another role.
 - Check the effective command card separately for every player and hero (GEN-UI-02, command_card_layout). Each visible set is compact and ordered by tech tier, especially on shared training and building cards. Declare dynamic or player-specific visibility in StarSkillForge/command_cards.json or the design note.
-- Tooltips must be true: a "throw" ability needs a real missile/projectile visual; an aura needs a visible indicator; a buff must appear in the status bar (`InfoIcon` on the buff).
+- Show passive abilities as Type="Passive" buttons in Row="1". Hide permanent carrier behaviours and show buff icons only for timed effects (GEN-UI-03). Damage from behaviours, periodic effects or abilities needs a display-only weapon in the unit info panel (GEN-UI-04).
+- Tooltips must be true: a "throw" ability needs a real missile/projectile visual; an aura needs a visible indicator; a temporary buff must appear in the status bar while it is active (`InfoIcon` on the buff).
 
 ## 7. Balance versus campaign position
 - Compare the new object with stock units of the same role and supply (HP, armour, DPS, range, cost, speed, energy). Put the table into the design note.

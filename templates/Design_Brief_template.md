@@ -65,5 +65,8 @@ MODEL_VARIANTS: <each variant of a stock object, the stock namesake model it use
 AI_SATURATION: <mineral and gas worker limits per base, transfer to expansions, and worker production when all bases are saturated> (GEN-AI-24)
 ALLIED_MOVEMENT: <how allied players push each other, and any scripted move-aside for idle units; or none> (MIS-TEAM-02)
 
+PASSIVE_ABILITIES: <passive abilities per unit and their Row 1 buttons; declare each hidden passive with PASSIVE_ABILITY if needed> (GEN-UI-03)
+DAMAGE_DISPLAY: <damage from behaviours, periodic effects or abilities and the display-only weapons that show it> (GEN-UI-04)
+
 ## Exceptions
 <!-- Only real, map-specific reasons. Format: RULE_OK: <rule id> - <reason naming places of this map>. At most 3. -->

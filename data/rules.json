@@ -1566,6 +1566,18 @@
     },
     "MIS-TEAM-02": {
       "manual": "Blocking manual review: allied players can push each other in both directions; an in-game test confirms idle allied units make way and units with conflicting orders are preserved."
+    },
+    "GEN-UI-03": {
+      "checks": [
+        "command_card_layout"
+      ],
+      "partial": "The check reads command cards and behaviours attached to units. Hidden passives without an icon or marker must be declared; script-applied behaviours and removal of timed effects in game are reviewed manually."
+    },
+    "GEN-UI-04": {
+      "checks": [
+        "command_card_layout"
+      ],
+      "partial": "The check follows behaviours attached to custom units to custom damage effects. Script-applied damage and the displayed range, period and tooltip are reviewed manually."
     }
   }
 }

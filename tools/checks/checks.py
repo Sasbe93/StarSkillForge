@@ -2100,7 +2100,7 @@ def unittest_display(c):
 import checks_command_cards  # noqa: E402,F401
 
 
-@check('command_card_layout', ['GEN-UI-02'], 'static')
+@check('command_card_layout', ['GEN-UI-02', 'GEN-UI-03', 'GEN-UI-04'], 'static')
 def command_card_layout(c):
     """GEN-UI-02: every player's visible command card is compact and no two visible buttons share a slot."""
     return checks_command_cards.check_map(c)

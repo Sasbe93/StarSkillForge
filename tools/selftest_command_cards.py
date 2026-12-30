@@ -156,9 +156,115 @@ def run_tests(ok):
         ok(good.returncode == 0 and bad_run.returncode == 1,
            'GEN-UI-02 command line reads a map folder and fails a bad card: ' + good.stdout + bad_run.stdout + good.stderr + bad_run.stderr)
 
+    info_tests(ok)
     import inspect, checks as CK, check_mod as CM
     ok('command_card_layout' in CK.REGISTRY, 'GEN-UI-02 is wired into the map checks')
     ok('checks_command_cards' in inspect.getsource(CM.run), 'GEN-UI-02 is called by check_mod.py')
+
+
+def info_fixture(passive_row=1, passive_type='Passive', hidden=True, duration=None, button=True,
+                 damage=False, display=None, weapon_hidden=False, helper=False, carrier_extra=''):
+    icon = 'Assets/Textures/btn-test-passive.dds'
+    carrier = '<CBehaviorBuff id="VSF_Carrier">'
+    if not helper:
+        carrier += '<InfoIcon value="%s"/>' % icon
+    if hidden:
+        carrier += '<InfoFlags index="Hidden" value="1"/>'
+    if duration is not None:
+        carrier += '<Duration value="%s"/>' % duration
+    if damage:
+        carrier += '<Period value="1"/><PeriodicEffect value="VSF_Search"/>'
+    carrier += carrier_extra + '</CBehaviorBuff>'
+    xml = carrier
+    xml += '<CBehaviorBuff id="VSF_Timed"><Duration value="1"/><InfoIcon value="Assets/Textures/btn-test-timed.dds"/></CBehaviorBuff>'
+    if damage:
+        xml += ('<CEffectEnumArea id="VSF_Search"><AreaArray Radius="2" Effect="VSF_Damage"/></CEffectEnumArea>'
+                '<CEffectDamage id="VSF_Damage"><Amount value="5"/></CEffectDamage>')
+    card = '<LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>'
+    if button:
+        card += ('<LayoutButtons Face="VSF_Carrier" Type="%s" Behavior="VSF_Carrier" Row="%d" Column="0"/>'
+                 % (passive_type, passive_row))
+    weapon = ''
+    if display:
+        weapon = '<WeaponArray Link="VSF_Display"/>'
+        xml += ('<CWeaponLegacy id="VSF_Display"><DisplayEffect value="%s"/><Effect value=""/>%s</CWeaponLegacy>'
+                % (display, '<Options index="Hidden" value="1"/>' if weapon_hidden else ''))
+    xml += ('<CUnit id="VSF_PassiveUnit"><AbilArray Link="move"/><BehaviorArray Link="VSF_Carrier"/>'
+            '<BehaviorArray Link="VSF_Timed"/>%s<CardLayouts index="0">%s</CardLayouts></CUnit>' % (weapon, card))
+    return {'Base.SC2Data/GameData/UnitData.xml': ('<Catalog>' + xml + '</Catalog>').encode()}
+
+
+def info_tests(ok):
+    def run(name, files, needle=None, level='FAIL', notes=''):
+        rows = C.check_files(files, notes)
+        relevant = [(s, m) for s, m in rows if s in ('FAIL', 'WARN')]
+        if needle is None:
+            good = not relevant
+        else:
+            good = any(s == level and needle in m for s, m in relevant)
+        ok(good, name + ('' if good else ': ' + repr(relevant[:6])))
+
+    run('GEN-UI-03 hidden permanent carrier, passive button in row 1 and timed buff pass', info_fixture())
+    run('GEN-UI-03 passive button in row 2 fails', info_fixture(passive_row=2), 'passive button VSF_Carrier is in Row 2')
+    run('GEN-UI-03 passive button in row 0 fails', info_fixture(passive_row=0), 'passive button VSF_Carrier is in Row 0')
+    run('GEN-UI-03 visible permanent buff icon fails', info_fixture(hidden=False), 'permanent behaviour VSF_Carrier')
+    run('GEN-UI-03 zero-duration buff icon fails', info_fixture(hidden=False, duration=0), 'permanent behaviour VSF_Carrier')
+    run('GEN-UI-03 timed visible buff icon passes', info_fixture(hidden=False, duration=5, button=False))
+
+    inherited = info_fixture(hidden=False, duration=5, button=False)
+    k = next(iter(inherited))
+    text = inherited[k].decode()
+    text = text.replace('</Catalog>', '<CBehaviorBuff id="VSF_ChildCarrier" parent="VSF_Carrier"><Duration value="0"/></CBehaviorBuff></Catalog>')
+    text = text.replace('<BehaviorArray Link="VSF_Carrier"/>', '<BehaviorArray Link="VSF_ChildCarrier"/>')
+    run('GEN-UI-03 inherited icon on a permanent child fails', {k: text.encode()}, 'permanent behaviour VSF_ChildCarrier')
+
+    missing = info_fixture(button=False)
+    run('GEN-UI-03 hidden passive carrier without a passive button is flagged', missing, 'has no matching passive command-card button', 'WARN')
+    run('GEN-UI-03 visible passive without a passive button fails', info_fixture(button=False, hidden=False),
+        'has no matching passive command-card button')
+    run('GEN-UI-03 active-type button does not replace a passive button', info_fixture(button=True, hidden=False, passive_type='AbilCmd'),
+        'shows it as a non-passive button')
+    run('GEN-UI-03 hidden internal helper needs no passive button', info_fixture(button=False, helper=True))
+    declared = 'PASSIVE_ABILITY: VSF_PassiveUnit :: VSF_Carrier :: VSF_OtherFace\n'
+    run('GEN-UI-03 declared passive without its button fails', info_fixture(button=False, helper=True),
+        'passive ability VSF_Carrier has no matching', notes=declared)
+    run('GEN-UI-03 declared passive with its button passes', info_fixture(helper=True),
+        notes='PASSIVE_ABILITY: VSF_PassiveUnit :: VSF_Carrier :: VSF_Carrier\n')
+
+    removed = info_fixture(button=False, hidden=False)
+    k = next(iter(removed))
+    removed[k] = removed[k].replace(b'<BehaviorArray Link="VSF_Carrier"/>', b'<BehaviorArray Link="VSF_Carrier"/><BehaviorArray index="0" removed="1"/>')
+    run('GEN-UI-03 removed permanent behaviour is not checked', removed)
+
+    run('GEN-UI-03 documented exception passes', info_fixture(button=False, hidden=False),
+        notes='PASSIVE_OK: VSF_PassiveUnit/VSF_Carrier :: this fixture unit is never selectable by players\n')
+
+    child = info_fixture()
+    k = next(iter(child))
+    child[k] = child[k].replace(b'</Catalog>',
+        b'<CUnit id="VSF_PassiveChild" parent="VSF_PassiveUnit"><CardLayouts index="0"><LayoutButtons index="1" removed="1"/></CardLayouts></CUnit></Catalog>')
+    run('GEN-UI-03 child removing an inherited passive button is flagged', child, 'VSF_PassiveChild: passive ability VSF_Carrier', 'WARN')
+
+    stock = {'Base.SC2Data/GameData/UnitData.xml': b'<Catalog><CUnit id="Marine"><CardLayouts index="0"><LayoutButtons Face="Detector" Type="Passive" Row="2" Column="4"/></CardLayouts></CUnit></Catalog>'}
+    rows = C.check_files(stock)
+    ok(any(s == 'FAIL' and 'GEN-UI-03 Marine' in m for s, m in rows), 'GEN-UI-03 passive button added to a stock unit is checked')
+
+    run('GEN-UI-04 periodic damage without a display weapon fails', info_fixture(damage=True), 'leads to damage effect VSF_Damage')
+    run('GEN-UI-04 display-only weapon showing the damage passes', info_fixture(damage=True, display='VSF_Damage'))
+    run('GEN-UI-04 hidden weapon does not display the damage', info_fixture(damage=True, display='VSF_Damage', weapon_hidden=True),
+        'leads to damage effect VSF_Damage')
+    run('GEN-UI-04 weapon displaying another effect fails', info_fixture(damage=True, display='VSF_OtherDamage'),
+        'leads to damage effect VSF_Damage')
+    run('GEN-UI-04 documented damage display exception passes', info_fixture(damage=True),
+        notes='DAMAGE_DISPLAY_OK: VSF_PassiveUnit/VSF_Damage :: this damage is shown by a separate mission interface\n')
+
+    aura = info_fixture(damage=True)
+    k = next(iter(aura))
+    aura[k] = aura[k].replace(b'<CEffectDamage id="VSF_Damage"><Amount value="5"/></CEffectDamage>',
+        b'<CEffectApplyBehavior id="VSF_Damage"><BehaviorLink value="VSF_Applied"/></CEffectApplyBehavior>'
+        b'<CBehaviorBuff id="VSF_Applied"><Duration value="2"/><PeriodicEffect value="VSF_AppliedDamage"/></CBehaviorBuff>'
+        b'<CEffectDamage id="VSF_AppliedDamage"><Amount value="2"/></CEffectDamage>')
+    run('GEN-UI-04 damage through an applied behaviour fails', aura, 'leads to damage effect VSF_AppliedDamage')
 
 
 if __name__ == '__main__':
