@@ -1521,16 +1521,25 @@
       "manual": "Blocking manual delivery item: the unit test map is an isolated arena without melee start, AI opponents, victory or defeat, and it never ends by itself."
     },
     "GEN-TEST-05": {
-      "manual": "Blocking manual delivery item: sequential isolated steps measure every custom unit, building, morph, weapon, ability, upgrade, behaviour and shared mechanic, and conditional mechanics in both states."
+      "manual": "Blocking manual delivery item: isolated checks measure every custom unit, building, morph, weapon, ability, upgrade, behaviour and shared mechanic, and conditional mechanics in both states; GEN-TEST-10 defines their parallel execution."
     },
     "GEN-TEST-06": {
-      "manual": "Blocking manual delivery item: every result compares a measured value with the current expected-values table and is logged to screen, log and bank; no hardcoded PASS; live HUD, final summary and chat commands."
+      "manual": "Blocking manual delivery item: every result compares a measured value with the current expected-values table; full values are logged to log and bank, while the screen shows a compact live HUD, final summary and chat commands (GEN-TEST-09); no hardcoded PASS."
     },
     "GEN-TEST-07": {
       "manual": "Blocking manual delivery item: no opaque observer autotest maps are shipped; AI behaviour is captured through the main map's normal game logs."
     },
     "GEN-TEST-08": {
       "manual": "Blocking manual delivery item: custom burrowed forms and FX attachments have actors that are actually created; unit_actor_wiring on the embedding test map and the mod checks are run, and the in-game test asserts visibility."
+    },
+    "GEN-TEST-09": {
+      "checks": [
+        "unittest_display"
+      ],
+      "partial": "The check reads Galaxy scripts of unit test maps for overlapping dialogs, titles and labels, per-check message output, full measurement text on screen, long lines and unbounded accumulation. Dynamic layouts and relative positions may be unresolved. Contrast, font size and the rendered layout are verified with a screenshot or a layout description in the design note."
+    },
+    "GEN-TEST-10": {
+      "manual": "Blocking manual delivery item: independent unit test checks run simultaneously in isolated arena lanes; checks that change player-wide state use separate staged batches or test players; the test plan states the expected total runtime."
     },
     "GEN-UPGRADE-01": {
       "checks": [

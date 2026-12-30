@@ -106,6 +106,8 @@ Every mod or map build ships an in-game unit test map under GEN-TEST-01; its ass
 
 - Build a separate isolated arena; a normal match with a few phase checks is not a unit test (GEN-TEST-04).
 - Test every custom catalog entry and shared mechanic with measured results, and both states of conditional mechanics (GEN-TEST-05, GEN-TEST-06).
+- Start independent checks at the same time in isolated lanes; separate checks that change player-wide state into staged batches or dedicated test players, and write the expected total runtime into the test plan (GEN-TEST-10).
+- Show a compact, bounded list of check IDs, PASS/FAIL and short labels, with the summary in a separate non-overlapping panel. Keep full measured values in the bank or log and gate the built test map with `python3 tools/checks/checks_unittest_display.py <unit test map> --mod <mod>` (GEN-TEST-09).
 - Gate the build with `python3 tools/checks/check_unittest_coverage.py <mod> --test <unit test map>`. If the embedded mod code was rewritten in the test map, pass the dedicated test script; identical copied mod code is ignored automatically (GEN-TEST-03).
 - Read AI behaviour from the main map's normal game logs instead of shipping a separate opaque observer map (GEN-TEST-07).
 - For mods, run `tools/checks/check_mod.py` and also run `unit_actor_wiring` on the unit test map that embeds the mod. Trace every custom burrowed form and FX attachment to a creation event that actually occurs (GEN-TEST-08).

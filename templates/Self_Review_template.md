@@ -31,3 +31,7 @@ A:
 A:
 14. Which non-obvious mechanics exist (zone-stay, channelling, escorting, conditional drops or caps), and what concrete in-game effect, timer, or line teaches each?
 A:
+15. In the unit test map, are the summary and the compact result list readable at the same time without overlapping, and do full measured values go only to the log or bank (GEN-TEST-09)?
+A:
+16. Do independent unit test checks run in parallel without interfering, and what is the expected total runtime (GEN-TEST-10)?
+A:

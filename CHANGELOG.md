@@ -2,6 +2,9 @@
 
 ## 0.1.0 (unreleased)
 
+- Readable unit test display (GEN-TEST-09, check unittest_display; GEN-TEST-06 updated). Problem: the unit test summary and detailed result text could overlap on screen, and long per-check messages could flood the screen. Fix: the summary and a compact, bounded result list use separate areas, full measured values go only to the log and bank, and a blocking static check fails overlapping panels and verbose per-check output.
+- Parallel unit test checks (GEN-TEST-10; GEN-TEST-04 and GEN-TEST-05 updated). Problem: unit test checks were required to run strictly one after another, which made test runs unnecessarily long. Fix: independent checks run simultaneously in isolated lanes, checks that change player-wide state use separate staged batches or test players, and the test plan states the expected total runtime.
+
 - Contributor skill: review commits against the requested issue fixes. Problem: a review could accept a push because the related issues were closed and commented, without checking the content of the change. Fix: `skills/skillforge-updates/SKILL.md` now requires comparing every change against the requested fix and acceptance criteria of each issue it closes; changes explicitly requested by the issue are not treated as unauthorized weakening.
 
 - Weapon and armor info icons and upgrade effects of custom units (GEN-UPGRADE-01, check upgrade_icons). Problem: custom units could show the default missing weapon icon or an armor icon that does not follow its upgrade line, and attack or armor upgrades could skip custom units, their weapons or their burrowed forms. Fix: a blocking static check fails when a custom weapon or unit actor icon does not belong to an upgrade line, when a level upgrade does not switch the icon, or when the line's upgrade does not raise the custom weapon damage or the armor of the unit and its burrowed forms; unit tests measure icons, damage and armor per level in game.

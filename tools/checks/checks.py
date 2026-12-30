@@ -2087,3 +2087,12 @@ def upgrade_icons(c):
     the attack/armor upgrades of that line raise the custom weapon damage and the unit armor (burrowed forms included),
     unless a UPGRADE_ICON_OK note gives a specific reason. Static only."""
     return checks_upgrade_icons.check_map(c)
+
+
+import checks_unittest_display  # noqa: E402,F401
+
+
+@check('unittest_display', ['GEN-TEST-09'], 'static')
+def unittest_display(c):
+    """GEN-TEST-09: unit test maps show a compact result list and a summary in separate, non-overlapping areas."""
+    return checks_unittest_display.check_map(c)
