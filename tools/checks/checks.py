@@ -2104,3 +2104,11 @@ import checks_command_cards  # noqa: E402,F401
 def command_card_layout(c):
     """GEN-UI-02: every player's visible command card is compact and no two visible buttons share a slot."""
     return checks_command_cards.check_map(c)
+
+import checks_missiles  # noqa: E402,F401
+
+
+@check('missile_data', ['GEN-MISSILE-01'], 'static')
+def missile_data(c):
+    """GEN-MISSILE-01: custom projectiles resolve their missile actor, model, launch unit and attack action."""
+    return checks_missiles.check_map(c)

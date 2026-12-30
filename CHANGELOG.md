@@ -2,6 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
+- Projectile data links (GEN-MISSILE-01, check missile_data). Problem: a projectile model could inherit from a nonexistent model, or a projectile could lack its launch unit or attack-action link, leaving the projectile invisible. Fix: custom projectile models, actors, launch effects and attack actions must resolve to existing entries of the correct catalog, including default AmmoUnit values.
 - Passive buttons and temporary buff icons (GEN-UI-03, check command_card_layout). Problem: passive abilities could appear as permanent buff icons or in inconsistent command-card rows. Fix: passive abilities are passive buttons in Row 1, buff icons show only active temporary effects, and the command-card check flags misplaced or missing passive buttons and visible permanent buff icons.
 - Damage display in the unit info panel (GEN-UI-04, check command_card_layout). Problem: damage dealt by behaviours, periodic effects or abilities could be missing from the unit info panel. Fix: such units and buildings get a display-only weapon with the matching upgrade-line icon, and the command-card check flags custom damage effects from behaviours that no weapon displays.
 

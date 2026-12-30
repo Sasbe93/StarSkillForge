@@ -1578,6 +1578,12 @@
         "command_card_layout"
       ],
       "partial": "The check follows behaviours attached to custom units to custom damage effects. Script-applied damage and the displayed range, period and tooltip are reviewed manually."
+    },
+    "GEN-MISSILE-01": {
+      "checks": [
+        "missile_data"
+      ],
+      "partial": "The check verifies projectile catalog links and inherited defaults. Whether the projectile is visibly drawn is verified in the in-game unit test."
     }
   }
 }

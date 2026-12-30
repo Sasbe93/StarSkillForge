@@ -86,3 +86,4 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] **BLOCKING:** No opaque observer autotest map is shipped; AI behaviour is captured by the main map's normal game logs (GEN-TEST-07).
 - [ ] **BLOCKING:** Custom burrowed forms and custom FX attachments have actors that are actually created; the mod check and unit_actor_wiring on the embedding test map were run (GEN-TEST-08, GEN-CUSTOM-02).
 - [ ] The `upgrade_icons` check in `run_all.py` (maps) and `python3 tools/checks/check_mod.py <mod>` (mods) report no GEN-UPGRADE-01 FAIL; the unit test measures weapon and armor icons and damage and armor at each upgrade level in game (GEN-UPGRADE-01).
+- [ ] **BLOCKING:** Every custom projectile passes `missile_data`: its CModel and CActorMissile parents exist, `CEffectLaunchMissile` AmmoUnit resolves to a unit, and `CActorAction` Missile resolves to the matching missile actor; the projectile was seen in game (GEN-MISSILE-01).
