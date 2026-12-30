@@ -74,6 +74,7 @@ AI_EXPANSION: <stock town locations or cached resource-cluster solver for AI exp
 AI_RESEARCH: <weapon, armor and unit upgrades the AI researches for its units, research buildings and technology requirements> (GEN-AI-27)
 AI_TIMED_LIFE: <timed-life combat units the AI can spawn and how they attack immediately, independently of waves, rallies and defense> (GEN-AI-28)
 ALLIED_MOVEMENT: <how allied players push each other, and any scripted move-aside for idle units; or none> (MIS-TEAM-02)
+PRODUCTION: <producer command for each custom unit, building and morph; one REPLACES: <custom unit> :: <stock unit> line per replaced stock unit; PRODUCE_OK: <unit> :: <reason> only for units intentionally placed or scripted> (GEN-PROD-01)
 
 PASSIVE_ABILITIES: <passive abilities per unit and their Row 1 buttons; declare each hidden passive with PASSIVE_ABILITY if needed> (GEN-UI-03) PASSIVE_OK only for genuine, documented intent. Include custom upgrades and scripted traits.
 CUSTOM_ASSETS: <own button icon, wireframe, group icon, portrait, responses and death sound per custom unit or building; CUSTOM_ASSET_OK only for genuine, documented intent> (GEN-ASSET-01)

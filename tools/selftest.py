@@ -345,6 +345,7 @@ def mutations(c):
     d.update(__import__('selftest_range_indicators').mutations(c, sub, rewrite))  # GEN-RANGE-01 range indicators
     d.update(__import__('selftest_custom_assets').mutations(c, sub, rewrite))  # GEN-ASSET-01 own assets of custom units
     d.update(__import__('selftest_command_cards').mutations(c, sub, rewrite))  # GEN-UI-02 command cards per player
+    d.update(__import__('selftest_producible').mutations(c, sub, rewrite))  # GEN-PROD-01 production through command cards
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     return d
 
@@ -485,6 +486,8 @@ def main():
     try:
         good = os.path.join(tmp, 'good', 'Fixture.SC2Map')
         load(os.path.join(FX, 'good_mission.py')).make().build(good); PV.record_build(good, 'tests/fixtures/good_mission.py')
+        with open(os.path.join(os.path.dirname(good), 'Design_Note.md'), 'w', encoding='utf-8') as fh:
+            fh.write('PRODUCE_OK: VSF_FixtureWarden :: single preplaced story unit that revives after death; the player cannot train another' + chr(10))
         comp = good[:-len('.SC2Map')] + '_components'
         rows = [r for r in __import__('run_all').run(good, ('map',))]
         bad = [r for r in rows if r['status'] == 'FAIL']
@@ -520,6 +523,7 @@ def main():
         __import__('selftest_missiles').run_tests(ok)
         __import__('selftest_ability_requirements').run_tests(ok)
         __import__('selftest_ability_commands').run_tests(ok)
+        __import__('selftest_producible').run_tests(ok)
         __import__('selftest_model_usage').run_tests(ok)
         __import__('selftest_selfcontained').run_tests(ok)
         __import__('selftest_command_cards').run_tests(ok)

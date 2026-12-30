@@ -414,6 +414,8 @@ def run(path):
     out += CTL.mod_findings(files, path)
     import checks_ai_research as CARZ
     out += CARZ.mod_findings(files, path)
+    import checks_producible as CPROD
+    out += CPROD.check_files(CPROD.with_notes(path, files))
     return out
 
 
@@ -669,6 +671,8 @@ def main():
         rows += UTC.rows_for(path, args[i + 1], allowlist=allow)
         import checks_unittest_display as UTD
         rows += UTD.rows_for(args[i + 1], mod=path)
+        import checks_producible as CPROD
+        rows += CPROD.unittest_rows_for(args[i + 1], mod=path)
         import checks_unittest_parallel as UTP
         rows += UTP.rows_for(args[i + 1], mod=path)
     elif '--unittest-allowlist' in args:

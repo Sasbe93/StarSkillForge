@@ -45,6 +45,7 @@ A:
 21. Does a logged game show that the superior AI keeps attacking, retargets destroyed targets and records every hold reason (GEN-AI-26)?
 A:
 21. If the map has allied players, do idle allied units make way without interrupting units that hold position, attack, gather or build (MIS-TEAM-02)?
+    Can every custom unit, building and morph be produced through its real command-card button, are replaced stock units no longer producible, and does the unit test use the real production commands (GEN-PROD-01)?
 A:
 22. Are all passive abilities shown as passive buttons in Row 1, and do buff icons appear only for active temporary effects (GEN-UI-03)? Were inherited buttons that do not apply removed, and does every PASSIVE_OK entry document genuine intent? Does every custom model have its own button icon, wireframe and portrait (GEN-ASSET-01), and do its weapon and armor icons fit its race and attack type (GEN-UPGRADE-01)?
 A:

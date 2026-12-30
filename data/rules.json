@@ -1,6 +1,12 @@
 {
   "note": "Every rule id in docs/rules maps to checks (tools/checks/checks.py) or is manual with a reason. Checked by rules_traceability.",
   "rules": {
+    "GEN-PROD-01": {
+      "checks": [
+        "unit_producible"
+      ],
+      "partial": "The check follows producer command cards, abilities and spawn effects in the final multiplayer stock data and the map data, and reads declared per-player availability and literal or table-based script locks. Undeclared replacements, availability changed dynamically in game and the in-game result still need review."
+    },
     "EDITOR-01": {
       "checks": [
         "editor_structure"

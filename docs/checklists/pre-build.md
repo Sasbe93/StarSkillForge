@@ -55,6 +55,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Custom supply and resource displays are planned to match the stock UI; the shown supply maximum is the minimum of provided supply and the supply limit (GEN-SUPPLY-01).
 - [ ] Every custom morph and build has planned actor creation wiring or verified stock creation terms for each target, and an in-game actor assertion (GEN-MORPH-01).
 - [ ] Every building morph or upgrade is planned to keep the previous building's production, research and tech unlocks, and any moved research has a documented destination (GEN-MORPH-02).
+- [ ] Every custom unit, building and morph has a producer with a command-card button, and every replaced stock unit is listed for removal or locking (GEN-PROD-01).
 - [ ] Every custom unit and building has planned own assets: button icon, wireframe and group icon, portrait, unit responses and death sound (GEN-ASSET-01).
 - [ ] Command cards are planned for each player or hero that can see them, with compact buttons ordered by tech tier (GEN-UI-02). Production and construction buttons use a balanced block over the first two rows (5 as 3+2, 8 as 4+4).
 - [ ] Passive abilities are planned as passive buttons in command-card Row 1, and non-weapon damage has a planned display-only weapon (GEN-UI-03, GEN-UI-04). For cloned units, decide which inherited stock buttons to remove. Include custom upgrades and scripted traits.

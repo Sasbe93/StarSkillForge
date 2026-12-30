@@ -2157,6 +2157,14 @@ def imported_unit_models(c):
     '''Imported unit and building models pass the unit-model animation checks.'''
     return checks_unit_models.check_map(c)
 
+import checks_producible  # noqa: E402,F401
+
+
+@check('unit_producible', ['GEN-PROD-01'], 'static', kinds=('mission', 'ladder', 'mod'))
+def unit_producible(c):
+    """GEN-PROD-01: custom units and buildings are produced through producer command cards; replaced stock units are not producible."""
+    return checks_producible.check_map(c)
+
 import checks_selfcontained  # noqa: E402,F401
 
 
