@@ -40,6 +40,22 @@ def issues(rows):
     return [r for r in rows if r[0] in ('FAIL', 'WARN')]
 
 
+def mutations(c, sub, rewrite):
+    def corrupt():
+        path = os.path.join(c, 'Assets', 'Units', 'VSF_UnitModelFixture.m3')
+        write(path, b'not an M3 model')
+
+    def nonlooping():
+        path = os.path.join(c, 'Assets', 'Units', 'VSF_UnitModelFixture.m3')
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        T._write_real_portrait(C.load_io_m3(), path, [('Stand', 1)], [('Body', 0, 1)])
+
+    out = {'imported unit model cannot be read': ('imported_unit_models', corrupt)}
+    if C.find_m3studio():
+        out['imported unit model does not loop'] = ('imported_unit_models', nonlooping)
+    return out
+
+
 def main():
     io = C.load_io_m3()
     from sc2forge import reader, mpq

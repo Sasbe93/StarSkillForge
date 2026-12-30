@@ -26,6 +26,14 @@ def files(s):
     return {'Base.SC2Data/GameData/AbilData.xml': CAT.encode(), 'MapScript.galaxy': s.encode()}
 
 
+def mutations(c, sub, rewrite):
+    def broken():
+        with open(os.path.join(c, 'MapScript.galaxy'), 'a', encoding='utf-8') as f:
+            f.write(chr(10) + script('UnitIssueOrder(u, OrderTargetingPoint(AbilityCommand("OverlordTransport", 99), p), c_orderQueueReplace);',
+                                    'VSF_InvalidCommandFixture'))
+    return {'transport order uses a nonexistent command index': ('ability_command_indices', broken)}
+
+
 def run_tests(ok):
     import check_mod as CM
     import checks_ability_commands as C

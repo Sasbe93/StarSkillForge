@@ -79,12 +79,24 @@ def check_files(files, notes=''):
     selected = unit_models(files)
     if not selected:
         return [('PASS', RULE + ' no imported unit or building models to check')]
+    # The M3 file signature can be checked even when m3studio is not installed.
+    invalid, readable = [], []
+    for name, data in selected:
+        raw = data if isinstance(data, bytes) else data.encode('utf-8')
+        if raw[:4] in (b'43DM', b'33DM'):
+            readable.append((name, data))
+        else:
+            invalid.append(('FAIL', '%s %s: cannot read model: missing M3 file signature; export the model again' % (RULE, name)))
+    if invalid:
+        if not readable:
+            return invalid
+        selected = readable
     studio = C.find_m3studio()
     if not studio:
-        return [('WARN', '%s %s: not checked because m3studio io_m3.py was not found; set M3STUDIO_DIR and rerun, '
+        return invalid + [('WARN', '%s %s: not checked because m3studio io_m3.py was not found; set M3STUDIO_DIR and rerun, '
                  'or run python3 tools/sc2model/portrait_check.py --unit on this file before delivery' % (RULE, n))
                 for n, _ in selected]
-    out = []
+    out = list(invalid)
     with tempfile.TemporaryDirectory(prefix='unit_models_') as tmp:
         groups = {}
         names = {}
