@@ -36,6 +36,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] AI saturation limits per base and per-base mineral and gas worker logging are planned (GEN-AI-24).
 - [ ] If the map has a custom AI, plan bounded gathering and defense, launches when superior or at maximum supply, retargeting and scouting, and complete attack decision logs (GEN-AI-26).
 - [ ] AI expansions use stock town locations or a resource-cluster solver cached at initialization, with same-level footprints, the standard resource gap and balanced access to every resource (`GEN-AI-25`).
+- [ ] Custom AI researches weapon, armor and unit upgrades for the units it fields, checks current levels, uses all its research buildings and logs outcomes (GEN-AI-27).
 - [ ] Every AI timed-life combat spawn is planned to attack immediately, independently of waves, rallies and defense, and to be re-ordered when idle (`GEN-AI-28`).
 - [ ] Maps with allied players enable pushing between allies, and idle allied units make way (MIS-TEAM-02).
 - [ ] If I use Blender to view, build or measure a model, texture or map, I read the [Blender workflow](../knowledge/blender-workflow.md), chose a Blender version and add-ons that work together, and planned the render time, disk use and target camera aspect.

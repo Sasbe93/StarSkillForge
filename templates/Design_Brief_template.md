@@ -68,6 +68,7 @@ MODE_ASYMMETRY: <optional: model asset path> | <left bone>/<right bone> :: <reas
 AI_SATURATION: <mineral and gas worker limits per base, transfer to expansions, and worker production when all bases are saturated> (GEN-AI-24)
 AI_ATTACK_LIVENESS: <gathering and defense timeouts, superiority and supply-cap launch, retarget and scouting order> (GEN-AI-26)
 AI_EXPANSION: <stock town locations or cached resource-cluster solver for AI expansions; footprint, resource gap, occupancy and fallback> (GEN-AI-25)
+AI_RESEARCH: <weapon, armor and unit upgrades the AI researches for its units, research buildings and technology requirements> (GEN-AI-27)
 AI_TIMED_LIFE: <timed-life combat units the AI can spawn and how they attack immediately, independently of waves, rallies and defense> (GEN-AI-28)
 ALLIED_MOVEMENT: <how allied players push each other, and any scripted move-aside for idle units; or none> (MIS-TEAM-02)
 

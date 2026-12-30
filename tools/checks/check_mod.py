@@ -408,6 +408,8 @@ def run(path):
     out += CAL.mod_findings(files, path)
     import checks_ai_timed_life as CTL
     out += CTL.mod_findings(files, path)
+    import checks_ai_research as CARZ
+    out += CARZ.mod_findings(files, path)
     return out
 
 

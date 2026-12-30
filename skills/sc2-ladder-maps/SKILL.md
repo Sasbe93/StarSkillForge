@@ -27,6 +27,7 @@ When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-A
 - Custom AI armies leave gathering and defense after a bounded time, attack when superior or at maximum supply, retreat only after comparing the whole army, retarget destroyed targets and log decisions (GEN-AI-26).
 
 - AI expansions build the town hall at the intended base spot: same cliff level as the base's minerals and geysers, standard gap and balanced access to all of them; cache bases at initialization and log the choice (GEN-AI-25).
+- Research weapon, armor and unit upgrades for the units the AI fields; check the current level, consider every owned research building and log outcomes (GEN-AI-27).
 - Minerals come first: build gas only after enough workers mine minerals, and refill every gas building that still has gas.
 - Every faction must be able to produce its worker, including workers shared by several factions.
 - Launch repeated waves by army strength, retarget and regroup, finish weakened enemies, and defend only against real threats.
