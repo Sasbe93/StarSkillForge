@@ -270,6 +270,22 @@ def check_files(files, note_texts=()):
     for uid in custom_units:
         if flag(uid, 'NoDraw') and flag(uid, 'Unselectable'):
             continue
+
+        def resolved_flag(name):
+            chain = cat.chain('CUnit', uid)
+            value = 'MISSILE' in cat.parents_to_stock_end('CUnit', uid)
+            for e in reversed(chain):
+                for c in e.findall('FlagArray'):
+                    if c.get('index') == name:
+                        value = c.get('value') == '1'
+            return value
+
+        # Unselectable projectiles drawn only by a missile actor are not units the player selects.
+        missile_actors = [e for (f, i), e in cat.e.items()
+                          if f == 'CActor' and e.tag == 'CActorMissile' and (e.get('unitName') or i) == uid]
+        if (not actors.get(uid) and missile_actors and resolved_flag('Missile')
+                and resolved_flag('Unselectable') and not flag(uid, 'Structure')):
+            continue
         acts = actors.get(uid) or ([uid] if ('CActor', uid) in cat.e else [])
         if not acts:
             # Burrowed forms and alternate forms are shown by the actor of their base unit.

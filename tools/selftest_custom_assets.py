@@ -174,6 +174,22 @@ def run_tests(ok):
             '<CUnit id="VSF_HiddenHelper"><FlagArray index="NoDraw" value="1"/><FlagArray index="Unselectable" value="1"/></CUnit>'
             '<CUnit id="Hydralisk"><LifeMax value="100"/></CUnit>')
         exact('GEN-ASSET-01', 'hidden helper and modified stock unit are not judged', A.check_files(hidden))
+
+        def projectile(flags='', actor='CActorMissile'):
+            f = dict(base)
+            f['Base.SC2Data' + B + 'GameData' + B + 'SelftestProjectile.xml'] = cat(
+                '<CUnit id="VSF_Shot" parent="MISSILE">' + flags + '</CUnit>'
+                '<' + actor + ' id="VSF_Shot" unitName="VSF_Shot"/>')
+            return f
+        exact('GEN-ASSET-01', 'unselectable projectile with a missile actor is not judged', A.check_files(projectile()))
+        for label, f in (
+            ('selectable projectile', projectile('<FlagArray index="Unselectable" value="0"/>')),
+            ('non-missile derived from projectile template', projectile('<FlagArray index="Missile" value="0"/>')),
+            ('projectile with a unit actor', projectile(actor='CActorUnit'))):
+            fails = [m for s, m in A.check_files(f) if s == 'FAIL']
+            ok(any('VSF_Shot:' in m and 'no button icon' in m for m in fails) or
+               (label == 'non-missile derived from projectile template' and any('VSF_Shot:' in m for m in fails)),
+               'GEN-ASSET-01 ' + label + ' still fails' + ('' if fails else ': no failures'))
         noactor = dict(base)
         noactor['Base.SC2Data' + B + 'GameData' + B + 'SelftestHidden.xml'] = cat('<CUnit id="VSF_NoActor" parent="Hydralisk"/>')
         bad('custom unit without actor fails', noactor, 'VSF_NoActor: custom unit has no unit actor')
