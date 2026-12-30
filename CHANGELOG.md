@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Contributor skill: review commits against the requested issue fixes. Problem: a review could accept a push because the related issues were closed and commented, without checking the content of the change. Fix: `skills/skillforge-updates/SKILL.md` now requires comparing every change against the requested fix and acceptance criteria of each issue it closes; changes explicitly requested by the issue are not treated as unauthorized weakening.
+
 - Weapon and armor info icons and upgrade effects of custom units (GEN-UPGRADE-01, check upgrade_icons). Problem: custom units could show the default missing weapon icon or an armor icon that does not follow its upgrade line, and attack or armor upgrades could skip custom units, their weapons or their burrowed forms. Fix: a blocking static check fails when a custom weapon or unit actor icon does not belong to an upgrade line, when a level upgrade does not switch the icon, or when the line's upgrade does not raise the custom weapon damage or the armor of the unit and its burrowed forms; unit tests measure icons, damage and armor per level in game.
 
 - Contributor skill: cross-forge lessons limited to installed forges with write access. Problem: the rule for carrying lessons into other forges did not say that it depends on the other forge being installed in the agent's environment and on the agent having write access there. Fix: the rule applies only to other forges that meet both conditions; in all other forges the agent does nothing, and the engine-fit condition still applies.

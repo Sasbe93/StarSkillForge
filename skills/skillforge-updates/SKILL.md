@@ -65,6 +65,14 @@ Run every command from the repository root. If this skill and the current reposi
 
 14. **Comment on and close the issues.** After the fix is on `main`, post one comment per issue with separate `**Root cause:**` and `**Solution applied:**` paragraphs, the rule IDs, the commit and the tests. Then close every fully solved issue as completed. For a pull request, post the same comment with the PR link, and close the issue after merging or verify that `Fixes #<n>` closed it. If only part is solved, state what remains and leave the issue open. Check the issues again to confirm their final state.
 
+## Reviewing commits and pushes
+
+When reviewing any commit or push, including one by another agent, identify every issue that the change closes or references. Read each issue fully, including its comments, and compare every change in the diff against the requested fix and acceptance criteria of that issue. Checking only that the issue is closed and has a comment is not a review.
+
+- List each requested point and whether the change implements, misses or exceeds it.
+- Correct only deviations from the issue and demonstrable defects. Leave behavior unchanged when the issue explicitly requested it.
+- Never call a change an unauthorized weakening when the issue itself requested that change.
+
 ## Lessons across forges
 
 The rule for carrying a lesson into other forges applies ONLY to those other forges that are installed in your environment (for example as a skill or toolkit) AND that you have write access to. Both conditions are required; check them separately for each other forge. If another forge is not installed in your environment or you have no write access to it, do nothing there. You may optionally mention in your report or pull request which other forge the lesson might fit, but do not try to push to that forge or open a pull request, issue or anything else there. If no other forge meets both conditions, the lesson stays in the forge it came from, and your contribution is still complete.
