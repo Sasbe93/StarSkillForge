@@ -1360,7 +1360,7 @@
       "checks": [
         "ai_economy"
       ],
-      "partial": "In each minute's log, the total number of workers equals the sum of mutually exclusive activity categories. Flag an AI that has more than one worker idle for longer than 10 seconds in two consecutive minutes. ai_economy finds recognized transfers of busy workers to gas without a ratio rule."
+      "partial": "In each minute's log, the total number of workers equals the sum of mutually exclusive activity categories. Flag an AI that has more than one worker idle for longer than 10 seconds in two consecutive minutes. ai_economy finds recognized transfers of busy workers to gas without a ratio rule. Manual script review and a logged test confirm that a reassigned worker carrying resources first returns its cargo to a nearby drop-off before starting the queued gather order."
     },
     "GEN-AI-05": {
       "checks": [

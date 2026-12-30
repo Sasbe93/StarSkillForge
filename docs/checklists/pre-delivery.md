@@ -36,6 +36,7 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 
 - [ ] Every AI faction can produce its worker, and shared units are allowed for every faction that lists them (`ai_unit_permissions`, `GEN-AI-05`).
 - [ ] The AI puts workers on minerals before building gas, adds gas only when existing gas buildings are staffed, refills non-depleted gas buildings without exceeding 3 workers per team building, and keeps workers from sitting idle (`GEN-AI-01` to `GEN-AI-04`). `ai_economy` reports no FAIL.
+- [ ] When the AI reassigns a worker carrying resources to a different resource and a drop-off is nearby, the worker first receives a return-cargo order and then the new gather order as a queued order, so the cargo is delivered (`GEN-AI-04`).
 - [ ] The AI launches repeated waves based on army strength, retargets and regroups after an attack or a retreat; defense ignores harmless units and does not stop the rest of the AI update (`ai_defense_readiness`, `GEN-AI-06` to `GEN-AI-09`). Defense that treats every enemy unit near a hall as a threat is a FAIL unless `AI_DEFENSE_OK` documents the exception.
 - [ ] The AI finishes weakened enemies and does not idle at a staging point for more than 90 seconds when it knows enemy positions and has a sufficient force (`GEN-AI-10` to `GEN-AI-12`).
 - [ ] Every AI team has detection, sends mobile detectors with attacks and builds or sends detection against cloaked and burrowed enemies (`GEN-AI-13` to `GEN-AI-15`).

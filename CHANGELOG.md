@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- AI workers return carried resources before reassignment (GEN-AI-04). Problem: the AI economy rule did not specify how to move a worker that is carrying resources, such as one chased off an extractor with gas, to a different resource. Fix: when a drop-off is nearby, the AI first orders the worker to return its cargo and then queues the new gather order; the delivery checklist includes this review.
+
 - Script-side failure logging (GEN-LOG-01). Problem: a logged map could silently ignore rejected orders, failed spawns, and morphs or research that did not start, or scatter such failures across files. Fix: logged maps write the reason and location of these failures into the same bank log; engine errors, which a bank cannot capture, are checked with the Editor's Trigger Debugger and the per-launch ScriptError.txt and Alerts.txt game logs, and reported in the same analysis.
 
 - Readable unit test display (GEN-TEST-09, check unittest_display; GEN-TEST-06 updated). Problem: the unit test summary and detailed result text could overlap on screen, and long per-check messages could flood the screen. Fix: the summary and a compact, bounded result list use separate areas, full measured values go only to the log and bank, and a blocking static check fails overlapping panels and verbose per-check output.
