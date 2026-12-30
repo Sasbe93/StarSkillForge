@@ -59,7 +59,11 @@ class DB:
         i = el.get('id')
         if f == 'CWeapon' and el.get('effect') and el.find('Effect') is None:
             ET.SubElement(el, 'Effect', {'value': el.get('effect')})
-        self.d[f][i] = _merge(self.d[f][i], el) if i in self.d[f] else el
+        if i in self.d[f] and self.d[f][i] is None:
+            # The compact stock table stores sound ids without XML; an override supplies the first XML entry.
+            self.d[f][i] = el
+        else:
+            self.d[f][i] = _merge(self.d[f][i], el) if i in self.d[f] else el
         (self.stock if stock else self.local)[f].add(i)
 
     def load_stock(self, path=TABLE):

@@ -193,6 +193,28 @@ def run_tests(ok):
     rows = C.check_files(mf, [note])
     ok(not failed(rows), 'GEN-SOUND-01 model-event-only sound with a design note does not fail')
 
+    overrides = ('<CSound id="Marine_AttackLaunch"><Volume value="-3"/></CSound>'
+                 '<CSound id="Marine_AttackLaunch"><Distance value="10"/></CSound>'
+                 '<CSound id="Marine_AttackImpact"><Volume value="-2"/></CSound>')
+    try:
+        files = fixture()
+        files['Base.SC2Data\\GameData\\SoundData.xml'] = ('<Catalog>' + overrides + '</Catalog>').encode()
+        rows = C.check_files(files)
+        ok(not failed(rows) and any('launch Marine_AttackLaunch, impact Marine_AttackImpact' in m for s, m in rows),
+           'GEN-SOUND-01 map SoundData overrides of stock sounds are checked without crashing (%s)' % failed(rows))
+        bad = fixture(impact='Marine_AttackImpcat')
+        bad['Base.SC2Data\\GameData\\SoundData.xml'] = files['Base.SC2Data\\GameData\\SoundData.xml']
+        rows = C.check_files(bad)
+        ok(any('Marine_AttackImpcat' in m for m in failed(rows)),
+           'GEN-SOUND-01 overriding stock sounds does not hide a misspelled sound id')
+        override_db = C.DB(); override_db.load_stock(); override_db.load_files(files)
+        el = override_db.d['CSound']['Marine_AttackLaunch']
+        ok(el is not None and el.find('Volume') is not None and el.find('Distance') is not None
+           and not override_db.is_stock('CSound', 'Marine_AttackLaunch'),
+           'GEN-SOUND-01 repeated overrides retain every overridden field')
+    except Exception as e:
+        ok(False, 'GEN-SOUND-01 stock sound override raised %s: %s' % (type(e).__name__, e))
+
     with tempfile.TemporaryDirectory() as d:
         mp = os.path.join(d, 'Test.SC2Mod')
         gd = os.path.join(mp, 'Base.SC2Data', 'GameData'); os.makedirs(gd)

@@ -2,6 +2,9 @@
 
 ## 0.1.0 (unreleased)
 
+- Placement and placeholder models (GEN-MOD-12b). Problem: an imported model that an actor uses only as PlacementModel or PlaceholderModel was reported as unused. Fix: both fields count as model usage; unused models still fail.
+- Stock sound overrides (GEN-SOUND-01). Problem: the attack sound check crashed when a map or mod overrode a stock sound stored by id only. Fix: the override becomes the first catalog entry and later overrides merge into it; missing and misspelled sounds still fail.
+
 - Known-bad fixtures for ability commands and imported unit models (GEN-MOD-16, GEN-PORTRAIT-01). Problem: the full selftest failed because the two new map checks had no registered known-bad map mutation. Fix: both checks now run against mutated maps, and imported unit models without an M3 file signature fail even when m3studio is not installed.
 - Unit-model checks in the main checks (GEN-PORTRAIT-01, check imported_unit_models). Problem: the unit-model loop check was a standalone command, so the main map and mod checks could pass without checking imported unit models. Fix: both main checks run portrait_check.py --unit on imported unit and building models, keep portrait-only models separate, and report models that could not be checked.
 - Visible burrowing and symmetric mode switches (GEN-MODEL-BURROW-01, GEN-MODEL-SYMMETRY-01). Problem: the documentation told builders to hide burrowed units completely below the ground and called idle variants one-shots; one-sided mode-switch animations were not checked. Fix: burrowed units stay partly visible like stock units, idle variants are documented as loops, symmetric bodies must change symmetrically, and the unit-model check warns about unsuitable burrow poses and asymmetric mirrored bones.

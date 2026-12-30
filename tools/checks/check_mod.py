@@ -561,7 +561,9 @@ def run_map(mod_path, map_path):
         if not delivered and mfiles.get(n) != b: ib.append('%s is not embedded (or differs) in the map' % n); continue
         mids = [el.get('id') for el in mels if el.tag == 'CModel' and any(norm(x.get('value')) == norm(n) for x in el.findall('Model'))]
         if not mids: ib.append('no %s CModel uses %s' % (where, n)); continue
-        if not any(('<Model value="%s"' % mid in mdata) or ('<PortraitModel value="%s"' % mid in mdata) for mid in mids): ib.append('no %s actor uses the model %s (%s)' % (where, mids[0], n))
+        used = {x.get('value') for el in mels if el.tag.startswith('CActor') for x in el.iter()
+                if x.tag in ('Model', 'PortraitModel', 'PlacementModel', 'PlaceholderModel')}
+        if not any(mid in used for mid in mids): ib.append('no %s actor uses the model %s (%s)' % (where, mids[0], n))
         for tex in set(re.findall(rb'Assets[\\/]Textures[\\/][\w\-.]+?\.dds', b)):
             t = tex.decode().replace('/', '\\')
             if t not in src and ('Custom' in t or prefix.rstrip('_') in t): ib.append('%s names texture %s, which is not in the %s' % (n, t, where))
