@@ -2,6 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
+- AI expansion placement (GEN-AI-25, check ai_expansion_placement). Problem: an AI could offset its expansion hall from a single mineral toward home, building on another cliff level and repeating the mistake because the base still appeared free. Fix: expansions use stock town locations or a cached solver that clusters each base's resources, checks the whole footprint's cliff level and resource gap, balances distances to all resources, skips occupied bases and logs decisions; a static check flags the single-resource pattern, and tools/scan_expansion_spots.py evaluates a map offline.
 - Self-contained map deliveries (GEN-PKG-01, check selfcontained_delivery). Problem: delivered maps could ship a separate mod although the player should only copy one map. Fix: delivery ZIPs with a separate mod and maps with non-Blizzard dependencies fail, and the delivery tool checks the finished ZIP.
 - Placement and placeholder models (GEN-MOD-12b). Problem: an imported model that an actor uses only as PlacementModel or PlaceholderModel was reported as unused. Fix: both fields count as model usage; unused models still fail.
 - Stock sound overrides (GEN-SOUND-01). Problem: the attack sound check crashed when a map or mod overrode a stock sound stored by id only. Fix: the override becomes the first catalog entry and later overrides merge into it; missing and misspelled sounds still fail.

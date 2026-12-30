@@ -23,8 +23,9 @@ Every ladder, melee and ranked map shows its own top-down view on the loading sc
 
 ## Custom AI behaviour
 
-When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-23`):
+When planning, building or fixing a custom AI, follow `docs/rules/ai.md` (`GEN-AI-01` to `GEN-AI-25`):
 
+- AI expansions build the town hall at the intended base spot: same cliff level as the base's minerals and geysers, standard gap and balanced access to all of them; cache bases at initialization and log the choice (GEN-AI-25).
 - Minerals come first: build gas only after enough workers mine minerals, and refill every gas building that still has gas.
 - Every faction must be able to produce its worker, including workers shared by several factions.
 - Launch repeated waves by army strength, retarget and regroup, finish weakened enemies, and defend only against real threats.

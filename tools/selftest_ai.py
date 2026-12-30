@@ -230,6 +230,7 @@ def mutations(c, sub, rewrite):
         chk, _, source = CASES[name]
         out[prefix + 'AI: ' + name] = (chk, lambda source=source: rewrite(path, lambda t: t + '\n' + source))
     out.update(__import__('selftest_ai_lessons').mutations(c, rewrite))
+    out.update(__import__('selftest_ai_expansion').mutations(c, rewrite))
     return out
 
 
@@ -242,6 +243,7 @@ def status_matches(rows, expected):
 
 def run_tests(ok):
     __import__('selftest_ai_lessons').run_tests(ok)
+    __import__('selftest_ai_expansion').run_tests(ok)
     import checks as K
     for name, (chk, expected, source) in CASES.items():
         ctx = types.SimpleNamespace(files={'MapScript.galaxy': source.encode('utf-8')}, script=source, manifest={})

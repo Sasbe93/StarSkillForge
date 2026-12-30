@@ -1460,6 +1460,12 @@
       ],
       "partial": "The check warns about missing decision reason codes and fails on recognized event logs that discard events. Completeness of every decision record is verified from a logged game."
     },
+    "GEN-AI-25": {
+      "checks": [
+        "ai_expansion_placement"
+      ],
+      "partial": "The check follows recognized Galaxy data flow from a single resource to a town-hall build or creation order. Occupancy, fallback, caching and logging are verified by review and in a logged game; tools/scan_expansion_spots.py checks terrain and resource geometry offline."
+    },
     "GEN-TEST-01": {
       "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase. Size tests must also cover footprint and placement size, and custom attacking units need a force-attack-on-own-unit test. Every custom morph and build is tested in game for an existing visible unit actor, and custom supply displays are compared with the stock UI. After every custom building morph or upgrade, the tests assert that the previous building's production, research and tech unlocks still work."
     },
