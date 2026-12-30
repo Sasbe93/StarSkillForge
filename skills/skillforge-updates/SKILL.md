@@ -67,7 +67,9 @@ Run every command from the repository root. If this skill and the current reposi
 
 ## Lessons across forges
 
-The three forges cover different engines. A lesson learned in one forge goes into another forge ONLY if that game's engine and editor can actually have the same problem. Before porting, write down one concrete reason per target forge why the problem can occur there (for example: Brood War standard maps have no custom abilities, no trigger logs, no changeable unit size or footprint, no per-unit attack target filters and no changeable attack sounds, so StarCraft II or Warcraft III lessons about these do not belong in BroodSkillForge). Adapt the wording, checks and examples to that engine instead of copying text verbatim. If you cannot judge reliably that a lesson fits, keep it in the forge it came from. A lesson that does not fit the target engine is counterproductive and must not be added.
+The rule for carrying a lesson into other forges applies ONLY to those other forges that are installed in your environment (for example as a skill or toolkit) AND that you have write access to. Both conditions are required; check them separately for each other forge. If another forge is not installed in your environment or you have no write access to it, do nothing there. You may optionally mention in your report or pull request which other forge the lesson might fit, but do not try to push to that forge or open a pull request, issue or anything else there. If no other forge meets both conditions, the lesson stays in the forge it came from, and your contribution is still complete.
+
+The three forges cover different engines. Among the forges that are installed in your environment and to which you have write access, a lesson learned in one forge goes into another forge ONLY if that game's engine and editor can actually have the same problem. Before porting, write down one concrete reason per target forge why the problem can occur there (for example: Brood War standard maps have no custom abilities, no trigger logs, no changeable unit size or footprint, no per-unit attack target filters and no changeable attack sounds, so StarCraft II or Warcraft III lessons about these do not belong in BroodSkillForge). Adapt the wording, checks and examples to that engine instead of copying text verbatim. If you cannot judge reliably that a lesson fits, keep it in the forge it came from. A lesson that does not fit the target engine is counterproductive and must not be added.
 
 ## Pre-push checklist
 
@@ -151,6 +153,7 @@ Keep the comment file outside the repository.
 - **Duplicate rules.** Extend or reference the existing rule by ID instead of restating it.
 - **Abandoned issues.** Every addressed issue needs a comment separating root cause from solution, and must be closed once fully fixed.
 - **Copying lessons across engines.** A rule that fits one game was added to another forge whose engine cannot have that problem.
+- **Carrying lessons into unavailable forges.** A lesson was required or submitted in another forge that is not installed in the agent's environment, or where the agent has no write access.
 - **Weakening to get green CI.** Lowering a threshold or accepting a failure is never a fix.
 
 ## Definition of done
@@ -161,7 +164,7 @@ Keep the comment file outside the repository.
 - Rules have unique IDs, are stored in `docs/rules/`, are traced to their checks, and do not duplicate existing rules.
 - Changelog, checklists, templates, indexes and generated files are consistent with the change.
 - The weakening guard, every command in `.github/workflows/pr-gate.yml`, and the GitHub CI pass.
-- Every lesson ported to another forge has a concrete reason why it applies to that engine and was adapted, not copied verbatim; lessons that may not fit stayed in their own forge.
+- Lessons were carried into other forges only where those forges are installed in the agent's environment and the agent has write access to them; no other forge received a push, pull request or issue. Every lesson ported to another forge has a concrete reason why it applies to that engine and was adapted, not copied verbatim; lessons that may not fit stayed in their own forge.
 - The change was published as authorized by the maintainer, by default through a pull request.
 - The commit subject ends with `(by <agent name>)`; doc headings and rule text carry no agent attribution.
 - The published diff, commits and comments are generic, English and free of private data.
