@@ -54,3 +54,4 @@ generated through `scan_unit_actors.layers`, which reads `ref/gd_extra`; they ho
 not command cards.
 
 stock_unit_assets.json.gz (tools/scan_unit_assets.py) and stock_unit_traits.json.gz (tools/scan_unit_traits.py) are also generated from the clean sdt layers above.
+Pass the reference folder to these scanners as the first argument, or set SC2_REF; the same applies to tools/scan_unit_actors.py.

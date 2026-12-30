@@ -2,7 +2,8 @@
 """Rebuild tools/checks/data/stock_unit_assets.json.gz: derived stock portrait model ids, icon file names, sound ids
 and the stock unit whose death sound each death sound is. No Blizzard file is copied.
 
-  python3 tools/scan_unit_assets.py [/path/to/sc2/ref]
+  python3 tools/scan_unit_assets.py /path/to/sc2/ref
+The reference folder is required: pass it as the first argument or set the SC2_REF environment variable.
 
 Uses the clean stock layers under <ref>/sdt (see tools/checks/data/README.md), never <ref>/gd_extra."""
 import gzip, io, json, os, sys
@@ -20,7 +21,9 @@ def base(p):
 
 
 def main():
-    ref = sys.argv[1] if len(sys.argv) > 1 else '/workspace/starcraft2/ref'
+    ref = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('SC2_REF')
+    if not ref:
+        sys.exit('Pass the SC2 reference folder as the first argument or set SC2_REF.')
     portraits, icons, sounds, death = set(), set(), set(), {}
     actor_fields, sound_files, unit_actor = {}, {}, {}
     layers = []

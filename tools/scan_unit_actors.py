@@ -19,7 +19,8 @@ element without index appends, index="n" edits slot n (attributes not given keep
 the slot (the index stays). Tokens ##unitName## / ##id## in default="1" templates are replaced with the inheriting
 concrete entry's values.
 
-  python3 tools/scan_unit_actors.py /workspace/starcraft2/ref"""
+  python3 tools/scan_unit_actors.py /path/to/sc2/ref
+The reference folder is required: pass it as the first argument or set the SC2_REF environment variable."""
 import os, re, sys, json
 def layers(ref):
     g, s = os.path.join(ref, 'gd_extra'), os.path.join(ref, 'sdt')
@@ -136,7 +137,9 @@ def scan_units(ref):
     return out, sorted(k for k, v in cls.items() if v == 'CAbilAttack'), sorted(k for k, v in cls.items() if v == 'CAbilMove')
 
 def main():
-    ref = sys.argv[1] if len(sys.argv) > 1 else '/workspace/starcraft2/ref'
+    ref = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('SC2_REF')
+    if not ref:
+        sys.exit('Pass the SC2 reference folder as the first argument or set SC2_REF.')
     D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib', 'sc2forge', 'data')
     act = scan_actors(ref)
     json.dump(dict(note='Stock CActorUnit own-unit event slots per stack (events: stack -> slot -> Terms of slots that carry a Send; n_on: merged On array length per stack; names and numbers only). Rebuild with tools/scan_unit_actors.py.',
