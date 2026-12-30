@@ -359,6 +359,25 @@ def world_bounds(objects):
 - State facts about textures, team colour or geometry only after inspecting the exact delivered file.
 - See [sc2-m3-animation-design.md](sc2-m3-animation-design.md) for animation and structural rules.
 
+### Scripting m3studio data
+
+- **Do not call `bpy.ops.wm.read_factory_settings()` before an m3studio import.** Resetting the scene this way can
+  break the subsequent m3studio import. Start a fresh Blender process for each m3studio job, enable and verify the
+  add-on, and remove the recorded default objects afterwards.
+- **Materials are linked by `bl_handle` strings**, not by collection indices or object assignments. Create each entry
+  with `m3studio.shared.m3_item_add(collection, item_name)` so it receives a unique handle. Create texture layers in
+  the armature's `m3_materiallayers` and assign their `bl_handle` values to a standard material's `layer_diff`,
+  `layer_norm` and `layer_spec`. Link each `m3_materialrefs` entry to its material with `mat_type` and
+  `mat_handle` (the material's `bl_handle`). Link a mesh batch in `m3_mesh_batches` to a material reference with
+  `batch.material.handle = matref.bl_handle`. Verify after export that every batch still has its intended material
+  and textures.
+- **Sequences map to animation data through `sequence_transformation_groups`.** In the raw M3, group `i` belongs to
+  sequence `i`, and its `stc_indices` list the indices into `sequence_transformation_collections` (STC). Follow this
+  mapping instead of assuming that sequence `i` uses transformation collection `i`.
+- **Quit every Blender process you started**, on success, on failure and after a timeout. Save needed work first, then
+  flush output and exit. Check by the recorded process IDs that Blender and its virtual display have stopped, and stop
+  any leftover processes of that run; never stop another session's processes.
+
 ## 12. Time, memory and disk budgets
 
 - Render one test frame first. Multiply its time by the planned frame count and decide whether to continue. Run the
@@ -386,4 +405,5 @@ def world_bounds(objects):
 - [ ] Every final image was viewed; no title or caption is cut off; each image has a verdict.
 - [ ] Videos decode, have the expected frames and timing, and are under 25 MB.
 - [ ] Render time and disk use stayed within budget; only the agent's own temporary files were cleaned up.
+- [ ] Every Blender process started for this work, and its virtual display, has quit; no leftover processes remain.
 - [ ] The delivery says that renders are previews and whether the asset was tested in game; unverified points are marked.

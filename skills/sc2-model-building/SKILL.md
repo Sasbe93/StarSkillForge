@@ -107,6 +107,7 @@ When recreating a model, portrait, or animation from a reference video, follow `
 - **Shape corrections:** when the user corrects a shape with a contrasting term (e.g. "X instead of O"), fix the fault **toward the normal shape**; do not exaggerate the opposite. Ask how strong the change should be before rebuilding.
 - **Checks:** never weaken or skip a check to make a model pass. Static checks and Blender renders are **not** in-game proof; say so in the delivery.
 - Building a new look from stock in-game models without importing files (kitbashing): see `skills/sc2-custom-models/SKILL.md`, section "Kitbashing from in-game models". Quality standard for composing without imports: `docs/knowledge/sc2-stock-composition.md` (`GEN-COMPOSE-01`..`09`).
+- Scripting m3studio: avoid `bpy.ops.wm.read_factory_settings()` before an m3studio import, link materials through `bl_handle` strings, follow `sequence_transformation_groups` for animation data, and quit and clean up every Blender process you started (docs/knowledge/blender-workflow.md, section 11).
 
 ## Portrait models
 Quality standard: `docs/knowledge/sc2-portrait-models.md` (`GEN-PORTRAIT-01`..`14`). Static checker: `python3 tools/sc2model/portrait_check.py <Portrait>.m3` (use `--unit` for unit-model `Stand` loop checks). Evidence comes from inspecting stock `HydraliskPortrait.m3`/`ZerglingPortrait.m3` as reference only (never embedded) and in-game crash-isolation testing; the emissive background crash cause below is strongly indicated, not 100 % proven.

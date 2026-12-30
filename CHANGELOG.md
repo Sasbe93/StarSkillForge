@@ -2,6 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
+- Scripting m3studio (Blender workflow). Problem: scripted m3studio work could break the import, lose material links, read the wrong animation data or leave Blender processes running. Fix: the workflow documents scene setup, material links through handle strings, the mapping from sequences to animation collections, and quitting and cleaning up Blender processes.
 - Placement ghosts of composed buildings (GEN-COMPOSE-11). Problem: a composed building's placement ghost could show only the host or the inherited parent building, without the attached parts. Fix: when the ghost must show the finished look, PlacementModel uses one merged model of all visible finished parts and is compared in game.
 - Inherited buttons of cloned units (GEN-UI-03). Problem: cloned units could keep stock buttons that do not apply, and a documented exception could be mistaken for a way to silence the check. Fix: inapplicable inherited buttons must be removed from every form; PASSIVE_OK remains limited to genuine, documented intent, and the existing check is unchanged.
 - Inherited requirements of cloned abilities (GEN-CLONE-01, check inherited_ability_requirements). Problem: a cloned ability could keep a condition tied to the original caster and never work on the new unit. Fix: inherited ability conditions must be reviewed and cleared or replaced when they do not fit; a warning reports retained caster-specific requirements.
