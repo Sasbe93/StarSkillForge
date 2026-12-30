@@ -45,7 +45,7 @@ A:
 A:
 21. If the map has allied players, do idle allied units make way without interrupting units that hold position, attack, gather or build (MIS-TEAM-02)?
 A:
-22. Are all passive abilities shown as passive buttons in Row 1, and do buff icons appear only for active temporary effects (GEN-UI-03)?
+22. Are all passive abilities shown as passive buttons in Row 1, and do buff icons appear only for active temporary effects (GEN-UI-03)? Were inherited buttons that do not apply removed, and does every PASSIVE_OK entry document genuine intent?
 A:
 23. Does every damaging custom unit or building show its damage in the unit info panel's weapon slot (GEN-UI-04)?
 A:

@@ -51,7 +51,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Every custom morph and build has planned actor creation wiring or verified stock creation terms for each target, and an in-game actor assertion (GEN-MORPH-01).
 - [ ] Every building morph or upgrade is planned to keep the previous building's production, research and tech unlocks, and any moved research has a documented destination (GEN-MORPH-02).
 - [ ] Command cards are planned for each player or hero that can see them, with compact buttons ordered by tech tier (GEN-UI-02).
-- [ ] Passive abilities are planned as passive buttons in command-card Row 1, and non-weapon damage has a planned display-only weapon (GEN-UI-03, GEN-UI-04).
+- [ ] Passive abilities are planned as passive buttons in command-card Row 1, and non-weapon damage has a planned display-only weapon (GEN-UI-03, GEN-UI-04). For cloned units, decide which inherited stock buttons to remove.
 - [ ] Every building morph has a planned cocoon or morph animation (GEN-MORPH-03).
 - [ ] Every custom variant of a known stock object names the stock model of its namesake as its base (GEN-COMPOSE-10).
 - [ ] The mod unit test map is planned as an isolated arena without melee start, AI opponents or victory/defeat, with parallel isolated lanes that are cleaned up (GEN-TEST-10); AI behaviour is recorded by the main map's normal logs (GEN-TEST-03, GEN-TEST-04, GEN-TEST-05, GEN-TEST-07).
