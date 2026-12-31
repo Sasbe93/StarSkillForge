@@ -167,9 +167,22 @@ def mission_test_run(c):
         bool(re.search(r'(\w+)\s*=\s*TriggerCreate\s*\(\s*"vsf_MainRun"\s*\)\s*;[^}]*TriggerExecute\s*\(\s*\1\b', script, re.S))
     if not started:
         out.append(F('vsf_MainRun is defined but never started from map init/mission start (no TriggerCreate + TriggerExecute): a MainRun that never runs is a normal controllable mission (MIS-TEST-01)'))
-    if not re.search(r'(?:libNtve_gf_)?CinematicMode\s*\(\s*true', script):
-        out.append(F('MainRun does not block player input (no CinematicMode(true, ...) input lock): camera lock alone leaves a controllable normal mission, not an automated test run (MIS-TEST-01)'))
+    if not re.search(r'(?:libNtve_gf_)?CinematicMode\s*\(\s*true', script) and \
+            not ('CameraLockInput' in script and 'UnitClearSelection' in script):
+        out.append(F('MainRun does not block player input (no CinematicMode(true, ...) or camera-lock plus selection-clear lock): a controllable normal mission is not an automated test run, and the lock must not block the -spoiler chat command (MIS-TEST-01)'))
+    # Spoiler protection: black by default, -spoiler on/off toggles sight (MIS-TEST-01).
+    for cmd in ('-spoiler on', '-spoiler off'):
+        if not re.search(r'TriggerAddEventChatMessage\([^)]*"%s"' % re.escape(cmd), script):
+            out.append(F('MainRun has no %s chat handler: a campaign test run stays black by default and -spoiler on/off toggles sight (MIS-TEST-01)' % cmd))
+    fns = _fns(script)
+    spoiler_fns = {n: b for n, b in fns.items() if 'spoiler' in n.lower() or 'mainblack' in n.lower()}
+    if not any('CinematicFade(false' in b for b in spoiler_fns.values()):
+        out.append(F('MainRun never covers the screen black in its spoiler handling: the automated run (intro included) must not spoil places, events or objectives (MIS-TEST-01)'))
+    if not any('CinematicFade(true' in b for b in spoiler_fns.values()):
+        out.append(F('-spoiler on does not fade the screen back in: the toggle must reveal the map, not only register a chat command (MIS-TEST-01)'))
+    if not any('while' in b and 'Wait(' in b and 'CinematicFade(false' in b for b in spoiler_fns.values()):
+        out.append(F('black cover is not re-applied during the MainRun: a cinematic restore fade-in would uncover the mission mid-run, so a loop must re-cover while spoiler protection is on (MIS-TEST-01)'))
     errs = _galaxy_errors(script)
     if errs:
         out.append(F('test map script does not compile, so no MainRun stage, cinematic or bank log can run in game: %s (MIS-TEST-01)' % '; '.join(errs)))
-    return out or [P('fully automated MainRun on the mission map: %s (stages %s, script compiles, auto-started, input locked)' % (parts[0], ', '.join(stages)))]
+    return out or [P('fully automated MainRun on the mission map: %s (stages %s, script compiles, auto-started, input locked, black by default with -spoiler on/off)' % (parts[0], ', '.join(stages)))]

@@ -15,8 +15,8 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
       doodad clusters, edges look like landscape. Every place named in `PLACES:` reads at a glance (shore, route,
       base, landmark), with clear ground where units walk and build; `place_readability` passes (GEN-DOOD-04).
 - [ ] The MainRun in the delivery ZIP starts automatically with no chat command or manual step and drives opening,
-      do-nothing, objective, event, dialogue, wave and victory stages with PASS/FAIL per stage in a bank log
-      (MIS-TEST-01); I state honestly that running it in game is still the playtest.
+      do-nothing, objective, event, dialogue, wave and victory stages with PASS/FAIL per stage in a bank log,
+      stays black by default with `-spoiler on`/`-spoiler off` toggling sight (MIS-TEST-01); I state honestly that running it in game is still the playtest.
 - [ ] I cannot open the SC2 Editor here: `TEST_IN_EDITOR.txt` in the ZIP tells the user what to check, and my report says so.
 - [ ] `output/<name>/Self_Review.md` answers every question with concrete names, places and times of this map, and admits no shortcut.
 - [ ] My report says honestly what was not tested in game.
