@@ -104,6 +104,8 @@ def place_readability(c):
     if tk > 0.25 * len(ds):
         out.append(F('doodad type %s is %.0f %% of all doodads (limit 25 %%): one repeated prop dominates every place (GEN-DOOD-04)' % (top, 100.0 * tk / len(ds))))
     brief = c.brief() or {}
+    if len(ds) > 650:
+        out.append(F('%d doodads is pile density, not composed places (limit 650): cut scattered props, keep sparse place-specific families and clear routes/bases (GEN-DOOD-04)' % len(ds)))
     if brief:
         places = [p.strip() for p in re.split(r'[;,]', brief.get('PLACES', '')) if len(p.strip()) >= 4]
         if len(places) < 5:
@@ -160,7 +162,8 @@ def mission_test_run(c):
     for marker in ('MAINRUN PASS', 'MAINRUN FAIL', 'BankSave'):
         if marker not in script:
             out.append(F('MainRun script lacks %s: every stage logs PASS/FAIL on screen and to a bank file (MIS-TEST-01)' % marker))
-    stages = [s for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory') if ('mainrun stage ' + s) in script.lower()]
+    stages = [s for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory')
+              if ('mainrun stage ' + s) in script.lower() or ('vsf_mainstage("' + s + '"') in script.lower()]
     if len(stages) < 6:
         out.append(F('MainRun covers only stages %s; it must drive opening, do-nothing, objective, event, dialogue, wave (where the mission has waves) and victory stages (MIS-TEST-01)' % (', '.join(stages) or 'none')))
     started = bool(re.search(r'TriggerExecute\s*\(\s*TriggerCreate\s*\(\s*"vsf_MainRun"', script)) or \
@@ -182,6 +185,18 @@ def mission_test_run(c):
         out.append(F('-spoiler on does not fade the screen back in: the toggle must reveal the map, not only register a chat command (MIS-TEST-01)'))
     if not any('while' in b and 'Wait(' in b and 'CinematicFade(false' in b for b in spoiler_fns.values()):
         out.append(F('black cover is not re-applied during the MainRun: a cinematic restore fade-in would uncover the mission mid-run, so a loop must re-cover while spoiler protection is on (MIS-TEST-01)'))
+    # Visible current-stage display + real assertions (MIS-TEST-01): a counts-only label or a
+    # transient subtitle does not tell the tester what is being tested right now.
+    stage_calls = re.findall(r'vsf_MainStage\s*\(\s*"([a-z-]+)"', script)
+    if len(set(stage_calls) & {'opening','do-nothing','objective','event','dialogue','wave','victory'}) < 6:
+        out.append(F('MainRun does not show the current stage persistently: call vsf_MainStage("<stage>", "<what it proves>") before each stage so the dialog over the black screen names what is being tested now, not only PASS/FAIL totals (MIS-TEST-01)'))
+    stage_fn = _fns(script).get('vsf_MainStage', '')
+    if 'DialogControlSetPropertyAsText' not in stage_fn or 'MAINRUN STAGE' not in stage_fn:
+        out.append(F('vsf_MainStage does not write "MAINRUN STAGE ..." into a dialog control: subtitle messages under the black fade are not a visible stage display (MIS-TEST-01)'))
+    if re.search(r'\w*MainLog\s*\([^,]+,\s*true\s*,', script):
+        out.append(F('a MainRun stage logs PASS with a literal true: every stage must assert measured state (units, counters, objective state, movement), never a constant (MIS-TEST-01)'))
+    if not re.search(r'while[^}]*vsf_MainStage\s*\(\s*"do-nothing"', script, re.S):
+        out.append(F('do-nothing phase shows no progress: update the stage display inside the wait loop (countdown/remaining) so a long wait does not read as nothing being tested (MIS-TEST-01)'))
     errs = _galaxy_errors(script)
     if errs:
         out.append(F('test map script does not compile, so no MainRun stage, cinematic or bank log can run in game: %s (MIS-TEST-01)' % '; '.join(errs)))

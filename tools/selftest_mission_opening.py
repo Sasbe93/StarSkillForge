@@ -61,6 +61,8 @@ def main():
     brief_places = {'PLACES': 'east shore; landing corridor; north nest; centre shrine; west basin; south ford'}
     cases.append(('place mush few types', len(fails(M.place_readability, Ctx(doodads=mush, brief=brief_places))) >= 1))
     cases.append(('place readable many types', not fails(M.place_readability, Ctx(doodads=places, brief=brief_places))))
+    pile = [dict(type='Type%02d' % (i % 36)) for i in range(900)]
+    cases.append(('place pile density many types', any('pile density' in m for m in fails(M.place_readability, Ctx(doodads=pile, brief=brief_places)))))
     cases.append(('place unnamed brief', len(fails(M.place_readability, Ctx(doodads=places, brief={'PLACES': 'somewhere'}))) == 1))
     purpose = ('fully automated MainRun proves opening cover, do-nothing phase, objective flow, every event and dialogue beat, '
                'victory only after positive completion and defeat only under its stated condition')
@@ -73,8 +75,10 @@ def main():
     _orig = _reader.read_map
     _reader.read_map = lambda path: _FakeMap('TriggerAddEventChatMessage(t, c_playerAny, "-testrun", false); UnitKill(u);')
     cases.append(('chat partial test run bad', len(fails(M.mission_test_run, ctx)) >= 3))
-    stages = '\n'.join('    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN STAGE ' + s + '"));'
+    stages = '\n'.join('    vsf_MainStage("' + s + '", "proves ' + s + '");'
                        for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory'))
+    stages = stages.replace('vsf_MainStage("do-nothing", "proves do-nothing");',
+                            'while (waited < 60) { vsf_MainStage("do-nothing", "remaining " + IntToString(60 - waited)); Wait(10.0, c_timeGame); waited += 10; }')
     spoiler_code = ('bool vsf_spoilerOn = false;\ntrigger vsf_trigSpoilerOn;\ntrigger vsf_trigSpoilerOff;\ntrigger vsf_trigMainBlack;\n'
                     'void vsf_MainSpoilerApply () {\n if (vsf_spoilerOn) { CinematicFade(true, 0.5, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false); } else { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); }\n}\n'
                     'bool vsf_MainSpoilerOn (bool testConds, bool runActions) {\n vsf_spoilerOn = true; vsf_MainSpoilerApply(); return true;\n}\n'
@@ -82,7 +86,11 @@ def main():
                     'bool vsf_MainBlackLoop (bool testConds, bool runActions) {\n while (true) { Wait(0.5, c_timeReal); if (!vsf_spoilerOn) { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); } }\n return true;\n}\n'
                     'void vsf_MainSpoilerSetup () {\n vsf_trigSpoilerOn = TriggerCreate("vsf_MainSpoilerOn"); TriggerAddEventChatMessage(vsf_trigSpoilerOn, 1, "-spoiler on", true); vsf_trigSpoilerOff = TriggerCreate("vsf_MainSpoilerOff"); TriggerAddEventChatMessage(vsf_trigSpoilerOff, 1, "-spoiler off", true); vsf_trigMainBlack = TriggerCreate("vsf_MainBlackLoop"); TriggerExecute(vsf_trigMainBlack, true, false); vsf_MainSpoilerApply();\n}\n')
     good_main = ('include "TriggerLibs/NativeLib"\ntrigger vsf_trigMainRun;\nbank vsf_bank;\n' + spoiler_code +
+                 'int vsf_mainLabel = c_invalidDialogControlId;\n'
+                 'void vsf_MainStage (string stage, string detail) {\n'
+                 '    DialogControlSetPropertyAsText(vsf_mainLabel, c_triggerControlPropertyText, PlayerGroupAll(), StringToText("MAINRUN STAGE " + stage + " - " + detail));\n}\n'
                  'bool vsf_MainRun (bool testConds, bool runActions) {\n'
+                 '    int waited; waited = 0;\n'
                  '    vsf_bank = BankLoad("MainRun", 1);\n'
                  '    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);\n' + stages + '\n'
                  '    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN PASS opening MAINRUN FAIL none"));\n'
@@ -90,6 +98,10 @@ def main():
                  'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n')
     _reader.read_map = lambda path: _FakeMap(good_main)
     cases.append(('automated mainrun good', not fails(M.mission_test_run, ctx)))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_MainStage("', 'vsf_MainStageX("'))
+    cases.append(('mainrun counts-only no stage display bad', any('current stage' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main + 'void vsf_Fake () { vsf_MainLog("dialogue", true, "played"); }\n')
+    cases.append(('mainrun literal-true stage bad', any('literal true' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('"-spoiler on"', '"-show"').replace('"-spoiler off"', '"-hide"'))
     cases.append(('mainrun no spoiler toggle bad', any('-spoiler on' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('while (true) { Wait(0.5, c_timeReal); if (!vsf_spoilerOn) { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); } }', 'Wait(0.5, c_timeReal);'))
