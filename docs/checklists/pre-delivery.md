@@ -2,7 +2,7 @@
 
 Tick every line before you hand a map over. The gate checks some lines itself; the rest is your judgement.
 
-- [ ] **BLOCKING:** Every delivery ZIP was opened and contains no separate .SC2Mod or Mods folder; every map, including unit test maps, depends only on Blizzard data (tools/checks/checks_selfcontained.py, GEN-PKG-01).
+- [ ] **BLOCKING:** Every delivery ZIP was opened and contains the mission plus every test artifact declared in the brief (mission test run / MainRun, unit test map) under its declared name; the gate verifies this (`delivery_contents`, MIS-TEST-01). It contains no separate .SC2Mod or Mods folder; every map, including unit test maps, depends only on Blizzard data (tools/checks/checks_selfcontained.py, GEN-PKG-01).
 - [ ] `python3 tools/deliver.py output/<name>/<name>.SC2Map` ends with 0 FAIL. Deliver only the ZIP it writes, and never edit a check to pass.
 - [ ] `python3 tools/selftest.py` exits 0 if you changed a rule or check (the gate runs `rules_traceability` itself).
 - [ ] I played the opening in my head: nothing is done before the first fight, nobody stands

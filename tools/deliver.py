@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """The only delivery path. Runs every check (map, delivery, repository); with 0 FAIL it writes
-output/delivery/<name>_delivery.zip containing the map, top-down render, brief, self-review, provenance record,
-check report and TEST_IN_EDITOR.txt. Exit code 1 and no ZIP on any FAIL.
+output/delivery/<name>_delivery.zip containing the map, every test artifact declared in the brief
+(MISSION_TEST_RUN and any *_TEST_RUN / *_TEST_MAP field, MIS-TEST-01), top-down render, brief,
+self-review, provenance record, check report and TEST_IN_EDITOR.txt. After writing, it verifies the
+ZIP contents against the declarations. Exit code 1 and no new ZIP on any FAIL.
 
   python3 tools/deliver.py output/<name>/<name>.SC2Map"""
-import os, sys, json, zipfile, datetime
+import os, sys, json, re, zipfile, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'checks')); sys.path.insert(0, os.path.join(HERE, 'lib'))
 import run_all
 import checks_selfcontained as CSP
@@ -21,6 +23,23 @@ TEST = """HOW TO TEST {name} (the build box cannot run StarCraft II; these steps
 Report results, screenshots or a replay. Check report: checks_report.json. Proof levels: docs/quality-system.md.
 """
 
+def declared_test_artifacts(d):
+    """Test artifacts declared in Design_Brief.md: any *_TEST_RUN / *_TEST_MAP field whose value
+    starts with a .SC2Map file name (optionally followed by ':: <purpose>'). Returns [(field, filename)]."""
+    p = os.path.join(d, 'Design_Brief.md')
+    if not os.path.exists(p): return []
+    out = []
+    for line in open(p, encoding='utf-8-sig', errors='replace'):
+        m = re.match(r'^([A-Z_]*(?:_TEST_RUN|_TEST_MAP)):\s*(\S+\.SC2Map)\b', line.strip())
+        if m and (m.group(1), os.path.basename(m.group(2))) not in out:
+            out.append((m.group(1), os.path.basename(m.group(2))))
+    return out
+
+def verify_zip_contents(zp, expected):
+    """Names from expected missing in the ZIP at zp (empty list = complete)."""
+    with zipfile.ZipFile(zp) as z: names = set(z.namelist())
+    return [n for n in expected if n not in names]
+
 def main():
     if len(sys.argv) != 2: sys.exit(__doc__)
     mp = sys.argv[1]; name = os.path.basename(mp)[:-len('.SC2Map')]; d = os.path.dirname(os.path.abspath(mp))
@@ -28,6 +47,12 @@ def main():
     if 'selfcontained_delivery' not in {r.get('check') for r in rows}:
         for st, msg in CSP.check(mp):
             rows.append(dict(check='selfcontained_delivery', level='structural', status=st, msg=msg, rules=['GEN-PKG-01']))
+    artifacts = declared_test_artifacts(d)
+    for field, fn in artifacts:
+        if not os.path.exists(os.path.join(d, fn)):
+            rows.append(dict(check='delivery_contents', level='structural', status='FAIL',
+                             msg='declared test artifact %s (%s) not found beside the mission; it must ship inside the delivery ZIP (MIS-TEST-01)' % (fn, field),
+                             rules=['MIS-TEST-01']))
     for r in rows: print('%-4s %-20s [%s] %s' % (r['status'], r['check'], r['level'], r['msg']))
     nf = sum(r['status'] == 'FAIL' for r in rows)
     if nf or not rows:
@@ -38,7 +63,13 @@ def main():
     import tempfile
     fd, tmp = tempfile.mkstemp(prefix='.delivery-', suffix='.zip', dir=outdir); os.close(fd)
     try:
-        write_zip(tmp, mp, name, d, png, rows)
+        write_zip(tmp, mp, name, d, png, rows, artifacts)
+        missing = verify_zip_contents(tmp, [name + '.SC2Map'] + [fn for _, fn in artifacts])
+        print('%-4s %-20s %s' % ('FAIL' if missing else 'PASS', 'delivery_contents',
+              'delivery ZIP is missing declared artifacts: %s (MIS-TEST-01)' % ', '.join(missing) if missing
+              else 'delivery ZIP contains the mission and every declared test artifact: %s' % (', '.join(fn for _, fn in artifacts) or 'none declared')))
+        if missing:
+            print('\nDELIVERY REFUSED: declared artifacts missing from the ZIP.'); sys.exit(1)
         pkg = CSP.check(tmp)
         for st, msg in pkg: print('%-4s %-20s %s' % (st, 'selfcontained_delivery', msg))
         if not pkg or any(st == 'FAIL' for st, _ in pkg):
@@ -52,12 +83,15 @@ def main():
         if os.path.exists(tmp): os.remove(tmp)
     print('\nDELIVERED: %s (0 FAIL, %d checks). Static and structural passes only - the user must test in the editor and in game.' % (os.path.abspath(zp), len(rows)))
 
-def write_zip(zp, mp, name, d, png, rows):
+def write_zip(zp, mp, name, d, png, rows, artifacts=()):
     with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
-        z.write(mp, name + '.SC2Map'); z.write(png, name + '_topdown.png')
+        z.write(mp, name + '.SC2Map')
+        for _, fn in artifacts: z.write(os.path.join(d, fn), fn)
+        z.write(png, name + '_topdown.png')
         for f in ('Design_Brief.md', 'Self_Review.md'): z.write(os.path.join(d, f), f)
         z.write(PV.ledger_path(mp), name + '.provenance.json')
         z.writestr('checks_report.json', json.dumps(rows, indent=1))
-        z.writestr('TEST_IN_EDITOR.txt', TEST.format(name=name))
+        extra = ''.join('\nDeclared test artifact in this ZIP: %s - copy it into Maps/ too and run it as declared in Design_Brief.md.' % fn for _, fn in artifacts)
+        z.writestr('TEST_IN_EDITOR.txt', TEST.format(name=name) + extra + '\n')
 
 if __name__ == '__main__': main()

@@ -3,6 +3,9 @@
 import os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'checks')); sys.path.insert(0, os.path.join(HERE, 'lib'))
 import checks_mission_opening as M
+sys.path.insert(0, HERE)
+import deliver as D
+import zipfile
 
 class Ctx:
     def __init__(self, script='', units=(), brief=None, source='custom', body='A chapter place with a clear conflict and mood.'):
@@ -58,6 +61,18 @@ def main():
     open(os.path.join(ctx.dir, 'Map_TestRun.SC2Map'), 'wb').write(b'x')
     cases.append(('test run good', not fails(M.mission_test_run, ctx)))
     cases.append(('test run absent', len(fails(M.mission_test_run, Ctx())) == 1))
+    # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).
+    d = tempfile.mkdtemp()
+    open(os.path.join(d, 'Design_Brief.md'), 'w').write(
+        'MISSION_TEST_RUN: Map_TestRun.SC2Map :: purpose\nUNIT_TEST_MAP: Map_UnitTest.SC2Map\nUNIT_TEST_RUNTIME: 5 minutes\n')
+    arts = D.declared_test_artifacts(d)
+    cases.append(('declared artifacts parsed generally', arts == [('MISSION_TEST_RUN', 'Map_TestRun.SC2Map'), ('UNIT_TEST_MAP', 'Map_UnitTest.SC2Map')]))
+    zp = os.path.join(d, 'out.zip')
+    with zipfile.ZipFile(zp, 'w') as z: z.writestr('Map.SC2Map', 'x')
+    cases.append(('zip missing declared test run detected', D.verify_zip_contents(zp, ['Map.SC2Map', 'Map_TestRun.SC2Map']) == ['Map_TestRun.SC2Map']))
+    with zipfile.ZipFile(zp, 'w') as z:
+        z.writestr('Map.SC2Map', 'x'); z.writestr('Map_TestRun.SC2Map', 'x'); z.writestr('Map_UnitTest.SC2Map', 'x')
+    cases.append(('zip with declared artifacts complete', D.verify_zip_contents(zp, ['Map.SC2Map'] + [fn for _, fn in arts]) == []))
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases: print(('PASS ' if ok else 'FAIL ') + n)
     print('selftest_mission_opening: %d FAIL of %d' % (len(bad), len(cases)))
