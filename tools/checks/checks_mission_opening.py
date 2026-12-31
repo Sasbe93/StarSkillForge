@@ -226,8 +226,13 @@ def mission_test_run(c):
     # while loop without a Wait or a progressing counter can spin forever (e.g. repeatedly
     # killing the first entry of a unit group while any member is alive) and freeze the run
     # mid-stage; a summary rewritten after every stage then masquerades as a complete result.
-    for m in re.finditer(r'while\s*\(.*\)\s*\{', main_fn):
+    for m in re.finditer(r'while\s*\(', main_fn):
         depth, i = 1, m.end()
+        while i < len(main_fn) and depth:
+            depth += {'(': 1, ')': -1}.get(main_fn[i], 0); i += 1
+        while i < len(main_fn) and main_fn[i] in ' \t\n': i += 1
+        if i >= len(main_fn) or main_fn[i] != '{': continue
+        depth, i = 1, i + 1
         while i < len(main_fn) and depth:
             depth += {'{': 1, '}': -1}.get(main_fn[i], 0); i += 1
         body = main_fn[m.end():i - 1]
@@ -239,7 +244,7 @@ def mission_test_run(c):
         out.append(F('MainRun summary is rewritten after every stage: a stalled run then shows a green-looking summary over partial stages - write the summary once, after the last stage, with true totals over all stages (MIS-TEST-01)'))
     if '"summary"' not in main_fn:
         out.append(F('MainRun never writes a final summary after its last stage: the bank log must end with true PASS/FAIL totals over every stage, objective steps, defeat and victory included (MIS-TEST-01)'))
-    for m in re.finditer(r'DialogCreate\(\s*\d+\s*,\s*\d+\s*,\s*c_anchorTop\s*,\s*(-?\d+)\s*,\s*(-?\d+)', script):
+    for m in re.finditer(r'mainDialog\s*=\s*DialogCreate\(\s*\d+\s*,\s*\d+\s*,\s*c_anchorTop\s*,\s*(-?\d+)\s*,\s*(-?\d+)', script, re.I):
         if int(m.group(2)) < 100:
             out.append(F('MainRun stage dialog is anchored at the top centre over the mission counter panels: place it clear of mission UI (below the counter stack) so stage text and counters do not overlap (MIS-TEST-01)'))
             break
