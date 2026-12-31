@@ -79,7 +79,7 @@ def main():
                        for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory'))
     stages = stages.replace('vsf_MainStage("do-nothing", "proves do-nothing");',
                             'while (waited < 60) { vsf_MainStage("do-nothing", "remaining " + IntToString(60 - waited)); Wait(10.0, c_timeGame); waited += 10; }')
-    spoiler_code = ('bool vsf_spoilerOn = false;\ntrigger vsf_trigSpoilerOn;\ntrigger vsf_trigSpoilerOff;\ntrigger vsf_trigMainBlack;\n'
+    spoiler_code = ('int vsf_mainDialog = DialogCreate(1100, 120, c_anchorTop, 0, 150, false);\n' + 'bool vsf_spoilerOn = false;\ntrigger vsf_trigSpoilerOn;\ntrigger vsf_trigSpoilerOff;\ntrigger vsf_trigMainBlack;\n'
                     'void vsf_MainSpoilerApply () {\n if (vsf_spoilerOn) { CinematicFade(true, 0.5, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false); } else { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); }\n}\n'
                     'bool vsf_MainSpoilerOn (bool testConds, bool runActions) {\n vsf_spoilerOn = true; vsf_MainSpoilerApply(); return true;\n}\n'
                     'bool vsf_MainSpoilerOff (bool testConds, bool runActions) {\n vsf_spoilerOn = false; vsf_MainSpoilerApply(); return true;\n}\n'
@@ -98,7 +98,7 @@ def main():
                  '    vsf_bank = BankLoad("MainRun", 1);\n'
                  '    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);\n' + stages + '\n'
                  '    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN PASS opening MAINRUN FAIL none log: Documents\\\\StarCraft II\\\\Accounts\\\\<account>\\\\<region>\\\\Banks\\\\<author-id>\\\\MainRun.SC2Bank"));\n'
-                 '    BankSave(vsf_bank);\n    return true;\n}\n'
+                 '    BankValueSetFromString(vsf_bank, "MainRun", "summary", "MAINRUN PASS 7 FAIL 0");\n    BankSave(vsf_bank);\n    return true;\n}\n'
                  'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n')
     _reader.read_map = lambda path: _FakeMap(good_main)
     cases.append(('automated mainrun good', not fails(M.mission_test_run, ctx)))
@@ -122,6 +122,14 @@ def main():
     cases.append(('mainrun bank name only no log location bad', any('log location' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('Wait(10.0, c_timeGame); waited += 10;', 'Wait(60.0, c_timeGame); waited += 60;'))
     cases.append(('mainrun long real-time wait bad', any('stage-drive fluidly' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('BankValueSetFromString(vsf_bank, "MainRun", "summary"', 'while (UnitGroupCount(waveGroup, c_unitCountAlive) > 0) { UnitKill(UnitGroupUnit(waveGroup, 1)); }\n    BankValueSetFromString(vsf_bank, "MainRun", "summary"', 1))
+    cases.append(('mainrun unbounded kill loop freeze bad', any('unbounded while loop' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('BankSave(vsf_bank);\n}\nvoid vsf_MainStage', 'BankValueSetFromString(vsf_bank, "MainRun", "summary", "MAINRUN PASS 1 FAIL 0"); BankSave(vsf_bank);\n}\nvoid vsf_MainStage'))
+    cases.append(('mainrun intermediate summary bad', any('rewritten after every stage' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('BankValueSetFromString(vsf_bank, "MainRun", "summary", "MAINRUN PASS 7 FAIL 0");\n    ', ''))
+    cases.append(('mainrun no final summary bad', any('never writes a final summary' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('c_anchorTop, 0, 150', 'c_anchorTop, 0, 10'))
+    cases.append(('mainrun dialog overlaps counter bad', any('counter panels' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = _orig
     type_only = GOOD_SCRIPT + 'bool vsf_Count (bool testConds, bool runActions) { int left = UnitGroupCount(UnitGroup("SporeCrawler", 2, RegionEntireMap(), UnitFilter(0, 0, 0, 0), 0), c_unitCountAlive); if (vsf_targetsKilled >= 3 && left <= 0) { return true; } return true; }\n'
     five = [unit('SporeCrawler', 10 + i * 4, 40) for i in range(5)]
