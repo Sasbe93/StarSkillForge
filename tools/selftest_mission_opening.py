@@ -86,14 +86,18 @@ def main():
                     'bool vsf_MainBlackLoop (bool testConds, bool runActions) {\n while (true) { Wait(0.5, c_timeReal); if (!vsf_spoilerOn) { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); } }\n return true;\n}\n'
                     'void vsf_MainSpoilerSetup () {\n vsf_trigSpoilerOn = TriggerCreate("vsf_MainSpoilerOn"); TriggerAddEventChatMessage(vsf_trigSpoilerOn, 1, "-spoiler on", true); vsf_trigSpoilerOff = TriggerCreate("vsf_MainSpoilerOff"); TriggerAddEventChatMessage(vsf_trigSpoilerOff, 1, "-spoiler off", true); vsf_trigMainBlack = TriggerCreate("vsf_MainBlackLoop"); TriggerExecute(vsf_trigMainBlack, true, false); vsf_MainSpoilerApply();\n}\n')
     good_main = ('include "TriggerLibs/NativeLib"\ntrigger vsf_trigMainRun;\nbank vsf_bank;\n' + spoiler_code +
-                 'int vsf_mainLabel = c_invalidDialogControlId;\n'
+                 'int vsf_mainLabel = c_invalidDialogControlId;\nint vsf_mainSeq = 0;\n'
+                 'void vsf_MainLog (string stage, bool ok, string detail) {\n'
+                 '    vsf_mainSeq += 1;\n'
+                 '    BankValueSetFromString(vsf_bank, "MainRun", IntToString(vsf_mainSeq) + "-" + stage, "MAINRUN PASS " + stage + " " + detail);\n'
+                 '    BankSave(vsf_bank);\n}\n'
                  'void vsf_MainStage (string stage, string detail) {\n'
                  '    DialogControlSetPropertyAsText(vsf_mainLabel, c_triggerControlPropertyText, PlayerGroupAll(), StringToText("MAINRUN STAGE " + stage + " - " + detail));\n}\n'
                  'bool vsf_MainRun (bool testConds, bool runActions) {\n'
                  '    int waited; waited = 0;\n'
                  '    vsf_bank = BankLoad("MainRun", 1);\n'
                  '    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);\n' + stages + '\n'
-                 '    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN PASS opening MAINRUN FAIL none"));\n'
+                 '    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN PASS opening MAINRUN FAIL none log: Documents\\\\StarCraft II\\\\Accounts\\\\<account>\\\\<region>\\\\Banks\\\\<author-id>\\\\MainRun.SC2Bank"));\n'
                  '    BankSave(vsf_bank);\n    return true;\n}\n'
                  'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n')
     _reader.read_map = lambda path: _FakeMap(good_main)
@@ -112,7 +116,18 @@ def main():
     cases.append(('mainrun never started bad', any('never started' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);', 'CameraLockInput(1, true);'))
     cases.append(('mainrun camera lock only bad', any('does not block player input' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('IntToString(vsf_mainSeq) + "-" + stage', 'stage'))
+    cases.append(('mainrun bare stage bank key bad', any('bare stage name' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('.SC2Bank', ''))
+    cases.append(('mainrun bank name only no log location bad', any('log location' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('Wait(10.0, c_timeGame); waited += 10;', 'Wait(60.0, c_timeGame); waited += 60;'))
+    cases.append(('mainrun long real-time wait bad', any('stage-drive fluidly' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = _orig
+    type_only = GOOD_SCRIPT + 'bool vsf_Count (bool testConds, bool runActions) { int left = UnitGroupCount(UnitGroup("SporeCrawler", 2, RegionEntireMap(), UnitFilter(0, 0, 0, 0), 0), c_unitCountAlive); if (vsf_targetsKilled >= 3 && left <= 0) { return true; } return true; }\n'
+    five = [unit('SporeCrawler', 10 + i * 4, 40) for i in range(5)]
+    cases.append(('objective type-only counting bad', any('unit type alone' in m for m in fails(M.objective_guard, Ctx(type_only, units=five)))))
+    identity = type_only.replace('vsf_Count', 'vsf_ObjectiveColoniesLeft')
+    cases.append(('objective identity counting good', not any('unit type alone' in m for m in fails(M.objective_guard, Ctx(identity, units=five)))))
     cases.append(('test run absent', len(fails(M.mission_test_run, Ctx())) == 1))
     # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).
     d = tempfile.mkdtemp()

@@ -68,7 +68,19 @@ def objective_guard(c):
                 out.append(F('%s can fire %s from an empty remaining-count before targets are registered; arm objectives only after a known non-empty setup and require positive completion (MIS-OBJ-03)' % (name, kind.lower())))
             elif not guarded and not empty:
                 out.append(F('%s fires %s without an armed/setup guard or positive completion proof (MIS-OBJ-03)' % (name, kind.lower())))
-    return out or [P('victory/defeat guarded by armed objectives and positive completion')]
+    # Objective identity (MIS-OBJ-03): counting targets by unit type alone miscounts when the
+    # same type also stands as non-objective content (base static defence, waves): arming then
+    # fails and victory stays unreachable while those units live. Count the placed objective
+    # units by identity (position/unit set/dedicated type), one set for arming/counter/victory.
+    if not re.search(r'IsObjective|Objective\w*Left|objectiveUnits|ObjectiveUnit', s):
+        for typ, pid in re.findall(r'UnitGroup\(\s*"(\w+)"\s*,\s*(\d+)\s*,\s*RegionEntireMap', s):
+            placed = sum(1 for u in c.units if u['type'] == typ and u['player'] == pid)
+            nums = [int(n) for n in re.findall(r'(?:Killed|killed|Destroyed|destroyed)\w*\s*>=\s*(\d+)', s)]
+            nums += [int(n) for n in re.findall(r'c_unitCountAlive\)\s*==\s*(\d+)', s)]
+            if nums and placed > max(nums):
+                out.append(F('objective targets counted by unit type alone: %d %s placed for player %s but the objective expects %d; same-type non-objective units inflate the count, arming fails and victory is unreachable - count the placed objective units by identity (position/unit set/dedicated type) for arming, counter and victory (MIS-OBJ-03)' % (placed, typ, pid, max(nums))))
+                break
+    return out or [P('victory/defeat guarded by armed objectives and positive completion, targets counted by identity')]
 
 @check('enemy_bases_preplaced', ['MIS-BASE-02'], 'static', kinds=('mission',))
 def enemy_bases_preplaced(c):
@@ -197,6 +209,19 @@ def mission_test_run(c):
         out.append(F('a MainRun stage logs PASS with a literal true: every stage must assert measured state (units, counters, objective state, movement), never a constant (MIS-TEST-01)'))
     if not re.search(r'while[^}]*vsf_MainStage\s*\(\s*"do-nothing"', script, re.S):
         out.append(F('do-nothing phase shows no progress: update the stage display inside the wait loop (countdown/remaining) so a long wait does not read as nothing being tested (MIS-TEST-01)'))
+    # Fluid stage-drive + complete log (MIS-TEST-01): events/waves/objective steps are driven
+    # immediately in sequence, not in mission real time; repeated stages keep unique bank keys;
+    # the visible log location is the .SC2Bank file path, not only the bank name.
+    main_fn = _fns(script).get('vsf_MainRun', '')
+    long_waits = [float(w) for w in re.findall(r'Wait\(([0-9.]+),', main_fn) if float(w) > 10.0]
+    if long_waits:
+        out.append(F('MainRun waits %.0f s in one stage: stage-drive fluidly - trigger events, waves and objective steps immediately, compress do-nothing/travel/timers (drive, teleport or fast-forward) and keep every MainRun wait at 10 s or less so every stage reaches the log (MIS-TEST-01)' % max(long_waits)))
+    if re.search(r'BankValueSetFromString\([^,]+,\s*"[^"]+",\s*(?:stage|name)\s*,', script):
+        out.append(F('MainRun bank key is the bare stage name: repeated stages (objective 1-3, event, wave) overwrite each other and log lines are lost - use a unique sequence key per stage instance, cleared at start and saved incrementally (MIS-TEST-01)'))
+    if not re.search(r'BankValueSetFromString\([^;]*(?:Seq|seq|Index|index|Counter|counter)', script):
+        out.append(F('MainRun bank log has no unique sequence key: every stage instance needs its own key so no PASS/FAIL line overwrites another (MIS-TEST-01)'))
+    if '.SC2Bank' not in script or 'Documents' not in script or 'Banks' not in script:
+        out.append(F('MainRun shows only a bank name, not the log location: state <BankName>.SC2Bank under Documents\\StarCraft II\\Accounts\\<account>\\<region>\\Banks\\<author-id>\\ in the stage dialog and delivery notes (MIS-TEST-01)'))
     errs = _galaxy_errors(script)
     if errs:
         out.append(F('test map script does not compile, so no MainRun stage, cinematic or bank log can run in game: %s (MIS-TEST-01)' % '; '.join(errs)))
