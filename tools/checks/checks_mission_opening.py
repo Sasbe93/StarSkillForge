@@ -1,7 +1,7 @@
 """Story opening, objective arming, preplaced enemy bases, readable places and mission test run checks
 (MIS-SD-05, MIS-SD-06, MIS-OBJ-03, MIS-BASE-02, GEN-DOOD-04, MIS-TEST-01). Static only; the mission
 test run itself is played in game."""
-import collections, math, os, re
+import collections, math, os, re, subprocess, tempfile
 from checks import check, P, F, TOWNHALLS, WORKERS
 
 STRUCTURES = {'SpawningPool','RoachWarren','HydraliskDen','EvolutionChamber','SpineCrawler','SporeCrawler',
@@ -110,6 +110,27 @@ def place_readability(c):
             out.append(F('brief PLACES names %d places (need 5+ named places with landmark/route/base identity, e.g. shore, corridor, nest): terrain must read as places, not scattered decoration (GEN-DOOD-04)' % len(places)))
     return out or [P('%d doodad types, top type %s %.0f %%, named places declared' % (len(cnt), top, 100.0 * tk / len(ds)))]
 
+
+def _galaxy_errors(script):
+    """Compile a test artifact script with the same Galaxy checker as the mission map (MIS-TEST-01).
+    Marker strings in a script that does not compile prove nothing: in game the whole script never runs."""
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    plax = os.environ.get('VSF_PLAXTONY') or os.path.join(root, 'external', 'plaxtony', 'node_modules', 'plaxtony')
+    libs = os.environ.get('VSF_TRIGGERLIBS') or os.path.join(root, 'external', 'TriggerLibs')
+    if not (os.path.isdir(plax) and os.path.isdir(libs)):
+        return ['Galaxy checker not installed']
+    with tempfile.NamedTemporaryFile('w', suffix='.galaxy', delete=False) as t:
+        t.write(script); name = t.name
+    try:
+        r = subprocess.run(['node', os.path.join(root, 'tools', 'checks', 'galaxy', 'gcheck.js'), plax, libs, name],
+                           capture_output=True, text=True, timeout=300)
+    finally:
+        os.unlink(name)
+    errs = [l for l in r.stdout.splitlines() if ' ERROR ' in l]
+    if r.returncode != 0 or errs:
+        return errs[:6] or [r.stderr[-300:]]
+    return []
+
 @check('mission_test_run', ['MIS-TEST-01'], 'static', scope='delivery', kinds=('mission',))
 def mission_test_run(c):
     brief = c.brief() or {}; spec = brief.get('MISSION_TEST_RUN', '')
@@ -142,4 +163,13 @@ def mission_test_run(c):
     stages = [s for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory') if ('mainrun stage ' + s) in script.lower()]
     if len(stages) < 6:
         out.append(F('MainRun covers only stages %s; it must drive opening, do-nothing, objective, event, dialogue, wave (where the mission has waves) and victory stages (MIS-TEST-01)' % (', '.join(stages) or 'none')))
-    return out or [P('fully automated MainRun on the mission map: %s (stages %s)' % (parts[0], ', '.join(stages)))]
+    started = bool(re.search(r'TriggerExecute\s*\(\s*TriggerCreate\s*\(\s*"vsf_MainRun"', script)) or \
+        bool(re.search(r'(\w+)\s*=\s*TriggerCreate\s*\(\s*"vsf_MainRun"\s*\)\s*;[^}]*TriggerExecute\s*\(\s*\1\b', script, re.S))
+    if not started:
+        out.append(F('vsf_MainRun is defined but never started from map init/mission start (no TriggerCreate + TriggerExecute): a MainRun that never runs is a normal controllable mission (MIS-TEST-01)'))
+    if not re.search(r'(?:libNtve_gf_)?CinematicMode\s*\(\s*true', script):
+        out.append(F('MainRun does not block player input (no CinematicMode(true, ...) input lock): camera lock alone leaves a controllable normal mission, not an automated test run (MIS-TEST-01)'))
+    errs = _galaxy_errors(script)
+    if errs:
+        out.append(F('test map script does not compile, so no MainRun stage, cinematic or bank log can run in game: %s (MIS-TEST-01)' % '; '.join(errs)))
+    return out or [P('fully automated MainRun on the mission map: %s (stages %s, script compiles, auto-started, input locked)' % (parts[0], ', '.join(stages)))]

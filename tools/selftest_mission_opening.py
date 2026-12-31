@@ -73,9 +73,23 @@ def main():
     _orig = _reader.read_map
     _reader.read_map = lambda path: _FakeMap('TriggerAddEventChatMessage(t, c_playerAny, "-testrun", false); UnitKill(u);')
     cases.append(('chat partial test run bad', len(fails(M.mission_test_run, ctx)) >= 3))
-    stages = '\n'.join('MAINRUN STAGE ' + s for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory'))
-    _reader.read_map = lambda path: _FakeMap('bool vsf_MainRun () { %s MAINRUN PASS MAINRUN FAIL BankSave(b); return true; }' % stages)
+    stages = '\n'.join('    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN STAGE ' + s + '"));'
+                       for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory'))
+    good_main = ('include "TriggerLibs/NativeLib"\ntrigger vsf_trigMainRun;\nbank vsf_bank;\n'
+                 'bool vsf_MainRun (bool testConds, bool runActions) {\n'
+                 '    vsf_bank = BankLoad("MainRun", 1);\n'
+                 '    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);\n' + stages + '\n'
+                 '    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN PASS opening MAINRUN FAIL none"));\n'
+                 '    BankSave(vsf_bank);\n    return true;\n}\n'
+                 'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n')
+    _reader.read_map = lambda path: _FakeMap(good_main)
     cases.append(('automated mainrun good', not fails(M.mission_test_run, ctx)))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('trigger vsf_trigMainRun;\n', '') + 'trigger vsf_trigMainRun;\n')
+    cases.append(('mainrun use before declaration bad', any('does not compile' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace(' TriggerExecute(vsf_trigMainRun, true, false);', ''))
+    cases.append(('mainrun never started bad', any('never started' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);', 'CameraLockInput(1, true);'))
+    cases.append(('mainrun camera lock only bad', any('does not block player input' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = _orig
     cases.append(('test run absent', len(fails(M.mission_test_run, Ctx())) == 1))
     # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).
