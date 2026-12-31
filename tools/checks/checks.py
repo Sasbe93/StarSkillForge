@@ -358,6 +358,10 @@ def voice(c):
                                   ('wait (TransmissionWait)', 'TransmissionWait'), ('line lock so lines never overlap', 'while (vsf_talking')) if pat not in sb]
         out.append(F('vsf_SayFrom lacks: ' + ', '.join(miss)) if miss else P('vsf_SayFrom sends a portrait transmission with fixed duration, waits, and locks against overlap'))
     else: out.append(F('no vsf_SayFrom: lines must go through the queued portrait transmission function'))
+    if say and 'PortraitSetVisible(vsf_sayPortrait, PlayerGroupAll(), false' not in sb:
+        out.append(F('vsf_SayFrom never hides its portrait: the video portrait stays at the left edge after the last line; hide it once no line is queued, cinematic lines included'))
+    if say and re.search(r'PortraitSetVisible\([^;]*false[^;]*\}[^}]*!vsf_inCinematic|!vsf_inCinematic[^}]*PortraitSetVisible\([^;]*false', sb):
+        out.append(F('vsf_SayFrom hides its portrait only outside cinematics: cinematic lines leave the portrait standing for the rest of the run; cleanup must be unconditional once the queue is empty'))
     raw = len(re.findall(r'TransmissionSendForPlayer\(', c.script)) - (1 if 'void vsf_SayFrom' in c.script else 0)
     if raw > 0: out.append(F('%d TransmissionSendForPlayer calls outside vsf_Say (they must wait for the previous line and carry a voice file)' % raw))
     if 'UIDisplayMessage' in c.script.split('// Mission logic')[-1]: out.append(W('mission logic shows text messages; every story line must be a voiced transmission'))

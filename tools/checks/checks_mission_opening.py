@@ -115,6 +115,16 @@ def place_readability(c):
         out.append(F('only %d doodad types for %d doodads (need 28+, Blizzard campaign p10): the same few props everywhere read as mush, not as places; compose named places from many fitting types (GEN-DOOD-04)' % (len(cnt), len(ds))))
     if tk > 0.25 * len(ds):
         out.append(F('doodad type %s is %.0f %% of all doodads (limit 25 %%): one repeated prop dominates every place (GEN-DOOD-04)' % (top, 100.0 * tk / len(ds))))
+    # Landmarks are singular, not scatter (GEN-DOOD-04): shrines/statues/pillars/columns/walls/
+    # gates/spires repeated dozens of times read as monolith/ruin piles however many types mix,
+    # and solid props on walkable ground paint editor-visible no-pathing patches.
+    landmark = {t: n for t, n in cnt.items() if re.search(r'Shrine|Statue|Pillar|Column|Wall|GatePiece|Monolith|HexColumns|Spire|Archway', t)}
+    lm_total = sum(landmark.values())
+    if landmark and max(landmark.values()) > 12:
+        lt = max(landmark, key=landmark.get)
+        out.append(F('landmark doodad %s placed %d times (limit 12): shrines, statues, pillars, walls and gates are singular composed landmarks, not a scatter family - repeating one reads as a monolith/ruin pile; compose one landmark per named place and dress it with small/flat props (GEN-DOOD-04)' % (lt, landmark[lt])))
+    if lm_total > max(24, 0.06 * len(ds)):
+        out.append(F('%d landmark doodads (shrines/statues/pillars/columns/walls/gates/spires, limit %d): landmark piles are not places; keep one composed landmark per named place, routes and bases clear with flat markers only (GEN-DOOD-04)' % (lm_total, max(24, int(0.06 * len(ds))))))
     brief = c.brief() or {}
     if len(ds) > 650:
         out.append(F('%d doodads is pile density, not composed places (limit 650): cut scattered props, keep sparse place-specific families and clear routes/bases (GEN-DOOD-04)' % len(ds)))
@@ -248,6 +258,13 @@ def mission_test_run(c):
         if int(m.group(2)) < 100:
             out.append(F('MainRun stage dialog is anchored at the top centre over the mission counter panels: place it clear of mission UI (below the counter stack) so stage text and counters do not overlap (MIS-TEST-01)'))
             break
+    # Stable MainRun camera (MIS-TEST-01): pans with unset (-1, -1) velocity parameters drift
+    # and jump; reset to the default camera once and move instantly or with runtime shot
+    # parameters (-1, 10.0) to the stage target.
+    if re.search(r'CameraPan\([^;]*,\s*-1(?:\.0)?\s*,\s*-1(?:\.0)?\s*,', main_fn):
+        out.append(F('MainRun camera pans with unset (-1, -1) velocity parameters: the view drifts and jumps between stages - reset CameraApplyInfo/CameraInfoDefault once, lock input, and pan instantly or with runtime shot parameters (-1, 10.0) to each stage target (MIS-TEST-01)'))
+    if 'CameraPan(' in main_fn and 'CameraInfoDefault' not in script and 'vsf_Shot(' not in main_fn:
+        out.append(F('MainRun pans the camera without resetting to the default camera: leftover cinematic distance/pitch/yaw makes the run view unstable and dark - CameraApplyInfo with CameraInfoDefault before the stages (MIS-TEST-01)'))
     errs = _galaxy_errors(script)
     if errs:
         out.append(F('test map script does not compile, so no MainRun stage, cinematic or bank log can run in game: %s (MIS-TEST-01)' % '; '.join(errs)))

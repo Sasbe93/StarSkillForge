@@ -28,9 +28,11 @@ def make():
                     ('Barracks',94.5,104.5),('Factory',106.5,92.5),('Bunker',96.5,92.5),('Marine',98.5,94.5),('Marine',100.5,92.5),('Marauder',104.5,94.5),('Hellion',102.5,90.5)]:
         m.unit(typ,x,y,2)
     m.shape_outline(inset=(3, 12), lobes=3)
-    m.dress_edges(['ShakurasRockColumn', 'ShakurasRuinDebris', 'ShakurasTempleWallDebris', 'Rock', 'RockLarge', 'ShakurasBrush', 'ShakurasFoliage', 'ShakurasTree', 'ShakurasArchway', 'ShakurasHexColumns', 'Shakuras_SandDriftsLarge', 'Shakuras_Vines_Cliffs'])
-    m.decorate(['ShakurasRockColumn', 'ShakurasRuinDebris', 'ShakurasTempleWallDebris', 'Rock', 'ShakurasArchway', 'ShakurasHexColumns', 'Shakuras_SandDriftsLarge', 'Shakuras_Vines_Cliffs', 'Shakuras_Stone_Temple_Rubble', 'Shakuras_City_Debris', 'RockSmall', 'RockArch','AiurTree','AiurFoliage','AiurUnderbrush','Aiur_Overgrowth','Aiur_Trees_Regular','TempleColumn','TempleStatue','Aiur_Temple_Pillars'], 205, 'edges', min_dist=1.6, groups=(2, 5))
-    m.decorate(['ShakurasHexColumns', 'Shakuras_Banners_Destroyed', 'RockLarge', 'ShakurasCurtain', 'ShakurasArchonStatue', 'Shakuras_Temple_Statue', 'Shakuras_PowerCrystal', 'Shakuras_Stone_Temple_Shrine', 'CrystalLarge', 'TempleColumn','AiurFoliage','ShakurasBrush','AiurUnderbrush','Aiur_Plantlife','BelShirFoliage','AiurTree','Aiur_Temple_Statue'], 138, 'low', min_dist=2.4, groups=(2, 5))
+    m.dress_edges(['ShakurasRuinDebris', 'ShakurasTempleWallDebris', 'Rock', 'RockLarge', 'ShakurasBrush', 'ShakurasFoliage', 'ShakurasTree', 'Shakuras_SandDriftsLarge', 'Shakuras_Vines_Cliffs', 'Shakuras_SmallBrush'])
+    # Landmarks are singular composed pieces, not scatter (GEN-DOOD-04): dress with debris/brush.
+    m.doodad('ShakurasArchway', 64.5, 64.5, scale=1.0, rotation=0)
+    m.decorate(['ShakurasRuinDebris', 'ShakurasTempleWallDebris', 'Rock', 'Shakuras_SandDriftsLarge', 'Shakuras_Vines_Cliffs', 'Shakuras_Stone_Temple_Rubble', 'Shakuras_City_Debris', 'RockSmall','AiurTree','AiurFoliage','AiurUnderbrush','Aiur_Overgrowth','Aiur_Trees_Regular','ShakurasBrush','Shakuras_SmallBrush'], 205, 'edges', min_dist=1.6, groups=(2, 5))
+    m.decorate(['Shakuras_Banners_Destroyed', 'RockLarge', 'ShakurasCurtain', 'Shakuras_PowerCrystal', 'CrystalLarge','AiurFoliage','ShakurasBrush','AiurUnderbrush','Aiur_Plantlife','BelShirFoliage','AiurTree','ShakurasRuinDebris','Shakuras_City_Debris_Splat'], 138, 'low', min_dist=2.4, groups=(2, 5))
     m.decorate(['ShakurasBrush', 'ShakurasFoliage', 'ShakurasTree', 'Shakuras_Banner_Torn', 'Shakuras_SmallBrush', 'Shakuras_SmallBrush_Windy', 'Shakuras_TallGrass', 'Shakuras_TallGrass_Windy', 'Shakuras_Highway', 'Shakuras_Temple_PlatesGiant','AiurFoliage_Ex2','Aiur_City_Weeds','BelShirTree','AiurTree_Ex2','Aiur_Trees_Tall'], 205, 'open', min_dist=3.2, groups=(2, 5))
     m.speaker('Praetor Ivael', 'DarkTemplar', 'am_adam', 'male')
     m.speaker('Raider Chief Sorn', 'Marine', 'am_eric', 'male')

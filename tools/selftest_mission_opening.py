@@ -64,6 +64,10 @@ def main():
     pile = [dict(type='Type%02d' % (i % 36)) for i in range(900)]
     cases.append(('place pile density many types', any('pile density' in m for m in fails(M.place_readability, Ctx(doodads=pile, brief=brief_places)))))
     cases.append(('place unnamed brief', len(fails(M.place_readability, Ctx(doodads=places, brief={'PLACES': 'somewhere'}))) == 1))
+    landmark_pile = [dict(type='Type%02d' % (i % 32)) for i in range(286)] + [dict(type='XelNaga_Cavern_Shrine') for _ in range(34)]
+    cases.append(('place landmark pile bad', any('landmark' in m for m in fails(M.place_readability, Ctx(doodads=landmark_pile, brief=brief_places)))))
+    landmark_ok = [dict(type='Type%02d' % (i % 32)) for i in range(314)] + [dict(type='TempleStatue') for _ in range(6)]
+    cases.append(('place single landmark good', not fails(M.place_readability, Ctx(doodads=landmark_ok, brief=brief_places))))
     purpose = ('fully automated MainRun proves opening cover, do-nothing phase, objective flow, every event and dialogue beat, '
                'victory only after positive completion and defeat only under its stated condition')
     ctx = Ctx(brief={'MISSION_TEST_RUN': 'Map_TestRun.SC2Map :: ' + purpose})
@@ -96,7 +100,7 @@ def main():
                  'bool vsf_MainRun (bool testConds, bool runActions) {\n'
                  '    int waited; waited = 0;\n'
                  '    vsf_bank = BankLoad("MainRun", 1);\n'
-                 '    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);\n' + stages + '\n'
+                 '    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0); CameraApplyInfo(1, CameraInfoDefault(), 0.0, -1, 10.0, false); CameraPan(1, Point(10.0, 10.0), 0.0, -1, 10.0, false);\n' + stages + '\n'
                  '    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN PASS opening MAINRUN FAIL none log: Documents\\\\StarCraft II\\\\Accounts\\\\<account>\\\\<region>\\\\Banks\\\\<author-id>\\\\MainRun.SC2Bank"));\n'
                  '    BankValueSetFromString(vsf_bank, "MainRun", "summary", "MAINRUN PASS 7 FAIL 0");\n    BankSave(vsf_bank);\n    return true;\n}\n'
                  'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n')
@@ -130,6 +134,8 @@ def main():
     cases.append(('mainrun no final summary bad', any('never writes a final summary' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('c_anchorTop, 0, 150', 'c_anchorTop, 0, 10'))
     cases.append(('mainrun dialog overlaps counter bad', any('counter panels' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('CameraPan(1, Point(10.0, 10.0), 0.0, -1, 10.0, false);', 'CameraPan(1, Point(10.0, 10.0), 0.5, -1.0, -1.0, false);'))
+    cases.append(('mainrun unstable camera pan bad', any('unset (-1, -1)' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = _orig
     type_only = GOOD_SCRIPT + 'bool vsf_Count (bool testConds, bool runActions) { int left = UnitGroupCount(UnitGroup("SporeCrawler", 2, RegionEntireMap(), UnitFilter(0, 0, 0, 0), 0), c_unitCountAlive); if (vsf_targetsKilled >= 3 && left <= 0) { return true; } return true; }\n'
     five = [unit('SporeCrawler', 10 + i * 4, 40) for i in range(5)]
