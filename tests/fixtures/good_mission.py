@@ -10,13 +10,15 @@ def make():
     t.level(('circle', 24, 72, 14), 2); t.level(('circle', 72, 24, 14), 2)
     t.ramp(34, 62, 6); t.ramp(62, 34, 5)
     t.level(('circle', 48, 48, 8), 2); t.ramp(42, 42, 7); t.ramp(54, 54, 4)
-    t.level(t.blob(22, 20, 6, 0.2), 3); t.level(t.blob(74, 78, 6, 0.2), 3)
+    t.level(t.blob(22, 20, 6, 0.2), 3); t.level(t.blob(74, 78, 6, 0.2), 3); t.level(('circle', 48, 80, 5), 3)
     t.roughen(0.25); t.noise_paint(1, 12, 0.5); t.noise_paint(4, 8, 0.6); t.paint(('circle', 24, 72, 12), 3, 0.9)
     m.player(1, 'Prot', 'Fixture Guard', start=(22.5, 73.5))
     m.computer(2, 'Terr', 'Fixture Raiders', start=(73.5, 22.5), ai='campaign')   # waves are budgeted (wave_budget)
     m.scripted(3, 'Terr', 'Fixture Watch', team=2, color=3)
     m.base((22.5, 73.5), 'NW', owner=1, workers=12)
     m.base((73.5, 22.5), 'SE', owner=2, workers=12)
+    for typ,x,y in [('Barracks',66.5,16.5),('Factory',80.5,28.5),('Bunker',66.5,28.5),('Marine',68.5,26.5),('Marine',70.5,28.5),('Marauder',78.5,26.5),('Hellion',76.5,28.5)]:
+        m.unit(typ,x,y,2)
     m.unit('SensorTower', 66.5, 30.5, 3, life=900)
     # custom content (check custom_content): a composed model, a buff, effects and an instant ability on a custom unit
     m.composed_model('VSF_FixtureWardenModel', 'Sentry', scale=1.0, tint=(120, 200, 255), attachments=[__import__('sc2forge.custom', fromlist=['Attach']).Attach('XelNagaHalo', 'Overhead', 0.5)])
@@ -41,10 +43,10 @@ def make():
     m.tech(2, add_levels={'TerranInfantryWeaponsLevel1': 1})
     m.base((19.5, 41.5), 'SW'); m.base((76.5, 54.5), 'NE')
     m.shape_outline(inset=(3, 12), lobes=3)
-    m.dress_edges(['AgriaDebris', 'AgriaShrub', 'AgriaUnderbrush', 'Rock', 'RockLarge', 'AgriaTree', 'AgriaFoliage', 'AgriaCrops'])
-    m.decorate(['AgriaDebris', 'AgriaShrub', 'AgriaUnderbrush', 'Rock'], 110, 'edges', min_dist=1.6, groups=(2, 5))
+    m.dress_edges(['AgriaDebris', 'AgriaDebrisLarge', 'AgriaShrub', 'AgriaUnderbrush', 'Rock', 'RockLarge', 'AgriaTree', 'AgriaFoliage', 'AgriaCrops'])
+    m.decorate(['AgriaDebris', 'AgriaDebrisLarge', 'AgriaShrub', 'AgriaUnderbrush', 'Rock'], 110, 'edges', min_dist=1.6, groups=(2, 5))
     m.decorate(['RockLarge', 'AgriaTree', 'AgriaDebrisLarge', 'RockGiant'], 140, 'edges', min_dist=1.6, groups=(2, 5))
-    m.decorate(['AgriaCrops', 'AgriaFoliage', 'RockSmall', 'AgriaCurtain'], 170, 'open', min_dist=3.0, groups=(2, 5))
+    m.decorate(['AgriaCrops', 'AgriaFoliage', 'RockSmall', 'AgriaCurtain', 'AgriaDebris', 'AgriaTree'], 170, 'open', min_dist=3.0, groups=(2, 5))
     cnt = m.counter('towers', 'Towers silenced', 1)
     cd = m.countdown('relief', 'Relief arrives in')
     field = m.area_buff('wardenfield', warden, 6, 'VSF_FixtureSlow', 2, interval=1.0)
@@ -99,7 +101,8 @@ bool vsf_Expire_relief (bool testConds, bool runActions) {
     GameOver(1, c_gameOverVictory, true, true);
     return true;
 }''' % (intro, cnt['show'], cd['start']('600.0'), field['start'], rv['watch'], tint, cnt['set']('1'), r1 + '\n    ' + line, outro))
-    m.set_loading_screen(title='Fixture Basin', tip='Hold the basin until help arrives.')
+    m.easy_tier([2], share=0.3)
+    m.set_loading_screen(title='Fixture Basin', tip='Hold the basin until help arrives.', body='Raiders close on the fixture basin while its warden waits for relief.')
     # GEN-ASSET-01: the custom warden gets its own button icon, wireframe, group icon, portrait, responses and death sound
     m.custom.override('CActorUnit', 'VSF_FixtureWarden', 'Fixture Warden own assets', [
         '<UnitIcon value="Assets\\Textures\\btn-unit-protoss-vsffixturewarden.dds"/>',

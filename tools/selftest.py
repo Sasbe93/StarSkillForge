@@ -668,6 +668,8 @@ def main():
         else:
             print('SKIP main unit-model check selftest (tools/selftest_unit_models_main.py): m3studio io_m3.py not found')
         rri = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_range_indicators.py')], capture_output=True, text=True)
+        rmo = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'selftest_mission_opening.py')], capture_output=True, text=True)
+        ok(rmo.returncode == 0, 'mission opening selftest (tools/selftest_mission_opening.py): %s' % (rmo.stdout[-300:] or rmo.stderr[-300:]))
         bad = [l.strip() for l in rri.stdout.splitlines() if l.strip().startswith('FAIL')]
         ok(rri.returncode == 0, 'range indicator selftest (tools/selftest_range_indicators.py): %s' % ('; '.join(bad)[:300] or rri.stderr[-300:]))
         # 5f. sc2forge catalog output: no entry class may be dropped silently (CTurret was lost before)

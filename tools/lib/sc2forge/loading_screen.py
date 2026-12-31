@@ -238,21 +238,6 @@ def compose_map(files, kind='ladder', title='', size=DEFAULT_SIZE):
     small = max(10, int(H * 0.030))
     end = _draw_wrapped(d, title, (right_start, top), tw, H - top - margin, max(14, int(H * 0.065)),
                         (240, 226, 194), bold=True, max_lines=3)
-    if top == int(H * 0.16):
-        mi = reader.Map(files).mapinfo()
-        count = sum(1 for p in mi['players'] if p['control'] in (1, 2) and p['id'] not in (0, 15))
-        L, B, R, T = mi['playable']
-        d.line((right_start, end + int(H * .025), right_start + int(tw * .75), end + int(H * .025)), fill=(150, 128, 94), width=border)
-        y = end + int(H * .06)
-        y = _draw_wrapped(d, '%d players  |  %d x %d cells' % (count, R - L, T - B), (right_start, y), tw,
-                          H - y - margin, small, (208, 208, 204), max_lines=2)
-        y += int(H * .05)
-        for color, label in (((235, 65, 55), 'Starting location'), ((90, 170, 255), 'Minerals'), ((60, 220, 90), 'Vespene gas')):
-            if y + small * 1.5 > H - margin: break
-            r = max(3, int(small * .25)); cy = y + int(small * .55)
-            d.ellipse((right_start, cy - r, right_start + 2 * r, cy + r), fill=color)
-            d.text((right_start + 4 * r, y), label, font=_font(small), fill=(208, 208, 204))
-            y += int(small * 1.8)
     return out
 
 

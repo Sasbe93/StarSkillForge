@@ -697,6 +697,7 @@ void vsf_ApplyTiers () {
 }
 
 void vsf_MissionInit () {
+    CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);
     vsf_SetupTeams();
     vsf_TechInit();
     vsf_UnitSetup();

@@ -55,6 +55,7 @@ TERRAIN_PLAN: <cliff levels used, ramps, chokes, landmarks>
 ## Unit test plan
 UNIT_TEST_LAYOUT: <summary area and compact result area: positions, sizes and spacing; or the in-game screenshot used to verify them> (GEN-TEST-09)
 UNIT_TEST_LANES: <parallel isolated lanes and their separation; staged batches or separate test players for checks that change player-wide state> (GEN-TEST-10)
+MISSION_TEST_RUN: <test map file beside the mission> :: <purpose: opening cover, do-nothing phase, objective flow, victory only after positive completion, defeat only under its stated condition, mission beats> (MIS-TEST-01)
 UNIT_TEST_RUNTIME: <expected total runtime of the unit test> (GEN-TEST-10)
 
 ## Command cards, building morphs and model variants

@@ -21,6 +21,8 @@ A:
 A:
 9. Which exceptions did you claim and why?
 A:
+10. What does the mission test run on this map prove, and what was its result or what must still be run?
+A:
 10. What was NOT tested in the editor or in game, and what must the user test?
 A:
 11. Why does each faction do what the mechanics demand, and where in game does the player learn it?

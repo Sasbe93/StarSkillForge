@@ -28,7 +28,7 @@ def _read_storm(L, path):
     H = ctypes.c_void_p; h = H()
     L.SFileOpenArchive.argtypes = [ctypes.c_char_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(H)]
     L.SFileFindFirstFile.restype = H; L.SFileFindFirstFile.argtypes = [H, ctypes.c_char_p, ctypes.POINTER(FD), ctypes.c_char_p]
-    L.SFileFindNextFile.argtypes = [H, ctypes.POINTER(FD)]; L.SFileExtractFile.argtypes = [H, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32]
+    L.SFileFindNextFile.restype = ctypes.c_bool; L.SFileFindNextFile.argtypes = [H, ctypes.POINTER(FD)]; L.SFileExtractFile.argtypes = [H, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32]
     if not L.SFileOpenArchive(path.encode(), 0, 0x100, ctypes.byref(h)): raise RuntimeError('StormLib cannot open ' + path)
     out = {}; fd = FD(); f = L.SFileFindFirstFile(h, b'*', ctypes.byref(fd), None)
     with tempfile.TemporaryDirectory() as td:

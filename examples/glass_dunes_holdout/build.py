@@ -24,6 +24,9 @@ def make():
     m.base((101.5, 98.5), 'NE', owner=2, workers=8, hall='CommandCenter')
     m.base((100.5, 24.5), 'SE'); m.base((18.5, 70.5), 'NW')
     m.unit('Barracks', 38.5, 94.5, 2); m.unit('Factory', 32.5, 92.5, 2)
+    for typ,x,y in [('EngineeringBay',20.5,96.5),('Bunker',34.5,96.5),('Marine',36.5,98.5),('Marine',34.5,100.5),('Marauder',32.5,96.5),('Hellion',30.5,94.5),
+                    ('Barracks',94.5,104.5),('Factory',106.5,92.5),('Bunker',96.5,92.5),('Marine',98.5,94.5),('Marine',100.5,92.5),('Marauder',104.5,94.5),('Hellion',102.5,90.5)]:
+        m.unit(typ,x,y,2)
     m.shape_outline(inset=(3, 12), lobes=3)
     m.dress_edges(['ShakurasRockColumn', 'ShakurasRuinDebris', 'ShakurasTempleWallDebris', 'Rock', 'RockLarge', 'ShakurasBrush', 'ShakurasFoliage', 'ShakurasTree'])
     m.decorate(['ShakurasRockColumn', 'ShakurasRuinDebris', 'ShakurasTempleWallDebris', 'Rock'], 300, 'edges', min_dist=1.6, groups=(2, 5))
@@ -89,8 +92,9 @@ void vsf_MissionStart () {
     vsf_trigWaves = TriggerCreate("vsf_Waves");
     TriggerExecute(vsf_trigWaves, true, false);
 }''' % (outro, c, f, d, intro))
+    m.easy_tier([2], share=0.3)
     m.set_loading_screen(title='Glass Dunes Holdout', tip='Fortify the ramps before the next wave arrives.',
-                         body='Hold the temple plateau for twelve minutes.')
+                         body='Raiders cross the glass dunes toward a temple whose shield needs twelve minutes to wake.')
     return m
 
 if __name__ == '__main__':

@@ -1472,18 +1472,18 @@
       ],
       "partial": "The check follows recognized Galaxy data flow from a single resource to a town-hall build or creation order. Occupancy, fallback, caching and logging are verified by review and in a logged game; tools/scan_expansion_spots.py checks terrain and resource geometry offline."
     },
-  "GEN-AI-26": {
-    "checks": [
-      "ai_attack_liveness"
-    ],
-    "partial": "The check reads recognized AI attack cycles in Galaxy scripts for gathering and defense timeouts, superiority and supply-cap launches, retargeting, local-only retreat comparisons and decision logs. Repeated retreat loops and actual movement are verified in a logged game."
-  },
-  "GEN-AI-27": {
-    "checks": [
-      "ai_research"
-    ],
-    "partial": "The check follows recognized AI functions and literal or table-based research and production commands. Whether research completes in game, technology requirements and coordination between teammates are verified by review and in a logged game."
-  },
+    "GEN-AI-26": {
+      "checks": [
+        "ai_attack_liveness"
+      ],
+      "partial": "The check reads recognized AI attack cycles in Galaxy scripts for gathering and defense timeouts, superiority and supply-cap launches, retargeting, local-only retreat comparisons and decision logs. Repeated retreat loops and actual movement are verified in a logged game."
+    },
+    "GEN-AI-27": {
+      "checks": [
+        "ai_research"
+      ],
+      "partial": "The check follows recognized AI functions and literal or table-based research and production commands. Whether research completes in game, technology requirements and coordination between teammates are verified by review and in a logged game."
+    },
     "GEN-TEST-01": {
       "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase. Size tests must also cover footprint and placement size, and custom attacking units need a force-attack-on-own-unit test. Every custom morph and build is tested in game for an existing visible unit actor, and custom supply displays are compared with the stock UI. After every custom building morph or upgrade, the tests assert that the previous building's production, research and tech unlocks still work."
     },
@@ -1748,6 +1748,37 @@
     },
     "GEN-PORTRAIT-40": {
       "manual": "Blocking manual planning step: offer the user the creation routes for the still image and the video separately, and record both chosen routes in the design note."
+    },
+    "MIS-SD-05": {
+      "checks": [
+        "story_opening",
+        "loading_screen"
+      ],
+      "partial": "Image fitness and mood are judged by eye in the self-review; source and chapter text are checked."
+    },
+    "MIS-SD-06": {
+      "checks": [
+        "story_opening"
+      ],
+      "partial": "Fade visibility in game still needs a playtest; order and wait timing are checked."
+    },
+    "MIS-TEST-01": {
+      "checks": [
+        "mission_test_run"
+      ],
+      "partial": "The check verifies the declared test map and purpose; running it in game is the playtest."
+    },
+    "MIS-OBJ-03": {
+      "checks": [
+        "objective_guard"
+      ],
+      "partial": "Static guard detection; the mission test run proves no premature end in game."
+    },
+    "MIS-BASE-02": {
+      "checks": [
+        "enemy_bases_preplaced"
+      ],
+      "partial": "Minimum presence is checked; challenge against the expected player force is a power-budget judgement."
     }
   }
 }

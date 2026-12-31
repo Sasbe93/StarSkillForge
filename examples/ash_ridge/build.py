@@ -28,6 +28,9 @@ def make():
     m.base((101.5, 101.5), 'NE', owner=2, workers=12)
     m.base((52.5, 20.5), 'SE'); m.base((75.5, 107.5), 'NW')
     m.base((18.5, 66.5), 'NW'); m.base((109.5, 61.5), 'SE')
+    for typ,x,y in [('SpawningPool',94.5,108.5),('RoachWarren',108.5,108.5),('SpineCrawler',94.5,94.5),('SporeCrawler',108.5,94.5),
+                    ('Zergling',96.5,98.5),('Zergling',98.5,96.5),('Roach',104.5,96.5),('Queen',101.5,106.5),('CreepTumorBurrowed',98.5,104.5)]:
+        m.unit(typ,x,y,2)
     m.shape_outline(inset=(3, 12), lobes=3)
     m.dress_edges(['CharDuneRock', 'CharDuneRockLarge', 'CharRock', 'CharBones', 'CharCrystal', 'CharCrystalLarge', 'CharTendrils', 'CharWeed'])
     m.decorate(['CharDuneRock', 'CharDuneRockLarge', 'CharRock', 'CharBones', 'CharCrystal'], 320, 'edges', min_dist=1.6, groups=(2, 5))
@@ -58,6 +61,8 @@ trigger vsf_trigCheck;
 bool vsf_stage1 = false;
 bool vsf_stage2 = false;
 bool vsf_ended = false;
+bool vsf_objArmed = false;
+int vsf_structuresDestroyed = 0;
 
 bool vsf_CheckEnd (bool testConds, bool runActions) {
     int theirs = UnitGroupCount(UnitGroup(null, 2, RegionEntireMap(), UnitFilter(1 << c_targetFilterStructure, 0, 0, 0), 0), c_unitCountAlive);
@@ -71,13 +76,13 @@ bool vsf_CheckEnd (bool testConds, bool runActions) {
         %s
         %s
     }
-    if (theirs == 0) {
+    if (vsf_objArmed && theirs == 0) {
         vsf_ended = true;
         ObjectiveSetState(vsf_objMain, c_objectiveStateCompleted);
         %s
         GameOver(1, c_gameOverVictory, true, true);
     }
-    if (UnitGroupCount(UnitGroup(null, 1, RegionEntireMap(), UnitFilter(1 << c_targetFilterStructure, 0, 0, 0), 0), c_unitCountAlive) == 0) {
+    if (vsf_objArmed && UnitGroupCount(UnitGroup(null, 1, RegionEntireMap(), UnitFilter(1 << c_targetFilterStructure, 0, 0, 0), 0), c_unitCountAlive) == 0) {
         vsf_ended = true;
         GameOver(1, c_gameOverDefeat, true, true);
     }
@@ -87,11 +92,13 @@ bool vsf_CheckEnd (bool testConds, bool runActions) {
 void vsf_MissionStart () {
     %s
     vsf_objMain = ObjectiveCreate(StringToText("Destroy the Ash Brood"), StringToText("Destroy every Zerg structure."), c_objectiveStateActive, true);
+    vsf_objArmed = UnitGroupCount(UnitGroup(null, 2, RegionEntireMap(), UnitFilter(1 << c_targetFilterStructure, 0, 0, 0), 0), c_unitCountAlive) > 0;
     vsf_trigCheck = TriggerCreate("vsf_CheckEnd");
     TriggerAddEventTimePeriodic(vsf_trigCheck, 2.0, c_timeGame);
 }''' % (mid1, mid2, mid3, outro, intro))
+    m.easy_tier([2], share=0.3)
     m.set_loading_screen(title='Ash Ridge', tip='Gather resources, then cross the central hill with your army.',
-                         body='Destroy the brood holding the far ridge.')
+                         body='A brood digs into the far ridge while the militia holds the ash road below.')
     return m
 
 if __name__ == '__main__':

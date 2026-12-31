@@ -3,7 +3,7 @@ data/techtrees.json: producers exist, requirement leaves exist (or are aliases),
 expected rosters, every entry's chain reaches a start unit (no cycles), tier lists name real ids."""
 import json, os, sys
 import checks as K
-from checks import check, P, F
+from checks import check, P, F, W
 sys.path.insert(0, os.path.join(K.ROOT, 'tools', 'lib'))
 from sc2forge import techtree as TT
 

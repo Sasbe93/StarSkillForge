@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Selftest for story opening, objective guard, preplaced enemy bases and mission test run checks."""
+import os, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'checks')); sys.path.insert(0, os.path.join(HERE, 'lib'))
+import checks_mission_opening as M
+
+class Ctx:
+    def __init__(self, script='', units=(), brief=None, source='custom', body='A chapter place with a clear conflict and mood.'):
+        self.script = script; self.units = list(units); self._brief = brief or {}; self.dir = tempfile.mkdtemp()
+        self.manifest = {'loading_screen': {'source': source},
+                         'players': [{'id': 1, 'control': 'user'}, {'id': 2, 'control': 'computer'}]}
+        self.files = {r'enUS.SC2Data\LocalizedData\GameStrings.txt': ('LoadingScreen/TextBody=' + body).encode()}
+    def brief(self): return self._brief
+
+def fails(fn, ctx): return [m for s, m in fn(ctx) if s == 'FAIL']
+GOOD_SCRIPT = '''
+void vsf_MissionInit () {
+    CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);
+    vsf_DifficultyDialog();
+}
+void vsf_MissionStart () {
+    vsf_PlayCinematic_intro();
+}
+bool vsf_Cine_intro (bool testConds, bool runActions) {
+    TriggerSkippableBegin(PlayerGroupAll(), 0, null, true, false);
+    vsf_SayCine("L1");
+    Wait(0.50, c_timeReal);
+    return true;
+}
+bool vsf_Check (bool testConds, bool runActions) {
+    if (vsf_objArmed && vsf_targetsKilled >= 3) {
+        GameOver(1, c_gameOverVictory, true, true);
+    }
+    return true;
+}
+'''
+BAD_SCRIPT = GOOD_SCRIPT.replace('CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);\n    ', '') \
+    .replace('Wait(0.50, c_timeReal)', 'Wait(9.00, c_timeGame)') \
+    .replace('vsf_objArmed && vsf_targetsKilled >= 3', 'vsf_targetsLeft == 0')
+
+def unit(t, x, y, p=2): return dict(type=t, x=x, y=y, player=str(p))
+good_units = [unit('Hatchery', 20, 20)] + [unit('Drone', 18 + i, 18) for i in range(6)] + \
+    [unit(t, 24 + i * 2, 24) for i, t in enumerate(('SpawningPool', 'RoachWarren', 'SpineCrawler'))] + \
+    [unit(t, 16 + i * 2, 26) for i, t in enumerate(('Zergling', 'Zergling', 'Roach', 'Queen'))]
+bad_units = [unit('Hatchery', 20, 20)] + [unit('Drone', 18 + i, 18) for i in range(6)]
+
+def main():
+    cases = [
+        ('story good', not fails(M.story_opening, Ctx(GOOD_SCRIPT))),
+        ('story bad ranked/no black/stall', len(fails(M.story_opening, Ctx(BAD_SCRIPT, source='minimap', body='short'))) >= 3),
+        ('guard good', not fails(M.objective_guard, Ctx(GOOD_SCRIPT))),
+        ('guard bad empty count', len(fails(M.objective_guard, Ctx(BAD_SCRIPT))) == 1),
+        ('enemy base good', not fails(M.enemy_bases_preplaced, Ctx(units=good_units))),
+        ('enemy base bad lone hall', len(fails(M.enemy_bases_preplaced, Ctx(units=bad_units))) == 1),
+    ]
+    ctx = Ctx(brief={'MISSION_TEST_RUN': 'Map_TestRun.SC2Map :: proves opening cover, do-nothing phase, objective flow, victory only after completion and defeat only under its stated condition'})
+    cases.append(('test run missing file', len(fails(M.mission_test_run, ctx)) == 1))
+    open(os.path.join(ctx.dir, 'Map_TestRun.SC2Map'), 'wb').write(b'x')
+    cases.append(('test run good', not fails(M.mission_test_run, ctx)))
+    cases.append(('test run absent', len(fails(M.mission_test_run, Ctx())) == 1))
+    bad = [n for n, ok in cases if not ok]
+    for n, ok in cases: print(('PASS ' if ok else 'FAIL ') + n)
+    print('selftest_mission_opening: %d FAIL of %d' % (len(bad), len(cases)))
+    return 1 if bad else 0
+
+if __name__ == '__main__':
+    sys.exit(main())

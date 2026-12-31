@@ -570,7 +570,7 @@ class MapProject:
             if k == 'shot':
                 x, y, dist, pitch, yaw, blend = st[1:7]; hold = st[7] if len(st) > 7 else blend
                 body.append('    vsf_Shot(Point(%.2f, %.2f), %.1f, %.1f, %.1f, %.2f);' % (x, y, dist, pitch, yaw, blend))
-                if hold: body.append('    Wait(%.2f, c_timeGame);' % hold)
+                if hold: body.append('    Wait(%.2f, c_timeReal);' % hold)
                 shots += 1; shot_list.append([round(x, 1), round(y, 1), round(blend, 2), round(hold or 0, 2), lines])
             elif k == 'say':
                 body.append('    ' + st[1].replace('vsf_Say(', 'vsf_SayCine(', 1)); lines += 1
@@ -599,7 +599,7 @@ class MapProject:
                 _, u = st
                 body.append('    if (%s != null) { UnitRemove(%s); }' % (u, u)); acts += 1
             elif k == 'wait':
-                body.append('    Wait(%.2f, c_timeGame);' % st[1])
+                body.append('    Wait(%.2f, c_timeReal);' % st[1])
             elif k == 'fade':
                 body.append('    CinematicFade(%s, %.2f, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);' % ('true' if st[1] == 'in' else 'false', st[2]))
             elif k == 'code':

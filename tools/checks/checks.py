@@ -2205,3 +2205,4 @@ import checks_range_indicators  # noqa: E402,F401
 def range_indicators(c):
     '''GEN-RANGE-01: range indicators are temporary, visible only to permitted players and not on the minimap unless documented.'''
     return checks_range_indicators.check_map(c)
+import checks_mission_opening  # noqa: E402,F401
