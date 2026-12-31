@@ -51,11 +51,12 @@ START_FORCES_WHY: <only when the player starts with more than 26 army supply (Bl
 TECH_STACK: <exactly one: multiplayer | liberty_campaign | vsf_mod> :: <why> :: <units missing from it and how they are cloned into the map data>
 BASES: <player bases, enemy main, enemy expansions/outposts>
 TERRAIN_PLAN: <cliff levels used, ramps, chokes, landmarks>
+PLACES: <5+ named places separated by semicolons, each with landmark/route/base identity; terrain reads as these places, not scattered decoration> (GEN-DOOD-04)
 
 ## Unit test plan
 UNIT_TEST_LAYOUT: <summary area and compact result area: positions, sizes and spacing; or the in-game screenshot used to verify them> (GEN-TEST-09)
 UNIT_TEST_LANES: <parallel isolated lanes and their separation; staged batches or separate test players for checks that change player-wide state> (GEN-TEST-10)
-MISSION_TEST_RUN: <test map file beside the mission; ships inside the delivery ZIP> :: <purpose: opening cover, do-nothing phase, objective flow, victory only after positive completion, defeat only under its stated condition, mission beats> (MIS-TEST-01)
+MISSION_TEST_RUN: <test map file beside the mission; ships inside the delivery ZIP> :: <purpose: fully automated MainRun, opening cover, do-nothing phase, objective flow, every event and dialogue beat, waves, victory only after positive completion, defeat only under its stated condition> (MIS-TEST-01)
 UNIT_TEST_RUNTIME: <expected total runtime of the unit test> (GEN-TEST-10)
 
 ## Command cards, building morphs and model variants

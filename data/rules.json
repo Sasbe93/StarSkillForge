@@ -1779,6 +1779,12 @@
         "enemy_bases_preplaced"
       ],
       "partial": "Minimum presence is checked; challenge against the expected player force is a power-budget judgement."
+    },
+    "GEN-DOOD-04": {
+      "checks": [
+        "place_readability"
+      ],
+      "partial": "Type variety, dominance and named places are checked; whether a place reads at a glance is the editor/top-down review."
     }
   }
 }

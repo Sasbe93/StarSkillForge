@@ -8,8 +8,8 @@ import deliver as D
 import zipfile
 
 class Ctx:
-    def __init__(self, script='', units=(), brief=None, source='custom', body='A chapter place with a clear conflict and mood.'):
-        self.script = script; self.units = list(units); self._brief = brief or {}; self.dir = tempfile.mkdtemp()
+    def __init__(self, script='', units=(), brief=None, source='custom', body='A chapter place with a clear conflict and mood.', doodads=()):
+        self.script = script; self.units = list(units); self.doodads = list(doodads); self._brief = brief or {}; self.dir = tempfile.mkdtemp()
         self.manifest = {'loading_screen': {'source': source},
                          'players': [{'id': 1, 'control': 'user'}, {'id': 2, 'control': 'computer'}]}
         self.files = {r'enUS.SC2Data\LocalizedData\GameStrings.txt': ('LoadingScreen/TextBody=' + body).encode()}
@@ -56,10 +56,27 @@ def main():
         ('enemy base good', not fails(M.enemy_bases_preplaced, Ctx(units=good_units))),
         ('enemy base bad lone hall', len(fails(M.enemy_bases_preplaced, Ctx(units=bad_units))) == 1),
     ]
-    ctx = Ctx(brief={'MISSION_TEST_RUN': 'Map_TestRun.SC2Map :: proves opening cover, do-nothing phase, objective flow, victory only after completion and defeat only under its stated condition'})
+    mush = [dict(type='Type%02d' % (i % 11)) for i in range(300)]
+    places = [dict(type='Type%02d' % (i % 32)) for i in range(320)]
+    brief_places = {'PLACES': 'east shore; landing corridor; north nest; centre shrine; west basin; south ford'}
+    cases.append(('place mush few types', len(fails(M.place_readability, Ctx(doodads=mush, brief=brief_places))) >= 1))
+    cases.append(('place readable many types', not fails(M.place_readability, Ctx(doodads=places, brief=brief_places))))
+    cases.append(('place unnamed brief', len(fails(M.place_readability, Ctx(doodads=places, brief={'PLACES': 'somewhere'}))) == 1))
+    purpose = ('fully automated MainRun proves opening cover, do-nothing phase, objective flow, every event and dialogue beat, '
+               'victory only after positive completion and defeat only under its stated condition')
+    ctx = Ctx(brief={'MISSION_TEST_RUN': 'Map_TestRun.SC2Map :: ' + purpose})
     cases.append(('test run missing file', len(fails(M.mission_test_run, ctx)) == 1))
     open(os.path.join(ctx.dir, 'Map_TestRun.SC2Map'), 'wb').write(b'x')
-    cases.append(('test run good', not fails(M.mission_test_run, ctx)))
+    from sc2forge import reader as _reader
+    class _FakeMap:
+        def __init__(self, script): self.files = {'MapScript.galaxy': script.encode()}
+    _orig = _reader.read_map
+    _reader.read_map = lambda path: _FakeMap('TriggerAddEventChatMessage(t, c_playerAny, "-testrun", false); UnitKill(u);')
+    cases.append(('chat partial test run bad', len(fails(M.mission_test_run, ctx)) >= 3))
+    stages = '\n'.join('MAINRUN STAGE ' + s for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory'))
+    _reader.read_map = lambda path: _FakeMap('bool vsf_MainRun () { %s MAINRUN PASS MAINRUN FAIL BankSave(b); return true; }' % stages)
+    cases.append(('automated mainrun good', not fails(M.mission_test_run, ctx)))
+    _reader.read_map = _orig
     cases.append(('test run absent', len(fails(M.mission_test_run, Ctx())) == 1))
     # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).
     d = tempfile.mkdtemp()

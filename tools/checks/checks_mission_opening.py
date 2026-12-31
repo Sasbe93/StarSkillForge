@@ -1,6 +1,7 @@
-"""Story opening, objective arming, preplaced enemy bases and mission test run checks (MIS-SD-05, MIS-SD-06,
-MIS-OBJ-03, MIS-BASE-02, MIS-TEST-01). Static only; the mission test run itself is played in game."""
-import math, os, re
+"""Story opening, objective arming, preplaced enemy bases, readable places and mission test run checks
+(MIS-SD-05, MIS-SD-06, MIS-OBJ-03, MIS-BASE-02, GEN-DOOD-04, MIS-TEST-01). Static only; the mission
+test run itself is played in game."""
+import collections, math, os, re
 from checks import check, P, F, TOWNHALLS, WORKERS
 
 STRUCTURES = {'SpawningPool','RoachWarren','HydraliskDen','EvolutionChamber','SpineCrawler','SporeCrawler',
@@ -89,6 +90,26 @@ def enemy_bases_preplaced(c):
                              % (pid, h['type'], h['x'], h['y'], len(structs), len(combat), len(workers))))
     return out or [P('enemy bases preplaced with structures, defenders and workers')]
 
+@check('place_readability', ['GEN-DOOD-04'], 'static', kinds=('mission',))
+def place_readability(c):
+    """Readable places, not doodad mush: a mission with many doodads uses at least 28 types (Blizzard
+    campaign p10) and no single type dominates; a delivered brief names at least five places."""
+    ds = getattr(c, 'doodads', []) or []
+    if len(ds) < 150:
+        return [P('%d doodads, place readability not measured' % len(ds))]
+    cnt = collections.Counter(d['type'] for d in ds); top, tk = cnt.most_common(1)[0]
+    out = []
+    if len(cnt) < 28:
+        out.append(F('only %d doodad types for %d doodads (need 28+, Blizzard campaign p10): the same few props everywhere read as mush, not as places; compose named places from many fitting types (GEN-DOOD-04)' % (len(cnt), len(ds))))
+    if tk > 0.25 * len(ds):
+        out.append(F('doodad type %s is %.0f %% of all doodads (limit 25 %%): one repeated prop dominates every place (GEN-DOOD-04)' % (top, 100.0 * tk / len(ds))))
+    brief = c.brief() or {}
+    if brief:
+        places = [p.strip() for p in re.split(r'[;,]', brief.get('PLACES', '')) if len(p.strip()) >= 4]
+        if len(places) < 5:
+            out.append(F('brief PLACES names %d places (need 5+ named places with landmark/route/base identity, e.g. shore, corridor, nest): terrain must read as places, not scattered decoration (GEN-DOOD-04)' % len(places)))
+    return out or [P('%d doodad types, top type %s %.0f %%, named places declared' % (len(cnt), top, 100.0 * tk / len(ds)))]
+
 @check('mission_test_run', ['MIS-TEST-01'], 'static', scope='delivery', kinds=('mission',))
 def mission_test_run(c):
     brief = c.brief() or {}; spec = brief.get('MISSION_TEST_RUN', '')
@@ -97,10 +118,28 @@ def mission_test_run(c):
     parts = [p.strip() for p in spec.split('::')]
     if len(parts) < 2 or len(parts[1]) < 60:
         return [F('MISSION_TEST_RUN must name the test map and state its purpose in 60+ characters (MIS-TEST-01)')]
-    purpose = parts[1].lower(); missing = [k for k in ('opening', 'do-nothing', 'objective', 'victory', 'defeat') if k not in purpose]
+    purpose = parts[1].lower()
+    missing = [k for k in ('automated', 'opening', 'do-nothing', 'objective', 'event', 'dialogue', 'victory', 'defeat') if k not in purpose]
     if missing:
-        return [F('MISSION_TEST_RUN purpose does not cover: %s (MIS-TEST-01)' % ', '.join(missing))]
+        return [F('MISSION_TEST_RUN purpose does not cover: %s; a MainRun drives the whole mission automatically (MIS-TEST-01)' % ', '.join(missing))]
     path = parts[0] if os.path.isabs(parts[0]) else os.path.join(c.dir, parts[0])
     if not os.path.exists(path):
         return [F('mission test run map %s not found beside the mission; it must run on the mission map itself (MIS-TEST-01)' % parts[0])]
-    return [P('mission test run on the mission map: %s' % parts[0])]
+    try:
+        from sc2forge import reader
+        script = reader.read_map(path).files.get('MapScript.galaxy', b'').decode('utf-8', 'replace')
+        if not script: raise ValueError('no MapScript.galaxy')
+    except Exception as e:
+        return [F('mission test run map %s cannot be read as a map archive: %s (MIS-TEST-01)' % (parts[0], e))]
+    out = []
+    if 'vsf_MainRun' not in script:
+        out.append(F('test map has no vsf_MainRun: the MainRun must drive quests, events, dialogue and victory automatically, not wait for the player (MIS-TEST-01)'))
+    if re.search(r'TriggerAddEventChatMessage\([^)]*testrun', script, re.I):
+        out.append(F('MainRun starts from a chat command; it must start automatically after the opening with no manual step (MIS-TEST-01)'))
+    for marker in ('MAINRUN PASS', 'MAINRUN FAIL', 'BankSave'):
+        if marker not in script:
+            out.append(F('MainRun script lacks %s: every stage logs PASS/FAIL on screen and to a bank file (MIS-TEST-01)' % marker))
+    stages = [s for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory') if ('mainrun stage ' + s) in script.lower()]
+    if len(stages) < 6:
+        out.append(F('MainRun covers only stages %s; it must drive opening, do-nothing, objective, event, dialogue, wave (where the mission has waves) and victory stages (MIS-TEST-01)' % (', '.join(stages) or 'none')))
+    return out or [P('fully automated MainRun on the mission map: %s (stages %s)' % (parts[0], ', '.join(stages)))]
