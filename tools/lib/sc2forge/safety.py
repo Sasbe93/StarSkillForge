@@ -138,7 +138,7 @@ def parse_speakers_brief(text):
         if m: exc[m.group(1).strip()] = m.group(2).strip()
     return reg, exc, probs
 
-def _intro_problems(name, importance, intro, lines, own_first):
+def _intro_problems(name, importance, intro, lines, own_first, race='', declared=None):
     """Introduction beat of a major/recurring speaker (MIS-VOICE-06); minor extras are exempt."""
     if importance == 'minor':
         return [] if intro in (None, '', 'none') or ':' in (intro or '') else \
@@ -161,6 +161,17 @@ def _intro_problems(name, importance, intro, lines, own_first):
             return ['%s: intro line %s does not name them (no %r in its text): another speaker introduces them, '
                     'they introduce themselves, or declare a visual/objective/briefing beat instead'
                     % (name, rest, tokens[-1] if tokens else name)]
+        # Coherence: a formal introduction by a speaker of another race/faction reads
+        # incoherent (a Protoss introducing a Zerg queen). Self-introduction, own-side
+        # naming, or a visual/objective/briefing beat fit instead.
+        introducer = l.get('speaker')
+        if introducer and introducer != name and declared:
+            irace = ((declared.get(introducer) or {}).get('race') or '').lower()
+            if race and irace and irace != race:
+                return ['%s: intro line %s has %s (%s) formally introducing %s (%s): introductions must '
+                        'fit faction, relationship and story - let them introduce themselves, be named '
+                        'by their own side, or use a visual/objective/briefing beat'
+                        % (name, rest, introducer, irace, name, race)]
         if own_first is not None and i > own_first:
             return ['%s: intro line %s comes after their first line %s: introduce them at or before they first '
                     'speak' % (name, rest, lines[own_first].get('id'))]
@@ -250,7 +261,7 @@ def speaker_registry_problems(manifest, brief_text):
                 probs2 = [p for p in probs2 if 'has no known race' in p or 'race must be' in p]
             out += ['%s: %s' % (name, p) for p in probs2]
         if importance in SPEAKER_IMPORTANCE:
-            out += _intro_problems(name, importance, fields.get('intro'), lines, first.get(name))
+            out += _intro_problems(name, importance, fields.get('intro'), lines, first.get(name), race, declared)
     for name in exc:
         if name not in declared and name not in reg:
             out.append('SPEAKER_PORTRAIT_OK names %r, who is not a declared speaker: exemptions belong to a '

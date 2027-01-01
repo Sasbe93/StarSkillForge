@@ -484,6 +484,7 @@ def start_supply(c):
             el = cust.get(t); par = el.get('parent') if el is not None else None
             return base_type(par, d + 1) if par and d < 4 else t
         def food(t):                # a parentless custom unit (campaign hero) states its own Food (K5Kerrigan: none = 0)
+            if t in UNIT_SUPPLY: return UNIT_SUPPLY[t]   # stock type (also when overridden, e.g. Probe card button)
             el = cust.get(t)
             if el is not None and not el.get('parent'):
                 f = el.find('Food'); return abs(float(f.get('value'))) if f is not None else 0.0
@@ -491,7 +492,17 @@ def start_supply(c):
         used = sum(food(u['type']) for u in mine)
         # a script that sets the supply at mission start (Blizzard campaign style: SuppliesMade / SuppliesLimit) decides the cap
         sm = re.findall(r'PlayerModifyPropertyInt\(%d, c_playerPropSupplies(Made|Limit), c_playerPropOperSetTo, (\d+)\)' % p['id'], c.script)
-        if sm: cap = min(int(v) for _, v in sm) if len({k for k, _ in sm}) == 2 else int(sm[0][1])
+        if sm:
+            cap = min(int(v) for _, v in sm) if len({k for k, _ in sm}) == 2 else int(sm[0][1])
+            # A script supply cap below normal supply logic needs a declared mission-design
+            # reason (SUPPLY_CAP: <n> :: <reason> in the brief); silently capping maximum
+            # supply reads as a bug in game (playtest feedback).
+            brief = c.text('Design_Brief.md') or ''
+            if any(k == 'Limit' for k, _ in sm) and not re.search(r'^SUPPLY_CAP:\s*%d\s*::\s*.{25,}' % cap, brief, re.M):
+                out.append(F('player %d maximum supply is capped at %d by script without a declared '
+                             'SUPPLY_CAP: %d :: <mission-design reason> in Design_Brief.md; normal supply '
+                             'logic (town hall + supply buildings) must decide unless the mission declares a cap'
+                             % (p['id'], cap, cap)))
         if cap and cap > used + 10: out.append(F('player %d starts with supply %d/%d - too much headroom' % (p['id'], used, cap)))
         elif cap and cap < used: out.append(F('player %d starts supply blocked %d/%d' % (p['id'], used, cap)))
         else: out.append(P('player %d starts at %g/%d supply' % (p['id'], used, cap)))
@@ -1689,6 +1700,25 @@ def custom_content(c):
                 keys[key] += 1
         dup = [k for k, n in keys.items() if k and n > 1]
         if dup: out.append(F('unit %s: custom buttons share hotkeys %s' % (u, dup)))
+    # Custom target abilities must be usable on a target as intended: range, effect,
+    # button on the caster's card, energy cost within the caster's pool.
+    for i, el in cat['abilities'].items():
+        if el.tag != 'CAbilEffectTarget' or (el.tag, i) in declared_ov: continue
+        rng = el.find('Range')
+        if rng is None or float(rng.get('value', 0)) <= 0:
+            out.append(F('target ability %s has no positive Range: it cannot be cast on a target' % i))
+        if not any(e.get('value') for e in el.iter('Effect')):
+            out.append(F('target ability %s has no Effect: casting it does nothing' % i))
+        cost = max([float(v.get('value', 0)) for v in el.iter('Vital') if v.get('index') == 'Energy'] or [0])
+        for u, uel in cat['units'].items():
+            if i not in [a.get('Link') for a in uel.iter('AbilArray')]: continue
+            faces = [b.get('Face') for b in uel.iter('LayoutButtons') if not b.get('removed')]
+            if i not in faces:
+                out.append(F('target ability %s is on %s but has no command-card button there: the player cannot cast it' % (i, u)))
+            em = uel.find('EnergyMax')
+            if cost and em is not None and float(em.get('value', 0)) < cost:
+                out.append(F('target ability %s costs %g energy but %s has EnergyMax %s: it can never be cast'
+                             % (i, cost, u, em.get('value'))))
     for i, el in cat['abilities'].items():
         if (el.tag, i) in declared_ov: continue    # declared stock override (build slot)
         if not gs.get('Abil/Name/' + i): out.append(F('custom ability %s has no Abil/Name string' % i))
@@ -1987,8 +2017,8 @@ def story_delivery(c):
         for cm in c.manifest.get('cinematics', []):
             from sc2forge.mission import stray_cuts
             for why in stray_cuts(cm.get('shot_list') or []): out.append(F('cinematic %s: %s' % (cm.get('key'), why)))
-        min_actions = 4  # show, don't tell: the threat acts on screen, not only talked about
-        if sh < 2 or ln < 1 or ac < min_actions: out.append(F('intro cinematic %s is too thin: %d camera shots (need 2), %d lines (need 1), %d scripted actions (need %d: show the threat acting - moves, attacks, animations or scene units - do not only talk about it, MIS-STORY-03)' % (k, sh, ln, ac, min_actions)))
+        min_actions = 8  # show, don't tell, dynamically: camera moves between shots, units move/attack, effects act
+        if sh < 3 or ln < 1 or ac < min_actions: out.append(F('intro cinematic %s is too static: %d camera shots (need 3 moving shots), %d lines (need 1), %d scripted actions (need %d: dynamic camera movement, unit movement/attacks and visible effects - shell launch/impact, warp, weapons - show, do not only talk, MIS-STORY-03)' % (k, sh, ln, ac, min_actions)))
         else: out.append(P('intro cinematic %s: %d shots, %d lines, %d scripted actions, skippable, cleaned up' % (k, sh, ln, ac)))
     loose = len(re.findall(r'\bvsf_Say\(', ms))
     if loose > 3: out.append(F('%d voiced lines at mission start outside the intro cinematic: a Brood War briefing wall; put the setup in the intro and spread the rest over reactions' % loose))
@@ -2079,6 +2109,9 @@ def ai_plan(c):
     for p in players:
         ctl = 'scripted' if p.get('scripted') else p.get('control')
         if ctl not in ('computer', 'scripted'): continue
+        if re.match(r'(?i)^(a\.?i\.?|computer|player)\s*\d*(\s*\(.*\))?$', (p.get('name') or '').strip()):
+            out.append(F('P%d is named %r: computer players carry a fitting faction/story name '
+                         '(difficulty is shown separately), never a default A.I. name' % (pid, p.get('name'))))
         p = dict(p, control=ctl); pid = p['id']; plan = plans.get(pid)
         if plan is None: out.append(F('P%d (%s, %s) has no AI_PLAN line: decide expand / rebuild / static / static_waves and say why' % (pid, p.get('name'), p['control']))); continue
         if plan in ('expand', 'rebuild') and p['control'] != 'computer': out.append(F('P%d plans to %s but is a scripted player without AI' % (pid, plan)))

@@ -91,3 +91,9 @@ Embed Galaxy code only through raw strings or files (GEN-GALAXY-01). Every verif
 Read every data fact from the exact build file (GEN-PROOF-01). Fix every WARN or list it with a specific reason before delivery (GEN-WARN-01); see docs/rules/general.md.
 
 - Confirmed-good MainRun stages (user playtest bank log, PASS opening/objective/victory/bombard/manual-path): the opening watchdog, objective identity counting, mission-owned victory flag, spore-shell bombard stage and manual-path stage (moved objective killed by army orders) are proven-good patterns; keep their stage assertions as known-good fixtures and do not weaken them when fixing neighbouring stages.
+
+## Confirmed-good (playtest pass, recorded as evidence)
+
+| What the user confirmed | Solution protected | Rule / check |
+|---|---|---|
+| Full MainRun pass in game: opening, cinematic, portrait, custom ability, attack, build, bombard, objectives, manual-path, defeat and victory stages all PASS | Objectives armed before cinematic, MainRun waits for intro completion, struct-form wireframe binding, valid mover chain, buildable custom structure with builder slot/button, both-planes weapon filter form, speaker registry with portrait race fit | MIS-TEST-01, GEN-ASSET-01, MIS-CUSTOM-07, MIS-VOICE-06; known-good fixtures beside known-bad ones |

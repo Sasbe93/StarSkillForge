@@ -263,7 +263,11 @@ class Catalog:
         # GroupIcon and WireframeShield are structs whose path sits in an <Image> child.
         # <Wireframe value="..."/> is silently ignored in game (no wireframe shown).
         asset_extra = []
-        if icon: asset_extra.append('<UnitIcon value=%s/>' % qa(icon))
+        if icon:
+            asset_extra.append('<UnitIcon value=%s/>' % qa(icon))
+            # HeroIcon is inherited from the stock parent actor (e.g. EvolutionChamber) and
+            # shows under the own wireframe in the selection panel if not overridden.
+            asset_extra.append('<HeroIcon value=%s/>' % qa(icon))
         if wireframe: asset_extra.append('<Wireframe><Image value=%s/></Wireframe>' % qa(wireframe))
         if group_icon or wireframe:
             asset_extra.append('<GroupIcon><Image value=%s/></GroupIcon>' % qa(group_icon or wireframe))

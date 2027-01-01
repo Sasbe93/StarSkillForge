@@ -374,6 +374,7 @@ def check_files(files, note_texts=()):
                   % (label, base(v)))
 
         texture('UnitIcon', 'button icon', (76, 76), cutout=True)
+        texture('HeroIcon', 'hero icon', (76, 76), cutout=True)
         texture('Wireframe', 'wireframe', (140, 140), cutout=True, wireframe=True)
         texture('GroupIcon', 'group icon', (140, 140), cutout=True, wireframe=True)
 
