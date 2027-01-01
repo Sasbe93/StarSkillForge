@@ -13,10 +13,10 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 - [ ] Quests finish before cinematics, never during one; quest text reveals no reward and no boss mechanic.
 - [ ] I looked at the top-down preview: no square patches, no straight shorelines, no empty quarter, no repeated
       doodad clusters, edges look like landscape. Every place named in `PLACES:` reads at a glance (shore, route,
-      base, landmark), with clear ground where units walk and build; `place_readability` passes (GEN-DOOD-04).
+      base, landmark), with clear ground where units walk and build; `place_readability` passes (GEN-DOOD-04). Places with a living habitat carry fitting ambient animals (critters, bird flocks, fish) in small neutral groups off routes/bases/objectives, or none fits the world/habitat (GEN-DOOD-05).
 - [ ] The MainRun in the delivery ZIP starts automatically with no chat command or manual step and drives opening,
       do-nothing, objective, event, dialogue, wave and victory stages with PASS/FAIL per stage in a bank log,
-      stays black by default with `-spoiler on`/`-spoiler off` toggling sight (MIS-TEST-01); I state honestly that running it in game is still the playtest.
+      stays black by default with `-spoiler on`/`-spoiler off` toggling sight, spoiler-off also hiding the minimap panel under the black "?" cover outside cinematics (MIS-TEST-01); I state honestly that running it in game is still the playtest.
 - [ ] I cannot open the SC2 Editor here: `TEST_IN_EDITOR.txt` in the ZIP tells the user what to check, and my report says so.
 - [ ] `output/<name>/Self_Review.md` answers every question with concrete names, places and times of this map, and admits no shortcut.
 - [ ] My report says honestly what was not tested in game.

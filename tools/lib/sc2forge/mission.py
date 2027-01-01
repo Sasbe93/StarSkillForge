@@ -766,7 +766,8 @@ class MapProject:
         """Dress everything outside the walkable outline like Blizzard maps (edges.dress_outside): height variation and
         noise-painted textures on the unpathable low ground, and varied doodads there (types: tileset-fitting edge
         types, e.g. edges.edge_types_for(tileset) plus your own; at most 35 % of one type; large ones keep 3 cells off
-        the wall so no clump hugs the playable edge). count default: 1.5 per 100 outside cells (Blizzard median 1.36)."""
+        the wall so no clump hugs the playable edge). count default: 2.6 per 100 outside cells (GEN-EDGE-02 needs
+        at least 1.8; the default dresses richer than the minimum so placement losses still clear it)."""
         from . import edges
         from scipy import ndimage as ndi
         edges.dress_outside(self.terrain, self.playable, layers=layers, amp=amp)
@@ -774,7 +775,7 @@ class MapProject:
         cl = A.cell_levels(self.terrain.vertex_levels()); Hc, Wc = cl.shape
         lab, _ = ndi.label(cl == 0); border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
         outer = np.isin(lab, list(border)); wall = ndi.distance_transform_edt(outer)
-        if count is None: count = int(outer.sum() * 0.015)
+        if count is None: count = int(outer.sum() * 0.026)
         ys, xs = np.nonzero(outer & (wall >= 1.5)); order = list(range(len(xs))); self.rng.shuffle(order)
         placed = []; used = {}; n = 0
         for i in order:

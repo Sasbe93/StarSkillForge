@@ -69,7 +69,7 @@ of voice lines with text at the start, no cinematic).
 
 ## Rules derived (MIS-SD-01..04, check `story_delivery`)
 1. Every SC2 campaign mission opens with an in-engine intro cinematic: letterbox and input off, at least two camera
-   shots, something scripted happening (a unit moves or attacks, an animation plays), voiced lines, skippable, and a
+   shots, at least 4 scripted actions showing the threat acting (units move or attack, animations play; MIS-STORY-03), voiced lines, skippable, and a
    cleanup that gives the same end state when skipped and gives the player back input, UI and camera.
 2. In-mission dialogue uses portrait transmissions (talking heads) through the queue; lines follow each other with at
    most about 1 s between them; no overlap; no text-only or sound-only character speech.

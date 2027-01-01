@@ -1016,17 +1016,38 @@ def dependencies(c):
 def start_resources(c):
     m = re.search(r'PlayerModifyPropertyInt\(\w+, c_playerPropMinerals, c_playerPropOperSetTo, (\d+)\)', c.script)
     if not m: return [F('mission never sets the starting minerals (players start with 0)')]
-    if int(m.group(1)) <= 0:
-        # MIS-START-02 "unless the brief declares other values": START_RESOURCES: 0/0 :: <reason of 8+ words>, on a
+    g = re.search(r'PlayerModifyPropertyInt\(\w+, c_playerPropVespene, c_playerPropOperSetTo, (\d+)\)', c.script)
+    if not g: return [F('mission never sets the starting gas (c_playerPropVespene SetTo missing; declare and set both minerals and gas, MIS-START-02)')]
+    minerals, gas = int(m.group(1)), int(g.group(1))
+    # MIS-START-02: the melee default is 50/0. Any other script values must be declared
+    # in the brief as START_RESOURCES: <minerals>/<gas> :: <reason> and match the script
+    # exactly, minerals AND gas; an undeclared change (or a declaration the script does
+    # not honour) is a design decision nobody recorded.
+    d = (c.brief() or {}).get('START_RESOURCES', '')
+    declared = None
+    if d:
+        parts = [x.strip() for x in d.split('::')]
+        dm = re.match(r'^(\d+)\s*/\s*(\d+)$', parts[0]) if parts else None
+        if not dm or len(parts) != 2 or not parts[1]:
+            return [F('START_RESOURCES declaration "%s" is not START_RESOURCES: <minerals>/<gas> :: <reason> (MIS-START-02)' % d[:60])]
+        declared = (int(dm.group(1)), int(dm.group(2)))
+        if declared != (minerals, gas):
+            return [F('starting resources %d/%d in the script do not match the brief declaration START_RESOURCES: %d/%d; make the script set the declared minerals and gas, or correct the declaration (MIS-START-02)'
+                      % (minerals, gas, declared[0], declared[1]))]
+    if minerals <= 0:
+        # 0/0 stays the narrow exception: START_RESOURCES: 0/0 :: <reason of 8+ words>, on a
         # NO_BASE mission only (nothing can be bought without production)
-        d = (c.brief() or {}).get('START_RESOURCES', ''); parts = [x.strip() for x in d.split('::')]
+        parts = [x.strip() for x in d.split('::')]
         nb = _no_base_mode(c)
-        if len(parts) == 2 and re.match(r'^0\s*/\s*0$', parts[0]) and len(re.findall(r'[A-Za-z]{2,}', parts[1])) >= 8 and nb is not None and not nb[0]:
+        if declared == (0, 0) and len(parts) == 2 and len(re.findall(r'[A-Za-z]{2,}', parts[1])) >= 8 and nb is not None and not nb[0]:
             return [P('starting resources 0/0 declared in the brief for a no-base mission: %s' % parts[1][:60])]
-        return [F('starting minerals set to 0')]
+        return [F('starting minerals set to 0 (only a NO_BASE mission may declare START_RESOURCES: 0/0 :: <reason of 8+ words>, MIS-START-02)')]
+    if declared is None and (minerals, gas) != (50, 0):
+        return [F('undeclared starting resources %d/%d: the melee default is 50/0, so declare any other values in the brief as START_RESOURCES: %d/%d :: <reason> (MIS-START-02)'
+                  % (minerals, gas, minerals, gas))]
     init = re.search(r'void vsf_MissionInit \(\) \{(.*?)\n\}', c.script, re.S)
     if not init or 'vsf_InitPlayers' not in init.group(1): return [F('starting resources are not set at map initialization')]
-    return [P('starting resources set at initialization (%s minerals)' % m.group(1))]
+    return [P('starting resources set at initialization (%d minerals, %d gas%s)' % (minerals, gas, ', declared in the brief' if declared else ', melee default'))]
 
 def _hall_spots(c):
     """Hall spots: from the build manifest, else inferred from resource clusters (hall >= 6 cells from minerals)."""
@@ -1749,7 +1770,7 @@ def _cine_fns(script):
     """key -> body of every generated cinematic trigger (vsf_Cine_<key>)."""
     return {m.group(1): m.group(2) for m in re.finditer(r'^bool vsf_Cine_(\w+) \([^)]*\) \{\n(.*?)^\}', script, re.S | re.M)}
 
-@check('story_delivery', ['MIS-SD-01', 'MIS-SD-02', 'MIS-SD-03', 'MIS-SD-04'], 'static', kinds=('mission',))
+@check('story_delivery', ['MIS-SD-01', 'MIS-SD-02', 'MIS-SD-03', 'MIS-SD-04', 'MIS-STORY-03'], 'static', kinds=('mission',))
 def story_delivery(c):
     """SC2 campaign story delivery (Blizzard: 49/49 missions open with an in-engine intro cinematic, 47/49 end with a
     victory cinematic, about 20 queued in-mission dialogue triggers each). FAILs BW-style delivery: lines only at the
@@ -1780,7 +1801,8 @@ def story_delivery(c):
         for cm in c.manifest.get('cinematics', []):
             from sc2forge.mission import stray_cuts
             for why in stray_cuts(cm.get('shot_list') or []): out.append(F('cinematic %s: %s' % (cm.get('key'), why)))
-        if sh < 2 or ln < 1 or ac < 1: out.append(F('intro cinematic %s is too thin: %d camera shots (need 2), %d lines (need 1), %d scripted actions (need 1: a move, attack, animation or scene unit)' % (k, sh, ln, ac)))
+        min_actions = 4  # show, don't tell: the threat acts on screen, not only talked about
+        if sh < 2 or ln < 1 or ac < min_actions: out.append(F('intro cinematic %s is too thin: %d camera shots (need 2), %d lines (need 1), %d scripted actions (need %d: show the threat acting - moves, attacks, animations or scene units - do not only talk about it, MIS-STORY-03)' % (k, sh, ln, ac, min_actions)))
         else: out.append(P('intro cinematic %s: %d shots, %d lines, %d scripted actions, skippable, cleaned up' % (k, sh, ln, ac)))
     loose = len(re.findall(r'\bvsf_Say\(', ms))
     if loose > 3: out.append(F('%d voiced lines at mission start outside the intro cinematic: a Brood War briefing wall; put the setup in the intro and spread the rest over reactions' % loose))

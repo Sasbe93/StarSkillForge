@@ -3,6 +3,7 @@
 import os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'checks')); sys.path.insert(0, os.path.join(HERE, 'lib'))
 import checks_mission_opening as M
+import checks as K
 sys.path.insert(0, HERE)
 import deliver as D
 import zipfile
@@ -10,6 +11,7 @@ import zipfile
 class Ctx:
     def __init__(self, script='', units=(), brief=None, source='custom', body='A chapter place with a clear conflict and mood.', doodads=()):
         self.script = script; self.units = list(units); self.doodads = list(doodads); self._brief = brief or {}; self.dir = tempfile.mkdtemp()
+        self.kind = 'mission'
         self.manifest = {'loading_screen': {'source': source},
                          'players': [{'id': 1, 'control': 'user'}, {'id': 2, 'control': 'computer'}]}
         self.files = {r'enUS.SC2Data\LocalizedData\GameStrings.txt': ('LoadingScreen/TextBody=' + body).encode()}
@@ -68,6 +70,12 @@ def main():
     cases.append(('place readable many types', not fails(M.place_readability, Ctx(doodads=places, brief=brief_places))))
     pile = [dict(type='Type%02d' % (i % 36)) for i in range(900)]
     cases.append(('place pile density many types', any('pile density' in m for m in fails(M.place_readability, Ctx(doodads=pile, brief=brief_places)))))
+    rich_outside = [dict(type='Type%02d' % (i % 36), x=50.0, y=50.0) for i in range(500)] + [dict(type='Type%02d' % (i % 36), x=2.0, y=2.0) for i in range(300)]
+    ctx_rich = Ctx(doodads=rich_outside, brief=brief_places); ctx_rich.mi = {'playable': (8, 8, 120, 120)}
+    cases.append(('place rich outside scenery not pile', not any('pile density' in m for m in fails(M.place_readability, ctx_rich))))
+    pile_inside = [dict(type='Type%02d' % (i % 36), x=50.0, y=50.0) for i in range(700)]
+    ctx_pile = Ctx(doodads=pile_inside, brief=brief_places); ctx_pile.mi = {'playable': (8, 8, 120, 120)}
+    cases.append(('place pile inside bounds bad', any('pile density' in m for m in fails(M.place_readability, ctx_pile))))
     cases.append(('portrait cleanup missing bad', any('portrait' in m for m in fails(M.story_opening, Ctx(GOOD_SCRIPT.replace('    TransmissionClearAll();\n    vsf_HidePortraits();\n',''))))))
     pos_id = GOOD_SCRIPT + 'bool vsf_IsObjectiveTarget (unit u) {\n    return DistanceBetweenPoints(UnitGetPosition(u), Point(10.0, 10.0)) < 3.0;\n}\n'
     cases.append(('objective position identity bad', any('spawn position' in m for m in fails(M.objective_guard, Ctx(pos_id)))))
@@ -104,7 +112,7 @@ def main():
                        for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory'))
     stages = stages.replace('vsf_MainStage("do-nothing", "proves do-nothing");',
                             'while (waited < 60) { vsf_MainStage("do-nothing", "remaining " + IntToString(60 - waited)); Wait(10.0, c_timeGame); waited += 10; }')
-    spoiler_code = ('bool vsf_spoilerSuppress = false;\nvoid vsf_HidePortraits () { }\nvoid vsf_SetSpoilerSuppress (bool on) { vsf_spoilerSuppress = on; }\nint vsf_mainDialog = DialogCreate(1100, 120, c_anchorTop, 0, 150, false);\n' + 'bool vsf_spoilerOn = false;\ntrigger vsf_trigSpoilerOn;\ntrigger vsf_trigSpoilerOff;\ntrigger vsf_trigMainBlack;\n'
+    spoiler_code = ('bool vsf_spoilerSuppress = false;\nint vsf_spoilerMinimapCover = 0;\nvoid vsf_HidePortraits () { }\nvoid vsf_SetSpoilerSuppress (bool on) { vsf_spoilerSuppress = on; UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, !on); if (vsf_spoilerMinimapCover != 0) { DialogSetVisible(vsf_spoilerMinimapCover, PlayerGroupAll(), on); } }\nint vsf_mainDialog = DialogCreate(1100, 120, c_anchorTop, 0, 150, false);\n' + 'bool vsf_spoilerOn = false;\ntrigger vsf_trigSpoilerOn;\ntrigger vsf_trigSpoilerOff;\ntrigger vsf_trigMainBlack;\n'
                     'void vsf_MainSpoilerApply () {\n vsf_SetSpoilerSuppress(!vsf_spoilerOn); if (vsf_spoilerOn) { CinematicFade(true, 0.5, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false); } else { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); }\n}\n'
                     'bool vsf_MainSpoilerOn (bool testConds, bool runActions) {\n vsf_spoilerOn = true; vsf_MainSpoilerApply(); return true;\n}\n'
                     'bool vsf_MainSpoilerOff (bool testConds, bool runActions) {\n vsf_spoilerOn = false; vsf_MainSpoilerApply(); return true;\n}\n'
@@ -167,6 +175,10 @@ def main():
     cases.append(('mainrun spoiler fade only bad', any('only fades black' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('if (vsf_spoilerSuppress)', 'if (false)'))
     cases.append(('mainrun say ignores spoiler bad', any('ignores spoiler suppression' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_spoilerMinimapCover', 'vsf_minimapCoverGone'))
+    cases.append(('mainrun spoiler minimap cover missing bad', any('minimap visible' in m and 'vsf_spoilerMinimapCover' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('c_syncFrameTypeMinimapPanel', 'c_syncFrameTypeAlertPanel'))
+    cases.append(('mainrun spoiler minimap panel not hidden bad', any('minimap visible' in m and 'c_syncFrameTypeMinimapPanel' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('BankValueSetFromString(vsf_bank, "MainRun", "summary"', 'GameOver(1, c_gameOverVictory, true, true); BankValueSetFromString(vsf_bank, "MainRun", "summary"', 1))
     cases.append(('mainrun self-triggered gameover bad', any('calls GameOver itself' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_victoryPending && vsf_won', 'vsf_mainSeq > 0'))
@@ -179,6 +191,23 @@ def main():
     identity = type_only.replace('vsf_Count', 'vsf_ObjectiveColoniesLeft')
     cases.append(('objective identity counting good', not any('unit type alone' in m for m in fails(M.objective_guard, Ctx(identity, units=five)))))
     cases.append(('test run absent', len(fails(M.mission_test_run, Ctx())) == 1))
+    # Starting resources (MIS-START-02): melee default 50/0, anything else declared and matching.
+    def res_script(minerals, gas):
+        return ('void vsf_MissionInit () {\n    vsf_InitPlayers();\n}\n'
+                'void vsf_InitPlayers () {\n'
+                '    PlayerModifyPropertyInt(p, c_playerPropMinerals, c_playerPropOperSetTo, %d);\n'
+                '    PlayerModifyPropertyInt(p, c_playerPropVespene, c_playerPropOperSetTo, %d);\n}\n' % (minerals, gas))
+    cases.append(('start resources melee default good', not fails(K.start_resources, Ctx(res_script(50, 0)))))
+    cases.append(('start resources undeclared change bad', any('undeclared starting resources 200/100' in m for m in fails(K.start_resources, Ctx(res_script(200, 100))))))
+    cases.append(('start resources undeclared gas only bad', any('undeclared starting resources 50/100' in m for m in fails(K.start_resources, Ctx(res_script(50, 100))))))
+    decl = {'START_RESOURCES': '200/100 :: the landing force brought a war chest for the first push'}
+    cases.append(('start resources declared match good', not fails(K.start_resources, Ctx(res_script(200, 100), brief=decl))))
+    cases.append(('start resources declared gas mismatch bad', any('do not match the brief declaration' in m for m in fails(K.start_resources, Ctx(res_script(200, 50), brief=decl)))))
+    cases.append(('start resources declared minerals mismatch bad', any('do not match the brief declaration' in m for m in fails(K.start_resources, Ctx(res_script(50, 100), brief=decl)))))
+    nb_brief = {'NO_BASE': 'an infiltration with a hero squad and no production at all here',
+                'START_RESOURCES': '0/0 :: the pack was cut off and has nothing to spend anywhere'}
+    cases.append(('start resources 0/0 no-base declared good', not fails(K.start_resources, Ctx(res_script(0, 0), brief=nb_brief))))
+    cases.append(('start resources 0/0 without no-base bad', any('starting minerals set to 0' in m for m in fails(K.start_resources, Ctx(res_script(0, 0), brief={'START_RESOURCES': nb_brief['START_RESOURCES']})))) )
     # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).
     d = tempfile.mkdtemp()
     open(os.path.join(d, 'Design_Brief.md'), 'w').write(

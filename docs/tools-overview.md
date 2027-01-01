@@ -341,7 +341,7 @@ Each map check is a function registered with `@check(name, rules, ...)`; the run
 | `start_resources` | MIS-START-02 | map | - |
 | `start_supply` | MIS-START-01 | map | - |
 | `stealth_rules` | MIS-ALARM-01, MIS-ALARM-02 | map | Alarm network fairness (sc2forge.stealth, MapProject.alarm_net): consequence stated, handler defined and |
-| `story_delivery` | MIS-SD-01, MIS-SD-02, MIS-SD-03, MIS-SD-04 | map | SC2 campaign story delivery (Blizzard: 49/49 missions open with an in-engine intro cinematic, 47/49 end with a |
+| `story_delivery` | MIS-SD-01, MIS-SD-02, MIS-SD-03, MIS-SD-04, MIS-STORY-03 | map | SC2 campaign story delivery (Blizzard: 49/49 missions open with an in-engine intro cinematic, 47/49 end with a |
 | `story_opening` | MIS-SD-05, MIS-SD-06 | map | - |
 | `supply_display_cap` | GEN-SUPPLY-01 | map | Custom UI shows supply as the minimum of supplied supply and the supply limit. |
 | `teams` | MIS-TEAM-01 | map | Every pair of map players has an explicit alliance at map init (vsf_Team, allied iff same team); scripted |

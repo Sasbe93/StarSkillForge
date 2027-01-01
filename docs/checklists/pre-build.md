@@ -15,6 +15,9 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Every objective, timer, hazard and special building is introduced in the story before the player meets it.
 - [ ] Voice lines are planned for every spoken line, with delivery notes; dialogue never overlaps.
 - [ ] Difficulty levels are planned with concrete wave sizes per level; the hardest level is winnable.
+- [ ] Enemy tech matches the chapter (chapter-appropriate tech in stronger numbers, not advanced tech fielded weakly, MIS-DIFF-02), and every objective structure is defended on the ground it can be attacked from - anti-air-only cover also gets ground defence/guards (MIS-BASE-02).
+- [ ] The intro cinematic shows the threat acting with at least 4 scripted actions, not only dialogue about it (MIS-STORY-03); starting resources are the melee default 50/0 or declared as `START_RESOURCES: <minerals>/<gas> :: <reason>` matching the script (MIS-START-02).
+- [ ] Outside scenery is planned rich, not a sparse band: `dress_edges` default 2.6 doodads per 100 outside cells, at least 1.8 per 100 cells with varied height (GEN-EDGE-02).
 - [ ] Things that exist in the world are pre-placed; only arrivals are spawned, from a visible source.
 - [ ] The prompt is logged in the provenance record before the first build.
 - [ ] Design brief includes concrete `SYSTEM_VALUE`, `RESCUE_BUDGET`, `CHOICE_INTEGRITY`, and `MAIN_BASE_RESERVE` lines (`design_brief`).

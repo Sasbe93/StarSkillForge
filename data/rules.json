@@ -387,7 +387,8 @@
       "checks": [
         "difficulty",
         "design_brief"
-      ]
+      ],
+      "partial": "Measurable difficulty scaling is checked; whether enemy tech fits the chapter (chapter-appropriate tech, stronger numbers) is a brief/self-review/playtest judgement."
     },
     "MIS-OBJ-01": {
       "checks": [
@@ -422,7 +423,10 @@
       "manual": "Whether a speaker can die before a line depends on play; self-review question 6 and an in-game test cover it."
     },
     "MIS-STORY-03": {
-      "manual": "Whether mentioned battles are visible needs a playthrough; covered by the self-review and the in-game test."
+      "checks": [
+        "story_delivery"
+      ],
+      "partial": "The check counts intro scripted actions (need 4); whether mentioned battles/threats read visibly needs a playthrough."
     },
     "MIS-TRIG-01": {
       "checks": [
@@ -1779,13 +1783,16 @@
       "checks": [
         "enemy_bases_preplaced"
       ],
-      "partial": "Minimum presence is checked; challenge against the expected player force is a power-budget judgement."
+      "partial": "Minimum presence is checked; challenge against the expected player force and whether objective defence covers the ground it can be attacked from (not anti-air only) are power-budget/editor judgements."
     },
     "GEN-DOOD-04": {
       "checks": [
         "place_readability"
       ],
       "partial": "Type variety, dominance and named places are checked; whether a place reads at a glance is the editor/top-down review."
+    },
+    "GEN-DOOD-05": {
+      "manual": "Whether an ambient animal species fits the world, tileset and habitat, and whether its group reads as living scenery instead of filler or combat strength, is a brief/self-review/editor judgement; catalog existence of the ids is covered by GEN-IDS-01/GEN-DOOD-01."
     }
   }
 }

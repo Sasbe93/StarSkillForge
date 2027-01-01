@@ -34,7 +34,7 @@ Rules: `GEN-EDGE-01`, check `playable_outline` (missions FAIL above 0.80 straigh
 - Playable-bounds margins in Blizzard ladder maps: median left 18, bottom 10, right 18, top 22 (minimum 8 / 4 / 8 / 8).
   Ours were 8 on all sides.
 - Steep slopes without a cliff mesh (more than 1.2 height within one cell) do not occur in our maps.
-Rules: `GEN-EDGE-02` (check `oob_terrain`: height spread >= 0.8 or >= 0.5 doodads per 100 cells outside, no empty
+Rules: `GEN-EDGE-02` (check `oob_terrain`: height spread >= 0.8 AND >= 1.8 doodads per 100 cells outside - richer than the Blizzard median, `dress_edges` defaults to 2.6 per 100 - no empty
 texture slot, at least 4 / 8 cells of terrain to the map edge), `GEN-EDGE-03` (check `edge_doodads`: at most 4 large
 non-edge doodads in a tight clump on the wall, at least 5 types and none above 60 % outside). Helpers:
 `MapProject.dress_edges`, `MapProject.decorate` (no large doodads within 3.5 cells of the wall).

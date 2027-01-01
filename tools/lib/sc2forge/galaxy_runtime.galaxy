@@ -90,6 +90,8 @@ bool vsf_sayInCine = false;
 bool vsf_inCinematic = false;
 bool vsf_cineCompleted = false;
 bool vsf_spoilerSuppress = false;
+int vsf_spoilerMinimapCover = 0;
+int vsf_spoilerMinimapLabel = c_invalidDialogControlId;
 int vsf_sayTicket = 0;
 int vsf_sayServing = 1;
 int vsf_sayPortrait = c_invalidPortraitId;
@@ -225,6 +227,11 @@ void vsf_CounterHide (int i) {
 // portraits, plays voices and prints plot/mission subtitles over the black screen.
 // While suppressed, vsf_SayFrom sends no transmission at all (no portrait, no voice,
 // no subtitle) and counters stay hidden; only MainRun stage status remains visible.
+// The minimap is covered too: outside a cinematic the minimap panel is hidden and a
+// black dialog with a large "?" sits over the bottom-left minimap area, so the map
+// layout, explored areas and unit dots do not spoil the mission either. During a
+// cinematic the cover stays hidden (cinematic mode owns the screen); vsf_CineRestore
+// re-applies suppression, which brings the cover back.
 void vsf_SetSpoilerSuppress (bool on) {
     int i = 0;
     vsf_spoilerSuppress = on;
@@ -240,7 +247,22 @@ void vsf_SetSpoilerSuppress (bool on) {
             if (vsf_counterDialog[i] != 0) { DialogSetVisible(vsf_counterDialog[i], PlayerGroupAll(), false); }
             i += 1;
         }
+        if (!vsf_inCinematic) {
+            UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, false);
+            if (vsf_spoilerMinimapCover == 0) {
+                vsf_spoilerMinimapCover = DialogCreate(320, 320, c_anchorBottomLeft, 0, 0, false);
+                vsf_spoilerMinimapLabel = DialogControlCreate(vsf_spoilerMinimapCover, c_triggerControlTypeLabel);
+                DialogControlSetSize(vsf_spoilerMinimapLabel, PlayerGroupAll(), 320, 320);
+                DialogControlSetPosition(vsf_spoilerMinimapLabel, PlayerGroupAll(), c_anchorCenter, 0, 0);
+                DialogControlSetPropertyAsText(vsf_spoilerMinimapLabel, c_triggerControlPropertyText, PlayerGroupAll(), StringToText("?"));
+            }
+            DialogSetVisible(vsf_spoilerMinimapCover, PlayerGroupAll(), true);
+        } else if (vsf_spoilerMinimapCover != 0) {
+            DialogSetVisible(vsf_spoilerMinimapCover, PlayerGroupAll(), false);
+        }
     } else {
+        if (vsf_spoilerMinimapCover != 0) { DialogSetVisible(vsf_spoilerMinimapCover, PlayerGroupAll(), false); }
+        UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, true);
         UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeObjectivePanel, true);
         SoundChannelMute(PlayerGroupAll(), c_soundCategoryDialogue, false);
         SoundChannelMute(PlayerGroupAll(), c_soundCategoryVoice, false);
@@ -304,6 +326,9 @@ void vsf_TimersPause (bool pause) {
 void vsf_CineBegin (bool pauseWorld) {
     vsf_inCinematic = true;
     vsf_cineCompleted = false;
+    // The spoiler minimap cover belongs to normal play; cinematic mode owns the
+    // screen, and vsf_CineRestore re-applies suppression (cover included) after.
+    if (vsf_spoilerMinimapCover != 0) { DialogSetVisible(vsf_spoilerMinimapCover, PlayerGroupAll(), false); }
     // Bounded real-time queue wait: game time is paused by the difficulty dialog /
     // cinematic setting, so a game-time wait here can stall the intro forever.
     while (vsf_talking && !vsf_sayInCine) { Wait(0.0625, c_timeReal); }

@@ -20,7 +20,7 @@ LAD_FILL_FAIL = 0.90
 RUN_BLOCKS = 8                # a "straight" boundary run is at least 8 blocks (16 cells) on one H/V/45-degree line
 RING_MIN = 0.02               # outer share below this = no outer ring (some ladder maps): fall back to the lane check
 OOB_HSTD_MIN = 0.8            # out-of-bounds height spread; Blizzard ladder flat cases only on space/platform maps
-OOB_DOODADS_MIN = 1.0         # out-of-bounds doodads per 100 cells (Blizzard campaign median 1.36); both height and dressing required, empty scenery fails
+OOB_DOODADS_MIN = 1.8         # out-of-bounds doodads per 100 cells (richer than the Blizzard campaign median 1.36: sparse bands still read as empty); both height and dressing required, empty scenery fails
 SPACE_TILESETS = ('Space', 'Starship', 'Platform', 'Blueshift', 'Orbital', 'Station', 'TheVoid', 'Char')
 BACK_MIS_MAIN = 0.5           # every player main: at least half of the fields backed (campaign p10 0.50, median 1.00)
 BACK_MIS_SHARE = 0.75         # missions: at least 75 % of bases with >= 0.5 (Blizzard campaign 91 %)

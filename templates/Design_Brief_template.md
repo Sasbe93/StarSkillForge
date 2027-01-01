@@ -33,7 +33,7 @@ MAIN_BASE_RESERVE: <total minerals+gas number> :: <breakdown per field/geyser an
 MAIN_BASE_RESOURCES: <only when the player's main base intentionally has 3+ vespene geysers (incl. Rich): reason in 4+ words; else leave out>
 
 ## Story delivery, mechanics and enemy AI (missions)
-STORY_PLAN: <intro cinematic: shots, scripted action, lines; reactions during play; outro, in short>
+STORY_PLAN: <intro cinematic: shots, at least 4 scripted actions showing the threat acting, lines; reactions during play; outro, in short> (MIS-STORY-03)
 SIGNATURE_MECHANICS: <the mechanics that define this mission, comma separated, e.g. enemy drops, area field, timed hold, escort; "none">
 PREVIOUS_MISSION_BRIEF: <repo-relative path of the previous chapter's Design_Brief.md, or "none (first chapter)">
 MECHANIC_REPEAT: <only when a signature mechanic of the previous chapter returns: <family> :: <story reason, 40+ characters>; else leave out>
@@ -47,6 +47,7 @@ AIR_BLOCKERS: <only cave missions with air units: where and how air paths are bl
 START_ROUTES: <only if a hero mission starts on more than one route: n :: reason>   (one word, optionally ` :: reason`; base = a mission with a base and economy, the default; hero, infiltration and cave = a small squad or hero, no base, judged by MIS-HERO-01..09; they need the NO_BASE line below)
 NO_BASE: <only for hero, infiltration, cave: reason of at least 8 words why the player has no base; else leave out>
 START_SETUP: <what the player starts with and why>
+START_RESOURCES: <only when starting minerals/gas differ from the melee default 50/0: <minerals>/<gas> :: <reason>, matching the script exactly; else leave out> (MIS-START-02)
 START_FORCES_WHY: <only when the player starts with more than 26 army supply (Blizzard p75): the story reason; else leave out>
 TECH_STACK: <exactly one: multiplayer | liberty_campaign | vsf_mod> :: <why> :: <units missing from it and how they are cloned into the map data>
 BASES: <player bases, enemy main, enemy expansions/outposts>

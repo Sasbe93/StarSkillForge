@@ -162,8 +162,16 @@ def place_readability(c):
     if lm_total > max(24, 0.06 * len(ds)):
         out.append(F('%d landmark doodads (shrines/statues/pillars/columns/walls/gates/spires, limit %d): landmark piles are not places; keep one composed landmark per named place, routes and bases clear with flat markers only (GEN-DOOD-04)' % (lm_total, max(24, int(0.06 * len(ds))))))
     brief = c.brief() or {}
-    if len(ds) > 650:
-        out.append(F('%d doodads is pile density, not composed places (limit 650): cut scattered props, keep sparse place-specific families and clear routes/bases (GEN-DOOD-04)' % len(ds)))
+    # Pile cap counts inside the playable bounds: outside scenery is budgeted separately
+    # by GEN-EDGE-02 (rich dressing required), so counting it here would punish exactly
+    # the outside richness that rule demands. Without bounds data every doodad counts.
+    play = (getattr(c, 'mi', None) or {}).get('playable')
+    if play and all('x' in d and 'y' in d for d in ds):
+        inside = sum(1 for d in ds if play[0] <= d['x'] <= play[2] and play[1] <= d['y'] <= play[3])
+    else:
+        inside = len(ds)
+    if inside > 650:
+        out.append(F('%d doodads inside the playable bounds is pile density, not composed places (limit 650; outside scenery is budgeted by GEN-EDGE-02): cut scattered props, keep sparse place-specific families and clear routes/bases (GEN-DOOD-04)' % inside))
     if brief:
         places = [p.strip() for p in re.split(r'[;,]', brief.get('PLACES', '')) if len(p.strip()) >= 4]
         if len(places) < 5:
@@ -329,6 +337,12 @@ def mission_test_run(c):
     say_fn = _fns(script).get('vsf_SayFrom', '')
     if say_fn and 'vsf_spoilerSuppress' not in say_fn:
         out.append(F('vsf_SayFrom ignores spoiler suppression: it sends portrait, voice and subtitle even with spoilers off - return without a transmission while vsf_spoilerSuppress is on (MIS-TEST-01)'))
+    # The minimap spoils too (MIS-TEST-01): layout, explored areas and unit dots stay
+    # visible over the black fade unless spoiler suppression hides the minimap panel
+    # and covers the bottom-left minimap area with the black "?" dialog.
+    for marker in ('vsf_spoilerMinimapCover', 'c_syncFrameTypeMinimapPanel'):
+        if marker not in script:
+            out.append(F('spoiler-off leaves the minimap visible (test script lacks %s): hide the minimap panel (UISetFrameVisible c_syncFrameTypeMinimapPanel false) and show the black "?" cover dialog vsf_spoilerMinimapCover over the bottom-left minimap area while spoilers are off outside cinematics, restoring both with -spoiler on (MIS-TEST-01)' % marker))
     # Real victory proof (MIS-TEST-01): a MainRun that suppresses the mission
     # GameOver and calls GameOver itself at the end proves nothing about manual
     # play. The mission victory condition must fire in mission code (pending/won
