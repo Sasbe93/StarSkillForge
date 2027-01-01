@@ -53,7 +53,7 @@ def main():
     except Exception:
         _custom = False
     if _custom:
-        for req in ('custom_content', 'custom_unit_assets', 'imported_unit_models', 'unit_producible'):
+        for req in ('custom_content', 'custom_unit_assets', 'imported_unit_models', 'unit_producible', 'model_reuse', 'protoss_shield_attach'):
             if req not in {r.get('check') for r in rows}:
                 rows.append(dict(check=req, level='static', status='FAIL',
                                  msg='required custom-content check %s did not run; delivery refused '

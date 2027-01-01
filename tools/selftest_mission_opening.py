@@ -244,7 +244,7 @@ def main():
         c = Ctx(script='TechTreeUnitHelp(1, "VSF_A", true); TechTreeUnitHelp(1, "VSF_B", true); HelpPanelAddHint(1, "x");')
         gd = 'Base.SC2Data' + chr(92) + 'GameData' + chr(92)
         c.files[gd+'UnitData.xml'] = b'<Catalog><CUnit id="VSF_A" parent="Immortal"/><CUnit id="VSF_B" parent="EvolutionChamber"/></Catalog>'
-        c.files[gd+'ActorData.xml'] = b'<Catalog><CActorUnit id="VSF_A" unitName="VSF_A"><Model value="VSF_AModel"/><PlacementModel value="VSF_AModel"/></CActorUnit><CActorUnit id="VSF_B" unitName="VSF_B"><Model value="VSF_BModel"/></CActorUnit></Catalog>'
+        c.files[gd+'ActorData.xml'] = b'<Catalog><CActorUnit id="VSF_A" unitName="VSF_A"><Model value="VSF_AModel"/><PlacementModel value="VSF_AModel"/><BuildModel value="VSF_AModel"/></CActorUnit><CActorUnit id="VSF_B" unitName="VSF_B"><Model value="VSF_BModel"/></CActorUnit></Catalog>'
         c.files[gd+'ModelData.xml'] = ('<Catalog><CModel id="VSF_AModel" parent="Colossus"/><CModel id="VSF_BModel" parent="%s"/></Catalog>' % base2).encode()
         c.files['enUS.SC2Data' + chr(92) + 'LocalizedData' + chr(92) + 'GameStrings.txt'] = b'Unit/Name/VSF_A=A\nUnit/Name/VSF_B=B\n'
         c.manifest['custom'] = [
@@ -260,17 +260,20 @@ def main():
     def chain_ctx(mover, build_slot=True, decl=True):
         c = model_ctx('GreaterSpire')
         gd = 'Base.SC2Data' + chr(92) + 'GameData' + chr(92)
-        c.files[gd+'UnitData.xml'] = b'<Catalog><CUnit id="VSF_A" parent="PhotonCannon"><SubgroupPriority value="1"/><CostResource index="Minerals" value="200"/></CUnit><CUnit id="VSF_B" parent="EvolutionChamber"/><CUnit id="VSF_BoltWeapon" parent="MISSILE"/><CUnit id="Probe"><CardLayouts index="1"><LayoutButtons Face="VSF_A" Type="AbilCmd" AbilCmd="ProtossBuild,Build9" Row="1" Column="2"/></CardLayouts></CUnit></Catalog>'
+        c.files[gd+'UnitData.xml'] = b'<Catalog><CUnit id="VSF_A" parent="PhotonCannon"><SubgroupPriority value="1"/><FlagArray index="ArmySelect" value="0"/><CostResource index="Minerals" value="200"/></CUnit><CUnit id="VSF_B" parent="EvolutionChamber"/><CUnit id="VSF_BoltWeapon" parent="MISSILE"/><CUnit id="Probe"><CardLayouts index="1"><LayoutButtons Face="VSF_A" Type="AbilCmd" AbilCmd="ProtossBuild,Build9" Row="1" Column="2"/></CardLayouts></CUnit></Catalog>'
         c.files[gd+'EffectData.xml'] = b'<Catalog><CEffectLaunchMissile id="VSF_BoltLaunch" parent="ParticleDisruptors"><AmmoUnit value="VSF_BoltWeapon"/><ImpactEffect value="VSF_BoltDamage"/></CEffectLaunchMissile><CEffectDamage id="VSF_BoltDamage"><Amount value="20"/></CEffectDamage></Catalog>'
-        c.files[gd+'ActorData.xml'] = b'<Catalog><CActorUnit id="VSF_A" unitName="VSF_A"><Model value="VSF_AModel"/><PlacementModel value="VSF_AModel"/></CActorUnit><CActorUnit id="VSF_B" unitName="VSF_B"><Model value="VSF_BModel"/></CActorUnit><CActorMissile id="VSF_BoltMissile" parent="GenericAttackMissile" unitName="VSF_BoltWeapon"><Model value="VSF_BoltWeapon"/></CActorMissile></Catalog>'
+        c.files[gd+'ActorData.xml'] = b'<Catalog><CActorUnit id="VSF_A" unitName="VSF_A"><Model value="VSF_AModel"/><PlacementModel value="VSF_AModel"/><BuildModel value="VSF_AModel"/></CActorUnit><CActorUnit id="VSF_B" unitName="VSF_B"><Model value="VSF_BModel"/></CActorUnit><CActorMissile id="VSF_BoltMissile" parent="GenericAttackMissile" unitName="VSF_BoltWeapon"><Model value="VSF_BoltWeapon"/></CActorMissile></Catalog>'
         c.files[gd+'AbilData.xml'] = ('<Catalog><CAbilBuild id="ProtossBuild">%s</CAbilBuild></Catalog>' % ('<InfoArray index="Build9" Unit="VSF_A" Time="45"><Button DefaultButtonFace="VSF_A"/></InfoArray>' if build_slot else '')).encode()
         c.files[gd+'ButtonData.xml'] = b'<Catalog><CButton id="VSF_A"><Icon value="Assets\\Textures\\btn-a.dds"/></CButton></Catalog>'
         c.files['Assets\\Textures\\btn-a.dds'] = b'x'
-        c.files['enUS.SC2Data' + chr(92) + 'LocalizedData' + chr(92) + 'GameStrings.txt'] = b'Unit/Name/VSF_A=A\nUnit/Name/VSF_B=B\nButton/Name/VSF_A=A\nButton/Tooltip/VSF_A=Build A.\n'
+        c.files['enUS.SC2Data' + chr(92) + 'LocalizedData' + chr(92) + 'GameStrings.txt'] = b'Unit/Name/VSF_A=A\nUnit/Name/VSF_B=B\nButton/Name/VSF_A=Warp In A\nButton/Tooltip/VSF_A=Warp in a A. Static defence.\n'
         if mover:
             c.files[gd+'MoverData.xml'] = b'<Catalog><CMoverMissile id="VSF_BoltWeapon" parent="MissileDefault"/></Catalog>'
+        for _d in c.manifest['custom']:
+            if _d.get('id') == 'VSF_A' and _d.get('kind') == 'unit':
+                _d.update(name='A', role='distinct long-range defence, no detector',
+                          buildable={'builder':'Probe','build_ability':'ProtossBuild','slot':'Build9','time':45})
         c.manifest['custom'] += [
-            {'kind':'unit','id':'VSF_A','model':'VSF_AModel','buildable':{'builder':'Probe','build_ability':'ProtossBuild','slot':'Build9','time':45}},
             {'kind':'override','cls':'CAbilBuild','id':'ProtossBuild'},
             {'kind':'override','cls':'CUnit','id':'Probe'}]
         if decl:

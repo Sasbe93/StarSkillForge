@@ -38,6 +38,7 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 
 ## Loading screens
 - [ ] The final map embeds its own loading screen, including test maps; a ladder or melee map shows its current top-down view, unless the forge manifest declares a `loading_screen.override` whose source and reason were reviewed. After any post-build changes to terrain or objects, the loading screen was regenerated. The blocking `loading_screen` check passes, and the embedded DDS decoded from the delivered archive and the title and tip were reviewed: fitting image, no stretching, no cut-off text, English and no story spoilers. The loading screen is listed for the in-game test until it has been seen in game (`GEN-LOADING-01`).
+- [ ] `loading_art_freshness`, `model_reuse` and `protoss_shield_attach` pass: loading art new/distinct or reuse story-justified, model provenance declared with no undeclared reuse vs sibling/previous-mission objects, shielded custom Protoss imported models carry the shield attach point (MIS-SD-05, MIS-CUSTOM-07/08).
 
 ## Custom AI (`docs/rules/ai.md`)
 

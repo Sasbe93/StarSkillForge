@@ -15,6 +15,8 @@ VOICE_CAST: <character=voice id; ...>
 SPEAKERS: <name> :: race=<terran|protoss|zerg|hybrid|xel'naga|neutral> :: faction=<faction or -> :: importance=<major|recurring|minor> :: portrait=<unit type> :: intro=<dialogue:<line id>|visual:<beat>|objective:<beat>|briefing:<beat>|previous:<where introduced>|none> :: gender=<female|male> :: voice=<tts voice id> :: age=<young|adult|old|ancient> :: role=<character role> :: fx=<protoss|zerg|terran-radio|none>   (one line per dialogue speaker, MIS-VOICE-06/07; voice gender and fx fit gender and race, the portrait unit's race/faction must match the character, major/recurring speakers are introduced at or before their first line, minor extras speak 1-2 lines; the same fields go into MapProject.speaker(..., race=, faction=, importance=, intro=, age=, role=, fx=))
 SPEAKER_PORTRAIT_OK: <only for a deliberate, story-explained portrait/race mismatch: speaker name> :: <story reason, 25+ characters; else leave out>
 BRIEFING: <what the opening shows and says, in order>
+LOADING_ART: <new generated art for this mission :: subject showing characters/place/objective :: composition/colors distinct from the previous chapter: how it differs; fresh art per mission is the default (MIS-SD-05)>
+LOADING_ART_REUSE: <only when reusing a previous mission's loading image because it fits the story: previous mission :: story-fit justification, 40+ characters; else leave out> (MIS-SD-05)
 
 ## Pacing (missions)
 TARGET_DURATION: <minutes on Normal and a time budget per objective, e.g. 18 minutes on Normal, 6 per phase>
@@ -38,6 +40,7 @@ MAIN_BASE_RESOURCES: <only when the player's main base intentionally has 3+ vesp
 STORY_PLAN: <intro cinematic: shots, at least 4 scripted actions showing the threat acting, lines; reactions during play; outro, in short> (MIS-STORY-03)
 SIGNATURE_MECHANICS: <the mechanics that define this mission, comma separated, e.g. enemy drops, area field, timed hold, escort; "none">
 PREVIOUS_MISSION_BRIEF: <repo-relative path of the previous chapter's Design_Brief.md, or "none (first chapter)">
+PREVIOUS_MISSION_MAP: <path of the previous chapter's .SC2Map for loading-art/model reuse comparison, or "none (first chapter)"; else leave out> (MIS-SD-05, MIS-CUSTOM-07)
 MECHANIC_REPEAT: <only when a signature mechanic of the previous chapter returns: <family> :: <story reason, 40+ characters>; else leave out>
 AI_PLAN: P<n> :: <expand | rebuild | static | static_waves> :: <story and gameplay reason, 25+ characters>   (one line per computer or scripted player)
 AI_TIMELINE: <offline attack and retreat simulation: scenarios, retreats and destroyed targets> (GEN-AI-SIM-01)
@@ -86,6 +89,8 @@ ALLIED_MOVEMENT: <how allied players push each other, and any scripted move-asid
 PRODUCTION: <producer command for each custom unit, building and morph; one REPLACES: <custom unit> :: <stock unit> line per replaced stock unit; PRODUCE_OK: <unit> :: <reason> only for units intentionally placed or scripted> (GEN-PROD-01)
 
 PASSIVE_ABILITIES: <passive abilities per unit and their Row 1 buttons; declare each hidden passive with PASSIVE_ABILITY if needed> (GEN-UI-03) PASSIVE_OK only for genuine, documented intent. Include custom upgrades and scripted traits.
+MODEL_PROVENANCE: <one line per custom unit/structure with a model: unit id :: new|reused :: source/base/file :: similarity judgement vs the previous mission and sibling custom objects; a new model per object is the default> (MIS-CUSTOM-07)
+MODEL_REUSE: <only for a reused model look that fits the story: unit id :: reused from :: story-fit justification, 40+ characters; else leave out> (MIS-CUSTOM-07)
 MODEL_SOURCE: <allowed sources the user picked, multi-select: stock|reimported-composed|reimported-optimized|external|new|all|your-choice, comma-separated> :: <reason> (GEN-ASK-MODEL-SOURCE; ask before building own campaign/mission content)
 CUSTOM_ASSETS: <own button icon, wireframe, group icon, portrait, responses and death sound per custom unit or building; CUSTOM_ASSET_OK only for genuine, documented intent> (GEN-ASSET-01)
 DAMAGE_DISPLAY: <damage from behaviours, periodic effects or abilities and the display-only weapons that show it> (GEN-UI-04)

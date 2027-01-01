@@ -29,3 +29,5 @@ PREVIOUS_MISSION_BRIEF: none (first chapter)
 AI_PLAN: P2 :: expand :: The raiders have a camp and want the free flank basins for their gas, so the AI settles them and the player must contest them
 AI_PLAN: P3 :: static :: The watch post only holds its sensor tower; a fixed garrison with no economy, so no AI that could grow
 TECH_LEVEL: mid :: stand-alone :: the fixture withholds the Stargate and everything behind it, so the top tier stays out of reach
+LOADING_ART: new generated art for this mission :: guard post over the basin at dawn :: composition/colors distinct from the previous chapter: first chapter, low horizon in teal and gold
+MODEL_PROVENANCE: VSF_FixtureWarden :: new :: composed Sentry fragments :: halo silhouette differs from sibling and previous custom objects

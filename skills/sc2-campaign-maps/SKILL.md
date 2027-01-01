@@ -9,6 +9,7 @@ description: Use when planning, building, fixing or delivering StarCraft II camp
 
 ## Loading screen
 Every mission map, including test maps, needs its own loading screen (`GEN-LOADING-01`). `MapProject.build()` composes one automatically. To use a fitting composed or generated image, call `m.set_loading_screen('output/MyMap/loading.png', title='My Map', tip='Build an expansion early.')` before building. Choose the image or composition that fits the mission, use only redistributable images, and keep the English text free of story spoilers. See the [loading screen API](../../docs/api.md#loading-screens-gen-loading-01).
+Generate fresh loading art per mission by default (composition/colors distinct from the previous chapter, declared in `LOADING_ART`); reuse a previous image only with a `LOADING_ART_REUSE` story-fit justification (`loading_art_freshness`, MIS-SD-05). Likewise prefer a new model per custom object, declare `MODEL_PROVENANCE` per custom unit/structure, and reuse a model look only with a `MODEL_REUSE` story fit (`model_reuse`, MIS-CUSTOM-07).
 
 The repository is the source of truth. This skill only routes you there.
 

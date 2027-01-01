@@ -418,6 +418,8 @@ def run(path):
     out += CARZ.mod_findings(files, path)
     import checks_producible as CPROD
     out += CPROD.check_files(CPROD.with_notes(path, files))
+    import checks_asset_reuse as CARU
+    out += CARU.shield_findings(files)
     return out
 
 

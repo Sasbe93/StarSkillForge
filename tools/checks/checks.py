@@ -1810,7 +1810,12 @@ def custom_content(c):
         md = _models.get(d['model']) or {}
         key = md.get('imported') or md.get('base') or d['model']
         if key in _seen:
-            out.append(F('custom units %s and %s share the same model %s: every custom entity needs its own distinct, faction-readable model (reimported/composed stock model preferred); tint or scale alone does not distinguish them (MIS-CUSTOM-07)' % (_seen[key], d['id'], key)))
+            # Reuse is allowed with a declared story fit (MIS-CUSTOM-07, model_reuse):
+            # a MODEL_REUSE line naming this unit with a 40+ character justification.
+            _just = any(d['id'] in ln and len(ln.split('::')[-1].strip()) >= 40
+                        for ln in _brief_multi(c, 'MODEL_REUSE'))
+            if not _just:
+                out.append(F('custom units %s and %s share the same model %s: a new distinct, faction-readable model per custom entity is preferred (reimported/composed stock model); reuse only with a declared story fit (MODEL_REUSE: %s :: <reused from> :: <justification, 40+ characters>); tint or scale alone does not distinguish them (MIS-CUSTOM-07)' % (_seen[key], d['id'], key, d['id'])))
         else:
             _seen[key] = d['id']
     # In-game catalog (MIS-CUSTOM-07): every custom unit/structure is added to the help
@@ -2594,3 +2599,4 @@ def range_indicators(c):
     '''GEN-RANGE-01: range indicators are temporary, visible only to permitted players and not on the minimap unless documented.'''
     return checks_range_indicators.check_map(c)
 import checks_mission_opening  # noqa: E402,F401
+import checks_asset_reuse  # noqa: E402,F401

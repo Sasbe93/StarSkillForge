@@ -349,6 +349,7 @@ def mutations(c):
     d.update(__import__('selftest_command_cards').mutations(c, sub, rewrite))  # GEN-UI-02 command cards per player
     d.update(__import__('selftest_producible').mutations(c, sub, rewrite))  # GEN-PROD-01 production through command cards
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
+    d.update(__import__('selftest_asset_reuse').mutations(c))  # MIS-CUSTOM-08 shield attach
     return d
 
 def _terrain_arrays(c):
@@ -491,6 +492,13 @@ def main():
         load(os.path.join(FX, 'good_mission.py')).make().build(good); PV.record_build(good, 'tests/fixtures/good_mission.py')
         with open(os.path.join(os.path.dirname(good), 'Design_Note.md'), 'w', encoding='utf-8') as fh:
             fh.write('PRODUCE_OK: VSF_FixtureWarden :: single preplaced story unit that revives after death; the player cannot train another' + chr(10))
+        with open(os.path.join(os.path.dirname(good), 'Design_Brief.md'), 'w', encoding='utf-8') as fh:
+            fh.write('CUSTOM_PURPOSE: VSF_FixtureWarden :: guards the fixture objective :: preplaced story unit the player protects' + chr(10)
+                     + 'QUALITY_COMPARISON: VSF_FixtureWarden vs Sentry side by side' + chr(10)
+                     + 'ANIMATION_AUDIT: VSF_FixtureWarden idle movement attack audited by role' + chr(10)
+                     + 'LOADING_ART: new generated art for this mission :: fixture warden :: composition/colors distinct from the previous chapter: first fixture chapter' + chr(10)
+                     + 'MODEL_PROVENANCE: VSF_FixtureWarden :: new :: composed Sentry fragments :: silhouette differs from sibling and previous custom objects' + chr(10)
+                     + 'PREVIOUS_MISSION_BRIEF: none (first chapter)' + chr(10))
         comp = good[:-len('.SC2Map')] + '_components'
         rows = [r for r in __import__('run_all').run(good, ('map',))]
         bad = [r for r in rows if r['status'] == 'FAIL']
@@ -535,6 +543,7 @@ def main():
         __import__('selftest_portrait_loop').run_tests(ok)
         __import__('selftest_command_cards').run_tests(ok)
         __import__('selftest_stock_cards').run_tests(ok)  # stock command-card table from the clean layers
+        __import__('selftest_asset_reuse').run_tests(ok)  # MIS-SD-05, MIS-CUSTOM-07/08 fresh-or-justified reuse, shield attach
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
         nbd = os.path.join(tmp, 'nobase', 'comp'); shutil.copytree(comp, nbd); _strip_bases(nbd, False)
         open(os.path.join(tmp, 'nobase', 'Design_Brief.md'), 'w', encoding='utf-8').write('NO_BASE: ' + NB_REASON + '\n')
@@ -574,7 +583,7 @@ def main():
         PV.add_prompt(dm, 'selftest prompt', 'selftest', '1', 'unknown'); PV.record_build(dm, 'selftest')
         for (b, r, expect) in (('brief_good.md', 'review_good.md', False), ('brief_bad.md', 'review_bad.md', True)):
             shutil.copy(os.path.join(FX, b), os.path.join(dd, 'Design_Brief.md')); shutil.copy(os.path.join(FX, r), os.path.join(dd, 'Self_Review.md'))
-            for chk in ('design_brief', 'self_review', 'exceptions', 'provenance', 'mechanic_variety', 'ai_plan'):
+            for chk in ('design_brief', 'self_review', 'exceptions', 'provenance', 'mechanic_variety', 'ai_plan', 'loading_art_freshness', 'model_reuse'):
                 if chk in ('exceptions', 'provenance') and expect: continue
                 f, why = fails(dm, chk); ok(f == expect, 'check %s %s on %s/%s %s' % (chk, 'fails' if expect else 'passes', b, r, why))
         # 3b. mechanic variety and AI plan on the delivery brief (2026-12-09)

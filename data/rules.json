@@ -1770,9 +1770,10 @@
     "MIS-SD-05": {
       "checks": [
         "story_opening",
-        "loading_screen"
+        "loading_screen",
+        "loading_art_freshness"
       ],
-      "partial": "Image fitness and mood are judged by eye in the self-review; source and chapter text are checked."
+      "partial": "Image fitness, mood and distinct composition/colors are judged by eye in the self-review; source, chapter text, declared provenance and identical/near-identical reuse vs the previous mission are checked."
     },
     "MIS-SD-06": {
       "checks": [
@@ -1809,9 +1810,16 @@
     },
     "MIS-CUSTOM-07": {
       "checks": [
-        "custom_content"
+        "custom_content",
+        "model_reuse"
       ],
-      "partial": "catalog entry and pointer are checked; whether a custom unit fits the mission is design judgement"
+      "partial": "catalog entry, pointer, declared model provenance and measurable model reuse (hash/imported path/composed base, this and previous mission) are checked; whether a custom unit or a justified reuse fits the mission/story is design judgement"
+    },
+    "MIS-CUSTOM-08": {
+      "checks": [
+        "protoss_shield_attach"
+      ],
+      "partial": "attachment-point names in the shipped imported .m3 are checked; the shield visual in game still needs a game test"
     },
     "MIS-PLOT-01": {
       "checks": [
