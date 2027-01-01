@@ -139,7 +139,8 @@ class Catalog:
     # ---- units ----
     def custom_unit(self, uid, parent, name, *, actor_parent=None, model=None, portrait=None, fields=None, abilities=(),
                     remove_abilities=(), buttons=(), remove_buttons=(), heroic=False, role='', showcase='', description=None,
-                    keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason='', actor_extra=(), weapons=None):
+                    keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason='', actor_extra=(), weapons=None,
+                    icon=None, wireframe=None, group_icon=None, wireframe_shield=()):
         """CUnit <uid> parented on a stock unit plus a working CActorUnit (docs/knowledge/sc2-data-editor-units.md).
 
         Identity: Name, Description and the Leader/Hotkey/Select/Subgroup aliases and ReviveType are set to <uid>.
@@ -248,7 +249,20 @@ class Catalog:
         self.strings['Unit/Name/' + uid] = name
         self.strings['Button/Tooltip/' + uid] = description or role or name
         apar = actor_parent or stock_actor_for(parent)
-        self._unit_actor(uid, parent, apar, model, portrait, extra_events, actor_extra=actor_extra)
+        # Stock binding (liberty ActorData): UnitIcon is a plain value field, but Wireframe,
+        # GroupIcon and WireframeShield are structs whose path sits in an <Image> child.
+        # <Wireframe value="..."/> is silently ignored in game (no wireframe shown).
+        asset_extra = []
+        if icon: asset_extra.append('<UnitIcon value=%s/>' % qa(icon))
+        if wireframe: asset_extra.append('<Wireframe><Image value=%s/></Wireframe>' % qa(wireframe))
+        if group_icon or wireframe:
+            asset_extra.append('<GroupIcon><Image value=%s/></GroupIcon>' % qa(group_icon or wireframe))
+        if wireframe_shield:
+            asset_extra.append('<WireframeShield>' + ''.join('<Image value=%s/>' % qa(x) for x in wireframe_shield) + '</WireframeShield>')
+        for x in actor_extra:
+            assert not re.search(r'<(Wireframe|GroupIcon|WireframeShield)\s+value=', x), \
+                'unit %s: %s uses the ignored value form; Wireframe/GroupIcon are structs, pass wireframe=/group_icon= to custom_unit' % (uid, x)
+        self._unit_actor(uid, parent, apar, model, portrait, extra_events, actor_extra=asset_extra + list(actor_extra))
         self.meta.append(dict(kind='unit', id=uid, parent=parent, model=model, role=role, showcase=showcase,
                               removed_abilities=[[i, a] for i, a in sorted(removed)], scale=sc, scale_reason=scale_reason,
                               scale_cue=scale_cue, actor_parent=apar, behaviors=list(behaviors), removed_behaviors=list(remove_behaviors),

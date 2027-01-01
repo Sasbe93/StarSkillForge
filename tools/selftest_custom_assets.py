@@ -121,6 +121,12 @@ def run_tests(ok):
         f[group] = dds(76, 76)
         bad('separate group icon of wrong size fails', f, 'group icon wireframe-protoss-fixturegroup.dds is 76x76')
 
+        bad('wireframe bound with ignored value form fails',
+            actor_override(base, '<Wireframe value="%s"/><GroupIcon value="%s"/>' % (wire, wire)),
+            'bound as <Wireframe value=', 1)
+        bad('group icon bound with ignored value form fails',
+            actor_override(base, '<GroupIcon value="%s"/>' % wire),
+            'bound as <GroupIcon value=', 1)
         bad('stock button icon fails', actor_override(base, '<UnitIcon value="Assets%sTextures%sbtn-unit-zerg-hydralisk.dds"/>' % (B, B)),
             'button icon btn-unit-zerg-hydralisk.dds is not shipped')
         bad('removed wireframe fails', with_file(wire, None), 'wireframe wireframe-protoss-vsffixturewarden.dds is not shipped', 1)

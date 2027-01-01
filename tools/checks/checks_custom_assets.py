@@ -236,12 +236,12 @@ def check_files(files, note_texts=()):
         for e in cat.chain('CActor', aid):
             v = None
             for c in e.findall(tag):
-                if tag in ('Wireframe', 'GroupIcon'):
+                if tag in ('Wireframe', 'GroupIcon', 'WireframeShield'):
+                    # Stock form is a struct: <Wireframe><Image value="..."/></Wireframe>.
+                    # A value attribute on the struct itself is ignored in game.
                     im = c.find('Image')
                     if im is not None and im.get('value'):
                         v = im.get('value')
-                    elif c.get('value'):
-                        v = c.get('value')
                 elif c.get('value') is not None:
                     v = c.get('value')
             if v is not None:
@@ -331,6 +331,14 @@ def check_files(files, note_texts=()):
         aid = sorted(acts)[0]
 
         def texture(asset, label, size, cutout=False, wireframe=False):
+            if asset in ('Wireframe', 'GroupIcon'):
+                for e in cat.chain('CActor', aid):
+                    for c in e.findall(asset):
+                        if c.get('value') and c.find('Image') is None:
+                            F(uid, asset, '%s is bound as <%s value="..."/>, which the game ignores; '
+                              'stock actors bind it as a struct <%s><Image value="..."/></%s> on the unit actor'
+                              % (label, asset, asset, asset))
+                            return
             v, src = actor_field(aid, asset)
             if asset in ('Wireframe', 'GroupIcon') and not v and asset == 'GroupIcon':
                 v, src = actor_field(aid, 'Wireframe')
