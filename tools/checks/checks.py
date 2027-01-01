@@ -1837,15 +1837,18 @@ def story_delivery(c):
     if not callers: out.append(F('vsf_MissionStart is never called: intro cinematic, objectives and mission logic exist but never run in game'))
     if re.search(r'bool vsf_spoilerSuppress\s*=\s*true', s): out.append(F('spoiler suppression defaults on in the normal mission: cinematics, portraits and voices are suppressed outside a test run'))
     fp = fns.get('vsf_FinishPick', (0, ''))[1]
-    if 'vsf_StartMissionTrig' not in s or 'vsf_MissionStart();' in fp:
-        out.append(F('intro start is nested in the difficulty-pick handler: vsf_FinishPick must guard once and start vsf_MissionStart in its own trigger thread (vsf_StartMissionTrig), otherwise the opening cinematic can vanish silently after unrelated content changes'))
+    if 'vsf_MissionStart();' not in fp:
+        out.append(F('vsf_FinishPick does not call vsf_MissionStart() synchronously: deferring the mission start into a separately created trigger thread made the intro cinematic and objectives vanish in game; call it directly (once-guarded) so the start chain is reachable in order'))
+    _ms = fns.get('vsf_MissionStart', (0, ''))[1]
+    _obj, _cine = _ms.find('ObjectiveCreate'), _ms.find('vsf_PlayCinematic_')
+    if _obj >= 0 and _cine >= 0 and _obj > _cine:
+        out.append(F('objectives are created after the intro cinematic in vsf_MissionStart: if the cinematic stalls or never ends, the mission has no objectives; create/register/arm objectives before playing the cinematic'))
     for k, b in cines.items():
         if 'TriggerSkippableEnd();' not in b: out.append(F('cinematic %s never calls TriggerSkippableEnd after completion: the skippable section stays open and can swallow later trigger actions' % k))
     intro = re.search(r'vsf_PlayCinematic_(\w+)\(\)', ms); obj = ms.find('ObjectiveCreate')
     if not intro: out.append(F('no intro cinematic: vsf_MissionStart plays no MapProject.cinematic (Blizzard: 49 of 49 missions open with one; a wall of lines at the start is Brood War style)'))
     else:
         k = intro.group(1); b = cines.get(k, '')
-        if obj >= 0 and intro.start() > obj: out.append(F('the intro cinematic plays after the objectives appear; Blizzard shows objectives when the intro ends'))
         sh, ln, ac = len(re.findall(r'\bvsf_Shot\(', b)), len(re.findall(r'\bvsf_SayCine\(', b)), len(re.findall(r'\bvsf_CineActor\(|\bvsf_CineTempUnit\(|\bvsf_CineAnim\(', b))
         for cm in c.manifest.get('cinematics', []):
             from sc2forge.mission import stray_cuts

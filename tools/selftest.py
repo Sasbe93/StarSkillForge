@@ -409,6 +409,7 @@ def _story_edge_mutations(c):
         'geyser grid touching a cliff cell (Molt, Kessel\'s Rest)': ('base_spots_clear', geyser_flagged_cell),
         'geyser footprint vertex on another level': ('base_spots_clear', geyser_vertex_off_level),
         'no intro cinematic (Brood War style opening)': ('story_delivery', lambda: sub(S, 'vsf_PlayCinematic_intro();', '')),
+        'mission start deferred into separate trigger thread': ('story_delivery', lambda: sub(S, '    vsf_MissionStart();', '    TriggerExecute(TriggerCreate("vsf_StartMissionTrig"), true, false);')),
         'no outro before the victory': ('story_delivery', lambda: sub(S, 'vsf_PlayCinematic_outro();', '')),
         'stray camera cut in a cinematic (Hollin Reach v1: 0.8 s away and back before the worm died)': ('story_delivery', lambda: _stray_cut(c)),
         'alarm sensor without line of sight (Hollin Reach v1: alarms through walls)': ('stealth_rules', lambda: _alarm_runtime(c, '        if (!vsf_AlarmLos(UnitGetPosition(vsf_alUnit[i]), p)) { continue; }\n')),
