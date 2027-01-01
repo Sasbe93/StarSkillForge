@@ -255,7 +255,7 @@ def main():
     def chain_ctx(mover, build_slot=True, decl=True):
         c = model_ctx('GreaterSpire')
         gd = 'Base.SC2Data' + chr(92) + 'GameData' + chr(92)
-        c.files[gd+'UnitData.xml'] = b'<Catalog><CUnit id="VSF_A" parent="PhotonCannon"><CostResource index="Minerals" value="200"/></CUnit><CUnit id="VSF_B" parent="EvolutionChamber"/><CUnit id="VSF_BoltWeapon" parent="MISSILE"/><CUnit id="Probe"><CardLayouts index="1"><LayoutButtons Face="VSF_A" Type="AbilCmd" AbilCmd="ProtossBuild,Build9" Row="1" Column="2"/></CardLayouts></CUnit></Catalog>'
+        c.files[gd+'UnitData.xml'] = b'<Catalog><CUnit id="VSF_A" parent="PhotonCannon"><SubgroupPriority value="1"/><CostResource index="Minerals" value="200"/></CUnit><CUnit id="VSF_B" parent="EvolutionChamber"/><CUnit id="VSF_BoltWeapon" parent="MISSILE"/><CUnit id="Probe"><CardLayouts index="1"><LayoutButtons Face="VSF_A" Type="AbilCmd" AbilCmd="ProtossBuild,Build9" Row="1" Column="2"/></CardLayouts></CUnit></Catalog>'
         c.files[gd+'EffectData.xml'] = b'<Catalog><CEffectLaunchMissile id="VSF_BoltLaunch" parent="ParticleDisruptors"><AmmoUnit value="VSF_BoltWeapon"/><ImpactEffect value="VSF_BoltDamage"/></CEffectLaunchMissile><CEffectDamage id="VSF_BoltDamage"><Amount value="20"/></CEffectDamage></Catalog>'
         c.files[gd+'ActorData.xml'] = b'<Catalog><CActorUnit id="VSF_A" unitName="VSF_A"><Model value="VSF_AModel"/></CActorUnit><CActorUnit id="VSF_B" unitName="VSF_B"><Model value="VSF_BModel"/></CActorUnit><CActorMissile id="VSF_BoltMissile" parent="GenericAttackMissile" unitName="VSF_BoltWeapon"><Model value="VSF_BoltWeapon"/></CActorMissile></Catalog>'
         c.files[gd+'AbilData.xml'] = ('<Catalog><CAbilBuild id="ProtossBuild">%s</CAbilBuild></Catalog>' % ('<InfoArray index="Build9" Unit="VSF_A" Time="45"><Button DefaultButtonFace="VSF_A"/></InfoArray>' if build_slot else '')).encode()
@@ -276,6 +276,12 @@ def main():
     cases.append(('buildable without build slot bad', any('no worker can' in m for m in fails(K.custom_content, chain_ctx(True, build_slot=False)))))
     cases.append(('buildable complete good', not any('buildable structure' in m for m in fails(K.custom_content, chain_ctx(True)))))
     cases.append(('quality/animation declaration missing bad', any('QUALITY_COMPARISON declaration' in m for m in fails(K.custom_content, chain_ctx(True, decl=False)))))
+    def mut_ctx(old, new, key='UnitData.xml'):
+        c = chain_ctx(True); gd = 'Base.SC2Data' + chr(92) + 'GameData' + chr(92)
+        c.files[gd+key] = c.files[gd+key].replace(old.encode(), new.encode()); return c
+    cases.append(('buildable unit-level subgroup bad', any('SubgroupPriority' in m for m in fails(K.custom_content, mut_ctx('value="1"/><CostResource', 'value="99"/><CostResource')))))
+    cases.append(('wireframe unindexed append bad', any('appends to the inherited' in m for m in fails(K.custom_content, mut_ctx('<Model value="VSF_BModel"/>', '<Model value="VSF_BModel"/><Wireframe><Image value="Assets/Textures/w.dds"/></Wireframe>', 'ActorData.xml')))))
+    cases.append(('wireframe indexed replace good', not any('appends to the inherited' in m for m in fails(K.custom_content, mut_ctx('<Model value="VSF_BModel"/>', '<Model value="VSF_BModel"/><Wireframe><Image index="0" value="Assets/Textures/w.dds"/></Wireframe>', 'ActorData.xml')))))
     # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).
     d = tempfile.mkdtemp()
     open(os.path.join(d, 'Design_Brief.md'), 'w').write(

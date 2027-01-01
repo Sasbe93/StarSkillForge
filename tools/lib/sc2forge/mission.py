@@ -969,6 +969,9 @@ class MapProject:
         modes = {p.get('ai', 'melee') for p in self.players.values() if p['control'] == 'computer'}
         assert len(modes) <= 1, 'computer players mix melee and campaign AI: %s' % modes
         code = code.replace('@AI_INIT@', 'CampaignInitAI();' if modes == {'campaign'} else 'MeleeInitAI();')
+        # PlayerSetDifficulty renames a computer slot to the melee lobby name "A.I. 1 (Easy)",
+        # hiding the MapInfo player name; campaign AI keeps the fitting faction/story name.
+        code = code.replace('@AI_DIFFICULTY@', '' if modes == {'campaign'} else 'PlayerSetDifficulty(p, vsf_AILevel(vsf_difficulty));')
         for ln in self.lines:
             code = code.replace('@DUR_%s@' % ln['id'], '%.2f' % max(1.0, ln.get('duration') or len(ln['text']) / 14.0))
         return code

@@ -34,7 +34,7 @@ void vsf_StartAI () {
     int p = 1;
     while (p <= 15) {
         if (PlayerType(p) == c_playerTypeComputer) {
-            PlayerSetDifficulty(p, vsf_AILevel(vsf_difficulty));
+            @AI_DIFFICULTY@
         }
         p += 1;
     }

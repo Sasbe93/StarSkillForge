@@ -213,6 +213,12 @@ class Catalog:
             assert scale_reason and scale_cue, 'unit %s: model scale %.2f needs scale_reason and scale_cue (GEN-CUSTOM-04)' % (uid, sc)
             assert not pf.get('structure') or footprint, 'unit %s: a structure scaled %.2f needs footprint= of the matching size' % (uid, sc)
         f = dict(fields or {})
+        if pf.get('structure'):
+            # Drag selection prefers army units over buildings (stock Zealot SubgroupPriority 5
+            # + ArmySelect, PhotonCannon/Gateway 2 without): a custom structure must stay below
+            # units or box selection picks the building over the army inside it.
+            f.setdefault('SubgroupPriority', 1)
+            flags = dict(flags or {}); flags.setdefault('ArmySelect', 0)
         if scaled:
             for k in ('radius', 'separationradius', 'innerradius', 'minimapradius'):
                 if k in pf:
@@ -268,11 +274,18 @@ class Catalog:
             # HeroIcon is inherited from the stock parent actor (e.g. EvolutionChamber) and
             # shows under the own wireframe in the selection panel if not overridden.
             asset_extra.append('<HeroIcon value=%s/>' % qa(icon))
-        if wireframe: asset_extra.append('<Wireframe><Image value=%s/></Wireframe>' % qa(wireframe))
+        # Image arrays merge by index across inheritance: an unindexed <Image> APPENDS to the
+        # stock parent actor's wireframe (two wireframes stacked in the selection panel), so
+        # every image replaces its slot explicitly (index 0, shield states 0..2).
+        if wireframe: asset_extra.append('<Wireframe><Image index="0" value=%s/></Wireframe>' % qa(wireframe))
         if group_icon or wireframe:
-            asset_extra.append('<GroupIcon><Image value=%s/></GroupIcon>' % qa(group_icon or wireframe))
+            asset_extra.append('<GroupIcon><Image index="0" value=%s/></GroupIcon>' % qa(group_icon or wireframe))
+        if pf.get('structure') and model:
+            # Placement hologram: PlacementActorModel is inherited from the stock parent
+            # (PhotonCannonPlacementModel, a flat disc) unless pointed at the own model.
+            asset_extra.append('<PlacementActorModel value=%s/>' % qa(model))
         if wireframe_shield:
-            asset_extra.append('<WireframeShield>' + ''.join('<Image value=%s/>' % qa(x) for x in wireframe_shield) + '</WireframeShield>')
+            asset_extra.append('<WireframeShield>' + ''.join('<Image index="%d" value=%s/>' % (i, qa(x)) for i, x in enumerate(wireframe_shield)) + '</WireframeShield>')
         for x in actor_extra:
             assert not re.search(r'<(Wireframe|GroupIcon|WireframeShield)\s+value=', x), \
                 'unit %s: %s uses the ignored value form; Wireframe/GroupIcon are structs, pass wireframe=/group_icon= to custom_unit' % (uid, x)
@@ -516,7 +529,8 @@ class Catalog:
         if kind == 'set': cls, body = 'CEffectSet', ['<EffectArray value=%s/>' % qa(e) for e in kw['effects']]
         elif kind == 'enum_area':
             cls = 'CEffectEnumArea'
-            body = ['<SearchFilters value=%s/>' % qa(kw['filters']), '<AreaArray Radius="%s" Effect=%s/>' % (_num(kw['radius']), qa(kw['effect']))]
+            body = ['<LaunchLocation Value="TargetPoint"/>', '<ImpactLocation Value="TargetPoint"/>',
+                    '<SearchFilters value=%s/>' % qa(kw['filters']), '<AreaArray Radius="%s" Effect=%s/>' % (_num(kw['radius']), qa(kw['effect']))]
         elif kind == 'damage': cls, body = 'CEffectDamage', ['<Amount value="%s"/>' % _num(kw['amount']), '<Kind value="%s"/>' % kw.get('damage_kind', 'Spell')]
         elif kind == 'modify_unit':
             cls = 'CEffectModifyUnit'

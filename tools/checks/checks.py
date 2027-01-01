@@ -1709,6 +1709,27 @@ def custom_content(c):
             out.append(F('target ability %s has no positive Range: it cannot be cast on a target' % i))
         if not any(e.get('value') for e in el.iter('Effect')):
             out.append(F('target ability %s has no Effect: casting it does nothing' % i))
+        # Point-target chain: a declared point ability (manifest target=point, like PsiStorm)
+        # must be selectable on empty ground. Required SearchFilters (Ground/Air/Visible...)
+        # are AND conditions on a unit target, so the ground point cannot be chosen; stock
+        # point abilities use '-;exclusions' and Launch/ImpactLocation TargetPoint.
+        decl = next((d for d in c.manifest.get('custom', []) if d.get('kind') == 'ability' and d.get('id') == i), {})
+        if decl.get('target') == 'point':
+            for e in el.iter('Effect'):
+                eel = cat['effects'].get(e.get('value'))
+                if eel is None: continue
+                if eel.tag == 'CEffectEnumArea':
+                    sf = eel.find('SearchFilters'); sfv = sf.get('value', '') if sf is not None else ''
+                    req = sfv.split(';', 1)[0].strip()
+                    if req not in ('', '-'):
+                        out.append(F('point ability %s: effect %s SearchFilters %r requires %s, so empty ground '
+                                     'cannot be selected; use \'-;exclusions\' like stock PsiStorm (MIS-CUSTOM-07)'
+                                     % (i, e.get('value'), sfv, req)))
+                    for loc in ('LaunchLocation', 'ImpactLocation'):
+                        le = eel.find(loc)
+                        if le is None or le.get('Value') != 'TargetPoint':
+                            out.append(F('point ability %s: effect %s has no %s TargetPoint, the area would not '
+                                         'centre on the chosen ground point (MIS-CUSTOM-07)' % (i, e.get('value'), loc)))
         cost = max([float(v.get('value', 0)) for v in el.iter('Vital') if v.get('index') == 'Energy'] or [0])
         for u, uel in cat['units'].items():
             if i not in [a.get('Link') for a in uel.iter('AbilArray')]: continue
@@ -1745,6 +1766,16 @@ def custom_content(c):
         mp = el.find('Model')
         if mp is not None and mp.get('value') and mp.get('value').lower().replace('/', '\\') not in files_lower:
             out.append(F('model %s: imported model file %s is not shipped in the map archive (ship it with asset()/imported_model data=)' % (i, mp.get('value'))))
+    # Wireframe layers: Image arrays merge by index across actor inheritance, so an
+    # unindexed custom Image appends under the stock parent wireframe (two stacked).
+    for i, el in cat['actors'].items():
+        if el.tag != 'CActorUnit': continue
+        for tag in ('Wireframe', 'GroupIcon', 'WireframeShield'):
+            for im in el.findall(tag + '/Image'):
+                if im.get('index') is None:
+                    out.append(F('actor %s: %s Image %s has no index, so it appends to the inherited parent '
+                                 'wireframe instead of replacing it (two wireframes stacked); use index="0" '
+                                 '(shield states 0..2) (MIS-CUSTOM-07)' % (i, tag, im.get('value'))))
     # Distinct models (MIS-CUSTOM-07): different custom entities never share one model.
     # Tint/scale alone do not make a reused model a different thing, and the model must
     # read as the entity's faction/role (a Protoss crystal is not a Zerg structure).
@@ -1846,6 +1877,27 @@ def custom_content(c):
             out.append(F('buildable structure %s has no CostResource cost (MIS-CUSTOM-07)' % uid))
         if uid not in mine['buttons']:
             out.append(F('buildable structure %s has no build button face %s (MIS-CUSTOM-07)' % (uid, uid)))
+        sp = uel.find('SubgroupPriority') if uel is not None else None
+        if sp is None or float(sp.get('value', 99)) > 2:
+            out.append(F('buildable structure %s has SubgroupPriority %s: drag selection would prefer it over '
+                         'army units (stock buildings 2, units 5+); set it to 1-2 (MIS-CUSTOM-07)'
+                         % (uid, None if sp is None else sp.get('value'))))
+        act = cat['actors'].get(uid)
+        pm = act.find('PlacementActorModel') if act is not None else None
+        mdl = act.find('Model') if act is not None else None
+        if pm is None or mdl is None or pm.get('value') != mdl.get('value'):
+            out.append(F('buildable structure %s placement hologram model %s is not its own model %s: the '
+                         'inherited stock placement model shows while placing (MIS-CUSTOM-07)'
+                         % (uid, None if pm is None else pm.get('value'), None if mdl is None else mdl.get('value'))))
+        gs = _strings(c, 'GameStrings.txt')
+        for key in ('Unit/Name/%s' % uid, 'Button/Name/%s' % uid, 'Button/Tooltip/%s' % uid):
+            v = gs.get(key, '')
+            if not v or '  ' in v:
+                out.append(F('buildable structure %s string %s is %r: build button needs a clean name and '
+                             'tooltip like stock buildings (MIS-CUSTOM-07)' % (uid, key, v)))
+        if uel is not None and any(x.get('index') == 'ArmySelect' and x.get('value') == '1' for x in uel.findall('FlagArray')):
+            out.append(F('buildable structure %s has ArmySelect=1: box selection treats it as army; '
+                         'buildings stay out of army selection (MIS-CUSTOM-07)' % uid))
     # Same-race quality comparison + animation role audit declarations (MIS-CUSTOM-07):
     # every custom unit/structure of a known faction declares both in the brief; the
     # delivery gate must not silently skip them.
@@ -2109,10 +2161,19 @@ def ai_plan(c):
     for p in players:
         ctl = 'scripted' if p.get('scripted') else p.get('control')
         if ctl not in ('computer', 'scripted'): continue
+        pid = p['id']
         if re.match(r'(?i)^(a\.?i\.?|computer|player)\s*\d*(\s*\(.*\))?$', (p.get('name') or '').strip()):
             out.append(F('P%d is named %r: computer players carry a fitting faction/story name '
                          '(difficulty is shown separately), never a default A.I. name' % (pid, p.get('name'))))
-        p = dict(p, control=ctl); pid = p['id']; plan = plans.get(pid)
+        gs = _strings(c, 'GameStrings.txt')
+        if gs.get('MapInfo/Player%02d/Name' % pid) != p.get('name'):
+            out.append(F('P%d map-data name %r does not match the declared name %r: GameStrings '
+                         'MapInfo/Player%02d/Name is what the game shows' % (pid, gs.get('MapInfo/Player%02d/Name' % pid), p.get('name'), pid)))
+        if ctl == 'computer' and p.get('ai', 'melee') == 'melee' and 'PlayerSetDifficulty(' in s:
+            out.append(F('P%d runs melee AI with PlayerSetDifficulty: the game renames the slot to the lobby '
+                         'name "A.I. 1 (Easy)" and hides %r; use campaign AI for a named campaign opponent '
+                         '(MIS-AI-03)' % (pid, p.get('name'))))
+        p = dict(p, control=ctl); plan = plans.get(pid)
         if plan is None: out.append(F('P%d (%s, %s) has no AI_PLAN line: decide expand / rebuild / static / static_waves and say why' % (pid, p.get('name'), p['control']))); continue
         if plan in ('expand', 'rebuild') and p['control'] != 'computer': out.append(F('P%d plans to %s but is a scripted player without AI' % (pid, plan)))
         if plan in ('static', 'static_waves') and p['control'] == 'computer': out.append(F('P%d plans to stay %s but runs the melee AI, which builds and expands on its own; make it MapProject.scripted' % (pid, plan)))
