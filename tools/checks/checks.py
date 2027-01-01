@@ -1728,6 +1728,13 @@ def custom_content(c):
                              'CalldownMULE, MassRecall) carry Arc=360; without it a caster that cannot '
                              'turn can select practically no ground point manually (MIS-CUSTOM-07)'
                              % (i, arc.get('value') if arc is not None else 'missing')))
+            for stage_field in ('PrepTime', 'CastIntroTime', 'FinishTime'):
+                sf_el = el.find(stage_field)
+                if sf_el is None or float(sf_el.get('value', 0)) <= 0:
+                    out.append(F('point ability %s: %s missing/zero - a zero-duration stage chain '
+                                 'applies its effect without reliably dispatching ability-stage '
+                                 'trigger events, so script reactions (reveal/ping/cast counter) '
+                                 'never fire although the effect lands (MIS-CUSTOM-07)' % (i, stage_field)))
             if el.find('CursorEffect') is None:
                 out.append(F('point ability %s: no CursorEffect, stock point abilities (PsiStorm, '
                              'FungalGrowth, EMP) show the area cursor (MIS-CUSTOM-07)' % i))

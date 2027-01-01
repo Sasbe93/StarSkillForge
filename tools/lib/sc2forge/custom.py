@@ -513,8 +513,10 @@ class Catalog:
 
     def custom_target_ability(self, aid, name, tooltip, effect, *, icon, hotkey, range_, cursor_effect=None, energy=0, cooldown=0, novel=''):
         """CAbilEffectTarget (unit or point target, like Psionic Storm): Effect, Range, Arc, CursorEffect (an enum-area
-        effect whose radius the targeting cursor shows), Cost; button with the same id. Script reactions use
-        TriggerAddEventUnitAbility(..., AbilityCommand(aid, 0), c_abilEffectStageCast) and EventUnitTargetPoint().
+        effect whose radius the targeting cursor shows), Cost; button with the same id. Script reactions use TriggerAddEventUnitAbility(..., AbilityCommand(aid, 0), stage) and
+        EventUnitTargetPoint(); Prep/CastIntro/Finish times are written non-zero because a
+        zero-duration stage chain applies its effect without reliably dispatching the
+        ability-stage trigger events a script reaction (reveal/ping/counter) depends on.
         Arc=360 always: stock point abilities on casters that cannot turn to face the target
         (ScannerSweep/CalldownMULE/SupplyDrop/MassRecall on structures, Blink/Vortex/TimeWarp)
         carry Arc 360; PsiStorm/FungalGrowth/EMP omit it only because their mobile caster
@@ -522,7 +524,8 @@ class Catalog:
         point manually, while a script order still casts - manual targeting must be diffed
         against the stock template, not only script-tested."""
         body = ['<Effect index="0" value=%s/>' % qa(effect), '<Range value="%s"/>' % _num(float(range_)),
-                '<Arc value="360"/>']
+                '<Arc value="360"/>', '<PrepTime value="0.2"/>', '<CastIntroTime value="0.2"/>',
+                '<FinishTime value="0.2"/>']
         if cursor_effect: body.append('<CursorEffect value=%s/>' % qa(cursor_effect))
         cost = []
         if energy: cost.append('    <Vital index="Energy" value="%s"/>' % _num(energy))
