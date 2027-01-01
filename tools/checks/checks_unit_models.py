@@ -140,12 +140,19 @@ def dds_findings(name, ref, data):
     return out
 
 
-def material_findings(files, selected):
+def material_findings(files, selected, notes=''):
     """Material/layer audit vs stock body materials: an emissive layer with
     ARGB channels + ADD blend floods the whole mesh in emissive/team colour
     when its alpha is opaque (stock uses RGB+ADD with alpha ~0, or A-only
     mask + TEAMEMIS); a diffuse layer must use uv_source_related -1 like
-    every sampled stock diffuse. Path strings alone do not prove texture."""
+    every sampled stock diffuse. Measured same-race quality audit: every
+    stock body material sampled (GreaterSpire, Hatchery, SporeCrawler,
+    Gateway) carries diffuse + normal + specular layers (1024 diffuse/normal
+    DXT5, specular DXT1, full mips), so an opaque custom body material with
+    diffuse only renders flat beside its race and FAILs without both layers;
+    a deliberate exception is declared per model as
+    MATERIAL_QUALITY_OK: <asset path> :: <specific reason> in the brief.
+    Path strings alone do not prove texture."""
     studio = C.find_m3studio()
     if not studio:
         return []
@@ -161,12 +168,25 @@ def material_findings(files, selected):
                 m = sl[sl[0][0].model][0]
             except Exception:
                 continue
+            exempt = any(norm(mo.group(1)) == norm(name) and len(mo.group(2).strip()) >= 12
+                         for mo in re.finditer(r'MATERIAL_QUALITY_OK:\s*(\S+)\s*::\s*(.+)', notes or ''))
             for mm in sl[m.materials_standard]:
                 if mm.layer_diff.entries:
                     lay = sl[mm.layer_diff][0]
                     if getattr(lay, 'uv_source_related', -1) != -1:
                         out.append(('FAIL', '%s %s: diffuse layer uv_source_related=%s, stock diffuse layers use -1; '
                                     'fix the material layer in the model export' % (RULE, name, lay.uv_source_related)))
+                    diffuse = C.text(lay.color_bitmap, sl) if hasattr(lay, 'color_bitmap') else ''
+                    if diffuse and getattr(mm, 'blend_mode', 0) == 0 and not exempt:
+                        missing = [label for label, attr in (('normal', 'layer_norm'), ('specular', 'layer_spec'))
+                                   if not (getattr(mm, attr).entries
+                                           and C.text(sl[getattr(mm, attr)][0].color_bitmap, sl))]
+                        if missing:
+                            out.append(('FAIL', '%s %s: opaque body material %r has diffuse but no %s layer; every '
+                                        'sampled stock body material of its race carries diffuse + normal + '
+                                        'specular, so diffuse-only renders flat beside stock - add normal/specular '
+                                        'layers at stock size/format or declare MATERIAL_QUALITY_OK: %s :: <reason>'
+                                        % (RULE, name, C.text(mm.name, sl), ' and '.join(missing), name)))
                 if mm.layer_emis1.entries:
                     lay = sl[mm.layer_emis1][0]
                     if getattr(lay, 'color_channels', 0) == 1 and getattr(mm, 'blend_mode_emis1', 0) == 2:
@@ -180,7 +200,7 @@ def check_files(files, notes=''):
     selected = unit_models(files)
     if not selected:
         return [('PASS', RULE + ' no imported unit or building models to check')]
-    tex = texture_findings(files, selected, notes) + material_findings(files, selected)
+    tex = texture_findings(files, selected, notes) + material_findings(files, selected, notes)
     # The M3 file signature can be checked even when m3studio is not installed.
     invalid, readable = [], []
     for name, data in selected:

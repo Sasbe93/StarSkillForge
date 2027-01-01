@@ -72,7 +72,10 @@ def main():
         effect = 'Assets/Effects/Flash.m3'
 
         def files(data):
-            return {xml: catalog(), unit: data, portrait: read(bad), effect: b'effect'}
+            dds = b'DDS ' + bytes(124) + bytes(512)
+            return {xml: catalog(), unit: data, portrait: read(bad), effect: b'effect',
+                    'Assets/Textures/Body_Diffuse.dds': dds, 'Assets/Textures/Body_Normal.dds': dds,
+                    'Assets/Textures/Body_Specular.dds': dds}
 
         rows = U.check_files(files(read(good)))
         expect('looping unit model passes and portrait and effect are separate',
@@ -81,8 +84,8 @@ def main():
         expect('non-looping unit model fails',
                len(issues(rows)) == 1 and issues(rows)[0][0] == 'FAIL' and 'GEN-PORTRAIT-01' in issues(rows)[0][1]
                and 'Stand 01' in issues(rows)[0][1], rows)
-        rows = U.check_files({'Assets/Buildings/Test/Building.m3': read(bad)})
-        expect('unreferenced building asset is checked', len(issues(rows)) == 1 and issues(rows)[0][0] == 'FAIL', rows)
+        rows = U.check_files(dict(files(read(bad)), **{'Assets/Buildings/Test/Building.m3': read(bad)}))
+        expect('unreferenced building asset is checked', any('Building.m3' in m for _, m in issues(rows)), rows)
         rows = U.check_files(files(b'not a model'))
         expect('unreadable unit model fails', len(issues(rows)) == 1 and issues(rows)[0][0] == 'FAIL'
                and 'cannot read model' in issues(rows)[0][1], rows)
@@ -123,6 +126,24 @@ def main():
                        any(r[0] == 'FAIL' and 'floods' in r[1] for r in rows), rows)
                 rows = U.material_findings(files(read(good)), [(unit, read(good))])
                 expect('stock-pattern material passes the audit', not rows, rows)
+        # measured quality audit: diffuse-only body material renders flat vs stock
+        flat = os.path.join(tmp, 'flat.m3')
+        sl = io.M3SectionList.load(good); mm = sl[sl[0][0].model][0]
+        if mm.materials_standard.entries:
+            mat = sl[mm.materials_standard][0]
+            mat.layer_norm.entries = 0
+            mat.layer_spec.entries = 0
+            sl.save(flat)
+            rows = U.material_findings(files(read(flat)), [(unit, read(flat))])
+            expect('diffuse-only body material fails the quality audit',
+                   any(r[0] == 'FAIL' and 'no normal and specular layer' in r[1] for r in rows), rows)
+            rows = U.material_findings(files(read(flat)), [(unit, read(flat))],
+                                       'MATERIAL_QUALITY_OK: %s :: unlit hologram prop, flat by design' % unit)
+            expect('declared material-quality exception passes', not rows, rows)
+            rows = U.material_findings(files(read(flat)), [(unit, read(flat))],
+                                       'MATERIAL_QUALITY_OK: Assets/Custom/Other.m3 :: unlit hologram prop, flat by design')
+            expect('exception of another model does not pass the quality audit',
+                   any(r[0] == 'FAIL' and 'no normal and specular layer' in r[1] for r in rows), rows)
         build = os.path.join(tmp, 'build')
         os.makedirs(build)
         runpy.run_path(os.path.join(ROOT, 'tests', 'fixtures', 'good_mission.py'))['make']().build(
@@ -131,6 +152,10 @@ def main():
         write(os.path.join(comp, *xml.split('/')), catalog())
         mod = os.path.join(tmp, 'mod', 'Fixture.SC2Mod')
         write(os.path.join(mod, *xml.split('/')), catalog())
+        dds = b'DDS ' + bytes(124) + bytes(512)
+        for tex in ('Body_Diffuse', 'Body_Normal', 'Body_Specular'):
+            write(os.path.join(comp, 'Assets', 'Textures', tex + '.dds'), dds)
+            write(os.path.join(mod, 'Assets', 'Textures', tex + '.dds'), dds)
         for label, src, count in (('good', good, 0), ('bad', bad, 1)):
             write(os.path.join(comp, *unit.split('/')), read(src))
             archive = os.path.join(build, label + '.SC2Map')

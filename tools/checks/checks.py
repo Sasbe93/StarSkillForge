@@ -1935,20 +1935,42 @@ def custom_content(c):
                          'army units (stock buildings 2, units 5+); set it to 1-2 (MIS-CUSTOM-07)'
                          % (uid, None if sp is None else sp.get('value'))))
         act = cat['actors'].get(uid)
-        pm = act.find('PlacementActorModel') if act is not None else None
+        pm = act.find('PlacementModel') if act is not None else None
+        bm = act.find('BuildModel') if act is not None else None
         mdl = act.find('Model') if act is not None else None
-        if pm is None or mdl is None or pm.get('value') != mdl.get('value'):
-            out.append(F('buildable structure %s placement hologram model %s is not its own model %s: the '
-                         'inherited stock placement model shows while placing (MIS-CUSTOM-07)'
-                         % (uid, None if pm is None else pm.get('value'), None if mdl is None else mdl.get('value'))))
+        if act is not None and act.find('PlacementActorModel') is not None:
+            out.append(F('buildable structure %s uses PlacementActorModel, which is not a unit-actor '
+                         'field and is silently ignored; the stock field is PlacementModel '
+                         '(PhotonCannon actor: PlacementModel=PhotonCannonPlacement) (MIS-CUSTOM-07)' % uid))
+        for tag, el in (('PlacementModel', pm), ('BuildModel', bm)):
+            if el is None or mdl is None or el.get('value') != mdl.get('value'):
+                out.append(F('buildable structure %s %s %s is not its own model %s: the inherited stock '
+                             'placement/construction hologram shows while placing/building (MIS-CUSTOM-07)'
+                             % (uid, tag, None if el is None else el.get('value'),
+                                None if mdl is None else mdl.get('value'))))
         gs = _strings(c, 'GameStrings.txt')
         for key in ('Unit/Name/%s' % uid, 'Button/Name/%s' % uid, 'Button/Tooltip/%s' % uid):
             v = gs.get(key, '')
             if not v or '  ' in v:
                 out.append(F('buildable structure %s string %s is %r: build button needs a clean name and '
                              'tooltip like stock buildings (MIS-CUSTOM-07)' % (uid, key, v)))
-        if uel is not None and any(x.get('index') == 'ArmySelect' for x in uel.findall('FlagArray')):
-            out.append(F('buildable structure %s carries an ArmySelect FlagArray entry: box selection treats it as army even at value 0; stock buildings carry no such entry; '
+        if act is not None and any((x.get('Send') or '').startswith('Create ') and (x.get('Send') or '').endswith('Build')
+                                   and uid not in (x.get('Send') or '') for x in act.findall('On')):
+            out.append(F('buildable structure %s creates a stock construction actor (Create <stock>Build): '
+                         'bound to the stock unit it never finishes and its dark warp-in overlay stays on '
+                         'the built structure, darker than preplaced; own BuildModel shows construction '
+                         '(MIS-CUSTOM-07)' % uid))
+        bn = gs.get('Button/Name/%s' % uid, '')
+        if not re.match(r'(Warp In|Build|Morph Into|Train) ', bn):
+            out.append(F('buildable structure %s build command name %r is not stock form '
+                         '"Warp In <name>" (MIS-CUSTOM-07)' % (uid, bn)))
+        bt = gs.get('Button/Tooltip/%s' % uid, '')
+        if len(bt) > 180 or 'Build time' in bt or not re.match(r'(Warp in|Build|Morph into|Train) ', bt):
+            out.append(F('buildable structure %s build tooltip %r is not stock form: short '
+                         '"Warp in a <name>. <one role line>", cost/requirement/build time come from '
+                         'unit and ability data in the UI, not prose (MIS-CUSTOM-07)' % (uid, bt)))
+        if uel is not None and not any(x.get('index') == 'ArmySelect' and x.get('value') == '0' for x in uel.findall('FlagArray')):
+            out.append(F('buildable structure %s has no explicit ArmySelect=0 FlagArray entry: an ArmySelect=1 inherited from a defence parent (PhotonCannon) makes box selection keep it with the army; '
                          'buildings stay out of army selection (MIS-CUSTOM-07)' % uid))
     # Role distinct from stock counterpart (MIS-CUSTOM-07): a custom structure cloned
     # from a stock defence must not be just a stronger copy - role declares the distinct

@@ -268,6 +268,7 @@ class MapProject:
     def custom_ability(self, *a, **k): return self.custom.custom_ability(*a, **k)
     def custom_effect(self, *a, **k): return self.custom.custom_effect(*a, **k)
     def custom_behavior(self, *a, **k): return self.custom.custom_behavior(*a, **k)
+    def power_source(self, *a, **k): return self.custom.power_source(*a, **k)
     def custom_button(self, *a, **k): return self.custom.custom_button(*a, **k)
     def custom_missile_weapon(self, *a, **k): return self.custom.custom_missile_weapon(*a, **k)
     def effect_fx(self, *a, **k): return self.custom.effect_fx(*a, **k)

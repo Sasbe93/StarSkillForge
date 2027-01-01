@@ -160,6 +160,17 @@ def custom_power(c):
         n += 1
         if b not in (m_.get('removed_behaviors') or []) and not (m_.get('power_reason') or '').strip():
             out.append(F('%s (from %s) keeps %s and shows "Unpowered" away from a Pylon: remove_behaviors=[%r] or declare power_reason' % (m_['id'], m_['parent'], b, b)))
+        pr = (m_.get('power_reason') or '').lower()
+        if 'exception' in pr or 'anywhere' in pr or 'power field' in pr:
+            gs = ''
+            for fn, data in c.files.items():
+                if fn.endswith('GameStrings.txt'):
+                    gs += data.decode('utf-8', 'replace') if isinstance(data, bytes) else str(data)
+            mine = '\n'.join(l for l in gs.splitlines() if m_['id'] in l).lower()
+            if 'no pylon' not in mine or 'power field' not in mine:
+                out.append(F('%s declares a power exception (%r) but its build tooltip/catalogue text does not '
+                             'explain no Pylon needed + generates a power field where the player decides '
+                             '(MIS-CUSTOM-06)' % (m_['id'], m_.get('power_reason'))))
     return out or [P('%d custom power-user buildings: power removed or declared' % n if n else 'no custom power-user buildings')]
 
 @check('custom_stats', ['MIS-CUSTOM-05'], 'static', kinds=('mission',))

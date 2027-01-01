@@ -76,8 +76,14 @@ def unit_actor_wiring(c):
             out.append(F('actor %s (parent %s) still reacts to stock events %s: it is created for stock %s units and never for %s '
                          '(fallback sphere; two unit actors in one scope)' % (aid, par, sorted({t for _, t in stale})[:3], A[par]['unitName'], u)))
         own_app = [on.get('Terms') or '' for on in ael.findall('On') if on.get('index') is None]
+        full_ev = (A[par].get('full') or {}).get(stack, {})
         for k, t in slots.items():
             if int(k) >= CU.ROOT_SLOTS:
+                # Stock construction-actor creation (Create <stock>Build) must NOT be
+                # copied to a custom-model clone: bound to the stock unit it never
+                # finishes and its dark warp overlay stays (built darker than preplaced).
+                if (full_ev.get(k) or [''])[0].startswith('Create ') and (full_ev.get(k) or [''])[0].endswith('Build'):
+                    continue
                 want = re.sub(r'(?<=[. ])%s(?=\.|;|$|\s)' % re.escape(A[par]['unitName']), u, t)
                 if want not in own_app:
                     out.append(F('actor %s lacks the appended own event "%s" (deep stock slot %s of %s)' % (aid, want, k, par)))

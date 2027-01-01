@@ -1824,6 +1824,9 @@
         "speaker_registry"
       ],
       "partial": "Registry agreement, gender fit and race fx are checked; whether the cast voice sounds like the character (age/role) is a playtest judgement."
+    },
+    "MIS-FOG-01": {
+      "manual": "MapInfo fog Dark (black mask) by construction in mapinfo.py; delivery minimap palette in render.py; in-game fog/minimap appearance is a playtest judgement"
     }
   }
 }

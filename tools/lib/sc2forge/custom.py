@@ -140,7 +140,7 @@ class Catalog:
     def custom_unit(self, uid, parent, name, *, actor_parent=None, model=None, portrait=None, fields=None, abilities=(),
                     remove_abilities=(), buttons=(), remove_buttons=(), heroic=False, role='', showcase='', description=None,
                     keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason='', actor_extra=(), weapons=None,
-                    icon=None, wireframe=None, group_icon=None, wireframe_shield=(), buildable=None, cost=None, flags=None):
+                    icon=None, wireframe=None, group_icon=None, wireframe_shield=(), buildable=None, cost=None, flags=None, build_tooltip=None):
         """CUnit <uid> parented on a stock unit plus a working CActorUnit (docs/knowledge/sc2-data-editor-units.md).
 
         Identity: Name, Description and the Leader/Hotkey/Select/Subgroup aliases and ReviveType are set to <uid>.
@@ -218,10 +218,11 @@ class Catalog:
             # + ArmySelect, PhotonCannon/Gateway 2 without): a custom structure must stay below
             # units or box selection picks the building over the army inside it.
             f.setdefault('SubgroupPriority', 2)
-            # No ArmySelect FlagArray entry at all: stock buildings carry none, and an
-            # explicit value=0 entry still registered the structure for army box selection
-            # in game (drag box picked the building over the army inside it).
-            flags = {k: v for k, v in dict(flags or {}).items() if k != 'ArmySelect'}
+            # Explicit ArmySelect=0 overrides an inherited ArmySelect=1 from a defence
+            # parent (PhotonCannon): box selection keeps only ArmySelect units when any
+            # are in the box, so an inherited flag makes the building drag-select with
+            # the army and win the command card. Omitting the entry inherits it.
+            flags = dict(flags or {}); flags['ArmySelect'] = 0
         if scaled:
             for k in ('radius', 'separationradius', 'innerradius', 'minimapradius'):
                 if k in pf:
@@ -284,9 +285,12 @@ class Catalog:
         if group_icon or wireframe:
             asset_extra.append('<GroupIcon><Image index="0" value=%s/></GroupIcon>' % qa(group_icon or wireframe))
         if pf.get('structure') and model:
-            # Placement hologram: PlacementActorModel is inherited from the stock parent
-            # (PhotonCannonPlacementModel, a flat disc) unless pointed at the own model.
-            asset_extra.append('<PlacementActorModel value=%s/>' % qa(model))
+            # Placement/construction holograms: the stock actor fields are PlacementModel
+            # and BuildModel (PhotonCannon actor: PhotonCannonPlacement/PhotonCannonBirth);
+            # a PlacementActorModel element is not a unit-actor field and is silently
+            # ignored, leaving the inherited stock hologram (flat disc / wrong building).
+            asset_extra.append('<PlacementModel value=%s/>' % qa(model))
+            asset_extra.append('<BuildModel value=%s/>' % qa(model))
         if wireframe_shield:
             asset_extra.append('<WireframeShield>' + ''.join('<Image index="%d" value=%s/>' % (i, qa(x)) for i, x in enumerate(wireframe_shield)) + '</WireframeShield>')
         for x in actor_extra:
@@ -302,8 +306,11 @@ class Catalog:
                      requirement=None, card_index=1, row=1, col=2, hotkey='R')
             b.update(buildable)
             assert icon, 'buildable unit %s needs icon= for its build button' % uid
-            self.custom_button(uid, icon, name,
-                               (description or role or name) + ' Build time %ss.' % _num(b['time']), b['hotkey'])
+            # Stock build-button tooltip form: short 'Warp in a <name>. <one role line>';
+            # cost, requirement and build time are shown by the UI from unit/ability data,
+            # never repeated as prose (a catalogue description here reads generic/wrong).
+            self.custom_button(uid, icon, 'Warp In ' + name,
+                               build_tooltip or ('Warp in a %s.' % name), b['hotkey'])
             req = ' Requirements=%s' % qa(b['requirement']) if b['requirement'] else ''
             self.override('CAbilBuild', b['build_ability'],
                           'custom buildable structure %s in the %s build menu' % (uid, b['builder']),
@@ -425,9 +432,19 @@ class Catalog:
             assert fe and fe[0].strip(), 'no Send known for slot %s of %s: rescan with tools/scan_unit_actors.py' % (k, apar)
             send = fe[0]; tgt = fe[1] if len(fe) > 1 else ''
             ta = (' Target=%s' % qa(tgt)) if tgt else ''
+            if model and send == 'Create %sBuild' % pun:
+                # The stock construction actor (PhotonCannonBuild) is bound to the stock
+                # unit: created for a custom clone it never receives its finish event and
+                # its dark warp-in overlay stays on the built structure (built darker than
+                # preplaced). The own BuildModel shows construction instead.
+                continue
             if int(k) < ROOT_SLOTS: ab.append('<On index="%s" Terms=%s Send=%s%s/>' % (k, qa(t), qa(send), ta))
             else: deep.append('<On Terms=%s Send=%s%s/>' % (qa(t), qa(send), ta))
         ab += deep
+        if model:
+            # Built must look like preplaced: clear any construction tint/opacity at finish.
+            ab.append('<On Terms="UnitConstruction.%s.Finish" Send="SetTintColor 255,255,255"/>' % uid)
+            ab.append('<On Terms="UnitConstruction.%s.Finish" Send="SetOpacity 1.000000 0.000000"/>' % uid)
         ab += extra_events
         if model: ab.append('<Model value=%s/>' % qa(model))
         if portrait: ab.append('<PortraitModel value=%s/>' % qa(portrait))
@@ -558,6 +575,15 @@ class Catalog:
         if mod: body.append('<Modification%s/>' % ''.join(mod))
         self._add('CBehaviorBuff', bid, None, body)
         self.strings['Behavior/Name/' + bid] = name; self.strings['Behavior/Tooltip/' + bid] = tooltip
+        return bid
+
+    def power_source(self, bid, name, tooltip):
+        """CBehaviorPowerSource cloned from the stock Pylon PowerSource behaviour:
+        the structure generates a Protoss power field for nearby buildings and
+        needs no Pylon itself (declared power exception, MIS-CUSTOM-06)."""
+        self._add('CBehaviorPowerSource', bid, 'PowerSource', [])
+        self.strings['Behavior/Name/' + bid] = name; self.strings['Behavior/Tooltip/' + bid] = tooltip
+        self.meta.append(dict(kind='behavior', id=bid, name=name))
         return bid
 
     # ---- ranged weapons, projectiles and effect visuals ----

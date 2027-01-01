@@ -4,7 +4,12 @@ import numpy as np
 from PIL import Image, ImageDraw
 from . import analysis as A
 
-LEVEL_COL = {0: (28, 26, 30), 1: (126, 112, 86), 2: (152, 138, 104), 3: (178, 166, 128), 4: (200, 190, 150)}
+# Campaign minimap palette: level 0 is water/void (deep blue, never black holes in
+# playable terrain), low ground muted green-tan, plateaus lighter warm rock - the
+# engine minimap shows terrain texture colours under black-mask fog (unexplored
+# black, explored grey, visible colour), so the delivery preview must read as
+# terrain, not one flat tan sheet.
+LEVEL_COL = {0: (24, 48, 84), 1: (104, 116, 78), 2: (138, 128, 92), 3: (172, 156, 116), 4: (198, 184, 146)}
 
 def render_map(m, out, scale=4, labels=True):
     mi = m.mapinfo(); W, H = mi['width'], mi['height']

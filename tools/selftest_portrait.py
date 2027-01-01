@@ -185,6 +185,14 @@ def _write_real_portrait(io, path, sequences, materials, cameras=(), valid_bound
         lay.uv_tiling.null.y = 1.0
         lay.color_multiply.null = 1.0
         sl.section_for_reference(lay, 'color_bitmap').content_from_string('Assets/Textures/%s_Diffuse.dds' % name)
+        for layer_name, suffix in (('layer_norm', 'Normal'), ('layer_spec', 'Specular')):
+            extra = sl.section_for_reference(mm, layer_name, version=22).content_add()
+            extra.flags = 0xec
+            extra.uv_tiling.null.x = 1.0
+            extra.uv_tiling.null.y = 1.0
+            extra.color_multiply.null = 1.0
+            sl.section_for_reference(extra, 'color_bitmap').content_from_string(
+                'Assets/Textures/%s_%s.dds' % (name, suffix))
     if cameras:
         cams = sl.section_for_reference(model, 'cameras', version=3)
         for name, vfov in cameras:
