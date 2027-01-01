@@ -10,6 +10,7 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 - [ ] I tested every instance of every scripted mechanic, every difficulty, and every choice branch, statically or in
       simulation, and I wrote down which.
 - [ ] Every voice line plays real speech (the voice-audio check passed) and no line is cut off by a cinematic.
+- [ ] **BLOCKING:** speaker_registry passes (MIS-VOICE-06): brief SPEAKERS registry and speaker() declarations agree, every portrait shows the speaker's own race/faction, every major/recurring character is introduced before carrying dialogue, and I looked at each portrait next to its subtitle name as the player sees it.
 - [ ] Quests finish before cinematics, never during one; quest text reveals no reward and no boss mechanic.
 - [ ] I looked at the top-down preview: no square patches, no straight shorelines, no empty quarter, no repeated
       doodad clusters, edges look like landscape. Every place named in `PLACES:` reads at a glance (shore, route,

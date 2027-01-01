@@ -194,7 +194,18 @@ def weapon_findings(files, notes):
                 value = vals[-1]
                 break
             cur = weapons[cur]['parent']
-        if value is None or ';' not in value:
+        if value is None:
+            continue
+        required = [x.strip() for x in value.split(';', 1)[0].split(',')]
+        if 'Ground' in required and 'Air' in required:
+            # Required filters are AND: no unit is both planes, so the weapon
+            # targets nothing (playtest: custom bolt never fired). Stock
+            # both-planes weapons write plain 'Visible;...' with no plane.
+            out.append(('FAIL', 'MIS-CUSTOM-07 custom weapon %s TargetFilters %r requires Ground AND Air; '
+                        'required filters are AND, so it can target nothing - for both planes write '
+                        "'Visible;Missile,Stasis,Dead,Hidden,Invulnerable' like stock PhotonCannon" % (w, value)))
+            continue
+        if ';' not in value:
             continue
         excluded = [x.strip() for x in value.split(';', 1)[1].split(',')]
         bad = [x for x in ('Player', 'Ally', 'Self', 'Neutral') if x in excluded]

@@ -15,6 +15,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
       that differs from the previous mission.
 - [ ] Every objective, timer, hazard and special building is introduced in the story before the player meets it.
 - [ ] Voice lines are planned for every spoken line, with delivery notes; dialogue never overlaps.
+- [ ] Every dialogue speaker is in the brief SPEAKERS registry (race, faction, importance, portrait unit, introduction beat, MIS-VOICE-06): the portrait shows the character's own race/faction, major/recurring characters are introduced at or before their first line, minor extras speak 1-2 lines.
 - [ ] Difficulty levels are planned with concrete wave sizes per level; the hardest level is winnable.
 - [ ] Enemy tech matches the chapter (chapter-appropriate tech in stronger numbers, not advanced tech fielded weakly, MIS-DIFF-02), and every objective structure is defended on the ground it can be attacked from - anti-air-only cover also gets ground defence/guards (MIS-BASE-02).
 - [ ] The intro cinematic shows the threat acting with at least 4 scripted actions, not only dialogue about it (MIS-STORY-03); starting resources are the melee default 50/0 or declared as `START_RESOURCES: <minerals>/<gas> :: <reason>` matching the script (MIS-START-02).

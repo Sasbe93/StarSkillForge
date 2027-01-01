@@ -580,7 +580,11 @@
       "manual": "Carried from Brood War: order is checked (`voice`); volume and pausing depend on the playback settings and need an in-game test."
     },
     "SC2-FROM-BW-SPEAKER-FITS": {
-      "manual": "Carried from Brood War: the brief VOICE_CAST and the `vsf_Say` unit argument are compared by hand."
+      "checks": [
+        "speaker_registry",
+        "speaker_gender"
+      ],
+      "partial": "Carried from Brood War: portrait race/faction, registry and introduction are checked (MIS-VOICE-06), gender fit is checked (MIS-VOICE-04); rank/personality fit of the portrait is reviewed by hand."
     },
     "SC2-FROM-BW-CAMERA-SHOWS-THE-EVENT": {
       "manual": "Carried from Brood War: cinematic scripts are reviewed by hand; in-game test."
@@ -1143,6 +1147,12 @@
       "checks": [
         "speaker_talk_anim"
       ]
+    },
+    "MIS-VOICE-06": {
+      "checks": [
+        "speaker_registry"
+      ],
+      "partial": "The check covers the measurable part: brief SPEAKERS registry vs speaker()/say() declarations, portrait race/faction, introduction-beat declaration, minor-extra line cap. Whether a declared visual/objective/briefing beat reads as an introduction in game is a playtest judgement."
     },
     "MIS-CUSTOM-06": {
       "checks": [

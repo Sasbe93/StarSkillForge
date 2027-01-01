@@ -1,6 +1,6 @@
 """Mission safety and remake fidelity checks (playtest feedback, The Long Dusk SC2 playtest; sc2forge/safety.py).
 
-speaker_gender (MIS-VOICE-04), rescue_safety (MIS-RESCUE-01), repair_site (MIS-RESCUE-02), custom_stats (MIS-CUSTOM-05),
+speaker_gender (MIS-VOICE-04), speaker_registry (MIS-VOICE-06), rescue_safety (MIS-RESCUE-01), repair_site (MIS-RESCUE-02), custom_stats (MIS-CUSTOM-05),
 remake_area (GEN-REMAKE-01). Static only: positions, alliances in the script and areas, not engine behaviour."""
 import re, math
 import numpy as np
@@ -39,6 +39,24 @@ def speaker_gender(c):
         if not g: out.append(F('%s (%s) has no declared gender: declare it with MapProject.speaker(name, unit, voice, gender)' % (who, lid))); continue
         for b in S.speaker_problems(unit, voice, g): out.append(F('%s: %s' % (who, b)))
     return out or [P('%d speakers: portrait and voice match the declared gender (%s)' % (len(seen), ', '.join('%s %s' % (k[0], k[3]) for k in seen)))]
+
+@check('speaker_registry', ['MIS-VOICE-06', 'SC2-FROM-BW-SPEAKER-FITS'], 'static', kinds=('mission',))
+def speaker_registry(c):
+    """Every dialogue speaker is registered and introduced, and the portrait fits the character: the brief
+    SPEAKERS registry (race, faction, importance, portrait unit, introduction beat) agrees with the build
+    script's MapProject.speaker() declarations in the manifest; every say() speaker is declared and speaks
+    through one portrait; the portrait unit's race/faction (data/portrait_race.json, skin variants and custom
+    parents resolved) matches the character - a Zerg broodmother never speaks through a Terran pilot portrait;
+    major/recurring characters carry an introduction beat (a dialogue line naming them at or before their
+    first line, a visual/objective/briefing beat, or where an earlier chapter introduced them), minor extras
+    speak at most 2 lines. A deliberate mismatch (disguise, possession, stolen voice) needs a speaker-specific
+    SPEAKER_PORTRAIT_OK story reason in the brief and portrait_exception= in speaker()."""
+    lines = c.manifest.get('lines') or []
+    if not lines and not c.manifest.get('speakers'): return [P('no voiced lines')]
+    probs = S.speaker_registry_problems(c.manifest, c.text('Design_Brief.md'))
+    if probs: return [F(p) for p in probs]
+    names = sorted({l.get('speaker') for l in lines})
+    return [P('%d speakers registered and introduced, portrait race/faction fits (%s)' % (len(names), ', '.join(names)))]
 
 @check('rescue_safety', ['MIS-RESCUE-01'], 'static', kinds=('mission',))
 def rescue_safety(c):

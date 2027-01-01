@@ -50,7 +50,8 @@ def make():
     cnt = m.counter('towers', 'Towers silenced', 1)
     cd = m.countdown('relief', 'Relief arrives in')
     field = m.area_buff('wardenfield', warden, 6, 'VSF_FixtureSlow', 2, interval=1.0)
-    m.speaker('Fixture Speaker', 'DarkTemplar', 'am_michael', 'male')
+    m.speaker('Fixture Speaker', 'DarkTemplar', 'am_michael', 'male', race='protoss', faction='nerazim',
+              importance='major', intro='briefing:the fixture speaker opens the briefing and names the basin')
     down = m.say('F02', 'DarkTemplar', 'Fixture Speaker', 'The warden fell. It will rise again at the gate.', delivery='emotion: calm')
     rv = m.revive('warden', warden, '30.0', 26.0, 62.0, 'Warden returns in', down, energy=50)
     tint = m.tint(warden, (200, 120, 255))

@@ -335,6 +335,7 @@ Each map check is a function registered with `@check(name, rules, ...)`; the run
 | `selfcontained_delivery` | GEN-PKG-01 | map | GEN-PKG-01: a delivered map depends only on Blizzard data and embeds all custom mod content. |
 | `side_quests` | MIS-SIDE-01, MIS-REWARD-01 | map | Side quests are presented clearly (Kessel's Rest): the announcing line plays before the marker and the |
 | `speaker_gender` | MIS-VOICE-04 | map | Every speaker declares a gender (MapProject.speaker); the portrait unit (data/portrait_gender.json, sourced) and |
+| `speaker_registry` | MIS-VOICE-06, SC2-FROM-BW-SPEAKER-FITS | map | Every dialogue speaker is registered and introduced, and the portrait fits the character: the brief |
 | `speaker_talk_anim` | MIS-VOICE-05 | map | Every voiced line's portrait talks: the speaker unit has a stock talking portrait (data/portrait_talk.json: |
 | `special_objects_clear` | GEN-RES-05 | map | Inhibitor/acceleration zones and pathing-and-sight blockers: centre on walkable ground, the whole effect radius |
 | `start_forces` | MIS-START-03 | map | The player's pre-placed army (no workers, no structures; custom units count as their stock parent) stays at |

@@ -452,13 +452,28 @@ class MapProject:
         return True
 
     # ---------- voice and logic ----------
-    def speaker(self, name, unit, voice, gender):
-        """Declare a speaker (MIS-VOICE-04): the portrait unit and the voice must match the character's gender
-        (data/portrait_gender.json, Kokoro voice id). Refused at build time on a mismatch. Returns (unit, name, voice)."""
+    def speaker(self, name, unit, voice, gender, race=None, faction='-', importance=None, intro=None,
+                portrait_exception=None):
+        """Declare a speaker (MIS-VOICE-04/06): the portrait unit and the voice must match the character's
+        gender (data/portrait_gender.json, Kokoro voice id), and the portrait unit's race/faction
+        (data/portrait_race.json) must match the character - a Zerg broodmother never speaks through a Terran
+        pilot portrait. race: terran|protoss|zerg|hybrid|xel'naga|neutral; faction: e.g. nerazim, khalai,
+        purifier, taldarim, primal, swarm, or '-' when the portrait carries no faction look; importance:
+        major|recurring|minor (minor extras speak 1-2 lines); intro: the introduction beat,
+        'dialogue:<line id>' (a line at or before their first line that names them), 'visual:<beat>',
+        'objective:<beat>', 'briefing:<beat>', 'previous:<where an earlier chapter introduced them>', or
+        'none' for a minor extra. The same fields go into the brief SPEAKERS registry line; check
+        speaker_registry compares both and every say() line. A deliberate portrait/race mismatch (disguise,
+        possession, stolen voice) needs portrait_exception='<story reason>' here and a matching
+        SPEAKER_PORTRAIT_OK line in the brief. Refused at build time on a gender or race mismatch.
+        Returns (unit, name, voice)."""
         from . import safety
         bad = safety.speaker_problems(unit, voice, gender)
+        if race and not portrait_exception: bad += safety.speaker_race_problems(unit, race, faction)
         assert not bad, 'speaker %s: %s' % (name, '; '.join(bad))
-        self.speakers[name] = dict(name=name, unit=unit, voice=voice, gender=gender)
+        self.speakers[name] = dict(name=name, unit=unit, voice=voice, gender=gender, race=race,
+                                   faction=faction or '-', importance=importance, intro=intro,
+                                   portrait_exception=portrait_exception)
         return (unit, name, voice)
 
     def rescuable(self, name, player, x, y, siege=(), trigger_player=1, trigger_r=16.0):

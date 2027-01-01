@@ -524,6 +524,7 @@ def main():
         __import__('selftest_attack_sound').run_tests(ok)
         __import__('selftest_upgrade_icons').run_tests(ok)
         __import__('selftest_custom_assets').run_tests(ok)  # GEN-ASSET-01 and related UI and upgrade checks
+        __import__('selftest_safety').run_tests(ok)  # speaker registry (MIS-VOICE-06)
         __import__('selftest_missiles').run_tests(ok)
         __import__('selftest_ability_requirements').run_tests(ok)
         __import__('selftest_ability_commands').run_tests(ok)

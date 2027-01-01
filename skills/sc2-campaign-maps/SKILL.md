@@ -17,7 +17,7 @@ The repository is the source of truth. This skill only routes you there.
 3. Tick `docs/checklists/pre-build.md`. Rules: `docs/rules/missions.md`, `docs/rules/general.md`,
    `docs/rules/campaign-general.md`, `docs/rules/sc2-campaign.md`. Bar: `docs/quality-bar.md`.
 4. Log the prompt with `tools/provenance.py add-prompt` (exact model id or `unknown`).
-5. Fill `output/<name>/Design_Brief.md` from the template first. It needs FIRST_CONTACT, power budget, difficulty table, voice cast and briefing.
+5. Fill `output/<name>/Design_Brief.md` from the template first. It needs FIRST_CONTACT, power budget, difficulty table, voice cast, the SPEAKERS registry (race, faction, importance, portrait unit, introduction beat per dialogue speaker, MIS-VOICE-06) and briefing. Every portrait must show the speaker's own race/faction, and major/recurring characters are introduced before they carry dialogue.
 6. Build only through the API in `docs/api.md` (`MapProject`: `base`, `computer`, `decorate`, `say`, `mission_code`)
    and `tools/build.py`. Never hand-write archive files. Never copy layout, story or numbers from `examples/`.
 7. `python3 tools/checks/run_all.py <map>`, then write `Self_Review.md` with concrete names, places and times, and tick `docs/checklists/pre-delivery.md`.

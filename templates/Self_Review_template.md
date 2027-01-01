@@ -13,7 +13,7 @@ A:
 A:
 5. Does every enemy base gather and build? Which AI runs it, from which second?
 A:
-6. Which lines are voiced, by whom, and can any speaker die before speaking?
+6. Which lines are voiced, by whom, and can any speaker die before speaking? For every speaker: does the portrait show their own race/faction, is the subtitle name title + proper name, and where is each major/recurring character introduced before they carry dialogue (MIS-VOICE-06, SPEAKERS registry)?
 A:
 7. What happens after victory and after defeat?
 A:

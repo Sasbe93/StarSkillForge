@@ -6,6 +6,7 @@ PREMISE: A Protoss guard post holds a farming basin while a Terran raider camp e
 CHARACTERS: Fixture Speaker - guard captain - patient - hold the basin - distrusts the farmers
 ANTAGONIST: Raider chief Varn, who wants the basin's gas for his fleet
 VOICE_CAST: Fixture Speaker=am_michael
+SPEAKERS: Fixture Speaker :: race=protoss :: faction=nerazim :: importance=major :: portrait=DarkTemplar :: intro=briefing:the fixture speaker opens the briefing and names the basin
 BRIEFING: Fixture Speaker explains the raid at second 0 while the objective appears
 TARGET_DURATION: 15 minutes on Normal, about five minutes per phase
 POWER_BUDGET: player 12 probes and a nexus vs enemy 12 SCVs and a command center with Harder AI; minute 10 even armies

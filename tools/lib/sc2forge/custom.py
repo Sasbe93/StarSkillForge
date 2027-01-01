@@ -242,7 +242,13 @@ class Catalog:
             # own missile weapon instead of a hitscan stock weapon
             if not weapons:
                 body.append('<WeaponArray index="0" removed="1"/>')
-            body += ['<WeaponArray index="%d" Link=%s/>' % (i, qa(w)) for i, w in enumerate(weapons)]
+            for i, w in enumerate(weapons):
+                # (weapon, turret) keeps a structure parent's turret explicit:
+                # an immobile structure without its turret may never engage
+                if isinstance(w, (tuple, list)):
+                    body.append('<WeaponArray index="%d" Link=%s Turret=%s/>' % (i, qa(w[0]), qa(w[1])))
+                else:
+                    body.append('<WeaponArray index="%d" Link=%s/>' % (i, qa(w)))
         if buttons or remove_buttons or rebind:
             body.append('<CardLayouts index="0">')
             body += ['    <LayoutButtons index="%d" AbilCmd=%s/>' % (i, qa(c)) for i, c in rebind]
@@ -535,6 +541,12 @@ class Catalog:
         effect, launch-missile effect, missile unit/model/actor and an attack
         action actor whose launch attach query names a point the custom model
         actually has. Returns wid; pass it as custom_unit(weapons=[wid])."""
+        if target_filters:
+            required = [x.strip() for x in target_filters.split(';', 1)[0].split(',')]
+            assert not ('Ground' in required and 'Air' in required), (
+                'weapon %s: TargetFilters %r requires Ground AND Air; required filters are AND, '
+                'so it targets nothing - for both planes use '
+                "'Visible;Missile,Stasis,Dead,Hidden,Invulnerable'" % (wid, target_filters))
         dmg = wid + 'Damage'; launch = wid + 'Launch'
         self._add('CEffectDamage', dmg, None, ['<Amount value=%s/>' % qa(_num(damage))])
         self._add('CEffectLaunchMissile', launch, launch_effect_parent,

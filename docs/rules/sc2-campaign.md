@@ -114,8 +114,8 @@ keeps its Brood War origin in brackets; where a StarCraft II rule already says t
 - **Enforcement:** manual - order is checked (`voice`); volume and pausing depend on the playback settings and need an in-game test.
 
 ### SC2-FROM-BW-SPEAKER-FITS: The portrait unit fits the speaker
-- **Rule:** Each named character speaks through a unit type whose portrait and voice fit the character (no worker portrait for an officer, no male unit for a woman). [BW-SPEAKER-UNIT-FITS]
-- **Enforcement:** manual - the brief VOICE_CAST and the `vsf_Say` unit argument are compared by hand.
+- **Rule:** Each named character speaks through a unit type whose portrait and voice fit the character (no worker portrait for an officer, no male unit for a woman, no Terran pilot portrait for a Zerg broodmother). [BW-SPEAKER-UNIT-FITS] See MIS-VOICE-06 for the speaker registry, portrait race/faction and introduction beats.
+- **Enforcement:** partial - `speaker_registry` checks the brief SPEAKERS registry against the build script's `speaker()`/`say()` declarations, the portrait race/faction and the introduction beat (MIS-VOICE-06), `speaker_gender` the gender fit (MIS-VOICE-04); whether the portrait also fits the character's rank and personality is reviewed by hand.
 
 ### SC2-FROM-BW-CAMERA-SHOWS-THE-EVENT: Camera moves show what they point at
 - **Rule:** Reveal vision at a camera target before any pause or dialogue starts; ping the minimap; never move into black unexplored area; remove temporary reveals afterwards. [BW-CAMERA-SHOWS-THE-EVENT]

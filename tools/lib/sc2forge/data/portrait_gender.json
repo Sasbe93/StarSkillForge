@@ -41,6 +41,14 @@
   "Medic": {
    "gender": "female",
    "source": "Julie Nathanson - Medic (campaign stack only)"
+  },
+  "Queen": {
+   "gender": "female",
+   "source": "Zerg Queen / broodmother caste - female stock portrait and voice (MIS-VOICE-06: a broodmother speaks through Queen, not a Terran pilot)"
+  },
+  "QueenMP": {
+   "gender": "female",
+   "source": "Zerg Queen / broodmother caste - female stock portrait and voice"
   }
  }
 }

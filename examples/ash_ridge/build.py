@@ -36,7 +36,8 @@ def make():
     m.decorate(['CharDuneRock', 'CharDuneRockLarge', 'CharRock', 'CharBones', 'CharCrystal', 'CharRockLarge', 'CharSpineLarge', 'CharCliffStructureSmall', 'CharRibs', 'CharHorn', 'CharClaws'], 210, 'edges', min_dist=1.6, groups=(2, 5))
     m.decorate(['CharDuneRockGiant', 'CharCrystalLarge', 'CharTendrils', 'CharCrystalHuge', 'CharCliffStructureLarge', 'CharIntestines', 'CharArm', 'CharWorm', 'CharBlisterEgg', 'CharGlowingPods'], 170, 'low', min_dist=2.2, groups=(2, 5))
     m.decorate(['CharFlowerSmall', 'CharWeed', 'CharCrater', 'CharFlower', 'CharFoliage', 'CharTree', 'CharTendrilsCliff', 'RockSmall', 'Rock', 'CrystalLarge'], 170, 'open', min_dist=3.2, groups=(2, 5))
-    m.speaker('Sergeant Hale', 'Marine', 'am_michael', 'male')
+    m.speaker('Sergeant Hale', 'Marine', 'am_michael', 'male', race='terran', importance='major',
+              intro='briefing:Sergeant Hale briefs the commander by name in the opening transmission')
     line = m.say('L01', 'Marine', 'Sergeant Hale', 'Commander, the brood is digging in on the far ridge. Burn it out before it spreads.', delivery='emotion: urgent, pace: brisk')
     mid1 = m.say('L02', 'Marine', 'Sergeant Hale', 'The central hill is ours. Their ridge is just beyond it.', delivery='emotion: calm')
     mid2 = m.say('L03', 'Marine', 'Sergeant Hale', 'Their hatchery is burning. Finish the rest of the brood.', delivery='emotion: urgent')

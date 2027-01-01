@@ -1,0 +1,517 @@
+{
+ "note": "Race (and visually distinct faction) of the stock portrait a speaker unit shows, for check speaker_registry (MIS-VOICE-06). Base entries are the standard tech-tree units/buildings of data/techtrees.json (derived from stock game data by tools/scan_techtree.py); campaign, legacy and neutral units are curated by unit identity. Skin variants are resolved in sc2forge/safety.py by stripping skin suffixes (_Purifier_/_Taldarim_/_Primal_ keep their faction). Add a unit only when its portrait race is unambiguous; unknown portraits FAIL. A custom speaker unit resolves through its parent chain.",
+ "races": [
+  "terran",
+  "protoss",
+  "zerg",
+  "hybrid",
+  "xel'naga",
+  "neutral"
+ ],
+ "units": {
+  "Adept": {
+   "race": "protoss"
+  },
+  "AdeptPurifier": {
+   "race": "protoss",
+   "faction": "purifier"
+  },
+  "Adjutant": {
+   "race": "terran"
+  },
+  "Anteplott": {
+   "race": "neutral"
+  },
+  "ArbiterMP": {
+   "race": "protoss"
+  },
+  "Archon": {
+   "race": "protoss"
+  },
+  "Armory": {
+   "race": "terran"
+  },
+  "Artosilope": {
+   "race": "neutral"
+  },
+  "Assimilator": {
+   "race": "protoss"
+  },
+  "Baneling": {
+   "race": "zerg"
+  },
+  "BanelingCocoon": {
+   "race": "zerg"
+  },
+  "BanelingNest": {
+   "race": "zerg"
+  },
+  "Banshee": {
+   "race": "terran"
+  },
+  "Barracks": {
+   "race": "terran"
+  },
+  "Battlecruiser": {
+   "race": "terran"
+  },
+  "BroodLord": {
+   "race": "zerg"
+  },
+  "BroodLordCocoon": {
+   "race": "zerg"
+  },
+  "Broodling": {
+   "race": "zerg"
+  },
+  "Bunker": {
+   "race": "terran"
+  },
+  "Carrier": {
+   "race": "protoss"
+  },
+  "CarrionBird": {
+   "race": "neutral"
+  },
+  "Changeling": {
+   "race": "zerg"
+  },
+  "CleaningBot": {
+   "race": "neutral"
+  },
+  "Cocoon": {
+   "race": "zerg"
+  },
+  "Colossus": {
+   "race": "protoss"
+  },
+  "CommandCenter": {
+   "race": "terran"
+  },
+  "Corruptor": {
+   "race": "zerg"
+  },
+  "Corsair": {
+   "race": "protoss"
+  },
+  "Crabeetle": {
+   "race": "neutral"
+  },
+  "CreepTumor": {
+   "race": "zerg"
+  },
+  "CreepTurmor": {
+   "race": "zerg"
+  },
+  "CyberneticsCore": {
+   "race": "protoss"
+  },
+  "Cyclone": {
+   "race": "terran"
+  },
+  "DarkShrine": {
+   "race": "protoss"
+  },
+  "DarkTemplar": {
+   "race": "protoss",
+   "faction": "nerazim"
+  },
+  "DarkTemplar2": {
+   "race": "protoss",
+   "faction": "nerazim"
+  },
+  "DevourerMP": {
+   "race": "zerg"
+  },
+  "Disruptor": {
+   "race": "protoss"
+  },
+  "Drone": {
+   "race": "zerg"
+  },
+  "Egg": {
+   "race": "zerg"
+  },
+  "EggMonster": {
+   "race": "neutral"
+  },
+  "EngineeringBay": {
+   "race": "terran"
+  },
+  "EvolutionChamber": {
+   "race": "zerg"
+  },
+  "Executor": {
+   "race": "protoss"
+  },
+  "Extractor": {
+   "race": "zerg"
+  },
+  "Factory": {
+   "race": "terran"
+  },
+  "FleetBeacon": {
+   "race": "protoss"
+  },
+  "Forge": {
+   "race": "protoss"
+  },
+  "FusionCore": {
+   "race": "terran"
+  },
+  "Gateway": {
+   "race": "protoss"
+  },
+  "GeneralDavisMoebiusLab": {
+   "race": "terran"
+  },
+  "Ghost": {
+   "race": "terran"
+  },
+  "GhostAcademy": {
+   "race": "terran"
+  },
+  "GhostAlternate": {
+   "race": "terran"
+  },
+  "GhostNova": {
+   "race": "terran"
+  },
+  "GreaterSpire": {
+   "race": "zerg"
+  },
+  "GuardianMP": {
+   "race": "zerg"
+  },
+  "Hatchery": {
+   "race": "zerg"
+  },
+  "Hellion": {
+   "race": "terran"
+  },
+  "HellionTank": {
+   "race": "terran"
+  },
+  "Herc": {
+   "race": "terran"
+  },
+  "HighTemplar": {
+   "race": "protoss",
+   "faction": "khalai"
+  },
+  "Hive": {
+   "race": "zerg"
+  },
+  "Hydralisk": {
+   "race": "zerg"
+  },
+  "HydraliskDen": {
+   "race": "zerg"
+  },
+  "Immortal": {
+   "race": "protoss"
+  },
+  "InfestationPit": {
+   "race": "zerg"
+  },
+  "Infestor": {
+   "race": "zerg"
+  },
+  "InfestorTerran": {
+   "race": "hybrid"
+  },
+  "Karak": {
+   "race": "neutral"
+  },
+  "KarakFemale": {
+   "race": "neutral"
+  },
+  "LabBot": {
+   "race": "neutral"
+  },
+  "Lair": {
+   "race": "zerg"
+  },
+  "Larva": {
+   "race": "zerg"
+  },
+  "Liberator": {
+   "race": "terran"
+  },
+  "LocustMP": {
+   "race": "zerg"
+  },
+  "LurkerCocoon": {
+   "race": "zerg"
+  },
+  "LurkerDenMP": {
+   "race": "zerg"
+  },
+  "LurkerMP": {
+   "race": "zerg"
+  },
+  "Lyote": {
+   "race": "neutral"
+  },
+  "MPOdin": {
+   "race": "terran"
+  },
+  "MULE": {
+   "race": "terran"
+  },
+  "Marauder": {
+   "race": "terran"
+  },
+  "Marine": {
+   "race": "terran"
+  },
+  "Medic": {
+   "race": "terran"
+  },
+  "Medivac": {
+   "race": "terran"
+  },
+  "MissileTurret": {
+   "race": "terran"
+  },
+  "Mothership": {
+   "race": "protoss"
+  },
+  "MothershipCore": {
+   "race": "protoss"
+  },
+  "Mutalisk": {
+   "race": "zerg"
+  },
+  "Nexus": {
+   "race": "protoss"
+  },
+  "NydusNetwork": {
+   "race": "zerg"
+  },
+  "NydusWorm": {
+   "race": "zerg"
+  },
+  "Observer": {
+   "race": "protoss"
+  },
+  "Oracle": {
+   "race": "protoss"
+  },
+  "OraclePurifier": {
+   "race": "protoss",
+   "faction": "purifier"
+  },
+  "OracleTaldarim": {
+   "race": "protoss",
+   "faction": "taldarim"
+  },
+  "OrbitalCommand": {
+   "race": "terran"
+  },
+  "Overlord": {
+   "race": "zerg"
+  },
+  "OverlordCocoon": {
+   "race": "zerg"
+  },
+  "OverlordTransport": {
+   "race": "zerg"
+  },
+  "Overseer": {
+   "race": "zerg"
+  },
+  "OverseerCocoon": {
+   "race": "zerg"
+  },
+  "Phoenix": {
+   "race": "protoss"
+  },
+  "PhotonCannon": {
+   "race": "protoss"
+  },
+  "PlanetaryFortress": {
+   "race": "terran"
+  },
+  "Probe": {
+   "race": "protoss"
+  },
+  "Pylon": {
+   "race": "protoss"
+  },
+  "Queen": {
+   "race": "zerg"
+  },
+  "QueenMP": {
+   "race": "zerg"
+  },
+  "RTTChannel1Holo": {
+   "race": "neutral"
+  },
+  "Ravager": {
+   "race": "zerg"
+  },
+  "RavagerCocoon": {
+   "race": "zerg"
+  },
+  "Raven": {
+   "race": "terran"
+  },
+  "Reaper": {
+   "race": "terran"
+  },
+  "Refinery": {
+   "race": "terran"
+  },
+  "Replicant": {
+   "race": "protoss"
+  },
+  "Roach": {
+   "race": "zerg"
+  },
+  "RoachWarren": {
+   "race": "zerg"
+  },
+  "RoboticsBay": {
+   "race": "protoss"
+  },
+  "RoboticsFacility": {
+   "race": "protoss"
+  },
+  "SCV": {
+   "race": "terran"
+  },
+  "Scantipede": {
+   "race": "neutral"
+  },
+  "ScourgeMP": {
+   "race": "zerg"
+  },
+  "ScoutMP": {
+   "race": "protoss"
+  },
+  "SensorTower": {
+   "race": "terran"
+  },
+  "Sentry": {
+   "race": "protoss"
+  },
+  "Shade": {
+   "race": "protoss"
+  },
+  "ShieldBattery": {
+   "race": "protoss"
+  },
+  "SiegeTank": {
+   "race": "terran"
+  },
+  "SiegeTankSieged": {
+   "race": "terran"
+  },
+  "SlaynElemental": {
+   "race": "neutral"
+  },
+  "SpawningPool": {
+   "race": "zerg"
+  },
+  "SpineCrawler": {
+   "race": "zerg"
+  },
+  "Spire": {
+   "race": "zerg"
+  },
+  "SporeCrawler": {
+   "race": "zerg"
+  },
+  "Stalker": {
+   "race": "protoss"
+  },
+  "Stargate": {
+   "race": "protoss"
+  },
+  "Starport": {
+   "race": "terran"
+  },
+  "StasisWard": {
+   "race": "protoss"
+  },
+  "Static": {
+   "race": "neutral"
+  },
+  "SupplyDepot": {
+   "race": "terran"
+  },
+  "SwarmHost": {
+   "race": "zerg"
+  },
+  "SwarmHostMP": {
+   "race": "zerg"
+  },
+  "Symbiote": {
+   "race": "zerg"
+  },
+  "Tempest": {
+   "race": "protoss"
+  },
+  "TemplarArchive": {
+   "race": "protoss"
+  },
+  "Thor": {
+   "race": "terran"
+  },
+  "TwilightCouncil": {
+   "race": "protoss"
+  },
+  "Ultralisk": {
+   "race": "zerg"
+  },
+  "UltraliskCavern": {
+   "race": "zerg"
+  },
+  "Ursadak": {
+   "race": "neutral"
+  },
+  "UrsadakExotic": {
+   "race": "neutral"
+  },
+  "Ursadon": {
+   "race": "neutral"
+  },
+  "Ursula": {
+   "race": "neutral"
+  },
+  "UtilityBot": {
+   "race": "neutral"
+  },
+  "VikingAssault": {
+   "race": "terran"
+  },
+  "VikingFighter": {
+   "race": "terran"
+  },
+  "Viper": {
+   "race": "zerg"
+  },
+  "VoidRay": {
+   "race": "protoss"
+  },
+  "Warhound": {
+   "race": "terran"
+  },
+  "WarpGate": {
+   "race": "protoss"
+  },
+  "WarpPrism": {
+   "race": "protoss"
+  },
+  "WidowMine": {
+   "race": "terran"
+  },
+  "Zealot": {
+   "race": "protoss"
+  },
+  "Zergling": {
+   "race": "zerg"
+  }
+ }
+}
