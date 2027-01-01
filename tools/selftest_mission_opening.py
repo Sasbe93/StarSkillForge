@@ -315,7 +315,17 @@ def main():
     m3f = b'43DM Assets/Textures/x-diffuse.dds '
     self_ = [('Assets/Units/Zerg/EchoSpire/EchoSpire.m3', m3f)]
     cases.append(('model texture unshipped bad', any('not shipped' in m for s, m in UM.texture_findings({}, self_) if s == 'FAIL')))
-    cases.append(('model texture shipped good', UM.texture_findings({'Assets/Textures/x-diffuse.dds': b'x'}, self_) == []))
+    import struct as _st
+    def _dds(mips):
+        payload = 0; cw = ch = 64
+        for _ in range(mips):
+            payload += max(1, (cw + 3) // 4) * max(1, (ch + 3) // 4) * 16
+            cw, ch = max(1, cw // 2), max(1, ch // 2)
+        hdr = bytearray(128); hdr[:4] = b'DDS '
+        _st.pack_into('<2I', hdr, 12, 64, 64); _st.pack_into('<I', hdr, 28, mips); hdr[84:88] = b'DXT5'
+        return bytes(hdr) + bytes(payload)
+    cases.append(('model texture shipped good', UM.texture_findings({'Assets/Textures/x-diffuse.dds': _dds(7)}, self_) == []))
+    cases.append(('model texture no-mip bad', any('mipmap' in m for s, m in UM.texture_findings({'Assets/Textures/x-diffuse.dds': _dds(1)}, self_) if s == 'FAIL')))
     cases.append(('model texture declared stock good', UM.texture_findings({}, self_, 'STOCK_TEXTURE: Assets/Textures/x-diffuse.dds') == []))
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases: print(('PASS ' if ok else 'FAIL ') + n)

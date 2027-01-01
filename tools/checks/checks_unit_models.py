@@ -1,5 +1,5 @@
 """Main map and mod check that runs the unit-model animation checks on imported unit and building models."""
-import json, os, re, subprocess, sys, tempfile
+import json, math, os, re, struct, subprocess, sys, tempfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,7 +90,7 @@ def texture_findings(files, selected, notes=''):
     A genuinely stock texture may be declared in the brief/notes as
     STOCK_TEXTURE: <path> instead of shipping it.
     """
-    shipped = {norm(n) for n in files}
+    shipped = {norm(n): b for n, b in files.items()}
     declared = {norm(m.group(1)) for m in re.finditer(r'STOCK_TEXTURE:\s*(\S+)', notes or '')}
     out = []
     for name, data in selected:
@@ -99,10 +99,44 @@ def texture_findings(files, selected, notes=''):
                 out.append(('FAIL', '%s %s: texture reference %r uses backslashes; stock models use forward-slash '
                             'asset paths (Assets/Textures/<name>.dds) and a backslash reference renders untextured '
                             'in game - fix the material layer path in the model' % (RULE, name, ref)))
-            elif norm(ref) not in shipped and norm(ref) not in declared:
+            elif norm(ref) in shipped:
+                out.extend(dds_findings(name, ref, shipped[norm(ref)]))
+            elif norm(ref) not in declared:
                 out.append(('FAIL', '%s %s: referenced texture %r is not shipped in the map archive; ship it at '
                             'exactly that path or declare a stock texture as STOCK_TEXTURE: %s in the brief'
                             % (RULE, name, ref, ref)))
+    return out
+
+
+def dds_findings(name, ref, data):
+    """Shipped model textures must be editor-loadable DDS: stock textures carry
+    a full mipmap chain; a header-only/no-mip or truncated DDS renders as the
+    solid blue missing-texture placeholder (white emissive) in the editor even
+    though the path resolves. Diffuse alpha is the team-colour mask (0 = full
+    team colour), so a mostly-transparent diffuse floods the mesh in team
+    colour."""
+    raw = data if isinstance(data, bytes) else data.encode('utf-8')
+    if len(raw) < 128 or raw[:4] != b'DDS ':
+        return [('FAIL', '%s %s: shipped texture %r is not a DDS file; the editor renders it as the '
+                         'solid blue missing-texture placeholder - ship a real DXT DDS' % (RULE, name, ref))]
+    h, w = struct.unpack_from('<2I', raw, 12)
+    mips = struct.unpack_from('<I', raw, 28)[0]
+    fourcc = raw[84:88]
+    block = 16 if fourcc in (b'DXT3', b'DXT5') else 8 if fourcc == b'DXT1' else 0
+    out = []
+    if block and max(w, h) >= 64:
+        expected_mips = int(math.floor(math.log2(max(w, h)))) + 1
+        if mips < expected_mips:
+            out.append(('FAIL', '%s %s: shipped texture %r has %d mipmap level(s), stock textures carry the '
+                                'full chain (%d for %dx%d); a no-mip DDS renders solid blue/white in the '
+                                'editor - re-encode with mipmaps' % (RULE, name, ref, mips, expected_mips, w, h)))
+        payload = 0; cw, ch = w, h
+        for _ in range(max(1, mips)):
+            payload += max(1, (cw + 3) // 4) * max(1, (ch + 3) // 4) * block
+            cw, ch = max(1, cw // 2), max(1, ch // 2)
+        if len(raw) < 128 + payload:
+            out.append(('FAIL', '%s %s: shipped texture %r is truncated (%d bytes, %d expected for its '
+                                'mipmap chain); re-encode the DDS' % (RULE, name, ref, len(raw), 128 + payload)))
     return out
 
 
