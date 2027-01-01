@@ -1744,6 +1744,28 @@ def custom_content(c):
             if el.find('CursorEffect') is None:
                 out.append(F('point ability %s: no CursorEffect, stock point abilities (PsiStorm, '
                              'FungalGrowth, EMP) show the area cursor (MIS-CUSTOM-07)' % i))
+            _cur = el.find('CursorEffect')
+            if _cur is not None:
+                _eff_ids = {e.get('value') for e in el.iter('Effect')}
+                if _cur.get('value') in _eff_ids:
+                    out.append(F('point ability %s: CursorEffect is the cast Effect itself - '
+                                 'pointing the cursor runs the effect for free (reveal/mark/damage '
+                                 'before cast, cost or cooldown); use a separate no-op cursor '
+                                 'search effect (MIS-CUSTOM-07)' % i))
+                _seen, _stack = set(), [_cur.get('value')]
+                while _stack:
+                    _cid = _stack.pop()
+                    if _cid in _seen: continue
+                    _seen.add(_cid)
+                    _cel = cat['effects'].get(_cid)
+                    if _cel is None: continue
+                    if _cel.tag in ('CEffectApplyBehavior', 'CEffectDamage', 'CEffectModifyUnit'):
+                        out.append(F('point ability %s: cursor effect chain reaches %s (%s), so '
+                                     'targeting alone applies it for free; cursor chain must be '
+                                     'a no-op search (MIS-CUSTOM-07)' % (i, _cid, _cel.tag)))
+                    for _ch in _cel.iter():
+                        for _at in ('value', 'Effect'):
+                            if _ch.get(_at): _stack.append(_ch.get(_at))
             if not any(b.get('index') == 'Execute' for b in el.iter('CmdButtonArray')):
                 out.append(F('point ability %s: no CmdButtonArray Execute like stock PsiStorm '
                              '(MIS-CUSTOM-07)' % i))
