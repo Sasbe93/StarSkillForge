@@ -1658,6 +1658,20 @@ def custom_content(c):
         if not gs.get('Button/Name/' + i) or not gs.get('Button/Tooltip/' + i): out.append(F('custom button %s lacks a name or tooltip string' % i))
         ic = el.find('Icon')
         if ic is None or not icon_ok(ic.get('value', '')): out.append(F('button %s: icon %s is no stock icon and not imported' % (i, None if ic is None else ic.get('value'))))
+    for i, el in cat['models'].items():
+        mp = el.find('Model')
+        if mp is not None and mp.get('value') and mp.get('value').lower().replace('/', '\\') not in files_lower:
+            out.append(F('model %s: imported model file %s is not shipped in the map archive (ship it with asset()/imported_model data=)' % (i, mp.get('value'))))
+    # In-game catalog (MIS-CUSTOM-07): every custom unit/structure is added to the help
+    # panel (TechTreeUnitHelp, as stock campaigns add unit types) and pointed to at a
+    # fitting moment (tutorial/hint naming it), so players can look it up in game.
+    if c.kind == 'mission':
+        for u in mine['units']:
+            if morph_form_of(cat, u): continue
+            if ('TechTreeUnitHelp(' not in c.script) or ('"%s"' % u not in c.script):
+                out.append(F('custom unit %s has no in-game catalog entry: call TechTreeUnitHelp(player, "%s", true) so it appears in the help panel (MIS-CUSTOM-07)' % (u, u)))
+            elif 'HelpPanelAddTutorial(' not in c.script and 'HelpPanelAddHint(' not in c.script:
+                out.append(F('custom unit %s is in the catalog but never pointed to: add a HelpPanelAddTutorial/AddHint at a fitting moment naming it (MIS-CUSTOM-07)' % u))
     n = sum(len(v) for v in mine.values())
     return out or [P('%d custom catalog entries (%d units, %d abilities, %d models); every link, string, icon and hotkey resolves (static; editor loading unverified)'
                      % (n, len(mine['units']), len(mine['abilities']), len(mine['models'])))]

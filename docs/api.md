@@ -186,6 +186,8 @@ m.custom_unit('VSF_Hero', 'Queen', 'Venn', model='VSF_HeroModel', fields={'LifeM
               abilities=['VSF_Surge'], remove_abilities=['BurrowQueenDown'], remove_buttons=[8],
               buttons=[('VSF_Surge', 'VSF_Surge,Execute', 2, 3)], role='hero caster', showcase='...')
 m.unit('VSF_Hero', x, y, player)                                        # custom unit types are accepted by object_ids
+m.imported_model('VSF_SpireModel', 'Assets\\Models\\Spire.m3', data=m3_bytes)  # imported model shipped in the archive
+m.asset('Assets\\Textures\\btn-spire.dds', dds_bytes)                  # imported icon/texture shipped likewise
 ```
 - `custom_unit` writes the `CUnit` (parented on the stock unit), one `CActorUnit` (parented on the stock unit's actor,
   `unitName` = the new id, model and tint from the composed model) and one `CActorModel` per attachment (parent
@@ -199,4 +201,4 @@ m.unit('VSF_Hero', x, y, player)                                        # custom
   (below 1 is slower; Blizzard's Stimpack uses 1.5 for both).
 - Stock ids are checked against the names-only list `tools/lib/sc2forge/data/sc2_catalog_refs.json` (models, actors, buttons,
   effects, behaviors, weapons, abilities, units, btn icons, units with energy), rebuilt by `tools/scan_catalog_refs.py <mods folder>`.
-- The manifest lists every custom unit, ability and model (`custom`) for the design-note review.
+- The manifest lists every custom unit, ability and model (`custom`) and shipped imported assets (`assets`) for the design-note review. Every custom unit/structure needs an in-game help-catalog entry (`TechTreeUnitHelp`) and a tutorial/hint pointer (MIS-CUSTOM-07, check `custom_content`).

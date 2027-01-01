@@ -90,7 +90,8 @@ class Catalog:
         self.overrides = []      # (class, stock id, reason, body lines, default flag): intended edits of stock entries (mods)
         self.entries = []        # (class, id, parent, body lines)
         self.strings = {}; self.hotkeys = {}; self.meta = []     # meta: dicts for the manifest (role, visual ...)
-        self.models = {}         # composed model id -> dict(base, scale, tint, attachments)
+        self.models = {}         # composed/imported model id -> dict(base, scale, tint, attachments)
+        self.assets = {}         # archive path -> bytes: imported model/texture/icon files shipped in the map
         self.stack = 'multiplayer'   # MapProject.stack() sets it: actor event slot numbers differ per dependency stack
 
     def _add(self, cls, eid, parent, body, attrs=None):
@@ -112,10 +113,33 @@ class Catalog:
         self.meta.append(dict(kind='model', id=mid, base=base_model, scale=scale, tint=tint, attachments=[a['model'] for a in attachments], reason=reason))
         return mid
 
+    def asset(self, path, data):
+        """Ship an imported file (model, texture, icon) in the map archive at <path> (Assets\\...)."""
+        path = path.replace('/', '\\')
+        assert path.lower().startswith('assets\\'), 'imported assets live under Assets\\ (%s)' % path
+        assert isinstance(data, (bytes, bytearray)) and data, 'asset %s needs non-empty bytes' % path
+        self.assets[path] = bytes(data)
+        return path
+
+    def imported_model(self, mid, archive_path, data=None, scale=1.0, tint=None, reason=''):
+        """CModel <mid> for an imported .m3 shipped in the map (data=bytes ships it; without data the
+        caller ships it with asset()). Parent is the generic stock model template entry if present in
+        data; the Model path points at the archive file. Check custom_content FAILs an imported model
+        whose file is not shipped."""
+        path = archive_path.replace('/', '\\')
+        if data is not None: self.asset(path, data)
+        body = ['<Model value=%s/>' % qa(path)]
+        if scale != 1.0:
+            sc = ','.join([_num(float(scale))] * 3); body += ['<ScaleMax value="%s"/>' % sc, '<ScaleMin value="%s"/>' % sc]
+        self._add('CModel', mid, None, body)
+        self.models[mid] = dict(base=None, scale=scale, tint=tint, attachments=[], imported=path)
+        self.meta.append(dict(kind='model', id=mid, base=None, imported=path, scale=scale, tint=tint, attachments=[], reason=reason))
+        return mid
+
     # ---- units ----
     def custom_unit(self, uid, parent, name, *, actor_parent=None, model=None, portrait=None, fields=None, abilities=(),
                     remove_abilities=(), buttons=(), remove_buttons=(), heroic=False, role='', showcase='', description=None,
-                    keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason=''):
+                    keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason='', actor_extra=()):
         """CUnit <uid> parented on a stock unit plus a working CActorUnit (docs/knowledge/sc2-data-editor-units.md).
 
         Identity: Name, Description and the Leader/Hotkey/Select/Subgroup aliases and ReviveType are set to <uid>.
@@ -217,7 +241,7 @@ class Catalog:
         self.strings['Unit/Name/' + uid] = name
         self.strings['Button/Tooltip/' + uid] = description or role or name
         apar = actor_parent or stock_actor_for(parent)
-        self._unit_actor(uid, parent, apar, model, portrait, extra_events)
+        self._unit_actor(uid, parent, apar, model, portrait, extra_events, actor_extra=actor_extra)
         self.meta.append(dict(kind='unit', id=uid, parent=parent, model=model, role=role, showcase=showcase,
                               removed_abilities=[[i, a] for i, a in sorted(removed)], scale=sc, scale_reason=scale_reason,
                               scale_cue=scale_cue, actor_parent=apar, behaviors=list(behaviors), removed_behaviors=list(remove_behaviors),
@@ -304,7 +328,7 @@ class Catalog:
                               removed_abilities=[], scale=1.0, actor_parent=apar, behaviors=[], removed_behaviors=[]))
         return uid
 
-    def _unit_actor(self, uid, parent, apar, model, portrait, extra_events):
+    def _unit_actor(self, uid, parent, apar, model, portrait, extra_events, actor_extra=()):
         """Unit actor parented on the stock actor apar (see custom_unit); returns its attachments' ids."""
         mdl = self.models.get(model) or {}
         assert apar, 'no stock unit actor for %s' % parent
@@ -333,6 +357,7 @@ class Catalog:
         ab += extra_events
         if model: ab.append('<Model value=%s/>' % qa(model))
         if portrait: ab.append('<PortraitModel value=%s/>' % qa(portrait))
+        ab += list(actor_extra)
         ab.append('<HighlightTooltip value="Unit/Name/%s"/>' % uid)
         if mdl.get('tint'): ab.append('<On Terms="ActorCreation" Send="SetTintColor %d,%d,%d"/>' % tuple(mdl['tint']))
         atts = []

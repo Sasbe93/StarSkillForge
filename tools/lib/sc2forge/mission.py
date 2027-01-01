@@ -259,6 +259,10 @@ class MapProject:
 
     # ---------- custom content (sc2forge.custom; check custom_content, GEN-CUSTOM-01; editor loading unverified) ----------
     def composed_model(self, *a, **k): return self.custom.composed_model(*a, **k)
+    def imported_model(self, *a, **k): return self.custom.imported_model(*a, **k)
+    def asset(self, *a, **k): return self.custom.asset(*a, **k)
+    def custom_target_ability(self, *a, **k): return self.custom.custom_target_ability(*a, **k)
+    def range_ring(self, *a, **k): return self.custom.range_ring(*a, **k)
     def custom_unit(self, *a, **k): return self.custom.custom_unit(*a, **k)
     def hero_unit(self, *a, **k): return self.custom.hero_unit(*a, **k)
     def custom_ability(self, *a, **k): return self.custom.custom_ability(*a, **k)
@@ -999,7 +1003,8 @@ class MapProject:
         files['enUS.SC2Data\\LocalizedData\\GameStrings.txt'] = components.strings_txt(gs)
         if self.custom.entries:
             files.update(self.custom.files())
-            if self.custom.hotkeys: files['enUS.SC2Data\\LocalizedData\\GameHotkeys.txt'] = components.strings_txt(self.custom.hotkeys)
+        files.update(self.custom.assets)   # imported models/textures/icons shipped in the archive
+        if self.custom.hotkeys: files['enUS.SC2Data\\LocalizedData\\GameHotkeys.txt'] = components.strings_txt(self.custom.hotkeys)
         files['enUS.SC2Data\\LocalizedData\\TriggerStrings.txt'] = components.strings_txt(tstrings)
         if self.lines:
             snd = []
@@ -1017,7 +1022,7 @@ class MapProject:
                         symmetry=getattr(self, 'symmetry', None), tech={str(k): v for k, v in self.tech_rules.items()},
                         stack=getattr(self, 'stack_name', 'multiplayer'), tech_info={str(k): v for k, v in self.tech_info.items()},
                         routes=self.routes, chokes=self.chokes, quests=self.quests, unit_setup=self.unit_setup,
-                        counters=self.counters, countdowns=self.countdowns, custom=self.custom.meta,
+                        counters=self.counters, countdowns=self.countdowns, custom=self.custom.meta, assets=sorted(self.custom.assets),
                         area_buffs=self.area_buffs, revives=self.revives, cinematics=self.cinematics,
                         edge_dressing=self.edge_dressing, alarm=getattr(self, 'alarm', None), patrols=getattr(self, 'patrols', []),
                         lures=getattr(self, 'lures', []), walled_cells=getattr(self, 'walled_cells', 0),

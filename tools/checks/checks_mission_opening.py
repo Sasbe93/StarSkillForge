@@ -340,6 +340,12 @@ def mission_test_run(c):
     # The minimap spoils too (MIS-TEST-01): layout, explored areas and unit dots stay
     # visible over the black fade unless spoiler suppression hides the minimap panel
     # and covers the bottom-left minimap area with the black "?" dialog.
+    # Spoiler on restores sight AND control (MIS-TEST-01): minimap panel back, cover
+    # hidden, camera input unlocked so the tester can watch freely; spoiler off re-locks.
+    if 'CameraLockInput(1, false)' not in script and 'CameraLockInput(1,false)' not in script:
+        out.append(F('TestRun never unlocks camera input: with -spoiler on the tester must have camera control (CameraLockInput(1, false) in the spoiler-on handling, re-locked with -spoiler off) (MIS-TEST-01)'))
+    if 'c_syncFrameTypeMinimapPanel, true' not in script:
+        out.append(F('spoiler-on does not restore the minimap panel (UISetFrameVisible c_syncFrameTypeMinimapPanel true): with spoilers on the minimap must be visible again (MIS-TEST-01)'))
     for marker in ('vsf_spoilerMinimapCover', 'c_syncFrameTypeMinimapPanel'):
         if marker not in script:
             out.append(F('spoiler-off leaves the minimap visible (test script lacks %s): hide the minimap panel (UISetFrameVisible c_syncFrameTypeMinimapPanel false) and show the black "?" cover dialog vsf_spoilerMinimapCover over the bottom-left minimap area while spoilers are off outside cinematics, restoring both with -spoiler on (MIS-TEST-01)' % marker))
