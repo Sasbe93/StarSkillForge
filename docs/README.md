@@ -31,6 +31,7 @@ The ten parts of an exportable agent and where they live in this repository:
 | `custom-content-notes.md` | Custom units, abilities and models: partly implemented API and checks, planned parts (editor loading unverified) |
 | [`knowledge/blender-workflow.md`](knowledge/blender-workflow.md) | Blender quality standard: add-ons, headless viewing, textures, cameras, measurements, comparisons, videos, import and export |
 | [`knowledge/sc2-attack-sounds.md`](knowledge/sc2-attack-sounds.md) | Custom attack sounds (GEN-SOUND-01) and the stock calibration allowlist |
+| [`knowledge/tech-references/`](knowledge/tech-references/README.md) | Internal tech lists per tech set (ability -> unit -> research -> building) and the custom-race/faction internal-list rule |
 
 ## Setup
 | File | Topic |

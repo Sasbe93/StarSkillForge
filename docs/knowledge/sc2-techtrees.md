@@ -52,3 +52,16 @@ Stimpack -> Marine -> Stimpack -> BarracksTechLab; Burrow -> Roach (and every ot
 -> Burrow -> Lair; UpgradeToWarpGate -> WarpGate -> WarpGateResearch -> CyberneticsCore.
 A research none of whose affected units is handed out is a dead button: the deny-list generators drop
 it and `tech_chapter_fit` (MIS-TECH-04) fails a buyable one.
+
+## Custom races/factions: internal list alongside every tech tree
+
+Whenever a tech tree for a custom race or faction is requested or built —
+whether it was designed by the user or by the agent — also create or update a
+compact internal text/table list for it, before or alongside any chart, and
+keep it updated whenever the race/faction changes. The list records, with a
+tech level (early / mid / late, or the tier the design uses) on every entry:
+ability -> unit -> research/upgrade -> building and the inverse (building ->
+produces/researches; unit -> its abilities and upgrades), plus producer and
+requirements for every building, unit and upgrade. Keep it next to the
+race/faction files; chart, list and effective data must agree. Stock tech sets
+in this format are in `docs/knowledge/tech-references/`.

@@ -617,7 +617,7 @@ class MapProject:
             'bool vsf_Cine_%s (bool testConds, bool runActions) {\n%s' % (key, decl) +
             '    TriggerSkippableBegin(PlayerGroupAll(), 0, null, true, false);\n'
             '    if (!vsf_spoilerSuppress) { CinematicFade(true, 1.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false); }\n' +
-            '\n'.join(body) + '\n    vsf_cineCompleted = true;\n    return true;\n}\n' +
+            '\n'.join(body) + '\n    vsf_cineCompleted = true;\n    TriggerSkippableEnd();\n    return true;\n}\n' +
             'void vsf_CineFinal_%s () {\n%s\n}\n' % (key, '\n'.join(final) or '    // no end state to restore') +
             'void vsf_PlayCinematic_%s () {\n' % key +
             '    vsf_CineBegin(%s);\n' % pw +

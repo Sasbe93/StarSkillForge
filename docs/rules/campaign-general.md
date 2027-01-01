@@ -366,9 +366,9 @@ table is `data/rules.json`; the `rules_traceability` check (`python3 tools/check
 
 ### GEN-ASK-HOW-NEW-CONTENT-IS-TESTED: Ask how new content gets tested
 
-- **Rule:** Before building a mission with new or changed units, heroes, buildings or abilities, ask the user whether they will be tested in game by the user, or through a generated test map. Without a test, say "not tested in game".
-- **Why:** New units shipped untested and failed in the first playtest.
-- **Verify:** Design note records the answer; manual.
+- **Rule:** Whenever new or changed units, heroes, buildings or abilities are created — by the user or by the agent, standalone, for a race/mod, or inside a mission — proactively point out that the agent can provide a unit test map for the user to run, or test the content itself where it has the capability and the user's explicit permission to use their PC/game. Offer the choices (test map provided / agent tests itself / no test / agent's choice) before building, not only before building a mission. Without a test, say "not tested in game".
+- **Why:** New units shipped untested and failed in the first playtest; scoping the offer to mission builds let standalone unit creation pass without it.
+- **Verify:** Design note (or delivery note for standalone content) records the offer and the answer; manual.
 - **Enforcement:** manual
 
 ### GEN-HONEST-PROOF-LEVEL: Say which proof level was reached

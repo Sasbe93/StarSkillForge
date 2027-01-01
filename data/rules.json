@@ -1799,6 +1799,12 @@
         "custom_content"
       ],
       "partial": "catalog entry and pointer are checked; whether a custom unit fits the mission is design judgement"
+    },
+    "MIS-PLOT-01": {
+      "checks": [
+        "design_brief"
+      ],
+      "partial": "the declared chain is checked; whether the visible effect reads in game is playtest judgement"
     }
   }
 }

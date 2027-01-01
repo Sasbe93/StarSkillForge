@@ -39,6 +39,7 @@ PREVIOUS_MISSION_BRIEF: <repo-relative path of the previous chapter's Design_Bri
 MECHANIC_REPEAT: <only when a signature mechanic of the previous chapter returns: <family> :: <story reason, 40+ characters>; else leave out>
 AI_PLAN: P<n> :: <expand | rebuild | static | static_waves> :: <story and gameplay reason, 25+ characters>   (one line per computer or scripted player)
 AI_TIMELINE: <offline attack and retreat simulation: scenarios, retreats and destroyed targets> (GEN-AI-SIM-01)
+PLOT_LOGIC: <target> :: <cause/origin> :: <visible effect shown acting> :: <consequence of removal/completion>   (one line per key target, MIS-PLOT-01)
 KEY_TARGETS: <unit> :: <destroyable-early | invulnerable-until-<phase>> :: <why / consequence or reward>   (one line per key enemy unit; destroyable early is preferred)
 
 ## Layout

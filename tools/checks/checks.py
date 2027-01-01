@@ -508,7 +508,7 @@ REQ_LADDER = ['MAP_KIND', 'TITLE', 'TILESET', 'PREVIOUS_MAPS', 'VARIETY', 'BASES
 def _num(s):
     m = re.search(r'\d+(\.\d+)?', s or ''); return float(m.group(0)) if m else None
 
-@check('design_brief', ['MIS-PACE-01', 'MIS-PACE-02', 'MIS-DIFF-02'], 'static', scope='delivery')
+@check('design_brief', ['MIS-PACE-01', 'MIS-PACE-02', 'MIS-DIFF-02', 'MIS-PLOT-01'], 'static', scope='delivery')
 def design_brief(c):
     b = c.brief()
     if b is None: return [F('Design_Brief.md missing next to the map (templates/Design_Brief_template.md)')]
@@ -529,6 +529,11 @@ def design_brief(c):
             elif b['MAIN_PATTERN'].lower().split()[0] in pm.group(1).lower(): out.append(F('MAIN_PATTERN "%s" repeats a previous map' % b['MAIN_PATTERN']))
         if len(set(re.findall(r'\d+', b['DIFFICULTY_TABLE']))) < 3: out.append(F('DIFFICULTY_TABLE must give numbers for the four levels'))
         if c.manifest.get('title') and b['TITLE'].strip() != c.manifest['title']: out.append(F('brief TITLE "%s" is not the map title "%s"' % (b['TITLE'], c.manifest['title'])))
+        bt = c.text('Design_Brief.md') or ''
+        for kt in re.findall(r'^KEY_TARGETS:\s*(\S+)', bt, re.M):
+            m = re.search(r'^PLOT_LOGIC:\s*' + re.escape(kt) + r'\s*::\s*(.+)::\s*(.+)::\s*(.+)$', bt, re.M)
+            if not m or min(len(x.strip()) for x in m.groups()) < 15:
+                out.append(F('key target %s has no plot-logic chain: add PLOT_LOGIC: %s :: <cause/origin> :: <visible effect shown acting> :: <consequence of removal> - a target that merely blocks a corridor or sits as a prop is not an objective (MIS-PLOT-01)' % (kt, kt)))
     return out
 
 ADMIT = re.compile(r'(to pass the check|to satisfy the check|padding|padded|filler|placeholder|dummy|shortcut|workaround the|work around the check|'
@@ -1662,6 +1667,19 @@ def custom_content(c):
         mp = el.find('Model')
         if mp is not None and mp.get('value') and mp.get('value').lower().replace('/', '\\') not in files_lower:
             out.append(F('model %s: imported model file %s is not shipped in the map archive (ship it with asset()/imported_model data=)' % (i, mp.get('value'))))
+    # Distinct models (MIS-CUSTOM-07): different custom entities never share one model.
+    # Tint/scale alone do not make a reused model a different thing, and the model must
+    # read as the entity's faction/role (a Protoss crystal is not a Zerg structure).
+    _models = {d['id']: d for d in c.manifest.get('custom', []) if d.get('kind') == 'model'}
+    _seen = {}
+    for d in c.manifest.get('custom', []):
+        if d.get('kind') != 'unit' or d.get('morph_of') or not d.get('model'): continue
+        md = _models.get(d['model']) or {}
+        key = md.get('imported') or md.get('base') or d['model']
+        if key in _seen:
+            out.append(F('custom units %s and %s share the same model %s: every custom entity needs its own distinct, faction-readable model (reimported/composed stock model preferred); tint or scale alone does not distinguish them (MIS-CUSTOM-07)' % (_seen[key], d['id'], key)))
+        else:
+            _seen[key] = d['id']
     # In-game catalog (MIS-CUSTOM-07): every custom unit/structure is added to the help
     # panel (TechTreeUnitHelp, as stock campaigns add unit types) and pointed to at a
     # fitting moment (tutorial/hint naming it), so players can look it up in game.
@@ -1818,6 +1836,11 @@ def story_delivery(c):
     callers = [n for n, (_, b) in fns.items() if n != 'vsf_MissionStart' and 'vsf_MissionStart();' in b]
     if not callers: out.append(F('vsf_MissionStart is never called: intro cinematic, objectives and mission logic exist but never run in game'))
     if re.search(r'bool vsf_spoilerSuppress\s*=\s*true', s): out.append(F('spoiler suppression defaults on in the normal mission: cinematics, portraits and voices are suppressed outside a test run'))
+    fp = fns.get('vsf_FinishPick', (0, ''))[1]
+    if 'vsf_StartMissionTrig' not in s or 'vsf_MissionStart();' in fp:
+        out.append(F('intro start is nested in the difficulty-pick handler: vsf_FinishPick must guard once and start vsf_MissionStart in its own trigger thread (vsf_StartMissionTrig), otherwise the opening cinematic can vanish silently after unrelated content changes'))
+    for k, b in cines.items():
+        if 'TriggerSkippableEnd();' not in b: out.append(F('cinematic %s never calls TriggerSkippableEnd after completion: the skippable section stays open and can swallow later trigger actions' % k))
     intro = re.search(r'vsf_PlayCinematic_(\w+)\(\)', ms); obj = ms.find('ObjectiveCreate')
     if not intro: out.append(F('no intro cinematic: vsf_MissionStart plays no MapProject.cinematic (Blizzard: 49 of 49 missions open with one; a wall of lines at the start is Brood War style)'))
     else:

@@ -215,6 +215,30 @@ def main():
                 'START_RESOURCES': '0/0 :: the pack was cut off and has nothing to spend anywhere'}
     cases.append(('start resources 0/0 no-base declared good', not fails(K.start_resources, Ctx(res_script(0, 0), brief=nb_brief))))
     cases.append(('start resources 0/0 without no-base bad', any('starting minerals set to 0' in m for m in fails(K.start_resources, Ctx(res_script(0, 0), brief={'START_RESOURCES': nb_brief['START_RESOURCES']})))) )
+    # Plot logic (MIS-PLOT-01): key target without cause/effect/consequence chain fails.
+    plot_brief = {k: 'x' for k in K.REQ_MISSION}
+    plot_brief.update({'TARGET_DURATION': '18 minutes', 'CHARACTERS': 'A - role - trait - goal - flaw', 'PREVIOUS_MAPS': 'none', 'DIFFICULTY_TABLE': '70 100 130 160', 'TITLE': 'T'})
+    def plot_ctx(text):
+        c = Ctx(brief=plot_brief); c.manifest = {'title': 'T'}; c.text = lambda name: text; return c
+    cases.append(('plot logic missing bad', any('plot-logic chain' in m for m in fails(K.design_brief, plot_ctx('KEY_TARGETS: VSF_Spire :: destroyable-early :: it blocks the corridor\n')))))
+    cases.append(('plot logic chain good', not any('plot-logic chain' in m for m in fails(K.design_brief, plot_ctx('KEY_TARGETS: VSF_Spire :: destroyable-early :: stops the shelling\nPLOT_LOGIC: VSF_Spire :: grown around a stolen crystal to shell the landing :: shells fly to the beachhead and detonate :: destroying it stops its shells so the fleet can land\n')))))
+    # Distinct custom models (MIS-CUSTOM-07): shared model base fails, distinct passes that rule.
+    def model_ctx(base2):
+        c = Ctx(script='TechTreeUnitHelp(1, "VSF_A", true); TechTreeUnitHelp(1, "VSF_B", true); HelpPanelAddHint(1, "x");')
+        gd = 'Base.SC2Data' + chr(92) + 'GameData' + chr(92)
+        c.files[gd+'UnitData.xml'] = b'<Catalog><CUnit id="VSF_A" parent="Immortal"/><CUnit id="VSF_B" parent="EvolutionChamber"/></Catalog>'
+        c.files[gd+'ActorData.xml'] = b'<Catalog><CActorUnit id="VSF_A" unitName="VSF_A"><Model value="VSF_AModel"/></CActorUnit><CActorUnit id="VSF_B" unitName="VSF_B"><Model value="VSF_BModel"/></CActorUnit></Catalog>'
+        c.files[gd+'ModelData.xml'] = ('<Catalog><CModel id="VSF_AModel" parent="Colossus"/><CModel id="VSF_BModel" parent="%s"/></Catalog>' % base2).encode()
+        c.files['enUS.SC2Data' + chr(92) + 'LocalizedData' + chr(92) + 'GameStrings.txt'] = b'Unit/Name/VSF_A=A\nUnit/Name/VSF_B=B\n'
+        c.manifest['custom'] = [
+            {'kind':'model','id':'VSF_AModel','base':'Colossus'},
+            {'kind':'model','id':'VSF_BModel','base':base2},
+            {'kind':'unit','id':'VSF_A','model':'VSF_AModel'},
+            {'kind':'unit','id':'VSF_B','model':'VSF_BModel'}]
+        c.text = lambda name: 'CUSTOM_PURPOSE: VSF_A :: objective mechanic it serves :: why the mission needs it placed\nCUSTOM_PURPOSE: VSF_B :: objective mechanic it serves :: why the mission needs it placed\n'
+        return c
+    cases.append(('shared custom model bad', any('share the same model' in m for m in fails(K.custom_content, model_ctx('Colossus')))))
+    cases.append(('distinct custom models good', not any('share the same model' in m for m in fails(K.custom_content, model_ctx('GreaterSpire')))))
     # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).
     d = tempfile.mkdtemp()
     open(os.path.join(d, 'Design_Brief.md'), 'w').write(

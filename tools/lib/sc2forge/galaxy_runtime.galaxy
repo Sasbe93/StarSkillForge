@@ -711,7 +711,16 @@ bool vsf_OnTimeout (bool testConds, bool runActions) {
     return true;
 }
 
+bool vsf_StartMissionTrig (bool testConds, bool runActions) {
+    // Own trigger thread: the intro cinematic must not run nested inside the
+    // difficulty-dialog click/timeout handler, where a dialog event or a
+    // runtime error in setup can swallow the whole opening (playtest:
+    // cinematics vanished after custom-content changes, objectives with them).
+    vsf_MissionStart();
+    return true;
+}
 void vsf_FinishPick () {
+    if (vsf_difficultyChosen) { return; }
     vsf_difficultyChosen = true;
     DialogSetVisible(vsf_dialog, PlayerGroupAll(), false);
     UnitPauseAll(false);
@@ -719,7 +728,7 @@ void vsf_FinishPick () {
     vsf_ApplyTiers();
     vsf_StartAI();
     vsf_WorkersGather(1);
-    vsf_MissionStart();
+    TriggerExecute(TriggerCreate("vsf_StartMissionTrig"), true, false);
 }
 
 string vsf_DifficultyName (int d) {
