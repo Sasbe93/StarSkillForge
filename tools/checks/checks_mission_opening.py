@@ -286,16 +286,23 @@ def mission_test_run(c):
     if not re.search(r'(?:libNtve_gf_)?CinematicMode\s*\(\s*true', script) and \
             not ('CameraLockInput' in script and 'UnitClearSelection' in script):
         out.append(F('MainRun does not block player input (no CinematicMode(true, ...) or camera-lock plus selection-clear lock): a controllable normal mission is not an automated test run, and the lock must not block the -spoiler chat command (MIS-TEST-01)'))
-    # Spoiler protection: black by default, -spoiler on/off toggles sight (MIS-TEST-01).
-    for cmd in ('-spoiler on', '-spoiler off'):
-        if not re.search(r'TriggerAddEventChatMessage\([^)]*"%s"' % re.escape(cmd), script):
-            out.append(F('MainRun has no %s chat handler: a campaign test run stays black by default and -spoiler on/off toggles sight (MIS-TEST-01)' % cmd))
+    # Spoiler protection: black by default; the bare -spoiler chat command alone
+    # toggles sight (first use reveals, second re-hides). Argument forms of the
+    # command are not accepted or documented anywhere in the test script.
+    if re.search(r'-spoiler[ \t]+(?:on|off)\b', script):
+        out.append(F('MainRun registers or documents an argument form of the -spoiler command: only the bare -spoiler toggle is accepted - first use reveals the mission, typing it again returns to black (MIS-TEST-01)'))
+    if not re.search(r'TriggerAddEventChatMessage\([^)]*"-spoiler"\s*,\s*true\s*\)', script):
+        out.append(F('MainRun has no exact-match "-spoiler" chat handler: a campaign test run stays black by default and the bare -spoiler command toggles sight (MIS-TEST-01)'))
     fns = _fns(script)
     spoiler_fns = {n: b for n, b in fns.items() if 'spoiler' in n.lower() or 'mainblack' in n.lower()}
+    if not any(re.search(r'\b(\w+)\s*=\s*!\s*\1\s*;', b) for b in spoiler_fns.values()):
+        out.append(F('-spoiler handler does not flip the spoiler state (no <state> = !<state> assignment): the same bare command must reveal on first use and re-hide on second use, not set one fixed state (MIS-TEST-01)'))
+    if re.search(r'bool\s+vsf_spoilerOn\s*=\s*true', script):
+        out.append(F('spoiler state defaults to revealed (vsf_spoilerOn = true): the MainRun screen must stay black by default until the first -spoiler (MIS-TEST-01)'))
     if not any('CinematicFade(false' in b for b in spoiler_fns.values()):
         out.append(F('MainRun never covers the screen black in its spoiler handling: the automated run (intro included) must not spoil places, events or objectives (MIS-TEST-01)'))
     if not any('CinematicFade(true' in b for b in spoiler_fns.values()):
-        out.append(F('-spoiler on does not fade the screen back in: the toggle must reveal the map, not only register a chat command (MIS-TEST-01)'))
+        out.append(F('revealing with -spoiler does not fade the screen back in: the toggle must reveal the map, not only register a chat command (MIS-TEST-01)'))
     if not any('while' in b and 'Wait(' in b and 'CinematicFade(false' in b for b in spoiler_fns.values()):
         out.append(F('black cover is not re-applied during the MainRun: a cinematic restore fade-in would uncover the mission mid-run, so a loop must re-cover while spoiler protection is on (MIS-TEST-01)'))
     # Visible current-stage display + real assertions (MIS-TEST-01): a counts-only label or a
@@ -376,21 +383,21 @@ def mission_test_run(c):
     # The minimap spoils too (MIS-TEST-01): layout, explored areas and unit dots stay
     # visible over the black fade unless spoiler suppression hides the minimap panel
     # and covers the bottom-left minimap area with the black "?" dialog.
-    # Spoiler on restores sight AND control (MIS-TEST-01): minimap panel back, cover
-    # hidden, camera input unlocked so the tester can watch freely; spoiler off re-locks.
+    # Revealing restores sight AND control (MIS-TEST-01): minimap panel back, cover
+    # hidden, camera input unlocked so the tester can watch freely; re-hiding re-locks.
     if 'CameraLockInput(1, false)' not in script and 'CameraLockInput(1,false)' not in script:
-        out.append(F('TestRun never unlocks camera input: with -spoiler on the tester must have camera control (CameraLockInput(1, false) in the spoiler-on handling, re-locked with -spoiler off) (MIS-TEST-01)'))
+        out.append(F('TestRun never unlocks camera input: after -spoiler reveals the mission the tester must have camera control (CameraLockInput(1, false) in the reveal handling, re-locked when -spoiler hides it again) (MIS-TEST-01)'))
     _restore = _fns(script).get('vsf_CineRestore', '')
     if _restore and 'c_syncFrameTypeMinimapPanel, true' not in _restore:
-        out.append(F('cinematic restore does not re-show the minimap panel: cinematic mode hides every UI frame and restore brings back the pre-cinematic (spoiler-off: minimap hidden) state, so with -spoiler on the minimap stays invisible after a cinematic - UISetFrameVisible c_syncFrameTypeMinimapPanel true and hide vsf_spoilerMinimapCover in the non-suppressed branch of vsf_CineRestore (MIS-TEST-01)'))
+        out.append(F('cinematic restore does not re-show the minimap panel: cinematic mode hides every UI frame and restore brings back the pre-cinematic (spoiler-off: minimap hidden) state, so with spoilers revealed the minimap stays invisible after a cinematic - UISetFrameVisible c_syncFrameTypeMinimapPanel true and hide vsf_spoilerMinimapCover in the non-suppressed branch of vsf_CineRestore (MIS-TEST-01)'))
     _apply = _fns(script).get('vsf_MainSpoilerApply', '')
     if _apply and 'c_syncFrameTypeMinimapPanel, true' not in _apply:
-        out.append(F('spoiler-on handling does not explicitly restore the minimap panel in vsf_MainSpoilerApply: relying on suppression-off alone leaves the minimap hidden when a cinematic or frame restore intervened - hide the cover and UISetFrameVisible c_syncFrameTypeMinimapPanel true in the spoiler-on branch (MIS-TEST-01)'))
+        out.append(F('reveal handling does not explicitly restore the minimap panel in vsf_MainSpoilerApply: relying on suppression-off alone leaves the minimap hidden when a cinematic or frame restore intervened - hide the cover and UISetFrameVisible c_syncFrameTypeMinimapPanel true in the revealed branch (MIS-TEST-01)'))
     if 'c_syncFrameTypeMinimapPanel, true' not in script:
-        out.append(F('spoiler-on does not restore the minimap panel (UISetFrameVisible c_syncFrameTypeMinimapPanel true): with spoilers on the minimap must be visible again (MIS-TEST-01)'))
+        out.append(F('revealing does not restore the minimap panel (UISetFrameVisible c_syncFrameTypeMinimapPanel true): with spoilers revealed the minimap must be visible again (MIS-TEST-01)'))
     for marker in ('vsf_spoilerMinimapCover', 'c_syncFrameTypeMinimapPanel'):
         if marker not in script:
-            out.append(F('spoiler-off leaves the minimap visible (test script lacks %s): hide the minimap panel (UISetFrameVisible c_syncFrameTypeMinimapPanel false) and show the black "?" cover dialog vsf_spoilerMinimapCover over the bottom-left minimap area while spoilers are off outside cinematics, restoring both with -spoiler on (MIS-TEST-01)' % marker))
+            out.append(F('spoiler-off leaves the minimap visible (test script lacks %s): hide the minimap panel (UISetFrameVisible c_syncFrameTypeMinimapPanel false) and show the black "?" cover dialog vsf_spoilerMinimapCover over the bottom-left minimap area while spoilers are off outside cinematics, restoring both when -spoiler reveals (MIS-TEST-01)' % marker))
     # Real victory proof (MIS-TEST-01): a MainRun that suppresses the mission
     # GameOver and calls GameOver itself at the end proves nothing about manual
     # play. The mission victory condition must fire in mission code (pending/won
@@ -403,4 +410,4 @@ def mission_test_run(c):
     errs = _galaxy_errors(script)
     if errs:
         out.append(F('test map script does not compile, so no MainRun stage, cinematic or bank log can run in game: %s (MIS-TEST-01)' % '; '.join(errs)))
-    return out or [P('fully automated MainRun on the mission map: %s (stages %s, script compiles, auto-started, input locked, black by default with -spoiler on/off)' % (parts[0], ', '.join(stages)))]
+    return out or [P('fully automated MainRun on the mission map: %s (stages %s, script compiles, auto-started, input locked, black by default, bare -spoiler toggles sight)' % (parts[0], ', '.join(stages)))]

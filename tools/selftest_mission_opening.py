@@ -112,13 +112,12 @@ def main():
                        for s in ('opening', 'do-nothing', 'objective', 'event', 'dialogue', 'wave', 'victory'))
     stages = stages.replace('vsf_MainStage("do-nothing", "proves do-nothing");',
                             'while (waited < 60) { vsf_MainStage("do-nothing", "remaining " + IntToString(60 - waited)); Wait(10.0, c_timeGame); waited += 10; }')
-    spoiler_code = ('bool vsf_spoilerSuppress = false;\nint vsf_spoilerMinimapCover = 0;\nvoid vsf_HidePortraits () { }\nvoid vsf_SetSpoilerSuppress (bool on) { vsf_spoilerSuppress = on; UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, false); if (!on) { UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, true); } if (vsf_spoilerMinimapCover != 0) { DialogSetVisible(vsf_spoilerMinimapCover, PlayerGroupAll(), on); } }\nint vsf_mainDialog = DialogCreate(1100, 120, c_anchorTop, 0, 150, false);\n' + 'bool vsf_spoilerOn = false;\ntrigger vsf_trigSpoilerOn;\ntrigger vsf_trigSpoilerOff;\ntrigger vsf_trigMainBlack;\n'
+    spoiler_code = ('bool vsf_spoilerSuppress = false;\nint vsf_spoilerMinimapCover = 0;\nvoid vsf_HidePortraits () { }\nvoid vsf_SetSpoilerSuppress (bool on) { vsf_spoilerSuppress = on; UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, false); if (!on) { UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, true); } if (vsf_spoilerMinimapCover != 0) { DialogSetVisible(vsf_spoilerMinimapCover, PlayerGroupAll(), on); } }\nint vsf_mainDialog = DialogCreate(1100, 120, c_anchorTop, 0, 150, false);\n' + 'bool vsf_spoilerOn = false;\ntrigger vsf_trigSpoiler;\ntrigger vsf_trigMainBlack;\n'
                     'void vsf_MainSpoilerApply () {\n vsf_SetSpoilerSuppress(!vsf_spoilerOn); if (vsf_spoilerOn) { CameraLockInput(1, false); UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, true); CinematicFade(true, 0.5, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false); } else { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); }\n}\n'
-                    'bool vsf_MainSpoilerOn (bool testConds, bool runActions) {\n vsf_spoilerOn = true; vsf_MainSpoilerApply(); return true;\n}\n'
-                    'bool vsf_MainSpoilerOff (bool testConds, bool runActions) {\n vsf_spoilerOn = false; vsf_MainSpoilerApply(); return true;\n}\n'
+                    'bool vsf_MainSpoilerToggle (bool testConds, bool runActions) {\n vsf_spoilerOn = !vsf_spoilerOn; vsf_MainSpoilerApply(); return true;\n}\n'
                     'bool vsf_MainBlackLoop (bool testConds, bool runActions) {\n while (true) { Wait(0.5, c_timeReal); if (!vsf_spoilerOn) { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); } }\n return true;\n}\n'
                     'void vsf_CineRestore (point home) {\n if (vsf_spoilerSuppress) { vsf_SetSpoilerSuppress(true); } else { UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, true); }\n}\n'
-                    'void vsf_MainSpoilerSetup () {\n vsf_trigSpoilerOn = TriggerCreate("vsf_MainSpoilerOn"); TriggerAddEventChatMessage(vsf_trigSpoilerOn, 1, "-spoiler on", true); vsf_trigSpoilerOff = TriggerCreate("vsf_MainSpoilerOff"); TriggerAddEventChatMessage(vsf_trigSpoilerOff, 1, "-spoiler off", true); vsf_trigMainBlack = TriggerCreate("vsf_MainBlackLoop"); TriggerExecute(vsf_trigMainBlack, true, false); vsf_MainSpoilerApply();\n}\n')
+                    'void vsf_MainSpoilerSetup () {\n vsf_trigSpoiler = TriggerCreate("vsf_MainSpoilerToggle"); TriggerAddEventChatMessage(vsf_trigSpoiler, 1, "-spoiler", true); vsf_trigMainBlack = TriggerCreate("vsf_MainBlackLoop"); TriggerExecute(vsf_trigMainBlack, true, false); vsf_MainSpoilerApply();\n}\n')
     good_main = ('include "TriggerLibs/NativeLib"\ntrigger vsf_trigMainRun;\nbank vsf_bank;\n' + spoiler_code +
                  'int vsf_mainLabel = c_invalidDialogControlId;\nint vsf_mainSeq = 0;\nbool vsf_victoryPending = false;\nbool vsf_won = false;\nbool vsf_cineCompleted = true;\nvoid vsf_SayFrom (string a, string b, text c, text d, fixed duration, bool cine) {\n if (vsf_spoilerSuppress) { Wait(0.1, c_timeReal); return; }\n TransmissionClearAll(); vsf_HidePortraits();\n}\n'
                  'void vsf_MainLog (string stage, bool ok, string detail) {\n'
@@ -146,8 +145,14 @@ def main():
     cases.append(('mainrun counts-only no stage display bad', any('current stage' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main + 'void vsf_Fake () { vsf_MainLog("dialogue", true, "played"); }\n')
     cases.append(('mainrun literal-true stage bad', any('literal true' in m for m in fails(M.mission_test_run, ctx))))
-    _reader.read_map = lambda path: _FakeMap(good_main.replace('"-spoiler on"', '"-show"').replace('"-spoiler off"', '"-hide"'))
-    cases.append(('mainrun no spoiler toggle bad', any('-spoiler on' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('"-spoiler"', '"-show"'))
+    cases.append(('mainrun no spoiler toggle bad', any('no exact-match "-spoiler"' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('"-spoiler", true', '"-spoiler on", true); TriggerAddEventChatMessage(vsf_trigSpoiler, 1, "-spoiler off", true'))
+    cases.append(('mainrun spoiler argument forms bad', any('argument form of the -spoiler command' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_spoilerOn = !vsf_spoilerOn;', 'vsf_spoilerOn = true;'))
+    cases.append(('mainrun spoiler handler does not flip bad', any('does not flip the spoiler state' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('bool vsf_spoilerOn = false;', 'bool vsf_spoilerOn = true;'))
+    cases.append(('mainrun spoiler revealed by default bad', any('defaults to revealed' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('while (true) { Wait(0.5, c_timeReal); if (!vsf_spoilerOn) { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); } }', 'Wait(0.5, c_timeReal);'))
     cases.append(('mainrun black not reapplied bad', any('not re-applied' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('trigger vsf_trigMainRun;\n', '') + 'trigger vsf_trigMainRun;\n')
@@ -189,9 +194,9 @@ def main():
     _reader.read_map = lambda path: _FakeMap(good_main.replace('BankValueSetFromString(vsf_bank, "MainRun", "summary"', 'GameOver(1, c_gameOverVictory, true, true); BankValueSetFromString(vsf_bank, "MainRun", "summary"', 1))
     cases.append(('mainrun self-triggered gameover bad', any('calls GameOver itself' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('CameraLockInput(1, false); ', ''))
-    cases.append(('mainrun spoiler-on camera locked bad', any('camera control' in m for m in fails(M.mission_test_run, ctx))))
+    cases.append(('mainrun revealed camera locked bad', any('camera control' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('c_syncFrameTypeMinimapPanel, true', 'c_syncFrameTypeMinimapPanel, false'))
-    cases.append(('mainrun spoiler-on minimap not restored bad', any('restore the minimap' in m for m in fails(M.mission_test_run, ctx))))
+    cases.append(('mainrun revealed minimap not restored bad', any('restore the minimap' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('else { UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, true); }', ''))
     cases.append(('mainrun cinematic restore minimap bad', any('cinematic restore does not re-show the minimap' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('while (!vsf_cineCompleted) { Wait(0.5, c_timeReal); }', 'while (false) { Wait(0.5, c_timeReal); }'))

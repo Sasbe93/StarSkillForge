@@ -235,9 +235,9 @@ Facts / pitfalls:
   `CinematicFade(true, 1.0, ...)` (fade in / reveal) and
   `libNtve_gf_CinematicMode(false)` restores UI — both fight the spoiler
   black, which is why the 0.5 s reapply loop exists. A cleaner hook is to
-  reapply spoiler state at the end of CineBegin/CineRestore and on
-  `-spoiler on/off`, keeping the loop only as a safety net.
-- `-spoiler on` currently also calls `VisRevealArea` (full map reveal) —
+  reapply spoiler state at the end of CineBegin/CineRestore and on each
+  `-spoiler` toggle, keeping the loop only as a safety net.
+- Revealing with `-spoiler` also calls `VisRevealArea` (full map reveal) —
   that is a gameplay/vision change, not just a display toggle; turning
   spoilers back off does not un-reveal explored terrain.
 
@@ -277,7 +277,7 @@ Facts / pitfalls:
   A volume-0 mute is silently undone by the next cinematic toggle.
   Whether the mute flag itself survives volume resets is not documented —
   reapply `SoundChannelMute` after every CinematicMode toggle and on
-  spoiler toggle, and unmute explicitly on `-spoiler on` / run end so the
+  spoiler toggle, and unmute explicitly when `-spoiler` reveals / at run end so the
   player's normal game is not left muted.
 - Muting does not stop an already-playing line's subtitle/portrait;
   combine with `TransmissionClearAll()` (and

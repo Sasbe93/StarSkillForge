@@ -107,7 +107,7 @@ def write_zip(zp, mp, name, d, png, rows, artifacts=()):
         for f in ('Design_Brief.md', 'Self_Review.md'): z.write(os.path.join(d, f), f)
         z.write(PV.ledger_path(mp), name + '.provenance.json')
         z.writestr('checks_report.json', json.dumps(rows, indent=1))
-        extra = ''.join('\nDeclared test artifact in this ZIP: %s - copy it into Maps/ too and run it as declared in Design_Brief.md. It runs automatically, black by default (-spoiler on/off toggles sight), shows the current MainRun stage, and logs every stage PASS/FAIL incrementally to its bank file: <BankName>.SC2Bank under Documents/StarCraft II/Accounts/<account>/<region>/Banks/<author-id>/ (bank name and full log location are shown in the stage dialog).' % fn for _, fn in artifacts)
+        extra = ''.join('\nDeclared test artifact in this ZIP: %s - copy it into Maps/ too and run it as declared in Design_Brief.md. It runs automatically, black by default (the bare -spoiler command toggles sight: first use reveals, second re-hides), shows the current MainRun stage, and logs every stage PASS/FAIL incrementally to its bank file: <BankName>.SC2Bank under Documents/StarCraft II/Accounts/<account>/<region>/Banks/<author-id>/ (bank name and full log location are shown in the stage dialog).' % fn for _, fn in artifacts)
         z.writestr('TEST_IN_EDITOR.txt', TEST.format(name=name) + extra + '\n')
 
 if __name__ == '__main__': main()
