@@ -26,11 +26,70 @@ def run_tests(ok):
         ('whole-map reveal bad', any('entire map' in m for m in fails(files('Black'), GOOD + 'void x () { VisRevealArea(1, RegionEntireMap(), 0.0, false); }\n'))),
         ('mask disable bad', any('disables mask/fog' in m for m in fails(files('Black'), GOOD + 'void x () { VisEnable(c_visTypeMask, false); }\n'))),
     ]
+    # MIS-DUR-01 duration evidence: range text alone must not pass.
+    man = {'size': [128, 128]}
+    script = 'UnitIssueOrder(u, Order(AbilityCommand("PulseScan", 0))); '
+    script += 'BlinkTech; vsf_FlankWave();'
+    good_brief = ('ESTIMATED_DURATION: 22-28 min :: escort route\n'
+                  'MAP_SIZE: 128x128\n'
+                  'DURATION_EVIDENCE: route_units=540 objective_speed=1.0 travel_min=9 '
+                  'event_min=6 combat_min=9\n'
+                  'ABILITY_EVENTS: PulseScan :: reveals burrowed ambushers at checkpoints; '
+                  'Blink :: crosses the broken bridge under fire; '
+                  'FlankWaves marker=vsf_FlankWave :: timed flank waves pressure the escort')
+    def dfails(brief, manifest=man, scr=script):
+        return [m for st, m in R.duration_findings(brief, manifest, scr) if st == 'FAIL']
     cases += [
-        ('duration 22-28 good', not [m for st, m in R.duration_findings('ESTIMATED_DURATION: 22-28 min :: route') if st == 'FAIL']),
-        ('duration missing bad', bool([m for st, m in R.duration_findings('') if st == 'FAIL'])),
-        ('duration short bad', bool([m for st, m in R.duration_findings('ESTIMATED_DURATION: 8-10 min :: walk') if st == 'FAIL'])),
-        ('duration exception good', not [m for st, m in R.duration_findings('ESTIMATED_DURATION: 8-10 min :: walk\nDURATION_EXCEPTION: tutorial prologue mission by design') if st == 'FAIL']),
+        ('duration evidence good', not dfails(good_brief)),
+        ('duration hold_min variant good', not dfails(good_brief.replace('event_min=6', 'hold_min=6'))),
+        ('duration range-only claim bad (playtest regression)',
+         any('DURATION_EVIDENCE' in m for m in dfails('ESTIMATED_DURATION: 22-28 min :: route'))),
+        ('duration missing bad', bool(dfails(''))),
+        ('duration short range bad', any('below the campaign norm' in m for m in dfails(
+            good_brief.replace('22-28', '8-10')))),
+        ('duration components sum below 20 bad', any('sum to 12.0 min, below' in m for m in dfails(
+            good_brief.replace('travel_min=9 event_min=6 combat_min=9',
+                               'travel_min=3 event_min=4 combat_min=5')
+                      .replace('route_units=540', 'route_units=180')))),
+        ('duration components outside declared range bad', any('outside the declared' in m
+            for m in dfails(good_brief.replace('combat_min=9', 'combat_min=2')))),
+        ('duration travel inconsistent with route/speed bad', any('inconsistent' in m
+            for m in dfails(good_brief.replace('route_units=540', 'route_units=180')))),
+        ('duration fictional slow speed bad', any('fictional speed' in m for m in dfails(
+            good_brief.replace('objective_speed=1.0', 'objective_speed=0.1')))),
+        ('duration map size mismatch bad', any('does not match the manifest' in m
+            for m in dfails(good_brief.replace('MAP_SIZE: 128x128', 'MAP_SIZE: 256x256')))),
+        ('duration map size missing bad', any('no MAP_SIZE' in m for m in dfails(
+            good_brief.replace('MAP_SIZE: 128x128\n', '')))),
+        ('duration manifest size missing bad', any('manifest carries no size' in m
+            for m in dfails(good_brief, manifest={}))),
+        ('duration ability events missing bad', any('no ABILITY_EVENTS' in m for m in dfails(
+            good_brief.split('ABILITY_EVENTS')[0]))),
+        ('duration ability events only two bad', any('only 2 distinct' in m for m in dfails(
+            good_brief.replace('; FlankWaves marker=vsf_FlankWave :: timed flank waves pressure the escort', '')))),
+        ('duration ability events duplicate bad', any('repeats PulseScan' in m for m in dfails(
+            good_brief.replace('Blink :: crosses', 'PulseScan :: crosses')))),
+        ('duration ability event not in script bad', any('not traceable in the script' in m
+            for m in dfails(good_brief, scr='PulseScan Blink'))),
+        ('duration ability event without purpose bad', any('event purpose' in m for m in dfails(
+            good_brief.replace('PulseScan :: reveals burrowed ambushers at checkpoints', 'PulseScan')))),
+        ('duration long with exception good', not dfails(
+            good_brief.replace('22-28', '30-36').replace('combat_min=9', 'combat_min=17')
+            + '\nDURATION_EXCEPTION: finale mission with three full phases by design')),
+        ('duration long without exception bad', any('exceeds the campaign norm' in m
+            for m in dfails(good_brief.replace('22-28', '30-36')
+                            .replace('combat_min=9', 'combat_min=17')))),
+        # End-to-end wiring: mission_duration reads brief+manifest+script from ctx,
+        # falling back to the MapInfo size when the manifest carries none.
+        ('duration check wiring good', not [m for st, m in R.mission_duration(
+            type('C', (), {'manifest': {}, 'mi': {'width': 128, 'height': 128},
+                           'script': script,
+                           'text': lambda self, name: good_brief})()) if st == 'FAIL']),
+        ('duration check wiring range-only bad', bool([m for st, m in R.mission_duration(
+            type('C', (), {'manifest': {'size': [128, 128]},
+                           'mi': {'width': 128, 'height': 128}, 'script': script,
+                           'text': lambda self, name: 'ESTIMATED_DURATION: 22-28 min'})())
+            if st == 'FAIL'])),
         ('tech unresearched blink bad', bool([m for st, m in R.tech_availability_findings('<Objects><Unit Player="1" UnitType="Stalker"/></Objects>', '', '') if st == 'FAIL'])),
         ('tech granted blink good', not [m for st, m in R.tech_availability_findings('<Objects><Unit Player="1" UnitType="Stalker"/></Objects>', 'TechTreeUpgradeAddLevel(1, "BlinkTech", 1);', '') if st == 'FAIL']),
     ]

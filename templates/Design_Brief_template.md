@@ -20,6 +20,10 @@ LOADING_ART_REUSE: <only when reusing a previous mission's loading image because
 
 ## Pacing (missions)
 TARGET_DURATION: <minutes on Normal and a time budget per objective, e.g. 18 minutes on Normal, 6 per phase>
+MAP_SIZE: <W>x<H of the shipped map, must match the manifest size> (MIS-DUR-01)
+ESTIMATED_DURATION: <lo>-<hi> min (campaign norm 20-30; DURATION_EXCEPTION: <reason> only for over 30)> (MIS-DUR-01)
+DURATION_EVIDENCE: route_units=<total objective route length in map units> objective_speed=<objective unit speed in units/s> travel_min=<route_units/objective_speed/60> event_min=<scripted event minutes, or hold_min=<hold minutes>> combat_min=<combat minutes; components sum inside ESTIMATED_DURATION and to at least 20> (MIS-DUR-01)
+ABILITY_EVENTS: <ability/mechanic id> :: <event purpose>; <second distinct id> :: <event purpose>; <third distinct id, or id marker=<script token>> :: <event purpose> (MIS-DUR-01)
 POWER_BUDGET: <player start (workers, army supply, buildings) vs enemy start; and expected at minute 10>
 FIRST_CONTACT: <time, e.g. 4:00> :: <what the first fight is> :: objective <earliest time the first required objective can be completed with everything the player has>
 WAVES: <time and source of each scripted wave on Normal>

@@ -8,6 +8,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] For own campaign/mission content, the user was asked which model sources are acceptable (multi-select: stock / reimported composed / reimported optimized / externally imported / newly self-made / all / your choice) and the answer is recorded as `MODEL_SOURCE:` in the brief (GEN-ASK-MODEL-SOURCE).
 - [ ] The design brief exists from `templates/Design_Brief_template.md` (saved as `output/<name>/Design_Brief.md`) with TARGET_DURATION, POWER_BUDGET, FIRST_CONTACT and
       VARIETY filled with concrete values of this map.
+- [ ] Duration evidence is arithmetic, not a claim: MAP_SIZE matches the manifest, DURATION_EVIDENCE route/speed travel plus event/hold and combat components sum inside ESTIMATED_DURATION (20-30) and to at least 20, and ABILITY_EVENTS names 3+ distinct abilities/mechanics traceable in the script (MIS-DUR-01).
 - [ ] The enemy is clearly stronger than the player and owns more than one base or outpost (GEN-ENEMY-HAS-OUTPOSTS).
 - [ ] The first fight comes before the main objective can be done (GEN-FIRST-CONTACT-BEFORE-COMPLETION).
 - [ ] Characters have traits, goals and flaws; a recurring antagonist where the campaign has one.

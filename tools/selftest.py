@@ -498,7 +498,11 @@ def main():
                      + 'ANIMATION_AUDIT: VSF_FixtureWarden idle movement attack audited by role' + chr(10)
                      + 'LOADING_ART: new generated art for this mission :: fixture warden :: composition/colors distinct from the previous chapter: first fixture chapter' + chr(10)
                      + 'MODEL_PROVENANCE: VSF_FixtureWarden :: new :: composed Sentry fragments :: silhouette differs from sibling and previous custom objects' + chr(10)
-                     + 'PREVIOUS_MISSION_BRIEF: none (first chapter)' + chr(10))
+                     + 'PREVIOUS_MISSION_BRIEF: none (first chapter)' + chr(10)
+                     + 'MAP_SIZE: 96x96' + chr(10)
+                     + 'ESTIMATED_DURATION: 22-28 min' + chr(10)
+                     + 'DURATION_EVIDENCE: route_units=540 objective_speed=1.0 travel_min=9 event_min=6 combat_min=9' + chr(10)
+                     + 'ABILITY_EVENTS: VSF_FixturePulseAbil :: slows raiders at the choke; FixtureWaves marker=vsf_FixtureWave :: timed raids pressure the base; HoldObjective marker=ObjectiveCreate :: survive objective structures the mission' + chr(10))
         comp = good[:-len('.SC2Map')] + '_components'
         rows = [r for r in __import__('run_all').run(good, ('map',))]
         bad = [r for r in rows if r['status'] == 'FAIL']
