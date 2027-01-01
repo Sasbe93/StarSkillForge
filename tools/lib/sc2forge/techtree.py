@@ -198,54 +198,150 @@ UPGRADE_FOR = {'NeuralParasite': 'Infestor', 'InfestorEnergyUpgrade': 'Infestor'
                'GraviticDrive': 'WarpPrism', 'ObserverGraviticBooster': 'Observer', 'AdeptPiercingAttack': 'Adept', 'PhoenixRangeUpgrade': 'Phoenix',
                'CarrierLaunchSpeedUpgrade': 'Carrier', 'DarkTemplarBlinkUpgrade': 'DarkTemplar'}
 
-# Ability links: ability -> (unit/building that uses it, research that unlocks it or None,
-# building the research sits at or None). The tree must show the whole chain ability -> research
-# -> building, and a research handed out while its ability's unit/morph target is denied is a
-# dead button (Warp Gate research buyable, Warp Gate morph denied).
-ABILITY_LINKS = {
-    'UpgradeToWarpGate': ('WarpGate', 'WarpGateResearch', 'CyberneticsCore'),
-    'Charge': ('Zealot', 'Charge', 'TwilightCouncil'),
-    'Blink': ('Stalker', 'BlinkTech', 'TwilightCouncil'),
-    'PsiStorm': ('HighTemplar', 'PsiStormTech', 'TemplarArchive'),
-    'Feedback': ('HighTemplar', None, None),
-    'ForceField': ('Sentry', None, None), 'GuardianShield': ('Sentry', None, None),
-    'Hallucination': ('Sentry', None, None), 'AdeptPhaseShift': ('Adept', None, None),
-    'ResonatingGlaives': ('Adept', 'AdeptPiercingAttack', 'TwilightCouncil'),
-    'GravitonBeam': ('Phoenix', None, None),
-    'PhoenixRangeUpgrade': ('Phoenix', 'PhoenixRangeUpgrade', 'FleetBeacon'),
-    'ExtendedThermalLance': ('Colossus', 'ExtendedThermalLance', 'RoboticsBay'),
-    'GraviticDrive': ('WarpPrism', 'GraviticDrive', 'RoboticsBay'),
-    'ObserverGraviticBooster': ('Observer', 'ObserverGraviticBooster', 'RoboticsFacility'),
-    'Stimpack': ('Marine', 'Stimpack', 'BarracksTechLab'),
-    'CombatShield': ('Marine', 'ShieldWall', 'BarracksTechLab'),
-    'ConcussiveShells': ('Marauder', 'PunisherGrenades', 'BarracksTechLab'),
-    'PersonalCloaking': ('Ghost', 'PersonalCloaking', 'GhostAcademy'),
-    'BansheeCloak': ('Banshee', 'BansheeCloak', 'StarportTechLab'),
-    'SiegeMode': ('SiegeTank', None, None), 'StimPackMarauder': ('Marauder', 'Stimpack', 'BarracksTechLab'),
-    'Burrow': ('Zergling', 'Burrow', 'Hatchery'),
-    'ZerglingSpeed': ('Zergling', 'zerglingmovementspeed', 'SpawningPool'),
-    'CentrifugalHooks': ('Baneling', 'CentrificalHooks', 'BanelingNest'),
-    'GlialReconstitution': ('Roach', 'GlialReconstitution', 'RoachWarren'),
-    'TunnelingClaws': ('Roach', 'TunnelingClaws', 'RoachWarren'),
-    'GroovedSpines': ('Hydralisk', 'EvolveGroovedSpines', 'HydraliskDen'),
-    'MuscularAugments': ('Hydralisk', 'EvolveMuscularAugments', 'HydraliskDen'),
-    'NeuralParasite': ('Infestor', 'NeuralParasite', 'InfestationPit'),
-    'ChitinousPlating': ('Ultralisk', 'ChitinousPlating', 'UltraliskCavern'),
-    'DiggingClaws': ('LurkerMP', 'DiggingClaws', 'LurkerDen'),
+# Ability links: ability -> unit/building that uses it, research that unlocks or improves it
+# (None = innate), building the research sits at. Derived data-driven from the stock ability
+# arrays (tools/lib/sc2forge/data/abil_arrays.json) for every roster unit of all three races,
+# plus curated passive/improvement abilities that have no button in the array. The research
+# building is read from data/techtrees.json, never hand-written. The tree must show the whole
+# chain ability -> unit -> research -> building: a research handed out while none of its
+# affected units is handed out is a dead button (Warp Gate research buyable, morph denied).
+_ABILITY_RESEARCH = {
+    # Protoss
+    'UpgradeToWarpGate': 'WarpGateResearch', 'Charge': 'Charge', 'Blink': 'BlinkTech',
+    'PsiStorm': 'PsiStormTech', 'Hallucination': 'haltech', 'ResonatingGlaives': 'AdeptPiercingAttack',
+    'DarkTemplarBlink': 'DarkTemplarBlinkUpgrade', 'PhoenixRangeUpgrade': 'PhoenixRangeUpgrade',
+    'ExtendedThermalLance': 'ExtendedThermalLance', 'GraviticDrive': 'GraviticDrive',
+    'ObserverGraviticBooster': 'ObserverGraviticBooster', 'GravitonCatapult': 'CarrierLaunchSpeedUpgrade',
+    # Terran
+    'Stimpack': 'Stimpack', 'StimpackMarauder': 'Stimpack', 'CombatShield': 'ShieldWall',
+    'ConcussiveShells': 'PunisherGrenades', 'GhostCloak': 'PersonalCloaking',
+    'BansheeCloak': 'BansheeCloak', 'HyperflightRotors': 'BansheeSpeed',
+    'Yamato': 'BattlecruiserEnableSpecializations', 'Hyperjump': 'BattlecruiserEnableSpecializations',
+    'MedivacSpeedBoost': 'MedivacIncreaseSpeedBoost', 'LiberatorMorphtoAG': 'LiberatorMorph',
+    'InfernalPreIgniter': 'HighCapacityBarrels', 'MagFieldAccelerator': 'CycloneRapidFireLaunchers',
+    'AdvancedBallistics': 'LiberatorAGRangeUpgrade', 'CaduceusReactor': 'MedivacCaduceusReactor',
+    'CorvidReactor': 'RavenCorvidReactor', 'MoebiusReactor': 'GhostMoebiusReactor',
+    'DurableMaterials': 'DurableMaterials', 'WidowMineBurrow': 'DrillClaws', 'SmartServos': 'SmartServos', 'NitroPacks': 'ReaperSpeed',
+    'NeosteelFrame': 'NeosteelFrame', 'HiSecAutoTracking': 'HiSecAutoTracking',
+    'TerranBuildingArmor': 'TerranBuildingArmor',
+    # Zerg
+    'MetabolicBoost': 'zerglingmovementspeed', 'AdrenalGlands': 'zerglingattackspeed',
+    'CentrifugalHooks': 'CentrificalHooks', 'GlialReconstitution': 'GlialReconstitution',
+    'TunnelingClaws': 'TunnelingClaws', 'GroovedSpines': 'EvolveGroovedSpines',
+    'MuscularAugments': 'EvolveMuscularAugments', 'NeuralParasite': 'NeuralParasite',
+    'PathogenGlands': 'InfestorEnergyUpgrade', 'ChitinousPlating': 'ChitinousPlating',
+    'DiggingClaws': 'DiggingClaws', 'PneumatizedCarapace': 'overlordspeed',
+    'MorphToTransportOverlord': 'overlordtransport',
 }
+# passive/improvement abilities with no button in the stock array: ability -> unit
+_ABILITY_EXTRA = {
+    'ResonatingGlaives': 'Adept', 'PhoenixRangeUpgrade': 'Phoenix', 'ExtendedThermalLance': 'Colossus',
+    'GraviticDrive': 'WarpPrism', 'ObserverGraviticBooster': 'Observer', 'GravitonCatapult': 'Carrier',
+    'CombatShield': 'Marine', 'ConcussiveShells': 'Marauder', 'HyperflightRotors': 'Banshee',
+    'InfernalPreIgniter': 'Hellion', 'MagFieldAccelerator': 'Cyclone', 'AdvancedBallistics': 'Liberator',
+    'CaduceusReactor': 'Medivac', 'CorvidReactor': 'Raven', 'MoebiusReactor': 'Ghost',
+    'DurableMaterials': 'Raven', 'SmartServos': 'Hellion', 'NitroPacks': 'Reaper', 'NeosteelFrame': 'CommandCenter',
+    'HiSecAutoTracking': 'MissileTurret', 'TerranBuildingArmor': 'CommandCenter',
+    'MetabolicBoost': 'Zergling', 'AdrenalGlands': 'Zergling', 'CentrifugalHooks': 'Baneling',
+    'GlialReconstitution': 'Roach', 'TunnelingClaws': 'Roach', 'GroovedSpines': 'Hydralisk',
+    'MuscularAugments': 'Hydralisk', 'PathogenGlands': 'Infestor', 'ChitinousPlating': 'Ultralisk',
+    'DiggingClaws': 'LurkerMP', 'PneumatizedCarapace': 'Overlord',
+}
+# generic research -> affected units (weapon/armor/shield levels and other race-wide upgrades);
+# unit-specific research gets its units from the ability links instead
+_RESEARCH_UNITS = {
+    'SmartServos': ['Hellion', 'HellionTank', 'Thor', 'VikingFighter'],
+    'TerranInfantryWeaponsLevel': ['Marine', 'Marauder', 'Reaper', 'Ghost'],
+    'TerranInfantryArmorsLevel': ['Marine', 'Marauder', 'Reaper', 'Ghost'],
+    'TerranVehicleWeaponsLevel': ['Hellion', 'HellionTank', 'WidowMine', 'Cyclone', 'SiegeTank', 'Thor'],
+    'TerranShipWeaponsLevel': ['VikingFighter', 'Medivac', 'Liberator', 'Banshee', 'Raven', 'Battlecruiser'],
+    'TerranVehicleAndShipArmorsLevel': ['Hellion', 'HellionTank', 'WidowMine', 'Cyclone', 'SiegeTank', 'Thor',
+                                        'VikingFighter', 'Medivac', 'Liberator', 'Banshee', 'Raven', 'Battlecruiser'],
+    'ZergMeleeWeaponsLevel': ['Zergling', 'Baneling', 'Roach', 'Ravager', 'Ultralisk'],
+    'ZergMissileWeaponsLevel': ['Queen', 'Hydralisk', 'LurkerMP', 'Mutalisk'],
+    'ZergGroundArmorsLevel': ['Zergling', 'Baneling', 'Roach', 'Ravager', 'Hydralisk', 'LurkerMP', 'Infestor', 'SwarmHostMP', 'Ultralisk', 'Queen'],
+    'ZergFlyerWeaponsLevel': ['Mutalisk', 'Corruptor', 'BroodLord', 'Viper'],
+    'ZergFlyerArmorsLevel': ['Overlord', 'Overseer', 'Mutalisk', 'Corruptor', 'BroodLord', 'Viper'],
+    'ProtossGroundWeaponsLevel': ['Zealot', 'Adept', 'Stalker', 'Sentry', 'HighTemplar', 'DarkTemplar', 'Archon', 'Immortal', 'Colossus', 'Disruptor'],
+    'ProtossGroundArmorsLevel': ['Zealot', 'Adept', 'Stalker', 'Sentry', 'HighTemplar', 'DarkTemplar', 'Archon', 'Immortal', 'Colossus', 'Disruptor'],
+    'ProtossAirWeaponsLevel': ['Phoenix', 'Oracle', 'VoidRay', 'Tempest', 'Carrier', 'Mothership', 'WarpPrism', 'Observer'],
+    'ProtossAirArmorsLevel': ['Phoenix', 'Oracle', 'VoidRay', 'Tempest', 'Carrier', 'Mothership', 'WarpPrism', 'Observer'],
+    'ProtossShieldsLevel': ['Probe', 'Zealot', 'Adept', 'Stalker', 'Sentry', 'HighTemplar', 'DarkTemplar', 'Archon',
+                            'Immortal', 'Colossus', 'Disruptor', 'Observer', 'WarpPrism', 'Phoenix', 'Oracle',
+                            'VoidRay', 'Tempest', 'Carrier', 'Mothership'],
+}
+_GENERIC_ABILITIES = {'stop', 'attack', 'move', 'Warpable', 'ProgressRally', 'Mergeable', 'BuildInProgress',
+                      'BuildinProgressNydusCanal', 'Rally', 'RallyCommand', 'RallyHatchery', 'RallyNexus',
+                      'SprayTerran', 'SprayZerg', 'SprayProtoss', 'WorkerStopIdleAbilityVespene',
+                      'SCVHarvest', 'DroneHarvest', 'ProbeHarvest', 'TerranBuild', 'ZergBuild', 'ProtossBuild',
+                      'QueenBuild', 'stopProtossBuilding', 'BattlecruiserStop', 'BattlecruiserAttack',
+                      'BattlecruiserMove', 'GhostHoldFire', 'GhostWeaponsFree', 'LockOnCancel',
+                      'AdeptPhaseShiftCancel', 'VoidRaySwarmDamageBoostCancel', 'UltraliskWeaponCooldown'}
+_abil_arrays = None
+
+def _ability_units(v):
+    """ability -> [roster units that carry it] from the stock ability arrays, generic orders dropped"""
+    global _abil_arrays
+    if _abil_arrays is None:
+        _abil_arrays = json.load(open(os.path.join(ROOT, 'tools', 'lib', 'sc2forge', 'data', 'abil_arrays.json')))['units']
+    out = {}
+    for race in RACES:
+        for unit in roster(v, race):
+            for ab in _abil_arrays.get(unit, []):
+                if not ab or ab in _GENERIC_ABILITIES or ab.startswith(('que', 'Hallucination')) and ab != 'Hallucination':
+                    if ab.startswith('Hallucination'): ab = 'Hallucination'
+                    else: continue
+                if ab.endswith(('Research', 'Train', 'research')) or any(x in ab for x in ('Redirect', 'Queue', 'Hangar', 'Train', 'PurifyMorph', 'Invulnerability')) or ab.endswith(('LiftOff', 'AddOns', 'Free')): continue
+                out.setdefault(ab, [])
+                if unit not in out[ab]: out[ab].append(unit)
+    for ab, unit in _ABILITY_EXTRA.items():
+        out.setdefault(ab, [])
+        if unit not in out[ab]: out[ab].append(unit)
+    # burrow buttons are per-unit ids of the one Burrow research
+    for ab in list(out):
+        if ab.startswith('Burrow') and ab.endswith('Down'): _ABILITY_RESEARCH.setdefault(ab, 'Burrow')
+    return out
+
+def _research_building(v, race, res):
+    r = race_data(v, race)['research'].get(res) if res else None
+    return r['researched_at'] if r else None
 
 def ability_links(v=None, race=None):
-    """ability -> dict(unit, research, building): the ability/research/building chain of a race."""
-    out = {}
-    for ab, (unit, res, bld) in ABILITY_LINKS.items():
-        if race and find(v or 'lotv', unit)[0] != race: continue
-        out[ab] = dict(unit=unit, research=res, building=bld)
+    """ability -> dict(unit, research, building): the ability/unit/research/building chain.
+    unit is the primary carrier (the morph target for UpgradeToWarpGate); research/building are
+    None for innate abilities. Filtered to one race when race is given."""
+    v = v or 'lotv'; out = {}
+    for ab, units in sorted(_ability_units(v).items()):
+        unit = 'WarpGate' if ab == 'UpgradeToWarpGate' else units[0]
+        r = find(v, unit)[0]
+        if race and r != race: continue
+        res = _ABILITY_RESEARCH.get(ab)
+        out[ab] = dict(unit=unit, research=res, building=_research_building(v, r, res) if r else None)
+    return out
+
+def research_links(v=None, race=None):
+    """research -> dict(building, units, abilities): every research of a race with the building it
+    sits at, the units it affects and the abilities it unlocks or improves."""
+    v = v or 'lotv'; out = {}
+    au = _ability_units(v)
+    for r in ([race] if race else RACES):
+        for res, e in sorted(race_data(v, r)['research'].items()):
+            abilities = sorted(ab for ab, x in _ABILITY_RESEARCH.items() if x == res)
+            units = []
+            for ab in abilities:
+                for u in au.get(ab, []):
+                    if u not in units: units.append(u)
+            if res == 'WarpGateResearch': units = ['WarpGate']  # the morph target is the affected unit, not the Gateway
+            fam = re.sub(r'\d+$', '', res)
+            for u in _RESEARCH_UNITS.get(fam, []):
+                if u not in units: units.append(u)
+            out[res] = dict(building=e['researched_at'], units=units, abilities=abilities)
     return out
 
 def _deny_unusable_research(v, race, off, dup):
-    """A research whose linked ability unit/morph target is denied is itself denied."""
-    for ab, (unit, res, bld) in ABILITY_LINKS.items():
-        if res and unit in off: dup.add(res)
+    """A research none of whose affected units is handed out is itself denied (dead button)."""
+    for res, link in research_links(v, race).items():
+        if link['units'] and all(u in off for u in link['units']): dup.add(res)
     return dup
 
 def tech_chapter(v, race, outline, n, drop_upgrades=()):

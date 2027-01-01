@@ -38,3 +38,17 @@ Sources mirrored: BW `check_tech_restriction.py` (TECH_LEVEL line, top/middle ti
 7. **Data.** `techtree_data` (TECH-DATA-01) keeps `data/techtrees.json` consistent. Rebuild it with `python3 tools/scan_techtree.py` after a game data update.
 
 Questionable LotV leftovers are kept with a `note` in the JSON (`ReaperSpeed` Nitro Packs, `LiberatorMorph`): their button and requirement links are intact in the layered data, which cannot show whether a later patch pulled them from ladder play.
+
+## Ability links (ability -> unit -> research -> building)
+`techtree.ability_links(v, race)` documents every roster ability of all three races: the unit that
+carries it, the research that unlocks or improves it (`None` = innate) and the building that research
+sits at. It is derived data-driven from the stock ability arrays
+(`tools/lib/sc2forge/data/abil_arrays.json`, generic orders dropped) plus curated passive abilities
+without a button (Combat Shield, Resonating Glaives, Metabolic Boost, ...); the research building is
+read from `data/techtrees.json`, never hand-written. `techtree.research_links(v, race)` is the inverse:
+every research with its building, affected units and abilities, including generic weapon/armor/shield
+levels. Examples (LotV): Blink -> Stalker -> BlinkTech -> TwilightCouncil;
+Stimpack -> Marine -> Stimpack -> BarracksTechLab; Burrow -> Roach (and every other burrowing unit)
+-> Burrow -> Lair; UpgradeToWarpGate -> WarpGate -> WarpGateResearch -> CyberneticsCore.
+A research none of whose affected units is handed out is a dead button: the deny-list generators drop
+it and `tech_chapter_fit` (MIS-TECH-04) fails a buyable one.

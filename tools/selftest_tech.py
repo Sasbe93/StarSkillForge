@@ -53,4 +53,14 @@ def delivery_tests(ok, fails, dm, dd, good_txt, brief_with, tmp):
     ok(not bad(base.replace('+Hydralisk, +HydraliskDen, +Lair :: levels 2', 'none :: levels 1') + 'TECH_SAME_OK: 2 :: interlude with a story-placed squad, no new tech to build\n'), 'check tech_progression accepts TECH_SAME_OK with a reason')
     ok(bad(base.replace('+Hydralisk,', '+Marauder,')), 'check tech_progression fails on an id that is not in the race tree')
     ok(bad(base.replace(':: mid ::', ':: early ::').replace('TECH_CHAPTER: 1 :: early', 'TECH_CHAPTER: 1 :: late')), 'check tech_progression fails when the level falls')
+        # ability -> unit -> research -> building links, all three races
+    for race in T.RACES:
+        rl = T.research_links('lotv', race); al = T.ability_links('lotv', race)
+        ok(all(v['units'] and v['building'] for v in rl.values()), 'research_links %s: every research names affected units and its building' % race)
+        ok(len(al) >= 40, 'ability_links %s: %d abilities documented' % (race, len(al)))
+        ok(all(v['building'] for v in al.values() if v['research']), 'ability_links %s: researched abilities name the research building' % race)
+    ok(T.ability_links('lotv', 'Protoss')['Blink'] == dict(unit='Stalker', research='BlinkTech', building='TwilightCouncil'), 'ability chain Blink -> Stalker -> BlinkTech -> TwilightCouncil')
+    ok(T.ability_links('lotv', 'Terran')['Stimpack'] == dict(unit='Marine', research='Stimpack', building='BarracksTechLab'), 'ability chain Stimpack -> Marine -> Stimpack -> BarracksTechLab')
+    ok(T.research_links('lotv', 'Zerg')['Burrow']['building'] == 'Lair' and 'Roach' in T.research_links('lotv', 'Zerg')['Burrow']['units'], 'research chain Burrow -> Lair, Roach among affected units')
+    ok('WarpGateResearch' in T.tech_level('lotv', 'Protoss', 'full', drop=['WarpGate'])['deny_upgrades'], 'tech_level denies Warp Gate research while the morph target is denied')
     brief_with(good_txt)
