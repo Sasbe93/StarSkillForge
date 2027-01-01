@@ -1836,9 +1836,10 @@
     },
     "MIS-FOG-01": {
       "checks": [
-        "campaign_fog"
+        "campaign_fog",
+        "minimap_readability"
       ],
-      "partial": "effective MapInfo fog id, black opening cover and no whole-map reveal are checked; in-game fog/minimap appearance is a playtest judgement"
+      "partial": "effective MapInfo fog id, black opening cover, no whole-map reveal and shipped minimap colour readability are checked; in-game fog appearance is a playtest judgement"
     },
     "MIS-CUSTOM-10": {
       "checks": [

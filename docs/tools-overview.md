@@ -300,6 +300,7 @@ Each map check is a function registered with `@check(name, rules, ...)`; the run
 | `mechanic_variety` | MIS-VAR-03 | delivery | A mission must not reuse a signature mechanic of the previous chapter (The Molt repeated the Hercules drops of |
 | `merged_model_skeleton` | GEN-MODEL-MERGE-01 | map | Recorded merged models keep the skeleton and animations of their source models. |
 | `mineral_backing` | GEN-BASE-03 | map | Mineral lines have their back against a cliff, chasm, water or other unpathable terrain (Blizzard campaign: |
+| `minimap_readability` | MIS-FOG-01 | map | - |
 | `missile_data` | GEN-MISSILE-01 | map | GEN-MISSILE-01: custom projectiles resolve their missile actor, model, launch unit and attack action. |
 | `mission_duration` | MIS-DUR-01 | map | - |
 | `mission_mains` | MIS-MAIN-01 | map | The player's main stays sparse and readable (rule after Rimegate LE, applied to missions): at most |

@@ -89,6 +89,19 @@ class Map:
         c = np.frombuffer(d[32:32 + 6*sx*sy], dtype='<u2').reshape(sy, sx, 3).astype(np.float64)
         qb, qs = self.quantize()
         return c[:, :, 2].astype(int), c[:, :, 1]*qs - qb
+    def texture_grid(self):
+        """Return (texture names, dominant texture index per cell) from t3SyncTextureInfo."""
+        d=self.get('t3SyncTextureInfo')
+        if not d or len(d)<16: return [], None
+        _, _, w, h = struct.unpack_from('<4sIII', d, 0)
+        rest=d[20:]; names=[]
+        # Names are NUL-terminated and followed by w*h (index, 0) uint32 pairs.
+        data_len=w*h*8
+        raw=rest[:len(rest)-data_len] if len(rest)>=data_len else b''
+        names=[x.decode('utf-8','replace') for x in raw.split(b'\0') if x]
+        vals=np.frombuffer(rest[len(raw):len(raw)+data_len],dtype='<u4')
+        if len(vals)<w*h*2: return names,None
+        return names, vals[0::2].reshape(h,w).astype(int)
     def ramps(self): return re.findall(r'<ramp [^>]*>', self.terrain_xml())
     def cliff_cells(self): return re.findall(r'<cc i="(\d+)" f="(\d+)" cid="(\d+)" cvar="(\d+)"', self.terrain_xml())
     # ---- objects ----

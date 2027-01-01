@@ -266,3 +266,42 @@ def objective_protection_findings(manifest, brief):
 @check('objective_protection', ['MIS-OBJ-04'], 'static', kinds=('mission',))
 def objective_protection(c):
     return objective_protection_findings(c.manifest, c.text('Design_Brief.md') or '')
+
+
+def minimap_readability_findings(files, width=0):
+    """Large campaign maps: shipped Minimap.tga must not be one flat sheet.
+    Quantised terrain colours: largest non-water/black colour bin <=35% and
+    at least 8 colour bins above 1% (route/aprons/nests/coast distinct)."""
+    if width and width < 160:
+        return [P('minimap readability not required below 160 map width (%d)' % width)]
+    data=None
+    for name,blob in (files or {}).items():
+        if name.replace('\\','/').lower().endswith('minimap.tga'):
+            data=blob;break
+    if not data:
+        return [F('no Minimap.tga shipped: delivery minimap readability cannot be verified (MIS-FOG-01)')]
+    try:
+        import io
+        from PIL import Image
+        import numpy as np
+        a=np.array(Image.open(io.BytesIO(data)).convert('RGB'))
+    except Exception as e:
+        return [F('Minimap.tga does not parse (%s): minimap readability cannot be verified (MIS-FOG-01)' % e)]
+    q=(a//32).reshape(-1,3)
+    # Exclude black surround and deep-blue water/void bins.
+    keep=np.array([not (tuple(x)==(0,0,0) or (x[2]>=2 and x[2]>x[0]+1 and x[2]>x[1])) for x in q])
+    q=q[keep]
+    if len(q)<1000:
+        return [F('Minimap.tga is almost all black/water: terrain places and routes are not readable (MIS-FOG-01)')]
+    vals,counts=np.unique(q,axis=0,return_counts=True)
+    shares=counts/len(q); largest=float(shares.max()); bins=int((shares>0.01).sum())
+    out=[]
+    if largest>0.35:
+        out.append(F('Minimap.tga is one flat terrain sheet: largest terrain colour covers %.0f%% of land (limit 35%%); paint route, aprons, nests, coast and plateaus distinctly (MIS-FOG-01)' % (largest*100)))
+    if bins<8:
+        out.append(F('Minimap.tga has only %d terrain colour bins above 1%% (need 8): places/routes/relays do not read (MIS-FOG-01)' % bins))
+    return out or [P('minimap readable: largest terrain colour %.0f%% of land, %d colour bins above 1%%' % (largest*100,bins))]
+
+@check('minimap_readability', ['MIS-FOG-01'], 'static', kinds=('mission',))
+def minimap_readability(c):
+    return minimap_readability_findings(c.files, (c.mi or {}).get('width',0))

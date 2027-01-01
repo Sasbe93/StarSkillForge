@@ -93,6 +93,20 @@ def run_tests(ok):
         ('tech unresearched blink bad', bool([m for st, m in R.tech_availability_findings('<Objects><Unit Player="1" UnitType="Stalker"/></Objects>', '', '') if st == 'FAIL'])),
         ('tech granted blink good', not [m for st, m in R.tech_availability_findings('<Objects><Unit Player="1" UnitType="Stalker"/></Objects>', 'TechTreeUpgradeAddLevel(1, "BlinkTech", 1);', '') if st == 'FAIL']),
     ]
+    import io
+    from PIL import Image
+    def tga(colors):
+        im=Image.new('RGB',(100,100))
+        px=[]
+        for c,n in colors: px += [c]*n
+        im.putdata(px[:10000]); b=io.BytesIO(); im.save(b,format='TGA'); return {'Minimap.tga':b.getvalue()}
+    flat=tga([((104,116,78),9000),((24,48,84),1000)])
+    varied=tga([((72,104,58),2500),((178,170,146),1500),((82,62,42),1200),((146,116,78),1000),((132,146,150),900),((104,116,128),800),((190,164,112),700),((92,62,96),600),((24,48,84),800)])
+    cases += [
+        ('minimap flat sheet bad', any('flat terrain sheet' in m for m in [x for st,x in R.minimap_readability_findings(flat,224) if st=='FAIL'])),
+        ('minimap varied terrain good', not [x for st,x in R.minimap_readability_findings(varied,224) if st=='FAIL']),
+        ('minimap missing bad', bool([x for st,x in R.minimap_readability_findings({},224) if st=='FAIL'])),
+    ]
     for name, cond in cases:
         ok(cond, 'fog: %s' % name)
     return all(c for _, c in cases)
