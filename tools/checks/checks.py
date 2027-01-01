@@ -1666,8 +1666,14 @@ def custom_content(c):
     # panel (TechTreeUnitHelp, as stock campaigns add unit types) and pointed to at a
     # fitting moment (tutorial/hint naming it), so players can look it up in game.
     if c.kind == 'mission':
+        purposes = _brief_multi(c, 'CUSTOM_PURPOSE')
         for u in mine['units']:
             if morph_form_of(cat, u): continue
+            # Mission purpose (MIS-CUSTOM-07): showcase-only custom content does not
+            # belong in a campaign mission; the brief must state which objective or
+            # signature mechanic it serves and why it is placed vs producible.
+            if not any(p.startswith(u + ' ::') and len(p.split('::')) >= 3 and len(p) > len(u) + 40 for p in purposes):
+                out.append(F('custom unit %s has no mission purpose: add CUSTOM_PURPOSE: %s :: <objective/mechanic it serves> :: <why the mission needs it, placed vs producible> to the brief, or remove it - a showcase probe (e.g. placed defence in an assault mission) is not mission content (MIS-CUSTOM-07)' % (u, u)))
             if ('TechTreeUnitHelp(' not in c.script) or ('"%s"' % u not in c.script):
                 out.append(F('custom unit %s has no in-game catalog entry: call TechTreeUnitHelp(player, "%s", true) so it appears in the help panel (MIS-CUSTOM-07)' % (u, u)))
             elif 'HelpPanelAddTutorial(' not in c.script and 'HelpPanelAddHint(' not in c.script:
@@ -1806,6 +1812,12 @@ def story_delivery(c):
         if not re.search(r'vsf_CineBegin.*TriggerExecute\(vsf_trigCine_%s.*vsf_CineEnd.*vsf_CineFinal_%s.*vsf_CineRestore' % (k, k), pf, re.S):
             out.append(F('cinematic %s is not played inside Begin -> body -> End -> final state -> Restore (skip would leave the game in cinematic mode)' % k))
     ms = fns.get('vsf_MissionStart', (0, ''))[1]
+    # Reachability: MissionStart must be called from the difficulty-pick/init path,
+    # and spoiler suppression must not be on by default in the normal mission -
+    # otherwise cinematics exist in the script but never show in game.
+    callers = [n for n, (_, b) in fns.items() if n != 'vsf_MissionStart' and 'vsf_MissionStart();' in b]
+    if not callers: out.append(F('vsf_MissionStart is never called: intro cinematic, objectives and mission logic exist but never run in game'))
+    if re.search(r'bool vsf_spoilerSuppress\s*=\s*true', s): out.append(F('spoiler suppression defaults on in the normal mission: cinematics, portraits and voices are suppressed outside a test run'))
     intro = re.search(r'vsf_PlayCinematic_(\w+)\(\)', ms); obj = ms.find('ObjectiveCreate')
     if not intro: out.append(F('no intro cinematic: vsf_MissionStart plays no MapProject.cinematic (Blizzard: 49 of 49 missions open with one; a wall of lines at the start is Brood War style)'))
     else:

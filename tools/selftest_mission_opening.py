@@ -119,7 +119,7 @@ def main():
                     'bool vsf_MainBlackLoop (bool testConds, bool runActions) {\n while (true) { Wait(0.5, c_timeReal); if (!vsf_spoilerOn) { CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); } }\n return true;\n}\n'
                     'void vsf_MainSpoilerSetup () {\n vsf_trigSpoilerOn = TriggerCreate("vsf_MainSpoilerOn"); TriggerAddEventChatMessage(vsf_trigSpoilerOn, 1, "-spoiler on", true); vsf_trigSpoilerOff = TriggerCreate("vsf_MainSpoilerOff"); TriggerAddEventChatMessage(vsf_trigSpoilerOff, 1, "-spoiler off", true); vsf_trigMainBlack = TriggerCreate("vsf_MainBlackLoop"); TriggerExecute(vsf_trigMainBlack, true, false); vsf_MainSpoilerApply();\n}\n')
     good_main = ('include "TriggerLibs/NativeLib"\ntrigger vsf_trigMainRun;\nbank vsf_bank;\n' + spoiler_code +
-                 'int vsf_mainLabel = c_invalidDialogControlId;\nint vsf_mainSeq = 0;\nbool vsf_victoryPending = false;\nbool vsf_won = false;\nvoid vsf_SayFrom (string a, string b, text c, text d, fixed duration, bool cine) {\n if (vsf_spoilerSuppress) { Wait(0.1, c_timeReal); return; }\n TransmissionClearAll(); vsf_HidePortraits();\n}\n'
+                 'int vsf_mainLabel = c_invalidDialogControlId;\nint vsf_mainSeq = 0;\nbool vsf_victoryPending = false;\nbool vsf_won = false;\nbool vsf_cineCompleted = true;\nvoid vsf_SayFrom (string a, string b, text c, text d, fixed duration, bool cine) {\n if (vsf_spoilerSuppress) { Wait(0.1, c_timeReal); return; }\n TransmissionClearAll(); vsf_HidePortraits();\n}\n'
                  'void vsf_MainLog (string stage, bool ok, string detail) {\n'
                  '    vsf_mainSeq += 1;\n'
                  '    BankValueSetFromString(vsf_bank, "MainRun", IntToString(vsf_mainSeq) + "-" + stage, "MAINRUN PASS " + stage + " " + detail);\n'
@@ -132,6 +132,7 @@ def main():
                  '    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0); CameraApplyInfo(1, CameraInfoDefault(), 0.0, -1, 10.0, false); CameraPan(1, Point(10.0, 10.0), 0.0, -1, 10.0, false);\n' + stages + '\n'
                  '    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN PASS opening MAINRUN FAIL none log: Documents\\\\StarCraft II\\\\Accounts\\\\<account>\\\\<region>\\\\Banks\\\\<author-id>\\\\MainRun.SC2Bank"));\n'
                  '    vsf_MainStage("manual-path", "moved objective killed by orders"); if (PortraitVisible(libNtve_gf_CinematicPortrait(4), 1)) { vsf_MainLog("portrait", false, "visible"); }\n'
+                 '    vsf_MainLog("cinematic", vsf_cineCompleted, "intro completed");\n'
                  '    vsf_MainLog("victory", vsf_victoryPending && vsf_won, "mission victory fired");\n'
                  '    BankValueSetFromString(vsf_bank, "MainRun", "summary", "MAINRUN PASS 7 FAIL 0");\n    BankSave(vsf_bank);\n    return true;\n}\n'
                  'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n')
@@ -169,6 +170,8 @@ def main():
     cases.append(('mainrun unstable camera pan bad', any('unset (-1, -1)' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('PortraitVisible', 'PortraitGone'))
     cases.append(('mainrun no portrait assert bad', any('portrait visibility' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_cineCompleted', 'true'))
+    cases.append(('mainrun no cinematic assert bad', any('cinematic stage' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('manual-path', 'objective'))
     cases.append(('mainrun no manual path bad', any('manual-path' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_SetSpoilerSuppress(!vsf_spoilerOn); ', ''))

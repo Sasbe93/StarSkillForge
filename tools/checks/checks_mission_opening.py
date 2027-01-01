@@ -326,6 +326,8 @@ def mission_test_run(c):
         out.append(F('MainRun pans the camera without resetting to the default camera: leftover cinematic distance/pitch/yaw makes the run view unstable and dark - CameraApplyInfo with CameraInfoDefault before the stages (MIS-TEST-01)'))
     if 'PortraitVisible' not in main_fn:
         out.append(F('MainRun never asserts portrait visibility: calling a hide function is not proof the video portrait closed - assert PortraitVisible(...) == false for the cinematic portrait positions after dialogue/cinematic sequences (MIS-TEST-01)'))
+    if not re.search(r'vsf_MainLog\(\s*"cinematic"[^;]*vsf_cineCompleted', main_fn):
+        out.append(F('MainRun has no cinematic stage asserting the intro actually completed (vsf_cineCompleted): cinematics can silently vanish after a change while stage markers still pass - log a cinematic PASS/FAIL from measured completion state (MIS-TEST-01)'))
     if not re.search(r'vsf_MainStage\(\s*"manual', main_fn):
         out.append(F('MainRun has no manual-path stage: killing objective targets in place with script kills does not prove manual play - move/morph an objective target away from its spawn point, kill it through unit orders/damage, and assert counter/objective/victory fire (MIS-TEST-01)'))
     # Spoiler-off is source suppression, not only a black fade (MIS-TEST-01): a fade
