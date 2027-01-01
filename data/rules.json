@@ -1,1804 +1,1804 @@
 {
- "note": "Every rule id in docs/rules maps to checks (tools/checks/checks.py) or is manual with a reason. Checked by rules_traceability.",
- "rules": {
-  "GEN-PROD-01": {
-   "checks": [
-    "unit_producible"
-   ],
-   "partial": "The check follows producer command cards, abilities and spawn effects in the final multiplayer stock data and the map data, and reads declared per-player availability and literal or table-based script locks. Undeclared replacements, availability changed dynamically in game and the in-game result still need review."
-  },
-  "EDITOR-01": {
-   "checks": [
-    "editor_structure"
-   ]
-  },
-  "EDITOR-02": {
-   "checks": [
-    "editor_structure"
-   ]
-  },
-  "EDITOR-03": {
-   "checks": [
-    "editor_structure"
-   ]
-  },
-  "EDITOR-04": {
-   "checks": [
-    "editor_structure"
-   ]
-  },
-  "EDITOR-05": {
-   "checks": [
-    "editor_structure"
-   ]
-  },
-  "EDITOR-06": {
-   "checks": [
-    "template_leftovers"
-   ]
-  },
-  "EDITOR-07": {
-   "checks": [
-    "triggers_persist"
-   ]
-  },
-  "EDITOR-08": {
-   "checks": [
-    "galaxy_script"
-   ],
-   "partial": "Local declarations at the top of the function block and forward declarations for helpers used earlier are also reviewed before delivery."
-  },
-  "GEN-ANTICIPATE-THE-PLAYER": {
-   "manual": "Exported rule, judged by the author and reviewer: Objective-shortcut checks per player ability."
-  },
-  "GEN-ASK-HOW-NEW-CONTENT-IS-TESTED": {
-   "manual": "Exported rule, judged by the author and reviewer: Design note records the answer; manual."
-  },
-  "GEN-BUILD-ONLY-WHAT-WAS-ASKED": {
-   "manual": "Exported rule, judged by the author and reviewer: Design note lists each mechanic with its source (request, outline, or a rule here). Reviewer reads the list."
-  },
-  "GEN-CHOICE-BEACON-COLORS": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual: walk to each beacon; read the text."
-  },
-  "GEN-CLEAR-OBJECTIVES": {
-   "manual": "Exported rule, judged by the author and reviewer: Quest message checks (WC3); objective change triggers are reviewed in the opening review (BW)."
-  },
-  "GEN-DECIDE-AND-DEFEND": {
-   "manual": "Exported rule, judged by the author and reviewer: Report shows decisions made and their reasons; no open \"which do you prefer\" lists."
-  },
-  "GEN-DEL-01": {
-   "checks": [
-    "deliver_gate",
-    "selftest"
-   ]
-  },
-  "GEN-DEL-02": {
-   "checks": [
-    "provenance"
-   ]
-  },
-  "GEN-DEL-03": {
-   "checks": [
-    "self_review"
-   ]
-  },
-  "GEN-DEL-04": {
-   "checks": [
-    "exceptions"
-   ]
-  },
-  "GEN-DEL-05": {
-   "manual": "Honest proof levels in reports cannot be read from files; reviewed by the user and the deliver output wording."
-  },
-  "GEN-DEL-06": {
-   "checks": [
-    "repo_clean"
-   ]
-  },
-  "GEN-DEL-07": {
-   "checks": [
-    "not_example"
-   ]
-  },
-  "GEN-DEL-08": {
-   "checks": [
-    "rules_traceability"
-   ]
-  },
-  "GEN-DESCRIPTIVE-FILE-NAMES": {
-   "manual": "Exported rule, judged by the author and reviewer: Gate names the delivery ZIP; manual."
-  },
-  "GEN-DESTROYED-BUILDINGS-DIE": {
-   "manual": "Exported rule, judged by the author and reviewer: Script review."
-  },
-  "GEN-DIALOGUE-MATCHES-MAP": {
-   "manual": "Exported rule, judged by the author and reviewer: Mention checks compare named objects with placed objects; directions are manual."
-  },
-  "GEN-DIALOGUE-TIMING": {
-   "checks": [
-    "voice"
-   ],
-   "partial": "The check covers part: Dialogue gap checks (BW); voice delivery checks (WC3); timing review in the opening review."
-  },
-  "GEN-DOODADS-HAVE-A-STORY": {
-   "manual": "Exported rule, judged by the author and reviewer: Doodad purpose checks (WC3); manual (BW)."
-  },
-  "GEN-ENEMY-HAS-OUTPOSTS": {
-   "checks": [
-    "ai_players"
-   ],
-   "partial": "The check covers part: Design note ROSTER/base list; enemy-base-pressure checks count independent pressure sources."
-  },
-  "GEN-ENGLISH-DELIVERABLES": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual; the design note template is English."
-  },
-  "GEN-ESCORT-ROUTES-DANGEROUS": {
-   "manual": "Exported rule, judged by the author and reviewer: Escort route checks."
-  },
-  "GEN-EXAMPLES-ARE-STRUCTURE": {
-   "checks": [
-    "not_example"
-   ]
-  },
-  "GEN-EXPLAIN-TIMERS-AND-HAZARDS": {
-   "manual": "Exported rule, judged by the author and reviewer: Countdown and mechanic-reason checks; visibility is manual."
-  },
-  "GEN-FACTION-COLOURS-AND-HEROES": {
-   "manual": "Exported rule, judged by the author and reviewer: Player colour checks; manual review."
-  },
-  "GEN-FIRST-CONTACT-BEFORE-COMPLETION": {
-   "checks": [
-    "design_brief"
-   ]
-  },
-  "GEN-FRESH-SIDE-QUESTS": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual; side-objective variety check (BW)."
-  },
-  "GEN-HERO-AND-INFILTRATION-MISSIONS": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual."
-  },
-  "GEN-HONEST-PROOF-LEVEL": {
-   "checks": [
-    "self_review"
-   ],
-   "partial": "The check covers part: Self-review \"not tested in game\" answer; review-claims check (BW)."
-  },
-  "GEN-INTRODUCE-DESTRUCTIBLE-TARGETS": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual."
-  },
-  "GEN-MAP-LOOKS-DIFFERENT": {
-   "checks": [
-    "design_brief"
-   ],
-   "partial": "The check covers part: Design brief VARIETY_VS_PREVIOUS line (gate); manual comparison of previews."
-  },
-  "GEN-MEMORABLE-CHARACTERS": {
-   "checks": [
-    "design_brief"
-   ],
-   "partial": "The check covers part: Design note \"## Characters\" section with trait/goal/weakness per character; checked for presence, quality is manual."
-  },
-  "GEN-MENTIONED-EVENTS-HAPPEN": {
-   "manual": "Exported rule, judged by the author and reviewer: Announced-event checks look for the matching effect or trigger; whether it is visible is manual."
-  },
-  "GEN-NO-AIR-INDOORS": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual review of roster vs tileset."
-  },
-  "GEN-NO-ATTACK-WARNINGS": {
-   "manual": "Exported rule, judged by the author and reviewer: Announcement checks flag attack-warning texts unless an ANNOUNCE_OK reason exists."
-  },
-  "GEN-NO-DEAD-SPEAKERS": {
-   "manual": "Exported rule, judged by the author and reviewer: Dead-speaker check (WC3); manual elsewhere."
-  },
-  "GEN-NO-LARGE-EMPTY-AREAS": {
-   "checks": [
-    "empty_areas"
-   ],
-   "partial": "The check covers part: Quarter/region emptiness checks; then look at the preview yourself."
-  },
-  "GEN-NO-SPOILERS-IN-OBJECTIVES": {
-   "checks": [
-    "objective_text"
-   ],
-   "partial": "The check covers part: Grep quest/objective strings for \"reward\", amounts and item names before delivery."
-  },
-  "GEN-NON-SQUARE-OK": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual."
-  },
-  "GEN-OBJECTIVE-CLEANUP": {
-   "manual": "Exported rule, judged by the author and reviewer: Progress-display cleanup checks."
-  },
-  "GEN-OPTIONAL-REVEALED-DURING-PLAY": {
-   "manual": "Exported rule, judged by the author and reviewer: Quest-reveal timing checks."
-  },
-  "GEN-ORGANIC-MAP-EDGES": {
-   "manual": "Exported rule, judged by the author and reviewer: Edge checks measure variety and tree-wall share; look at the preview."
-  },
-  "GEN-ORGANIC-REWARDS": {
-   "manual": "Exported rule, judged by the author and reviewer: REWARD_WHY lines checked; weight vs effort answered in the self-review."
-  },
-  "GEN-PLAUSIBLE-HAZARDS": {
-   "manual": "Exported rule, judged by the author and reviewer: HP-setting check (BW); manual review of hazard scripts."
-  },
-  "GEN-PORT-ONLY-EXISTING-MECHANICS": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual: each rule doc names its game."
-  },
-  "GEN-PRAISED-IDEA-NOT-COPIED": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual."
-  },
-  "GEN-PREPLACE-WHAT-EXISTS": {
-   "manual": "Exported rule, judged by the author and reviewer: Spawn-origin checks flag creation of buildings and units without a visible source; review spawns in the design note."
-  },
-  "GEN-RES-01": {
-   "checks": [
-    "resources_playable"
-   ]
-  },
-  "GEN-RES-02": {
-   "checks": [
-    "geyser_clearance"
-   ]
-  },
-  "GEN-RES-03": {
-   "checks": [
-    "base_layout"
-   ]
-  },
-  "GEN-RESCUE-NOT-DEFAULT": {
-   "manual": "Exported rule, judged by the author and reviewer: Side-objective variety across the campaign."
-  },
-  "GEN-RESOURCES-BACK-TO-WALL": {
-   "manual": "Exported rule, judged by the author and reviewer: Resource ground and backing checks; look at each base in the preview."
-  },
-  "GEN-RESPECT-DELIVERED-AND-EDITED": {
-   "checks": [
-    "provenance"
-   ],
-   "partial": "The check covers part: Provenance check before changing a map; manual."
-  },
-  "GEN-RULE-LEVELS": {
-   "checks": [
-    "exceptions"
-   ]
-  },
-  "GEN-SECOND-HERO-VIA-STORY": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual (design note heroes section)."
-  },
-  "GEN-SPAWNS-FEW-STAGGERED": {
-   "manual": "Exported rule, judged by the author and reviewer: Spawn cap and origin checks."
-  },
-  "GEN-STRAY-TILES": {
-   "manual": "Exported rule, judged by the author and reviewer: Tile patch checks; then look at close-ups yourself."
-  },
-  "GEN-SUPPLY-HEADROOM": {
-   "checks": [
-    "start_supply"
-   ]
-  },
-  "GEN-TARGET-DURATION-AND-THREAT-BUDGET": {
-   "checks": [
-    "design_brief"
-   ],
-   "partial": "The check covers part: Objective-path checks trace routes and count encounters against the budget."
-  },
-  "GEN-TECH-GROWS": {
-   "manual": "Exported rule, judged by the author and reviewer: Tech progression checks across the campaign folder."
-  },
-  "GEN-TER-01": {
-   "checks": [
-    "terrain_quality"
-   ]
-  },
-  "GEN-TER-02": {
-   "checks": [
-    "terrain_quality"
-   ]
-  },
-  "GEN-TER-03": {
-   "checks": [
-    "terrain_quality"
-   ]
-  },
-  "GEN-TER-04": {
-   "checks": [
-    "terrain_quality"
-   ]
-  },
-  "GEN-TER-05": {
-   "checks": [
-    "terrain_quality"
-   ]
-  },
-  "GEN-TEST-EVERY-INSTANCE": {
-   "manual": "Exported rule, judged by the author and reviewer: Self-review question on per-instance testing; trigger test maps where available."
-  },
-  "GEN-TIMER-EXPIRY-ACTS": {
-   "manual": "Exported rule, judged by the author and reviewer: Countdown checks."
-  },
-  "GEN-TOP-DOWN-PREVIEW": {
-   "checks": [
-    "deliver_gate"
-   ]
-  },
-  "GEN-UNITS-HAVE-A-PURPOSE": {
-   "manual": "Exported rule, judged by the author and reviewer: Unit tooltip/role checks (WC3). Brood War: SHOWCASE lines checked by tools/bw/check_showcase.py, which the gate does not run yet; run it yourself."
-  },
-  "GEN-VARIED-BASE-ELEVATION": {
-   "manual": "Exported rule, judged by the author and reviewer: Base-elevation checks compare a base with its surroundings and earlier missions."
-  },
-  "GEN-VARY-INTRO-CONCEPTS": {
-   "manual": "Exported rule, judged by the author and reviewer: Design note intro line; manual."
-  },
-  "GEN-VARY-QUEST-STRUCTURE": {
-   "manual": "Exported rule, judged by the author and reviewer: Mission-type variety checks across the campaign folder (BW); manual in WC3."
-  },
-  "GEN-VARY-START-POSITION": {
-   "manual": "Exported rule, judged by the author and reviewer: Manual, compare with previous missions."
-  },
-  "GEN-VOICE-DELIVERY-NOTES": {
-   "manual": "Exported rule, judged by the author and reviewer: Voice delivery markup checks."
-  },
-  "LAD-BASE-01": {
-   "checks": [
-    "ladder_layout"
-   ]
-  },
-  "LAD-DIST-01": {
-   "checks": [
-    "ladder_layout"
-   ]
-  },
-  "LAD-FEAT-01": {
-   "checks": [
-    "ladder_layout"
-   ]
-  },
-  "LAD-SIZE-01": {
-   "checks": [
-    "ladder_layout"
-   ]
-  },
-  "LAD-SYM-01": {
-   "checks": [
-    "ladder_layout"
-   ]
-  },
-  "MIS-AI-01": {
-   "checks": [
-    "ai_players"
-   ]
-  },
-  "MIS-AI-02": {
-   "checks": [
-    "ai_players"
-   ]
-  },
-  "MIS-BRIEF-01": {
-   "checks": [
-    "briefing"
-   ]
-  },
-  "MIS-DIFF-01": {
-   "checks": [
-    "difficulty"
-   ]
-  },
-  "MIS-DIFF-02": {
-   "checks": [
-    "difficulty",
-    "design_brief"
-   ],
-   "partial": "Measurable difficulty scaling is checked; whether enemy tech fits the chapter (chapter-appropriate tech, stronger numbers) is a brief/self-review/playtest judgement."
-  },
-  "MIS-OBJ-01": {
-   "checks": [
-    "objective_text"
-   ],
-   "partial": "Reward spoilers are checked; quests completed inside a cinematic need a human review."
-  },
-  "MIS-OBJ-02": {
-   "checks": [
-    "resources_playable"
-   ]
-  },
-  "MIS-PACE-01": {
-   "checks": [
-    "design_brief"
-   ]
-  },
-  "MIS-PACE-02": {
-   "checks": [
-    "design_brief"
-   ]
-  },
-  "MIS-START-01": {
-   "checks": [
-    "start_supply"
-   ]
-  },
-  "MIS-STORY-01": {
-   "manual": "Character depth is a writing judgement; the self-review and the brief CHARACTERS field are read by a human."
-  },
-  "MIS-STORY-02": {
-   "manual": "Whether a speaker can die before a line depends on play; self-review question 6 and an in-game test cover it."
-  },
-  "MIS-STORY-03": {
-   "checks": [
-    "story_delivery"
-   ],
-   "partial": "The check counts intro scripted actions (need 4); whether mentioned battles/threats read visibly needs a playthrough."
-  },
-  "MIS-TRIG-01": {
-   "checks": [
-    "dummy_triggers"
-   ]
-  },
-  "MIS-VOICE-01": {
-   "checks": [
-    "voice"
-   ]
-  },
-  "MIS-VOICE-02": {
-   "checks": [
-    "voice"
-   ]
-  },
-  "MIS-WAVE-01": {
-   "checks": [
-    "wave_padding"
-   ]
-  },
-  "SC2-FOUR-DIFFICULTIES": {
-   "checks": [
-    "difficulty"
-   ]
-  },
-  "SC2-GEYSERS-BUILDABLE": {
-   "checks": [
-    "geyser_clearance"
-   ]
-  },
-  "SC2-LOGIC-IN-TRIGGERS": {
-   "checks": [
-    "triggers_persist"
-   ]
-  },
-  "SC2-OPENS-IN-EDITOR": {
-   "checks": [
-    "editor_structure",
-    "template_leftovers",
-    "galaxy_script"
-   ],
-   "partial": "The check covers part: Structural comparison with real ladder maps; the owner opens the map in the editor."
-  },
-  "SC2-PLAYABLE-AREA-CONTENT": {
-   "checks": [
-    "resources_playable"
-   ]
-  },
-  "SC2-REAL-AI-BASES": {
-   "checks": [
-    "ai_players"
-   ],
-   "partial": "The check covers part: Manual."
-  },
-  "SC2-REAL-CLIFF-LEVELS": {
-   "checks": [
-    "terrain_quality"
-   ],
-   "partial": "The check covers part: Manual until an SC2 terrain check exists."
-  },
-  "SC2-REAL-VOICE": {
-   "checks": [
-    "voice"
-   ]
-  },
-  "EDITOR-09": {
-   "checks": [
-    "dependencies"
-   ]
-  },
-  "GEN-BOUNDS-01": {
-   "checks": [
-    "objects_in_playable"
-   ]
-  },
-  "GEN-BOUNDS-02": {
-   "checks": [
-    "painted_layers"
-   ]
-  },
-  "GEN-RES-04": {
-   "checks": [
-    "base_spots_clear"
-   ]
-  },
-  "GEN-TER-06": {
-   "checks": [
-    "cliff_vertex_rule"
-   ]
-  },
-  "GEN-TER-07": {
-   "checks": [
-    "terrain_tables"
-   ]
-  },
-  "GEN-TER-08": {
-   "checks": [
-    "doodad_mix"
-   ]
-  },
-  "MIS-START-02": {
-   "checks": [
-    "start_resources"
-   ]
-  },
-  "SC2-FROM-BW-LEGAL-PLACEMENT": {
-   "manual": "Carried from Brood War: no placement-overlap check for buildings and doodads yet; the design note lists each base and the preview is looked at. Related checks: `base_spots_clear`, `geyser_clearance`, `objects_in_playable`."
-  },
-  "SC2-FROM-BW-WORKERS-AT-THE-HALL": {
-   "manual": "Carried from Brood War: worker positions relative to hall and minerals are not measured yet; reviewed in the preview."
-  },
-  "SC2-FROM-BW-MINERAL-LINES": {
-   "checks": [
-    "base_layout"
-   ],
-   "partial": "Carried from Brood War: `base_layout` checks mineral count and hall-to-mineral and hall-to-geyser distances (GEN-RES-03); the arc shape and type mix are reviewed by eye."
-  },
-  "SC2-FROM-BW-ENEMIES-STRONGER": {
-   "manual": "Carried from Brood War: enemy-to-player strength comparison is not automated; the brief POWER_BUDGET lists both forces."
-  },
-  "SC2-FROM-BW-SAME-FACTION-ENEMIES": {
-   "manual": "Carried from Brood War: campaign-level design judgement."
-  },
-  "SC2-FROM-BW-DETECTION-AGAINST-CLOAK": {
-   "manual": "Carried from Brood War: needs knowledge of the player's roster and stealth; answered in the design note."
-  },
-  "SC2-FROM-BW-NO-WORKER-RAIDS": {
-   "manual": "Carried from Brood War: `vsf_Wave` creates new units of the given type, but units picked from placed groups by mission code are not analysed; script review."
-  },
-  "SC2-FROM-BW-WAVES-REACH-THE-BASE": {
-   "checks": [
-    "wave_padding"
-   ],
-   "partial": "Carried from Brood War: the library helper `vsf_Wave(player, unitType, count, from, target)` re-issues an attack order to the target every 15 s; `wave_padding` checks for copied waves (MIS-WAVE-01). The target point and esca"
-  },
-  "SC2-FROM-BW-TECH-BY-MISSION": {
-   "manual": "Carried from Brood War: no tech or upgrade restriction check in the forge yet; the design note lists the tech."
-  },
-  "SC2-FROM-BW-BRIEFING-OBJECTIVES": {
-   "checks": [
-    "briefing",
-    "voice"
-   ],
-   "partial": "Carried from Brood War: `briefing` checks that the main objective is created at mission start (MIS-BRIEF-01), `voice` checks the line order (MIS-VOICE-02); length, terminology and live counters are reviewed by hand."
-  },
-  "SC2-FROM-BW-DIALOGUE-LOUD": {
-   "manual": "Carried from Brood War: order is checked (`voice`); volume and pausing depend on the playback settings and need an in-game test."
-  },
-  "SC2-FROM-BW-SPEAKER-FITS": {
-   "manual": "Carried from Brood War: the brief VOICE_CAST and the `vsf_Say` unit argument are compared by hand."
-  },
-  "SC2-FROM-BW-CAMERA-SHOWS-THE-EVENT": {
-   "manual": "Carried from Brood War: cinematic scripts are reviewed by hand; in-game test."
-  },
-  "SC2-FROM-BW-HAZARDS-VISIBLE": {
-   "manual": "Carried from Brood War: the Brood War trick (kill an effect-only unit for its death animation) is replaced by StarCraft II actors or effects; hazard scripts are reviewed by hand."
-  },
-  "SC2-FROM-BW-RESCUE-PLAUSIBLE": {
-   "manual": "Carried from Brood War: rescue layouts are reviewed in the preview and the script."
-  },
-  "SC2-FROM-BW-HERO-COLOURS": {
-   "manual": "Carried from Brood War: StarCraft II player colours are set per player; review the roster."
-  },
-  "SC2-FROM-BW-ALLIES-SHARE-VISION": {
-   "manual": "Carried from Brood War: alliance settings are not read yet."
-  },
-  "SC2-FROM-BW-NO-HARD-SEAMS": {
-   "checks": [
-    "cliff_vertex_rule",
-    "terrain_tables",
-    "cliff_cell_shapes"
-   ],
-   "partial": "Carried from Brood War: `cliff_vertex_rule` catches the inverted cliff shapes that render as black stepped holes (GEN-TER-06), `cliff_cell_shapes` the black squares beside ramps (GEN-TER-10), `terrain_tables` the texture weight sums (GEN-TER-07); texture seams are reviewed in the preview."
-  },
-  "SC2-FROM-BW-ORGANIC-TERRAIN": {
-   "checks": [
-    "terrain_quality"
-   ],
-   "partial": "Carried from Brood War: `terrain_quality` measures levels, ramps and edges (GEN-TER-01..04); the organic look is judged in the preview."
-  },
-  "SC2-FROM-BW-EXPANSIONS-VARY": {
-   "manual": "Carried from Brood War: layout judgement in the design note BASES."
-  },
-  "SC2-FROM-BW-ROTATE-TILESETS-AND-RACES": {
-   "manual": "Carried from Brood War: campaign planning."
-  },
-  "SC2-FROM-BW-BUNKERS-MANNED": {
-   "manual": "Carried from Brood War: loaded units are not read from the Objects component yet."
-  },
-  "SC2-FROM-BW-BASE-LOSS-DEFEAT": {
-   "manual": "Carried from Brood War: defeat triggers are reviewed in the script; self-review question 7."
-  },
-  "SC2-FROM-BW-MORPHING-TARGETS": {
-   "manual": "Carried from Brood War: script review of the count conditions."
-  },
-  "SC2-FROM-BW-TAKEOVER-BASES": {
-   "manual": "Carried from Brood War: reviewed in the preview and design note."
-  },
-  "GEN-TER-09": {
-   "checks": [
-    "terrain_ids_verified"
-   ]
-  },
-  "GEN-RES-05": {
-   "checks": [
-    "special_objects_clear"
-   ]
-  },
-  "GEN-TER-10": {
-   "checks": [
-    "cliff_cell_shapes"
-   ]
-  },
-  "GEN-TER-11": {
-   "checks": [
-    "ramp_widths"
-   ]
-  },
-  "GEN-TER-12": {
-   "checks": [
-    "unreachable_ground"
-   ]
-  },
-  "GEN-TER-13": {
-   "checks": [
-    "ramp_template"
-   ]
-  },
-  "GEN-TER-14": {
-   "checks": [
-    "cliff_cell_flags"
-   ]
-  },
-  "LAD-MAIN-01": {
-   "checks": [
-    "main_restraint"
-   ]
-  },
-  "LAD-ROUTE-01": {
-   "checks": [
-    "central_routes"
-   ]
-  },
-  "LAD-OUTLINE-01": {
-   "checks": [
-    "outline_shape"
-   ]
-  },
-  "MIS-VOICE-03": {
-   "checks": [
-    "voice_delivery"
-   ]
-  },
-  "MIS-TEAM-01": {
-   "checks": [
-    "teams"
-   ]
-  },
-  "MIS-TECH-01": {
-   "checks": [
-    "tech_ids"
-   ]
-  },
-  "GEN-IDS-01": {
-   "checks": [
-    "object_ids"
-   ]
-  },
-  "GEN-PLACE-01": {
-   "checks": [
-    "building_placement"
-   ]
-  },
-  "MIS-MAIN-01": {
-   "checks": [
-    "mission_mains"
-   ]
-  },
-  "MIS-ROUTE-01": {
-   "checks": [
-    "mission_routes"
-   ]
-  },
-  "MIS-COUNTER-01": {
-   "checks": [
-    "live_counters"
-   ]
-  },
-  "MIS-TIMER-01": {
-   "checks": [
-    "timer_expiry"
-   ]
-  },
-  "GEN-BOUNDS-03": {
-   "checks": [
-    "script_points"
-   ]
-  },
-  "GEN-TER-15": {
-   "checks": [
-    "ramp_cell_flags"
-   ]
-  },
-  "GEN-DOOD-01": {
-   "checks": [
-    "doodad_types"
-   ]
-  },
-  "GEN-LOADING-01": {
-   "checks": [
-    "loading_screen"
-   ]
-  },
-  "GEN-UI-01": {
-   "checks": [
-    "ui_layout_refs"
-   ]
-  },
-  "MIS-COUNTER-02": {
-   "checks": [
-    "counter_placement"
-   ]
-  },
-  "GEN-DOOD-02": {
-   "checks": [
-    "doodad_variety"
-   ]
-  },
-  "GEN-DOOD-03": {
-   "checks": [
-    "walkthrough_rocks"
-   ]
-  },
-  "MIS-BASE-01": {
-   "checks": [
-    "enemy_base_space"
-   ]
-  },
-  "MIS-DROP-01": {
-   "checks": [
-    "drop_loads"
-   ]
-  },
-  "MIS-SIDE-01": {
-   "checks": [
-    "side_quests"
-   ]
-  },
-  "MIS-REWARD-01": {
-   "checks": [
-    "side_quests"
-   ]
-  },
-  "SC2-CAMPAIGN-OUTLINE-FIRST": {
-   "manual": "Reviewer checks that the campaign outline and the recorded roll exist before the chapter design note."
-  },
-  "SC2-LADDER-CURRENT-POOL": {
-   "manual": "Reviewer checks that the design brief names the current ladder pool and the measured bands it follows."
-  },
-  "SC2-CUSTOM-CONTENT-FREELY": {
-   "checks": [
-    "custom_content"
-   ]
-  },
-  "GEN-CUSTOM-01": {
-   "checks": [
-    "custom_content"
-   ]
-  },
-  "GEN-SOUND-01": {
-   "checks": [
-    "attack_sounds"
-   ]
-  },
-  "MIS-AREA-BUFF-01": {
-   "checks": [
-    "area_buffs"
-   ]
-  },
-  "MIS-REVIVE-01": {
-   "checks": [
-    "revive_timers"
-   ]
-  },
-  "GEN-ACTOR-01": {
-   "checks": [
-    "actor_messages"
-   ]
-  },
-  "MIS-VAR-03": {
-   "checks": [
-    "mechanic_variety"
-   ]
-  },
-  "GEN-EDGE-01": {
-   "checks": [
-    "playable_outline"
-   ]
-  },
-  "GEN-EDGE-02": {
-   "checks": [
-    "oob_terrain"
-   ]
-  },
-  "GEN-EDGE-03": {
-   "checks": [
-    "edge_doodads"
-   ]
-  },
-  "GEN-BASE-03": {
-   "checks": [
-    "mineral_backing"
-   ]
-  },
-  "GEN-CUSTOM-02": {
-   "checks": [
-    "unit_actor_wiring"
-   ]
-  },
-  "GEN-CUSTOM-03": {
-   "checks": [
-    "ability_slots_unique"
-   ]
-  },
-  "GEN-CUSTOM-04": {
-   "checks": [
-    "scale_justified"
-   ]
-  },
-  "GEN-PKG-01": {
-   "checks": [
-    "selfcontained_delivery"
-   ]
-  },
-  "GEN-DEPS-02": {
-   "checks": [
-    "dependency_stack"
-   ]
-  },
-  "MIS-PLACE-02": {
-   "checks": [
-    "natural_grouping"
-   ]
-  },
-  "MIS-INVULN-01": {
-   "checks": [
-    "invulnerable_cue"
-   ]
-  },
-  "MIS-START-03": {
-   "checks": [
-    "start_forces"
-   ]
-  },
-  "MIS-TIMER-02": {
-   "checks": [
-    "timer_guards"
-   ]
-  },
-  "GEN-RES-06": {
-   "checks": [
-    "base_spots_clear"
-   ]
-  },
-  "MIS-SD-01": {
-   "checks": [
-    "story_delivery"
-   ]
-  },
-  "MIS-SD-02": {
-   "checks": [
-    "story_delivery",
-    "voice"
-   ]
-  },
-  "MIS-SD-03": {
-   "checks": [
-    "story_delivery"
-   ]
-  },
-  "MIS-SD-04": {
-   "checks": [
-    "story_delivery"
-   ]
-  },
-  "MIS-AI-03": {
-   "checks": [
-    "ai_plan"
-   ]
-  },
-  "MIS-ALARM-01": {
-   "checks": [
-    "stealth_rules"
-   ]
-  },
-  "MIS-ALARM-02": {
-   "checks": [
-    "stealth_rules"
-   ]
-  },
-  "MIS-NOBASE-01": {
-   "checks": [
-    "base_layout"
-   ]
-  },
-  "MIS-HERO-01": {
-   "checks": [
-    "hero_mission_type"
-   ]
-  },
-  "MIS-HERO-02": {
-   "checks": [
-    "hero_outline"
-   ]
-  },
-  "MIS-HERO-03": {
-   "checks": [
-    "hero_corridors"
-   ]
-  },
-  "MIS-HERO-04": {
-   "checks": [
-    "hero_forces"
-   ]
-  },
-  "MIS-HERO-05": {
-   "checks": [
-    "hero_reveals"
-   ]
-  },
-  "MIS-HERO-06": {
-   "checks": [
-    "hero_stealth_cues"
-   ]
-  },
-  "MIS-HERO-07": {
-   "checks": [
-    "hero_doodads"
-   ]
-  },
-  "MIS-HERO-08": {
-   "checks": [
-    "hero_cave_share"
-   ]
-  },
-  "MIS-HERO-09": {
-   "checks": [
-    "hero_ramps"
-   ]
-  },
-  "MIS-HERO-10": {
-   "checks": [
-    "hero_stock_kit"
-   ]
-  },
-  "MIS-ALARM-04": {
-   "checks": [
-    "stealth_rules",
-    "voice"
-   ]
-  },
-  "MIS-HERO-11": {
-   "checks": [
-    "hero_cave_air"
-   ]
-  },
-  "MIS-HERO-12": {
-   "checks": [
-    "hero_start_routes"
-   ]
-  },
-  "MIS-HERO-14": {
-   "checks": [
-    "hero_card_positions"
-   ]
-  },
-  "MIS-HERO-13": {
-   "checks": [
-    "hero_corridor_widths"
-   ]
-  },
-  "MIS-TECH-02": {
-   "checks": [
-    "player_morphs"
-   ]
-  },
-  "MIS-DIFF-03": {
-   "checks": [
-    "difficulty_easy"
-   ]
-  },
-  "MIS-DIFF-04": {
-   "checks": [
-    "hero_encounters"
-   ]
-  },
-  "MIS-PLACE-03": {
-   "checks": [
-    "placement_walkable"
-   ]
-  },
-  "MIS-TERRAIN-04": {
-   "checks": [
-    "level_transitions"
-   ]
-  },
-  "MIS-VIEW-01": {
-   "checks": [
-    "doodad_occlusion"
-   ]
-  },
-  "TECH-DATA-01": {
-   "checks": [
-    "techtree_data"
-   ]
-  },
-  "MIS-TECH-03": {
-   "checks": [
-    "tech_level"
-   ]
-  },
-  "MIS-TECH-04": {
-   "checks": [
-    "tech_chapter_fit",
-    "powered_start"
-   ]
-  },
-  "MIS-TECH-05": {
-   "checks": [
-    "tech_progression"
-   ]
-  },
-  "MIS-TECH-06": {
-   "checks": [
-    "enemy_tech"
-   ]
-  },
-  "LAD-TECH-01": {
-   "checks": [
-    "ranked_full_tech"
-   ]
-  },
-  "MIS-VOICE-04": {
-   "checks": [
-    "speaker_gender"
-   ]
-  },
-  "MIS-RESCUE-01": {
-   "checks": [
-    "rescue_safety"
-   ]
-  },
-  "MIS-RESCUE-02": {
-   "checks": [
-    "repair_site"
-   ]
-  },
-  "MIS-CUSTOM-05": {
-   "checks": [
-    "custom_stats"
-   ]
-  },
-  "GEN-REMAKE-01": {
-   "checks": [
-    "remake_area"
-   ]
-  },
-  "GEN-WATER-01": {
-   "checks": [
-    "water_layer"
-   ]
-  },
-  "GEN-MOD-01": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-02": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also verify manually that stock ids referenced by effect actors and buttons exist in the multiplayer catalog stack; other ids need their own prefixed entries."
-  },
-  "GEN-MOD-03": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-04": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Stock button ids are verified against the multiplayer catalog stack."
-  },
-  "GEN-MOD-05": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-06": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-07": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also compile the library and the embedded MapScript separately with strict plaxtony."
-  },
-  "GEN-MOD-08": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-09": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Stock effect actor ids are verified against the multiplayer catalog stack."
-  },
-  "GEN-MOD-10": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also review that every behaviour Off event reverts with a 0.5 to 1.0 s blend, including when the On event uses no tint."
-  },
-  "GEN-MOD-11": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-12": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "MIS-VOICE-05": {
-   "checks": [
-    "speaker_talk_anim"
-   ]
-  },
-  "MIS-CUSTOM-06": {
-   "checks": [
-    "custom_power"
-   ]
-  },
-  "MIS-DIFF-05": {
-   "checks": [
-    "wave_budget"
-   ]
-  },
-  "GEN-MOD-13": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-14": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-15": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-MOD-16": {
-   "checks": [
-    "ability_command_indices"
-   ],
-   "partial": "The check verifies resolvable AbilityCommand indices and transport order targets in maps and mods. The remaining role-AI and ability-id checks run in tools/checks/check_mod.py; dynamic commands need review, and the unit test verifies the effect in game."
-  },
-  "GEN-MOD-17": {
-   "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
-  },
-  "GEN-COH-01": {
-   "checks": [
-    "colocated_placements"
-   ]
-  },
-  "GEN-COH-02": {
-   "checks": [
-    "main_base_resources"
-   ]
-  },
-  "MIS-COH-01": {
-   "checks": [
-    "enemy_answers"
-   ]
-  },
-  "MIS-COH-02": {
-   "checks": [
-    "dead_pauses"
-   ]
-  },
-  "MIS-COH-03": {
-   "checks": [
-    "design_brief",
-    "self_review"
-   ]
-  },
-  "GEN-MODELREF-01": {
-   "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
-  },
-  "GEN-MODELREF-02": {
-   "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
-  },
-  "GEN-MODELREF-03": {
-   "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
-  },
-  "GEN-MODELREF-04": {
-   "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
-  },
-  "GEN-MODELREF-05": {
-   "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
-  },
-  "GEN-MODELREF-06": {
-   "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
-  },
-  "GEN-MODELREF-07": {
-   "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
-  },
-  "GEN-MODELSIZE-01": {
-   "manual": "informing the user of platform limits before custom models are added (docs/knowledge/sc2-custom-model-size-budget.md); manual because it is a conversation step before building"
-  },
-  "GEN-MODELSIZE-02": {
-   "manual": "size estimate per model and how many fit, told to the user before custom models are added (docs/knowledge/sc2-custom-model-size-budget.md); manual because the estimate depends on planned models"
-  },
-  "GEN-MODELSIZE-03": {
-   "manual": "running map/mod size tracked with tools/sc2model/check_size_budget.py (standalone warning tool, not part of the delivery gate); manual review of its output"
-  },
-  "GEN-MODELSIZE-04": {
-   "manual": "warning the user at the size threshold (tools/sc2model/check_size_budget.py prints WARN); manual because the warning goes to the user"
-  },
-  "GEN-COMPOSE-01": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-COMPOSE-02": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-COMPOSE-03": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-COMPOSE-04": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-COMPOSE-05": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-COMPOSE-06": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-COMPOSE-07": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-COMPOSE-08": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-COMPOSE-09": {
-   "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
-  },
-  "GEN-PORTRAIT-01": {
-   "checks": [
-    "imported_unit_models"
-   ],
-   "partial": "The main map and mod checks run portrait_check.py --unit on imported unit and building models. Portraits are checked separately with portrait_check.py; m3studio is required."
-  },
-  "GEN-PORTRAIT-02": {
-   "manual": "portrait background pattern and crash anti-pattern (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-03": {
-   "manual": "no team colour in unit portraits (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py, which fails on TEAMEMIS/TEAMDIFF blend modes and on opaque (blend_mode 0) diffuse ARGB (ARGB on alpha-blended materials, blend_mode != 0, allowed) (selftest: tools/selftest_portrait.py); never state that a build has or lacks team colour without checking that build's own file; checker WARNs are not to be ignored before delivery"
-  },
-  "GEN-PORTRAIT-04": {
-   "manual": "no LITE lights in unit portraits, use envi cubemap + envi_mask (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-05": {
-   "manual": "unique AnimationReferenceHeader.id across the model (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-06": {
-   "manual": "no CHAR/section aliasing between layers or zeroed LAYR copies (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-07": {
-   "manual": "SD* animation track fend equals SEQS.anim_ms_end (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-08": {
-   "manual": "portrait framing zoomed in on the face like stock unit portraits, for example the Hydralisk: the head fills most of the tall frame (about 152:232), the face (eyes, mouth or teeth) is readable in a slight half-profile so crests or horns do not hide it, a wide head-and-torso shot where the face is hidden is wrong, no over-cropping (whole head silhouette inside the frame and centred, background still readable around it), head's share of the frame measured against the stock render before delivery, and more head detail when the head is bigger on screen (texel density, eye glow only if the design has eyes, anchored teeth rows); CameraPortrait and CameraAvatar, each on a bone of the same name, with use_vertical_fov 1 (vertical FOV) like stock; portrait previews and comparison renders in the tall in-game aspect of about 152:232, not square; (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (FAIL if CameraPortrait is missing, WARN if CameraAvatar is missing, use_vertical_fov != 1, or a camera bone's rest-pose -Z axis (forward; stock camera bones use +X right, +Y up, -Z forward) points more than 45 degrees away from the model bounding centre and from Ref_Head, WARN for empty headroom above the head > 8% of the frame height (target <= 5%) or a top-corner empty square with a side >= 25% of the frame height, estimated from a rest-pose projection through CameraPortrait and only when that projection passes a plausibility check, otherwise INFO asking to measure on a render), framing, empty headroom and preview aspect by visual review on a tall-aspect render side by side with a stock portrait at the same aspect; the head reaches the top edge like stock portraits, with no large empty top corners Also check the face focal point: in the tall frame the face focal point (eyes, or the maw/main facial feature for eyeless creatures) sits at about 0.40-0.45 of the frame height, measured on the render."
-  },
-  "GEN-PORTRAIT-09": {
-   "manual": "portrait bone/vertex/file-size budget vs stock reference (docs/knowledge/sc2-portrait-models.md); warned by standalone tools/sc2model/portrait_check.py and tracked with check_size_budget.py"
-  },
-  "GEN-PORTRAIT-10": {
-   "manual": "setup of every test map, including portrait, model, animation, unit and ability test maps (loading/minimap preview, no auto-select, one change per unit, no known-broken variants, big visible labels); manual review against docs/knowledge/sc2-portrait-models.md"
-  },
-  "GEN-PORTRAIT-11": {
-   "manual": "comparison images for custom portraits, icons, wireframes and all other UI art show real stock reference (reference only, never embedded) in a consistent stock style, with honest self-review; manual review against docs/knowledge/sc2-portrait-models.md"
-  },
-  "GEN-PORTRAIT-12": {
-   "manual": "portrait teeth anchored in a jaw/gum line, arranged in rows, brightness matching the mouth lighting; close-up mouth crop review in several idle frames against the stock reference, mouth defects named, verdict covers every visible facial feature (docs/knowledge/sc2-portrait-models.md); manual review"
-  },
-  "GEN-PORTRAIT-13": {
-   "manual": "technical fix passes keep the accepted portrait look and apply only the technical fixes; before delivery compare against the original user reference AND the last accepted version (not only the stock reference) and name any regression (framing, background, mouth, skin colour/material) in the verdict (docs/knowledge/sc2-portrait-models.md); manual review"
-  },
-  "GEN-FEASIBILITY-01": {
-   "manual": "idea feasibility briefing before building: when the user proposes an idea or approach, tell them what the game and editor can and cannot do (hard limits, what works, partial options with trade-offs, realistic alternatives) and let them choose (docs/rules/general.md, idea feasibility briefing); manual because it is a conversation step before building"
-  },
-  "GEN-MOD-18": {
-   "manual": "checked by tools/checks/check_mod.py (GEN-MOD-18: CSound parents resolve to a mod or stock CSound; What, Yes and Attack as parents always FAIL; other unknown parents FAIL with --stock-data and WARN without it, custom unit actor SoundArray/DeathArray sound links resolve, referenced sound files exist with exact path case); a mod is not a map, so it is not a registered map check; its fixtures run in tools/selftest_mod.py, called by tools/selftest.py. Whether a unit should speak, and whether its test map carries the voice, are reviewed by hand with the pre-build and pre-delivery checklists"
-  },
-  "GEN-RESEARCH-01": {
-   "manual": "research before building an unfamiliar aspect: before working in an area not done before, research how it is done correctly (stock game files and data, editor and format docs, community references, concrete values), design an own comparison against the reference, write the findings as rules and checks before or while building, then build and state what is still untested (docs/rules/general.md, research before building an unfamiliar aspect); manual because it is a process step before building"
-  },
-  "GEN-PORTRAIT-14": {
-   "manual": "rebuilt assets re-apply and verify every previously accepted fix: when a portrait, model, or other asset is rebuilt from a raw or earlier source, diff the new build field by field against the last accepted version (cameras, bones and orientation, sequences and loop flags, materials, team colour) and restore lost fixes before delivery; manual review because it compares against an earlier project version that is not part of the repository, supported by tools/sc2model/portrait_check.py for portrait models"
-  },
-  "GEN-PORTRAIT-15": {
-   "manual": "non-zero SEQS bounding spheres on portrait models (radius > 0 and min != max); checked in portrait mode by standalone tools/sc2model/portrait_check.py (FAIL) (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-16": {
-   "manual": "portrait REGN bone_lookup_count should not exceed 40 (split the region); warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-17": {
-   "manual": "textured layer_emis1 must have valid, unique, non-zero AnimationReferenceHeader.id values, and on m3 version >= 29 is a known portrait crash pattern (prefer a diffuse/unlit layer); checked in portrait mode by standalone tools/sc2model/portrait_check.py (FAIL on 0/duplicate ids, WARN on v29+) (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-18": {
-   "manual": "empty diffuse bitmaps in used portrait materials should be stored as an empty-string ref (entries = 1), not entries = 0, and textured layers on m3 version >= 29 should not have uv_triplanar_scale (0, 0, 0); warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-19": {
-   "manual": "camera bones with animated flag 0x200 or valid loc/rot/scale AnimRef flags (0x6) must have matching STC tracks; warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-20": {
-   "manual": "portrait rest-pose vertices outside CameraPortrait [near, far] or behind it (> 10%) and portrait .dds textures larger than 1024x1024 or totalling more than 4 MB; warned in portrait mode by standalone tools/sc2model/portrait_check.py (missing textures skipped silently) (selftest: tools/selftest_portrait.py)"
-  },
-  "GEN-PORTRAIT-21": {
-   "manual": "Portrait normal maps need readable macro forms: large shapes (brow ridges, cheek plates, jaw, scales, scars) must read at portrait size, with a macro/micro detail ratio of at least 0.45 (stock Hydralisk portrait about 0.57). The detail must be isotropic, not stretched, and not flat noise without large forms. Manual review: compare the normal map and a render with the stock portrait; no automatic check (measuring the ratio needs the texture and a render)."
-  },
-  "GEN-PORTRAIT-22": {
-   "manual": "Wet organic skin uses an envi reflection layer plus an envi mask with Fresnel. Stock Hydralisk portrait: filled layer_envi (reflection), envi mask taken from the diffuse alpha, Fresnel exponent about 2.0, fresnel_min 0.1, fresnel max offset 0.9. Static check: portrait_check.py warns for each used opaque textured non-background, non-eye material without a filled layer_envi, without a filled layer_envi_mask, or whose envi mask and envi layer both have fresnel_type 0; INFO when the envi mask does not use the alpha channel."
-  },
-  "GEN-PORTRAIT-23": {
-   "manual": "Portrait material flag bits: 0x4 = unfogged, 0x8 = two_sided, 0x10 = unshaded. Stock Hydralisk portrait body material uses 0x4 (unfogged). Set these deliberately; an unshaded (0x10) body loses lighting and looks flat. Static check: portrait_check.py emits INFO listing unshaded non-background materials so the author confirms it is intended."
-  },
-  "GEN-PORTRAIT-24": {
-   "manual": "This rule applies only if the creature design or reference actually has eyes. Never add eyes or other anatomy the reference lacks just to match a stock portrait. If the design has glowing eyes, they are an additive (blend_mode 2) emissive layer, not an opaque dark bitmap. Stock Hydralisk portrait eyes: blend_mode 2, layer_emis1 with an emissive colour and no diffuse bitmap. Static check: portrait_check.py warns for a used material whose name contains 'eye' that is not additive and is not an opaque material with a textured emissive layer (opaque eyes with a textured emissive layer, as in another stock portrait, are accepted)."
-  },
-  "GEN-PORTRAIT-25": {
-   "manual": "Spend triangles and texture UV space on the head/bust, the focus of the portrait: the focus area should fill more than 80% of the UV space, and the head should hold most of the triangles. A portrait whose head is a small share of the triangles or of the UV space looks soft and low-detail in the zoomed face view. Manual review with a UV layout and triangle counts per region; no automatic check (the checker cannot tell which regions are the head)."
-  },
-  "GEN-PORTRAIT-26": {
-   "manual": "Avoid baked internal lights that flatten the portrait into one hue. Stock portraits use 0 internal LITE lights and a varied palette (for example dark chitin, warm bone, orange eyes). Static check: portrait_check.py warns when a portrait defines internal LITE lights (GEN-PORTRAIT-04 also warns); the palette variety is a visual review against the stock portrait."
-  },
-  "GEN-PORTRAIT-27": {
-   "manual": "Idle (Stand) loops last 3-6 s with clearly visible motion, not about 2 s with only 2-4 degrees of motion. Static check: portrait_check.py warns when a Stand sequence is shorter than 3 s and emits INFO when it is longer than 6 s; the amount of visible motion is a visual review of the preview video."
-  },
-  "GEN-PORTRAIT-28": {
-   "manual": "Engine limits for portrait looks: the StarCraft II portrait shader is Blinn-Phong style, with no PBR materials and no subsurface scattering. A realistic HDR look depends on the in-game lighting and environment reflection, so judge portrait materials in the game or in a render that matches it, and do not promise PBR or subsurface effects. Manual note; explain these limits before building a portrait look."
-  },
-  "GEN-PORTRAIT-29": {
-   "manual": "Reference before stock lessons: before applying any stock-derived look lesson (for example eye glow, eye line in framing, or other features taken from a stock portrait), check the creature's own reference or design. Stock lessons adapt to the design; they never add, remove or reshape anatomy against it. A creature whose design has no eyes gets no eyes and no eye glow. Manual review."
-  },
-  "GEN-PORTRAIT-30": {
-   "manual": "Flipbook/video portrait talk animations: the engine cuts a portrait's talk animation when the voice sound ends (observed in game). Build one talk sequence per voice line, with unique sequence names (Talk, Talk B, Talk C, ...); numbered names such as \"Talk 01\" are random variants of the same animation, not separate per-line animations. Each sequence is at most the sound length minus 0.1 s, ends on the idle frame, and has its mouth openings aligned to the audio peaks. Wire each line's SoundData asset via FacialAnim/PortraitAnim to its own sequence. Static check: portrait_check.py --sound-data <SoundData.xml, unpacked folder or map/mod archive> warns when a named sequence is longer than its sound minus 0.1 s (selftest: tools/selftest_portrait.py). Per-line talk sequences are not yet confirmed in game."
-  },
-  "GEN-PORTRAIT-31": {
-   "manual": "Flipbook/video portrait talk endings: portrait sequences must loop, so in the gap between the sequence end and the sound end the first frames of the sequence play again. Start talk sequences with idle-like frames, and never let a closing frame go past the idle pose (for example a jaw or mandibles pinched tighter than idle), because the following idle frame then reads as a brief reopening. Measure the relevant spread (mouth, jaw or mandible opening) per frame through the ending and the wrap into the first frames, and replace over-closed frames with real source frames at idle width. Manual review of per-frame measurements and the preview."
-  },
-  "GEN-PORTRAIT-32": {
-   "manual": "Flipbook/video portrait lip sync is measured, not assumed: after building or retiming a talk sequence, cross-correlate the per-frame mouth-open curve with the audio RMS envelope (about 10 ms steps) and check discrete events (bites, roar onsets) against audio onsets. Target residual 40 ms or less. Shift only by the measured offset when fixing a late or early line. If the source video is in sync with its own audio, keep the source timing 1:1. Manual review."
-  },
-  "GEN-PORTRAIT-33": {
-   "manual": "Flipbook/video portrait: no cross-clip splices inside one talk line. Splicing frames from a different clip mid-line causes a head-pose jump and breaks the sync with the audio; use the source clip's own continuation, even if it costs extra atlas cells. Manual checklist item (source clip per frame, frame-to-frame visual distance spikes)."
-  },
-  "GEN-AI-01": {
-   "checks": [
-    "ai_economy"
-   ],
-   "partial": "Log every gas construction order with time, player, current mineral workers, total workers and stored minerals; flag any first gas order below the threshold. Static script review: every gas-construction branch depends on mineral worker counts. ai_economy finds recognized AI economy functions that build gas without a worker-count condition."
-  },
-  "GEN-AI-02": {
-   "manual": "At each additional gas construction order, check the logged occupancy of all existing gas buildings with gas remaining. Each must have at least 2 workers, or the log must state an explicit exception reason."
-  },
-  "GEN-AI-03": {
-   "manual": "No completed gas building with gas remaining has 0 workers for more than 15 seconds while the team has at least 6 mineral workers and the base is safe; no gas building exceeds 3 assigned workers across the team. Check the per-building occupancy and remaining gas in the log."
-  },
-  "GEN-AI-04": {
-   "checks": [
-    "ai_economy"
-   ],
-   "partial": "In each minute's log, the total number of workers equals the sum of mutually exclusive activity categories. Flag an AI that has more than one worker idle for longer than 10 seconds in two consecutive minutes. ai_economy finds recognized transfers of busy workers to gas without a ratio rule. Manual script review and a logged test confirm that a reassigned worker carrying resources first returns its cargo to a nearby drop-off before starting the queued gather order."
-  },
-  "GEN-AI-05": {
-   "checks": [
-    "ai_unit_permissions"
-   ],
-   "partial": "The check simulates recognized faction permission tables, unrolled faction restrictions and removal lists. Worker recovery and other permission schemes need a logged game."
-  },
-  "GEN-AI-06": {
-   "manual": "Static script review confirms that the attack routine stores wave state and returns to regrouping or retargeting. In the log, every launched wave has a unique id and eventually exactly one outcome, or a final state when the game ends."
-  },
-  "GEN-AI-07": {
-   "checks": [
-    "ai_defense_readiness"
-   ],
-   "partial": "The check warns when a recognized attack routine decides readiness from a raw unit count without a strength measure. Repeated launches and timeouts are measured in the log."
-  },
-  "GEN-AI-08": {
-   "manual": "Log every retarget with wave id, time, target and reason. Wave units are not idle in enemy territory for more than 10 seconds while known targets remain."
-  },
-  "GEN-AI-09": {
-   "checks": [
-    "ai_defense_readiness"
-   ],
-   "partial": "The check fails when a recognized defense branch uses an unfiltered unit group and returns from the update, unless the design note documents AI_DEFENSE_OK. The response to harmless units is verified in a runtime test."
-  },
-  "GEN-AI-10": {
-   "manual": "Log the weakened flag, its reason and the time it became true. An attack or reinforcement starts within 30 seconds if the forces exist."
-  },
-  "GEN-AI-11": {
-   "manual": "Flag any AI whose combat units remain idle at staging for more than 90 seconds while known enemy positions exist and its army meets the minimum force, unless it is defending against a real threat."
-  },
-  "GEN-AI-12": {
-   "manual": "Fill the intelligence memory with minor structures in a test and confirm that a newly discovered hall is still remembered. With the whole map explored and no enemy known, the AI still chooses a patrol or search target."
-  },
-  "GEN-AI-13": {
-   "checks": [
-    "ai_economy"
-   ],
-   "partial": "Static review of every possible AI team composition confirms at least one detector that the team is allowed to produce and whose prerequisites it can build. In a runtime log, a mobile detector exists within 120 seconds after the team reaches the required technology. ai_economy warns when a recognized scripted AI reaches no detector and hidden enemies are present."
-  },
-  "GEN-AI-14": {
-   "checks": [
-    "ai_economy"
-   ],
-   "partial": "In a runtime test with a hidden enemy attacking, a detector reaches the location or static detection covers it within 60 seconds. Log the suspicion, the evidence and the time from suspicion to detection. ai_economy warns when a recognized scripted AI reaches no detector and hidden enemies are present."
-  },
-  "GEN-AI-15": {
-   "manual": "Log the number of detectors per AI player and team every minute, and the detector count of every wave. At least 90% of waves launched after the team owns a mobile detector include one. A team without any detector may launch, but the missing detector must be logged."
-  },
-  "GEN-AI-16": {
-   "checks": [
-    "ai_logging"
-   ],
-   "partial": "The check finds recognized fixed limits on snapshot logging. The presence and correctness of all logged fields, including the final record, are verified from a logged game."
-  },
-  "GEN-AI-17": {
-   "manual": "Every wave start has a matching end or final-state record; every build order has a timestamp and a result. Repeated status events are logged only on change. Overflow counters remain zero or are reported."
-  },
-  "GEN-AI-18": {
-   "manual": "Loading two consecutive games produces no leftover keys from the first. Metadata identifies every AI player, and a deliberately rejected AI order increases the failed-order counter."
-  },
-  "GEN-AI-19": {
-   "manual": "Before delivery, evaluate at least one complete logged game against GEN-AI-01 to GEN-AI-18 and report which checks ran in game and which were static only. If no in-game test was possible, state that the AI is untested in game."
-  },
-  "GEN-AI-20": {
-   "checks": [
-    "ai_wave_terminal"
-   ],
-   "partial": "The check finds recognized attack flags that permanently disable later waves. Repeated waves, retargeting and finishing weakened enemies are verified in a runtime test."
-  },
-  "GEN-AI-21": {
-   "checks": [
-    "ai_caster_abilities"
-   ],
-   "partial": "The check compares active abilities of custom units named in the script with autocast data and script references. It cannot prove that a cast happens in game."
-  },
-  "GEN-AI-22": {
-   "checks": [
-    "ai_periodic_budget"
-   ],
-   "partial": "The check finds recognized frequent periodic triggers that reach unbounded whole-map unit groups. Staggering and actual performance are checked by review and in a stress test."
-  },
-  "GEN-AI-23": {
-   "checks": [
-    "ai_decision_log"
-   ],
-   "partial": "The check warns about missing decision reason codes and fails on recognized event logs that discard events. Completeness of every decision record is verified from a logged game."
-  },
-  "GEN-AI-25": {
-   "checks": [
-    "ai_expansion_placement"
-   ],
-   "partial": "The check follows recognized Galaxy data flow from a single resource to a town-hall build or creation order. Occupancy, fallback, caching and logging are verified by review and in a logged game; tools/scan_expansion_spots.py checks terrain and resource geometry offline."
-  },
-  "GEN-AI-26": {
-   "checks": [
-    "ai_attack_liveness"
-   ],
-   "partial": "The check reads recognized AI attack cycles in Galaxy scripts for gathering and defense timeouts, superiority and supply-cap launches, retargeting, local-only retreat comparisons and decision logs. Repeated retreat loops and actual movement are verified in a logged game."
-  },
-  "GEN-AI-27": {
-   "checks": [
-    "ai_research"
-   ],
-   "partial": "The check follows recognized AI functions and literal or table-based research and production commands. Whether research completes in game, technology requirements and coordination between teammates are verified by review and in a logged game."
-  },
-  "GEN-TEST-01": {
-   "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase. Size tests must also cover footprint and placement size, and custom attacking units need a force-attack-on-own-unit test. Every custom morph and build is tested in game for an existing visible unit actor, and custom supply displays are compared with the stock UI. After every custom building morph or upgrade, the tests assert that the previous building's production, research and tech unlocks still work."
-  },
-  "GEN-TEST-02": {
-   "manual": "Blocking manual delivery item: the reviewer compares every assertion, including earlier automated tests, with the current design decisions and removes assertions of superseded states."
-  },
-  "GEN-WORKER-01": {
-   "manual": "Blocking manual delivery item: custom workers carrying resources return them when right-clicking a drop-off, also when not gathering automatically; verified by a script and data review and an in-game unit test."
-  },
-  "GEN-GALAXY-01": {
-   "manual": "Blocking manual delivery item: build scripts embed Galaxy code through raw strings or files, and the reviewer checks the build script and the generated script for broken string literals. This includes generated build scripts."
-  },
-  "GEN-GALAXY-02": {
-   "manual": "Blocking manual delivery item: every verifier runs a strict Galaxy compile check and cross-checks the unit, actor, player and playable bounds of every UnitCreate call. Both the library and the embedded MapScript are compiled separately with strict plaxtony."
-  },
-  "GEN-PROOF-01": {
-   "manual": "Blocking manual delivery item: the reviewer confirms that every data fact in the delivery report was read from the exact delivered build file."
-  },
-  "GEN-WARN-01": {
-   "manual": "Blocking manual delivery item: every WARN is fixed or listed with a specific reason in the self-review and the delivery report."
-  },
-  "GEN-PORTRAIT-34": {
-   "manual": "Blocking manual delivery item: each added detail is viewed at in-game portrait size and compared with the reference design to exclude fake anatomy."
-  },
-  "GEN-PORTRAIT-35": {
-   "manual": "Blocking manual delivery item: every portrait delivery report states the storage of the model plus its textures, measured from the delivered files."
-  },
-  "GEN-ALT-01": {
-   "manual": "Blocking manual delivery item: an alternative requested by the user is delivered alongside the unchanged approved version, and both remain available."
-  },
-  "GEN-SIZE-01": {
-   "checks": [
-    "restored_stock_size"
-   ],
-   "partial": "The check verifies Footprint and PlacementFootprint of units declared restored to stock size. Model scale and the radii are compared manually with the stock values."
-  },
-  "GEN-FORCE-01": {
-   "checks": [
-    "force_attack_filters"
-   ],
-   "partial": "The check warns about custom weapons whose own or locally inherited TargetFilters exclude friendly targets; the in-game test verifies the actual force attack."
-  },
-  "GEN-BUFF-01": {
-   "checks": [
-    "behavior_display"
-   ]
-  },
-  "GEN-SUPPLY-01": {
-   "checks": [
-    "supply_display_cap"
-   ],
-   "partial": "The check follows supplied supply in Galaxy scripts to recognized UI functions. Other resource values and unusual script data flows are compared manually with the stock UI."
-  },
-  "GEN-MORPH-01": {
-   "checks": [
-    "morph_actor_creation"
-   ],
-   "partial": "An unknown source unit or an unknown actor condition gives a warning; a clear miss fails. In-game unit tests assert that the actor exists after every custom morph and build."
-  },
-  "GEN-MORPH-02": {
-   "checks": [
-    "morph_keeps_unlocks"
-   ],
-   "partial": "The check reads catalog data for building morphs. Scripted replacements and queued production during a morph are reviewed manually. In-game unit tests assert that the old unlocks still work after the morph."
-  },
-  "GEN-TEST-03": {
-   "manual": "Blocking build gate: tools/checks/check_unittest_coverage.py compares the mod catalogs with the unit test scripts and fails the build on any untested id without a reasoned allowlist entry; selftest in tools/selftest_unittest_coverage.py."
-  },
-  "GEN-TEST-04": {
-   "manual": "Blocking manual delivery item: the unit test map is an isolated arena without melee start, AI opponents, victory or defeat, and it never ends by itself."
-  },
-  "GEN-TEST-05": {
-   "manual": "Blocking manual delivery item: isolated checks measure every custom unit, building, morph, weapon, ability, upgrade, behaviour and shared mechanic, and conditional mechanics in both states; GEN-TEST-10 defines their parallel execution."
-  },
-  "GEN-TEST-06": {
-   "manual": "Blocking manual delivery item: every result compares a measured value with the current expected-values table; full values are logged to log and bank, while the screen shows a compact live HUD, final summary and chat commands (GEN-TEST-09); no hardcoded PASS."
-  },
-  "GEN-TEST-07": {
-   "manual": "Blocking manual delivery item: no opaque observer autotest maps are shipped; AI behaviour is captured through the main map's normal game logs."
-  },
-  "GEN-TEST-08": {
-   "manual": "Blocking manual delivery item: custom burrowed forms and FX attachments have actors that are actually created; unit_actor_wiring on the embedding test map and the mod checks are run, and the in-game test asserts visibility."
-  },
-  "GEN-TEST-09": {
-   "checks": [
-    "unittest_display"
-   ],
-   "partial": "The check reads Galaxy scripts of unit test maps for overlapping dialogs, titles and labels, per-check message output, full measurement text on screen, long lines and unbounded accumulation. Dynamic layouts and relative positions may be unresolved. Contrast, font size and the rendered layout are verified with a screenshot or a layout description in the design note."
-  },
-  "GEN-TEST-10": {
-   "checks": [
-    "unittest_parallel"
-   ],
-   "partial": "The check reads Galaxy scripts of unit test maps to verify parallel cell scheduling (independent triggers or a multi-cell loop, up to 6 cells), per-cell state arrays, per-cell regions and the absence of RegionEntireMap() unit-group scans or clears. Player-wide state batching, spatial interference and in-game runtime are still verified by review and in-game runs."
-  },
-  "GEN-LOG-01": {
-   "manual": "Blocking manual delivery item: maps with logging detect rejected orders, failed spawns, and morphs or research that do not start, and write the reason and location into the same bank log; engine errors are checked with the Editor Trigger Debugger and the per-launch ScriptError.txt and Alerts.txt files, analyzed together with the bank log."
-  },
-  "GEN-UPGRADE-01": {
-   "checks": [
-    "upgrade_icons"
-   ],
-   "partial": "The check compares weapon and armor icons with the upgrade line expected from race, attributes, plane and weapon melee option. Custom races and unusual hybrid units need a documented exception or manual review."
-  },
-  "GEN-UI-02": {
-   "checks": [
-    "command_card_layout"
-   ],
-   "partial": "The check reads command cards, literal script restrictions, Show requirements and declared per-player availability. Dynamic availability must be declared; tech order without declared tiers and the in-game view are reviewed manually. Custom production and construction cards must also form a balanced block over the first two rows."
-  },
-  "GEN-MORPH-03": {
-   "manual": "Blocking manual review: every building morph shows a cocoon or morph animation during the morph, and completion and cancellation are checked."
-  },
-  "GEN-COMPOSE-10": {
-   "manual": "Blocking manual review: a side-by-side preview shows the variant, its stock namesake and its siblings; the variant keeps the namesake silhouette and siblings are distinguishable."
-  },
-  "GEN-AI-24": {
-   "manual": "Script review and analysis of a logged game: flag any AI base above ideal mineral or gas worker counts for more than about 60 seconds."
-  },
-  "GEN-AI-28": {
-   "checks": [
-    "ai_timed_life_attack"
-   ],
-   "partial": "Static check ai_timed_life_attack fails when map or mod data defines a timed-life combat unit that a custom AI can spawn and the AI script has no recognized behaviour check or unit-type selection connected to an attack order. Exclusion from waves, rallies and defense, target choice and re-ordering idle units are confirmed by script review and a logged game."
-  },
-  "MIS-TEAM-02": {
-   "manual": "Blocking manual review: allied players can push each other in both directions; an in-game test confirms idle allied units make way and units with conflicting orders are preserved."
-  },
-  "GEN-UI-03": {
-   "checks": [
-    "command_card_layout"
-   ],
-   "partial": "The check reads command cards and behaviours attached to units. Hidden passives without an icon or marker must be declared; script-applied behaviours and removal of timed effects in game are reviewed manually. Jump, timed-life, hidden periodic behaviours and custom upgrades are detected; other scripted traits must be declared."
-  },
-  "GEN-UI-04": {
-   "checks": [
-    "command_card_layout"
-   ],
-   "partial": "The check follows behaviours attached to custom units to custom damage effects. Script-applied damage and the displayed range, period and tooltip are reviewed manually."
-  },
-  "GEN-MISSILE-01": {
-   "checks": [
-    "missile_data"
-   ],
-   "partial": "The check verifies projectile catalog links and inherited defaults. Whether the projectile is visibly drawn is verified in the in-game unit test."
-  },
-  "GEN-CLONE-01": {
-   "checks": [
-    "inherited_ability_requirements"
-   ],
-   "partial": "The check warns about inherited requirements tied to a caster unit form or behaviour. Other inherited requirements and validators need review, and the unit test casts the ability."
-  },
-  "GEN-RANGE-01": {
-   "checks": [
-    "range_indicators"
-   ]
-  },
-  "GEN-COMPOSE-11": {
-   "manual": "compare the placement ghost with the finished composed building in game; geometry of imported merged models needs visual review"
-  },
-  "GEN-MODEL-BURROW-01": {
-   "checks": [
-    "imported_unit_models"
-   ],
-   "partial": "The main map and mod checks warn about fully hidden or mostly exposed burrow poses of imported models when m3studio is installed. Fragments, footprint and continuity need visual review."
-  },
-  "GEN-MODEL-SYMMETRY-01": {
-   "checks": [
-    "imported_unit_models"
-   ],
-   "partial": "The main map and mod checks warn about asymmetric mirrored bone pairs in imported models when m3studio is installed. Front and top-down renders are reviewed; exceptions are recorded in the design note."
-  },
-  "GEN-ASSET-01": {
-   "checks": [
-    "custom_unit_assets"
-   ],
-   "partial": "The check verifies that custom units and buildings ship their own icons, wireframes, portraits, sounds and strings. Visual style, animation quality and sound quality are reviewed manually against stock assets."
-  },
-  "GEN-RENDER-01": {
-   "checks": [
-    "selftest"
-   ],
-   "partial": "tools/sc2model/render_sanity.py rejects near-black, empty and unreadable preview frames and videos; the author still inspects the images."
-  },
-  "GEN-ICON-FACING-01": {
-   "manual": "Blocking manual visual review: compare every custom icon and wireframe side by side with stock images, which face right, and record the verdict."
-  },
-  "GEN-GALAXY-03": {
-   "checks": [
-    "selftest"
-   ],
-   "partial": "tools/check_combined_galaxy.py applies all patches to a copy and strictly compiles every resulting Galaxy script before the build."
-  },
-  "GEN-AI-SIM-01": {
-   "checks": [
-    "selftest"
-   ],
-   "partial": "tools/ai_attack_timeline.py evaluates an offline simulation tied to the current scripts; the in-game test remains required."
-  },
-  "GEN-VERSION-01": {
-   "manual": "Blocking comparison before delivery: run tools/checks/checks_visual_preservation.py version PREVIOUS NEW --decided decided.json. The previous delivered version is not stored inside the current map. Selftest: tools/selftest_visual_preservation.py"
-  },
-  "GEN-MORPH-04": {
-   "checks": [
-    "morph_actor_cleanup"
-   ],
-   "partial": "Checks local actor data. Inherited stock events and scripted actor changes need manual review; the resulting model is checked in game immediately after the morph."
-  },
-  "GEN-MODEL-MERGE-01": {
-   "checks": [
-    "merged_model_skeleton"
-   ],
-   "partial": "Automatic map and mod checks cover merged models recorded in StarSkillForge/merged_models.json; every merged model is also compared with the standalone merged command and a side-by-side idle render."
-  },
-  "GEN-MORPH-05": {
-   "checks": [
-    "morph_attachment_cleanup"
-   ],
-   "partial": "Checks local custom and overridden morph data together with derived stock morph events. Scripted actor changes and morphs that appear to share one actor need manual review; every morph is tested in game."
-  },
-  "GEN-COMPOSE-12": {
-   "checks": [
-    "attach_methods"
-   ],
-   "partial": "Checks attach query names against stock and project data, and checks launch and host queries against imported host models when those models and m3studio are available."
-  },
-  "GEN-COMPOSE-13": {
-   "checks": [
-    "attached_parts_on_mesh"
-   ],
-   "partial": "Measures ModelAddition host points against imported body meshes in Stand when m3studio is available. Stock host models and other animations need visual review."
-  },
-  "GEN-MORPH-06": {
-   "checks": [
-    "morph_return_buttons"
-   ],
-   "partial": "Merges command cards of custom units and checks reversible morph commands, ability presence and overlapping buttons. Commands granted dynamically by script need an in-game test."
-  },
-  "GEN-PORTRAIT-36": {
-   "checks": [
-    "selftest"
-   ],
-   "partial": "tools/sc2model/portrait_loop_check.py checks any MP4 regardless of origin: it measures the loop seam and compares both ends with the approved still; the author chooses a suitable loop construction method."
-  },
-  "GEN-PORTRAIT-37": {
-   "checks": [
-    "selftest"
-   ],
-   "partial": "tools/sc2model/portrait_loop_check.py measures motion and writes frame differences and a contact sheet; the author reports the measurements."
-  },
-  "GEN-PORTRAIT-38": {
-   "checks": [
-    "selftest"
-   ],
-   "partial": "tools/sc2model/portrait_loop_check.py detects and removes audio streams and flags colour changes; anatomy and a locked camera require manual review."
-  },
-  "GEN-PORTRAIT-39": {
-   "checks": [
-    "selftest"
-   ],
-   "partial": "tools/sc2model/portrait_loop_check.py detects clips with little pixel change; the author reviews which body parts move and offers a stronger-motion variant when needed."
-  },
-  "GEN-PORTRAIT-40": {
-   "manual": "Blocking manual planning step: offer the user the creation routes for the still image and the video separately, and record both chosen routes in the design note."
-  },
-  "MIS-SD-05": {
-   "checks": [
-    "story_opening",
-    "loading_screen"
-   ],
-   "partial": "Image fitness and mood are judged by eye in the self-review; source and chapter text are checked."
-  },
-  "MIS-SD-06": {
-   "checks": [
-    "story_opening"
-   ],
-   "partial": "Fade visibility in game still needs a playtest; order and wait timing are checked."
-  },
-  "MIS-TEST-01": {
-   "checks": [
-    "mission_test_run"
-   ],
-   "partial": "The check verifies the declared test map and purpose; running it in game is the playtest."
-  },
-  "MIS-OBJ-03": {
-   "checks": [
-    "objective_guard"
-   ],
-   "partial": "Static guard detection; the mission test run proves no premature end in game."
-  },
-  "MIS-BASE-02": {
-   "checks": [
-    "enemy_bases_preplaced"
-   ],
-   "partial": "Minimum presence is checked; challenge against the expected player force and whether objective defence covers the ground it can be attacked from (not anti-air only) are power-budget/editor judgements."
-  },
-  "GEN-DOOD-04": {
-   "checks": [
-    "place_readability"
-   ],
-   "partial": "Type variety, dominance and named places are checked; whether a place reads at a glance is the editor/top-down review."
-  },
-  "GEN-DOOD-05": {
-   "manual": "Whether an ambient animal species fits the world, tileset and habitat, and whether its group reads as living scenery instead of filler or combat strength, is a brief/self-review/editor judgement; catalog existence of the ids is covered by GEN-IDS-01/GEN-DOOD-01."
-  },
-  "MIS-CUSTOM-07": {
-   "checks": [
-    "custom_content"
-   ],
-   "partial": "catalog entry and pointer are checked; whether a custom unit fits the mission is design judgement"
+  "note": "Every rule id in docs/rules maps to checks (tools/checks/checks.py) or is manual with a reason. Checked by rules_traceability.",
+  "rules": {
+    "GEN-PROD-01": {
+      "checks": [
+        "unit_producible"
+      ],
+      "partial": "The check follows producer command cards, abilities and spawn effects in the final multiplayer stock data and the map data, and reads declared per-player availability and literal or table-based script locks. Undeclared replacements, availability changed dynamically in game and the in-game result still need review."
+    },
+    "EDITOR-01": {
+      "checks": [
+        "editor_structure"
+      ]
+    },
+    "EDITOR-02": {
+      "checks": [
+        "editor_structure"
+      ]
+    },
+    "EDITOR-03": {
+      "checks": [
+        "editor_structure"
+      ]
+    },
+    "EDITOR-04": {
+      "checks": [
+        "editor_structure"
+      ]
+    },
+    "EDITOR-05": {
+      "checks": [
+        "editor_structure"
+      ]
+    },
+    "EDITOR-06": {
+      "checks": [
+        "template_leftovers"
+      ]
+    },
+    "EDITOR-07": {
+      "checks": [
+        "triggers_persist"
+      ]
+    },
+    "EDITOR-08": {
+      "checks": [
+        "galaxy_script"
+      ],
+      "partial": "Local declarations at the top of the function block and forward declarations for helpers used earlier are also reviewed before delivery."
+    },
+    "GEN-ANTICIPATE-THE-PLAYER": {
+      "manual": "Exported rule, judged by the author and reviewer: Objective-shortcut checks per player ability."
+    },
+    "GEN-ASK-HOW-NEW-CONTENT-IS-TESTED": {
+      "manual": "Exported rule, judged by the author and reviewer: Design note records the answer; manual."
+    },
+    "GEN-BUILD-ONLY-WHAT-WAS-ASKED": {
+      "manual": "Exported rule, judged by the author and reviewer: Design note lists each mechanic with its source (request, outline, or a rule here). Reviewer reads the list."
+    },
+    "GEN-CHOICE-BEACON-COLORS": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual: walk to each beacon; read the text."
+    },
+    "GEN-CLEAR-OBJECTIVES": {
+      "manual": "Exported rule, judged by the author and reviewer: Quest message checks (WC3); objective change triggers are reviewed in the opening review (BW)."
+    },
+    "GEN-DECIDE-AND-DEFEND": {
+      "manual": "Exported rule, judged by the author and reviewer: Report shows decisions made and their reasons; no open \"which do you prefer\" lists."
+    },
+    "GEN-DEL-01": {
+      "checks": [
+        "deliver_gate",
+        "selftest"
+      ]
+    },
+    "GEN-DEL-02": {
+      "checks": [
+        "provenance"
+      ]
+    },
+    "GEN-DEL-03": {
+      "checks": [
+        "self_review"
+      ]
+    },
+    "GEN-DEL-04": {
+      "checks": [
+        "exceptions"
+      ]
+    },
+    "GEN-DEL-05": {
+      "manual": "Honest proof levels in reports cannot be read from files; reviewed by the user and the deliver output wording."
+    },
+    "GEN-DEL-06": {
+      "checks": [
+        "repo_clean"
+      ]
+    },
+    "GEN-DEL-07": {
+      "checks": [
+        "not_example"
+      ]
+    },
+    "GEN-DEL-08": {
+      "checks": [
+        "rules_traceability"
+      ]
+    },
+    "GEN-DESCRIPTIVE-FILE-NAMES": {
+      "manual": "Exported rule, judged by the author and reviewer: Gate names the delivery ZIP; manual."
+    },
+    "GEN-DESTROYED-BUILDINGS-DIE": {
+      "manual": "Exported rule, judged by the author and reviewer: Script review."
+    },
+    "GEN-DIALOGUE-MATCHES-MAP": {
+      "manual": "Exported rule, judged by the author and reviewer: Mention checks compare named objects with placed objects; directions are manual."
+    },
+    "GEN-DIALOGUE-TIMING": {
+      "checks": [
+        "voice"
+      ],
+      "partial": "The check covers part: Dialogue gap checks (BW); voice delivery checks (WC3); timing review in the opening review."
+    },
+    "GEN-DOODADS-HAVE-A-STORY": {
+      "manual": "Exported rule, judged by the author and reviewer: Doodad purpose checks (WC3); manual (BW)."
+    },
+    "GEN-ENEMY-HAS-OUTPOSTS": {
+      "checks": [
+        "ai_players"
+      ],
+      "partial": "The check covers part: Design note ROSTER/base list; enemy-base-pressure checks count independent pressure sources."
+    },
+    "GEN-ENGLISH-DELIVERABLES": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual; the design note template is English."
+    },
+    "GEN-ESCORT-ROUTES-DANGEROUS": {
+      "manual": "Exported rule, judged by the author and reviewer: Escort route checks."
+    },
+    "GEN-EXAMPLES-ARE-STRUCTURE": {
+      "checks": [
+        "not_example"
+      ]
+    },
+    "GEN-EXPLAIN-TIMERS-AND-HAZARDS": {
+      "manual": "Exported rule, judged by the author and reviewer: Countdown and mechanic-reason checks; visibility is manual."
+    },
+    "GEN-FACTION-COLOURS-AND-HEROES": {
+      "manual": "Exported rule, judged by the author and reviewer: Player colour checks; manual review."
+    },
+    "GEN-FIRST-CONTACT-BEFORE-COMPLETION": {
+      "checks": [
+        "design_brief"
+      ]
+    },
+    "GEN-FRESH-SIDE-QUESTS": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual; side-objective variety check (BW)."
+    },
+    "GEN-HERO-AND-INFILTRATION-MISSIONS": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual."
+    },
+    "GEN-HONEST-PROOF-LEVEL": {
+      "checks": [
+        "self_review"
+      ],
+      "partial": "The check covers part: Self-review \"not tested in game\" answer; review-claims check (BW)."
+    },
+    "GEN-INTRODUCE-DESTRUCTIBLE-TARGETS": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual."
+    },
+    "GEN-MAP-LOOKS-DIFFERENT": {
+      "checks": [
+        "design_brief"
+      ],
+      "partial": "The check covers part: Design brief VARIETY_VS_PREVIOUS line (gate); manual comparison of previews."
+    },
+    "GEN-MEMORABLE-CHARACTERS": {
+      "checks": [
+        "design_brief"
+      ],
+      "partial": "The check covers part: Design note \"## Characters\" section with trait/goal/weakness per character; checked for presence, quality is manual."
+    },
+    "GEN-MENTIONED-EVENTS-HAPPEN": {
+      "manual": "Exported rule, judged by the author and reviewer: Announced-event checks look for the matching effect or trigger; whether it is visible is manual."
+    },
+    "GEN-NO-AIR-INDOORS": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual review of roster vs tileset."
+    },
+    "GEN-NO-ATTACK-WARNINGS": {
+      "manual": "Exported rule, judged by the author and reviewer: Announcement checks flag attack-warning texts unless an ANNOUNCE_OK reason exists."
+    },
+    "GEN-NO-DEAD-SPEAKERS": {
+      "manual": "Exported rule, judged by the author and reviewer: Dead-speaker check (WC3); manual elsewhere."
+    },
+    "GEN-NO-LARGE-EMPTY-AREAS": {
+      "checks": [
+        "empty_areas"
+      ],
+      "partial": "The check covers part: Quarter/region emptiness checks; then look at the preview yourself."
+    },
+    "GEN-NO-SPOILERS-IN-OBJECTIVES": {
+      "checks": [
+        "objective_text"
+      ],
+      "partial": "The check covers part: Grep quest/objective strings for \"reward\", amounts and item names before delivery."
+    },
+    "GEN-NON-SQUARE-OK": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual."
+    },
+    "GEN-OBJECTIVE-CLEANUP": {
+      "manual": "Exported rule, judged by the author and reviewer: Progress-display cleanup checks."
+    },
+    "GEN-OPTIONAL-REVEALED-DURING-PLAY": {
+      "manual": "Exported rule, judged by the author and reviewer: Quest-reveal timing checks."
+    },
+    "GEN-ORGANIC-MAP-EDGES": {
+      "manual": "Exported rule, judged by the author and reviewer: Edge checks measure variety and tree-wall share; look at the preview."
+    },
+    "GEN-ORGANIC-REWARDS": {
+      "manual": "Exported rule, judged by the author and reviewer: REWARD_WHY lines checked; weight vs effort answered in the self-review."
+    },
+    "GEN-PLAUSIBLE-HAZARDS": {
+      "manual": "Exported rule, judged by the author and reviewer: HP-setting check (BW); manual review of hazard scripts."
+    },
+    "GEN-PORT-ONLY-EXISTING-MECHANICS": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual: each rule doc names its game."
+    },
+    "GEN-PRAISED-IDEA-NOT-COPIED": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual."
+    },
+    "GEN-PREPLACE-WHAT-EXISTS": {
+      "manual": "Exported rule, judged by the author and reviewer: Spawn-origin checks flag creation of buildings and units without a visible source; review spawns in the design note."
+    },
+    "GEN-RES-01": {
+      "checks": [
+        "resources_playable"
+      ]
+    },
+    "GEN-RES-02": {
+      "checks": [
+        "geyser_clearance"
+      ]
+    },
+    "GEN-RES-03": {
+      "checks": [
+        "base_layout"
+      ]
+    },
+    "GEN-RESCUE-NOT-DEFAULT": {
+      "manual": "Exported rule, judged by the author and reviewer: Side-objective variety across the campaign."
+    },
+    "GEN-RESOURCES-BACK-TO-WALL": {
+      "manual": "Exported rule, judged by the author and reviewer: Resource ground and backing checks; look at each base in the preview."
+    },
+    "GEN-RESPECT-DELIVERED-AND-EDITED": {
+      "checks": [
+        "provenance"
+      ],
+      "partial": "The check covers part: Provenance check before changing a map; manual."
+    },
+    "GEN-RULE-LEVELS": {
+      "checks": [
+        "exceptions"
+      ]
+    },
+    "GEN-SECOND-HERO-VIA-STORY": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual (design note heroes section)."
+    },
+    "GEN-SPAWNS-FEW-STAGGERED": {
+      "manual": "Exported rule, judged by the author and reviewer: Spawn cap and origin checks."
+    },
+    "GEN-STRAY-TILES": {
+      "manual": "Exported rule, judged by the author and reviewer: Tile patch checks; then look at close-ups yourself."
+    },
+    "GEN-SUPPLY-HEADROOM": {
+      "checks": [
+        "start_supply"
+      ]
+    },
+    "GEN-TARGET-DURATION-AND-THREAT-BUDGET": {
+      "checks": [
+        "design_brief"
+      ],
+      "partial": "The check covers part: Objective-path checks trace routes and count encounters against the budget."
+    },
+    "GEN-TECH-GROWS": {
+      "manual": "Exported rule, judged by the author and reviewer: Tech progression checks across the campaign folder."
+    },
+    "GEN-TER-01": {
+      "checks": [
+        "terrain_quality"
+      ]
+    },
+    "GEN-TER-02": {
+      "checks": [
+        "terrain_quality"
+      ]
+    },
+    "GEN-TER-03": {
+      "checks": [
+        "terrain_quality"
+      ]
+    },
+    "GEN-TER-04": {
+      "checks": [
+        "terrain_quality"
+      ]
+    },
+    "GEN-TER-05": {
+      "checks": [
+        "terrain_quality"
+      ]
+    },
+    "GEN-TEST-EVERY-INSTANCE": {
+      "manual": "Exported rule, judged by the author and reviewer: Self-review question on per-instance testing; trigger test maps where available."
+    },
+    "GEN-TIMER-EXPIRY-ACTS": {
+      "manual": "Exported rule, judged by the author and reviewer: Countdown checks."
+    },
+    "GEN-TOP-DOWN-PREVIEW": {
+      "checks": [
+        "deliver_gate"
+      ]
+    },
+    "GEN-UNITS-HAVE-A-PURPOSE": {
+      "manual": "Exported rule, judged by the author and reviewer: Unit tooltip/role checks (WC3). Brood War: SHOWCASE lines checked by tools/bw/check_showcase.py, which the gate does not run yet; run it yourself."
+    },
+    "GEN-VARIED-BASE-ELEVATION": {
+      "manual": "Exported rule, judged by the author and reviewer: Base-elevation checks compare a base with its surroundings and earlier missions."
+    },
+    "GEN-VARY-INTRO-CONCEPTS": {
+      "manual": "Exported rule, judged by the author and reviewer: Design note intro line; manual."
+    },
+    "GEN-VARY-QUEST-STRUCTURE": {
+      "manual": "Exported rule, judged by the author and reviewer: Mission-type variety checks across the campaign folder (BW); manual in WC3."
+    },
+    "GEN-VARY-START-POSITION": {
+      "manual": "Exported rule, judged by the author and reviewer: Manual, compare with previous missions."
+    },
+    "GEN-VOICE-DELIVERY-NOTES": {
+      "manual": "Exported rule, judged by the author and reviewer: Voice delivery markup checks."
+    },
+    "LAD-BASE-01": {
+      "checks": [
+        "ladder_layout"
+      ]
+    },
+    "LAD-DIST-01": {
+      "checks": [
+        "ladder_layout"
+      ]
+    },
+    "LAD-FEAT-01": {
+      "checks": [
+        "ladder_layout"
+      ]
+    },
+    "LAD-SIZE-01": {
+      "checks": [
+        "ladder_layout"
+      ]
+    },
+    "LAD-SYM-01": {
+      "checks": [
+        "ladder_layout"
+      ]
+    },
+    "MIS-AI-01": {
+      "checks": [
+        "ai_players"
+      ]
+    },
+    "MIS-AI-02": {
+      "checks": [
+        "ai_players"
+      ]
+    },
+    "MIS-BRIEF-01": {
+      "checks": [
+        "briefing"
+      ]
+    },
+    "MIS-DIFF-01": {
+      "checks": [
+        "difficulty"
+      ]
+    },
+    "MIS-DIFF-02": {
+      "checks": [
+        "difficulty",
+        "design_brief"
+      ],
+      "partial": "Measurable difficulty scaling is checked; whether enemy tech fits the chapter (chapter-appropriate tech, stronger numbers) is a brief/self-review/playtest judgement."
+    },
+    "MIS-OBJ-01": {
+      "checks": [
+        "objective_text"
+      ],
+      "partial": "Reward spoilers are checked; quests completed inside a cinematic need a human review."
+    },
+    "MIS-OBJ-02": {
+      "checks": [
+        "resources_playable"
+      ]
+    },
+    "MIS-PACE-01": {
+      "checks": [
+        "design_brief"
+      ]
+    },
+    "MIS-PACE-02": {
+      "checks": [
+        "design_brief"
+      ]
+    },
+    "MIS-START-01": {
+      "checks": [
+        "start_supply"
+      ]
+    },
+    "MIS-STORY-01": {
+      "manual": "Character depth is a writing judgement; the self-review and the brief CHARACTERS field are read by a human."
+    },
+    "MIS-STORY-02": {
+      "manual": "Whether a speaker can die before a line depends on play; self-review question 6 and an in-game test cover it."
+    },
+    "MIS-STORY-03": {
+      "checks": [
+        "story_delivery"
+      ],
+      "partial": "The check counts intro scripted actions (need 4); whether mentioned battles/threats read visibly needs a playthrough."
+    },
+    "MIS-TRIG-01": {
+      "checks": [
+        "dummy_triggers"
+      ]
+    },
+    "MIS-VOICE-01": {
+      "checks": [
+        "voice"
+      ]
+    },
+    "MIS-VOICE-02": {
+      "checks": [
+        "voice"
+      ]
+    },
+    "MIS-WAVE-01": {
+      "checks": [
+        "wave_padding"
+      ]
+    },
+    "SC2-FOUR-DIFFICULTIES": {
+      "checks": [
+        "difficulty"
+      ]
+    },
+    "SC2-GEYSERS-BUILDABLE": {
+      "checks": [
+        "geyser_clearance"
+      ]
+    },
+    "SC2-LOGIC-IN-TRIGGERS": {
+      "checks": [
+        "triggers_persist"
+      ]
+    },
+    "SC2-OPENS-IN-EDITOR": {
+      "checks": [
+        "editor_structure",
+        "template_leftovers",
+        "galaxy_script"
+      ],
+      "partial": "The check covers part: Structural comparison with real ladder maps; the owner opens the map in the editor."
+    },
+    "SC2-PLAYABLE-AREA-CONTENT": {
+      "checks": [
+        "resources_playable"
+      ]
+    },
+    "SC2-REAL-AI-BASES": {
+      "checks": [
+        "ai_players"
+      ],
+      "partial": "The check covers part: Manual."
+    },
+    "SC2-REAL-CLIFF-LEVELS": {
+      "checks": [
+        "terrain_quality"
+      ],
+      "partial": "The check covers part: Manual until an SC2 terrain check exists."
+    },
+    "SC2-REAL-VOICE": {
+      "checks": [
+        "voice"
+      ]
+    },
+    "EDITOR-09": {
+      "checks": [
+        "dependencies"
+      ]
+    },
+    "GEN-BOUNDS-01": {
+      "checks": [
+        "objects_in_playable"
+      ]
+    },
+    "GEN-BOUNDS-02": {
+      "checks": [
+        "painted_layers"
+      ]
+    },
+    "GEN-RES-04": {
+      "checks": [
+        "base_spots_clear"
+      ]
+    },
+    "GEN-TER-06": {
+      "checks": [
+        "cliff_vertex_rule"
+      ]
+    },
+    "GEN-TER-07": {
+      "checks": [
+        "terrain_tables"
+      ]
+    },
+    "GEN-TER-08": {
+      "checks": [
+        "doodad_mix"
+      ]
+    },
+    "MIS-START-02": {
+      "checks": [
+        "start_resources"
+      ]
+    },
+    "SC2-FROM-BW-LEGAL-PLACEMENT": {
+      "manual": "Carried from Brood War: no placement-overlap check for buildings and doodads yet; the design note lists each base and the preview is looked at. Related checks: `base_spots_clear`, `geyser_clearance`, `objects_in_playable`."
+    },
+    "SC2-FROM-BW-WORKERS-AT-THE-HALL": {
+      "manual": "Carried from Brood War: worker positions relative to hall and minerals are not measured yet; reviewed in the preview."
+    },
+    "SC2-FROM-BW-MINERAL-LINES": {
+      "checks": [
+        "base_layout"
+      ],
+      "partial": "Carried from Brood War: `base_layout` checks mineral count and hall-to-mineral and hall-to-geyser distances (GEN-RES-03); the arc shape and type mix are reviewed by eye."
+    },
+    "SC2-FROM-BW-ENEMIES-STRONGER": {
+      "manual": "Carried from Brood War: enemy-to-player strength comparison is not automated; the brief POWER_BUDGET lists both forces."
+    },
+    "SC2-FROM-BW-SAME-FACTION-ENEMIES": {
+      "manual": "Carried from Brood War: campaign-level design judgement."
+    },
+    "SC2-FROM-BW-DETECTION-AGAINST-CLOAK": {
+      "manual": "Carried from Brood War: needs knowledge of the player's roster and stealth; answered in the design note."
+    },
+    "SC2-FROM-BW-NO-WORKER-RAIDS": {
+      "manual": "Carried from Brood War: `vsf_Wave` creates new units of the given type, but units picked from placed groups by mission code are not analysed; script review."
+    },
+    "SC2-FROM-BW-WAVES-REACH-THE-BASE": {
+      "checks": [
+        "wave_padding"
+      ],
+      "partial": "Carried from Brood War: the library helper `vsf_Wave(player, unitType, count, from, target)` re-issues an attack order to the target every 15 s; `wave_padding` checks for copied waves (MIS-WAVE-01). The target point and esca"
+    },
+    "SC2-FROM-BW-TECH-BY-MISSION": {
+      "manual": "Carried from Brood War: no tech or upgrade restriction check in the forge yet; the design note lists the tech."
+    },
+    "SC2-FROM-BW-BRIEFING-OBJECTIVES": {
+      "checks": [
+        "briefing",
+        "voice"
+      ],
+      "partial": "Carried from Brood War: `briefing` checks that the main objective is created at mission start (MIS-BRIEF-01), `voice` checks the line order (MIS-VOICE-02); length, terminology and live counters are reviewed by hand."
+    },
+    "SC2-FROM-BW-DIALOGUE-LOUD": {
+      "manual": "Carried from Brood War: order is checked (`voice`); volume and pausing depend on the playback settings and need an in-game test."
+    },
+    "SC2-FROM-BW-SPEAKER-FITS": {
+      "manual": "Carried from Brood War: the brief VOICE_CAST and the `vsf_Say` unit argument are compared by hand."
+    },
+    "SC2-FROM-BW-CAMERA-SHOWS-THE-EVENT": {
+      "manual": "Carried from Brood War: cinematic scripts are reviewed by hand; in-game test."
+    },
+    "SC2-FROM-BW-HAZARDS-VISIBLE": {
+      "manual": "Carried from Brood War: the Brood War trick (kill an effect-only unit for its death animation) is replaced by StarCraft II actors or effects; hazard scripts are reviewed by hand."
+    },
+    "SC2-FROM-BW-RESCUE-PLAUSIBLE": {
+      "manual": "Carried from Brood War: rescue layouts are reviewed in the preview and the script."
+    },
+    "SC2-FROM-BW-HERO-COLOURS": {
+      "manual": "Carried from Brood War: StarCraft II player colours are set per player; review the roster."
+    },
+    "SC2-FROM-BW-ALLIES-SHARE-VISION": {
+      "manual": "Carried from Brood War: alliance settings are not read yet."
+    },
+    "SC2-FROM-BW-NO-HARD-SEAMS": {
+      "checks": [
+        "cliff_vertex_rule",
+        "terrain_tables",
+        "cliff_cell_shapes"
+      ],
+      "partial": "Carried from Brood War: `cliff_vertex_rule` catches the inverted cliff shapes that render as black stepped holes (GEN-TER-06), `cliff_cell_shapes` the black squares beside ramps (GEN-TER-10), `terrain_tables` the texture weight sums (GEN-TER-07); texture seams are reviewed in the preview."
+    },
+    "SC2-FROM-BW-ORGANIC-TERRAIN": {
+      "checks": [
+        "terrain_quality"
+      ],
+      "partial": "Carried from Brood War: `terrain_quality` measures levels, ramps and edges (GEN-TER-01..04); the organic look is judged in the preview."
+    },
+    "SC2-FROM-BW-EXPANSIONS-VARY": {
+      "manual": "Carried from Brood War: layout judgement in the design note BASES."
+    },
+    "SC2-FROM-BW-ROTATE-TILESETS-AND-RACES": {
+      "manual": "Carried from Brood War: campaign planning."
+    },
+    "SC2-FROM-BW-BUNKERS-MANNED": {
+      "manual": "Carried from Brood War: loaded units are not read from the Objects component yet."
+    },
+    "SC2-FROM-BW-BASE-LOSS-DEFEAT": {
+      "manual": "Carried from Brood War: defeat triggers are reviewed in the script; self-review question 7."
+    },
+    "SC2-FROM-BW-MORPHING-TARGETS": {
+      "manual": "Carried from Brood War: script review of the count conditions."
+    },
+    "SC2-FROM-BW-TAKEOVER-BASES": {
+      "manual": "Carried from Brood War: reviewed in the preview and design note."
+    },
+    "GEN-TER-09": {
+      "checks": [
+        "terrain_ids_verified"
+      ]
+    },
+    "GEN-RES-05": {
+      "checks": [
+        "special_objects_clear"
+      ]
+    },
+    "GEN-TER-10": {
+      "checks": [
+        "cliff_cell_shapes"
+      ]
+    },
+    "GEN-TER-11": {
+      "checks": [
+        "ramp_widths"
+      ]
+    },
+    "GEN-TER-12": {
+      "checks": [
+        "unreachable_ground"
+      ]
+    },
+    "GEN-TER-13": {
+      "checks": [
+        "ramp_template"
+      ]
+    },
+    "GEN-TER-14": {
+      "checks": [
+        "cliff_cell_flags"
+      ]
+    },
+    "LAD-MAIN-01": {
+      "checks": [
+        "main_restraint"
+      ]
+    },
+    "LAD-ROUTE-01": {
+      "checks": [
+        "central_routes"
+      ]
+    },
+    "LAD-OUTLINE-01": {
+      "checks": [
+        "outline_shape"
+      ]
+    },
+    "MIS-VOICE-03": {
+      "checks": [
+        "voice_delivery"
+      ]
+    },
+    "MIS-TEAM-01": {
+      "checks": [
+        "teams"
+      ]
+    },
+    "MIS-TECH-01": {
+      "checks": [
+        "tech_ids"
+      ]
+    },
+    "GEN-IDS-01": {
+      "checks": [
+        "object_ids"
+      ]
+    },
+    "GEN-PLACE-01": {
+      "checks": [
+        "building_placement"
+      ]
+    },
+    "MIS-MAIN-01": {
+      "checks": [
+        "mission_mains"
+      ]
+    },
+    "MIS-ROUTE-01": {
+      "checks": [
+        "mission_routes"
+      ]
+    },
+    "MIS-COUNTER-01": {
+      "checks": [
+        "live_counters"
+      ]
+    },
+    "MIS-TIMER-01": {
+      "checks": [
+        "timer_expiry"
+      ]
+    },
+    "GEN-BOUNDS-03": {
+      "checks": [
+        "script_points"
+      ]
+    },
+    "GEN-TER-15": {
+      "checks": [
+        "ramp_cell_flags"
+      ]
+    },
+    "GEN-DOOD-01": {
+      "checks": [
+        "doodad_types"
+      ]
+    },
+    "GEN-LOADING-01": {
+      "checks": [
+        "loading_screen"
+      ]
+    },
+    "GEN-UI-01": {
+      "checks": [
+        "ui_layout_refs"
+      ]
+    },
+    "MIS-COUNTER-02": {
+      "checks": [
+        "counter_placement"
+      ]
+    },
+    "GEN-DOOD-02": {
+      "checks": [
+        "doodad_variety"
+      ]
+    },
+    "GEN-DOOD-03": {
+      "checks": [
+        "walkthrough_rocks"
+      ]
+    },
+    "MIS-BASE-01": {
+      "checks": [
+        "enemy_base_space"
+      ]
+    },
+    "MIS-DROP-01": {
+      "checks": [
+        "drop_loads"
+      ]
+    },
+    "MIS-SIDE-01": {
+      "checks": [
+        "side_quests"
+      ]
+    },
+    "MIS-REWARD-01": {
+      "checks": [
+        "side_quests"
+      ]
+    },
+    "SC2-CAMPAIGN-OUTLINE-FIRST": {
+      "manual": "Reviewer checks that the campaign outline and the recorded roll exist before the chapter design note."
+    },
+    "SC2-LADDER-CURRENT-POOL": {
+      "manual": "Reviewer checks that the design brief names the current ladder pool and the measured bands it follows."
+    },
+    "SC2-CUSTOM-CONTENT-FREELY": {
+      "checks": [
+        "custom_content"
+      ]
+    },
+    "GEN-CUSTOM-01": {
+      "checks": [
+        "custom_content"
+      ]
+    },
+    "GEN-SOUND-01": {
+      "checks": [
+        "attack_sounds"
+      ]
+    },
+    "MIS-AREA-BUFF-01": {
+      "checks": [
+        "area_buffs"
+      ]
+    },
+    "MIS-REVIVE-01": {
+      "checks": [
+        "revive_timers"
+      ]
+    },
+    "GEN-ACTOR-01": {
+      "checks": [
+        "actor_messages"
+      ]
+    },
+    "MIS-VAR-03": {
+      "checks": [
+        "mechanic_variety"
+      ]
+    },
+    "GEN-EDGE-01": {
+      "checks": [
+        "playable_outline"
+      ]
+    },
+    "GEN-EDGE-02": {
+      "checks": [
+        "oob_terrain"
+      ]
+    },
+    "GEN-EDGE-03": {
+      "checks": [
+        "edge_doodads"
+      ]
+    },
+    "GEN-BASE-03": {
+      "checks": [
+        "mineral_backing"
+      ]
+    },
+    "GEN-CUSTOM-02": {
+      "checks": [
+        "unit_actor_wiring"
+      ]
+    },
+    "GEN-CUSTOM-03": {
+      "checks": [
+        "ability_slots_unique"
+      ]
+    },
+    "GEN-CUSTOM-04": {
+      "checks": [
+        "scale_justified"
+      ]
+    },
+    "GEN-PKG-01": {
+      "checks": [
+        "selfcontained_delivery"
+      ]
+    },
+    "GEN-DEPS-02": {
+      "checks": [
+        "dependency_stack"
+      ]
+    },
+    "MIS-PLACE-02": {
+      "checks": [
+        "natural_grouping"
+      ]
+    },
+    "MIS-INVULN-01": {
+      "checks": [
+        "invulnerable_cue"
+      ]
+    },
+    "MIS-START-03": {
+      "checks": [
+        "start_forces"
+      ]
+    },
+    "MIS-TIMER-02": {
+      "checks": [
+        "timer_guards"
+      ]
+    },
+    "GEN-RES-06": {
+      "checks": [
+        "base_spots_clear"
+      ]
+    },
+    "MIS-SD-01": {
+      "checks": [
+        "story_delivery"
+      ]
+    },
+    "MIS-SD-02": {
+      "checks": [
+        "story_delivery",
+        "voice"
+      ]
+    },
+    "MIS-SD-03": {
+      "checks": [
+        "story_delivery"
+      ]
+    },
+    "MIS-SD-04": {
+      "checks": [
+        "story_delivery"
+      ]
+    },
+    "MIS-AI-03": {
+      "checks": [
+        "ai_plan"
+      ]
+    },
+    "MIS-ALARM-01": {
+      "checks": [
+        "stealth_rules"
+      ]
+    },
+    "MIS-ALARM-02": {
+      "checks": [
+        "stealth_rules"
+      ]
+    },
+    "MIS-NOBASE-01": {
+      "checks": [
+        "base_layout"
+      ]
+    },
+    "MIS-HERO-01": {
+      "checks": [
+        "hero_mission_type"
+      ]
+    },
+    "MIS-HERO-02": {
+      "checks": [
+        "hero_outline"
+      ]
+    },
+    "MIS-HERO-03": {
+      "checks": [
+        "hero_corridors"
+      ]
+    },
+    "MIS-HERO-04": {
+      "checks": [
+        "hero_forces"
+      ]
+    },
+    "MIS-HERO-05": {
+      "checks": [
+        "hero_reveals"
+      ]
+    },
+    "MIS-HERO-06": {
+      "checks": [
+        "hero_stealth_cues"
+      ]
+    },
+    "MIS-HERO-07": {
+      "checks": [
+        "hero_doodads"
+      ]
+    },
+    "MIS-HERO-08": {
+      "checks": [
+        "hero_cave_share"
+      ]
+    },
+    "MIS-HERO-09": {
+      "checks": [
+        "hero_ramps"
+      ]
+    },
+    "MIS-HERO-10": {
+      "checks": [
+        "hero_stock_kit"
+      ]
+    },
+    "MIS-ALARM-04": {
+      "checks": [
+        "stealth_rules",
+        "voice"
+      ]
+    },
+    "MIS-HERO-11": {
+      "checks": [
+        "hero_cave_air"
+      ]
+    },
+    "MIS-HERO-12": {
+      "checks": [
+        "hero_start_routes"
+      ]
+    },
+    "MIS-HERO-14": {
+      "checks": [
+        "hero_card_positions"
+      ]
+    },
+    "MIS-HERO-13": {
+      "checks": [
+        "hero_corridor_widths"
+      ]
+    },
+    "MIS-TECH-02": {
+      "checks": [
+        "player_morphs"
+      ]
+    },
+    "MIS-DIFF-03": {
+      "checks": [
+        "difficulty_easy"
+      ]
+    },
+    "MIS-DIFF-04": {
+      "checks": [
+        "hero_encounters"
+      ]
+    },
+    "MIS-PLACE-03": {
+      "checks": [
+        "placement_walkable"
+      ]
+    },
+    "MIS-TERRAIN-04": {
+      "checks": [
+        "level_transitions"
+      ]
+    },
+    "MIS-VIEW-01": {
+      "checks": [
+        "doodad_occlusion"
+      ]
+    },
+    "TECH-DATA-01": {
+      "checks": [
+        "techtree_data"
+      ]
+    },
+    "MIS-TECH-03": {
+      "checks": [
+        "tech_level"
+      ]
+    },
+    "MIS-TECH-04": {
+      "checks": [
+        "tech_chapter_fit",
+        "powered_start"
+      ]
+    },
+    "MIS-TECH-05": {
+      "checks": [
+        "tech_progression"
+      ]
+    },
+    "MIS-TECH-06": {
+      "checks": [
+        "enemy_tech"
+      ]
+    },
+    "LAD-TECH-01": {
+      "checks": [
+        "ranked_full_tech"
+      ]
+    },
+    "MIS-VOICE-04": {
+      "checks": [
+        "speaker_gender"
+      ]
+    },
+    "MIS-RESCUE-01": {
+      "checks": [
+        "rescue_safety"
+      ]
+    },
+    "MIS-RESCUE-02": {
+      "checks": [
+        "repair_site"
+      ]
+    },
+    "MIS-CUSTOM-05": {
+      "checks": [
+        "custom_stats"
+      ]
+    },
+    "GEN-REMAKE-01": {
+      "checks": [
+        "remake_area"
+      ]
+    },
+    "GEN-WATER-01": {
+      "checks": [
+        "water_layer"
+      ]
+    },
+    "GEN-MOD-01": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-02": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also verify manually that stock ids referenced by effect actors and buttons exist in the multiplayer catalog stack; other ids need their own prefixed entries."
+    },
+    "GEN-MOD-03": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-04": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Stock button ids are verified against the multiplayer catalog stack."
+    },
+    "GEN-MOD-05": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-06": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-07": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also compile the library and the embedded MapScript separately with strict plaxtony."
+    },
+    "GEN-MOD-08": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-09": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Stock effect actor ids are verified against the multiplayer catalog stack."
+    },
+    "GEN-MOD-10": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py. Also review that every behaviour Off event reverts with a 0.5 to 1.0 s blend, including when the On event uses no tint."
+    },
+    "GEN-MOD-11": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-12": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "MIS-VOICE-05": {
+      "checks": [
+        "speaker_talk_anim"
+      ]
+    },
+    "MIS-CUSTOM-06": {
+      "checks": [
+        "custom_power"
+      ]
+    },
+    "MIS-DIFF-05": {
+      "checks": [
+        "wave_budget"
+      ]
+    },
+    "GEN-MOD-13": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-14": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-15": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-MOD-16": {
+      "checks": [
+        "ability_command_indices"
+      ],
+      "partial": "The check verifies resolvable AbilityCommand indices and transport order targets in maps and mods. The remaining role-AI and ability-id checks run in tools/checks/check_mod.py; dynamic commands need review, and the unit test verifies the effect in game."
+    },
+    "GEN-MOD-17": {
+      "manual": "checked by tools/checks/check_mod.py (a mod is not a map, so it is not a registered map check); its mutations run in tools/selftest_mod.py, called by tools/selftest.py"
+    },
+    "GEN-COH-01": {
+      "checks": [
+        "colocated_placements"
+      ]
+    },
+    "GEN-COH-02": {
+      "checks": [
+        "main_base_resources"
+      ]
+    },
+    "MIS-COH-01": {
+      "checks": [
+        "enemy_answers"
+      ]
+    },
+    "MIS-COH-02": {
+      "checks": [
+        "dead_pauses"
+      ]
+    },
+    "MIS-COH-03": {
+      "checks": [
+        "design_brief",
+        "self_review"
+      ]
+    },
+    "GEN-MODELREF-01": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-02": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-03": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-04": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-05": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-06": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELREF-07": {
+      "manual": "model/portrait reference-video recreation standard (docs/knowledge/sc2-m3-animation-design.md section 10); verified via full-timeline contact sheets, side-by-side preview video and static .m3 checks before delivery"
+    },
+    "GEN-MODELSIZE-01": {
+      "manual": "informing the user of platform limits before custom models are added (docs/knowledge/sc2-custom-model-size-budget.md); manual because it is a conversation step before building"
+    },
+    "GEN-MODELSIZE-02": {
+      "manual": "size estimate per model and how many fit, told to the user before custom models are added (docs/knowledge/sc2-custom-model-size-budget.md); manual because the estimate depends on planned models"
+    },
+    "GEN-MODELSIZE-03": {
+      "manual": "running map/mod size tracked with tools/sc2model/check_size_budget.py (standalone warning tool, not part of the delivery gate); manual review of its output"
+    },
+    "GEN-MODELSIZE-04": {
+      "manual": "warning the user at the size threshold (tools/sc2model/check_size_budget.py prints WARN); manual because the warning goes to the user"
+    },
+    "GEN-COMPOSE-01": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-02": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-03": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-04": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-05": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-06": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-07": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-08": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-COMPOSE-09": {
+      "manual": "stock-model composition quality standard (docs/knowledge/sc2-stock-composition.md); manual review against its checklist before delivery"
+    },
+    "GEN-PORTRAIT-01": {
+      "checks": [
+        "imported_unit_models"
+      ],
+      "partial": "The main map and mod checks run portrait_check.py --unit on imported unit and building models. Portraits are checked separately with portrait_check.py; m3studio is required."
+    },
+    "GEN-PORTRAIT-02": {
+      "manual": "portrait background pattern and crash anti-pattern (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-03": {
+      "manual": "no team colour in unit portraits (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py, which fails on TEAMEMIS/TEAMDIFF blend modes and on opaque (blend_mode 0) diffuse ARGB (ARGB on alpha-blended materials, blend_mode != 0, allowed) (selftest: tools/selftest_portrait.py); never state that a build has or lacks team colour without checking that build's own file; checker WARNs are not to be ignored before delivery"
+    },
+    "GEN-PORTRAIT-04": {
+      "manual": "no LITE lights in unit portraits, use envi cubemap + envi_mask (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-05": {
+      "manual": "unique AnimationReferenceHeader.id across the model (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-06": {
+      "manual": "no CHAR/section aliasing between layers or zeroed LAYR copies (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-07": {
+      "manual": "SD* animation track fend equals SEQS.anim_ms_end (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-08": {
+      "manual": "portrait framing zoomed in on the face like stock unit portraits, for example the Hydralisk: the head fills most of the tall frame (about 152:232), the face (eyes, mouth or teeth) is readable in a slight half-profile so crests or horns do not hide it, a wide head-and-torso shot where the face is hidden is wrong, no over-cropping (whole head silhouette inside the frame and centred, background still readable around it), head's share of the frame measured against the stock render before delivery, and more head detail when the head is bigger on screen (texel density, eye glow only if the design has eyes, anchored teeth rows); CameraPortrait and CameraAvatar, each on a bone of the same name, with use_vertical_fov 1 (vertical FOV) like stock; portrait previews and comparison renders in the tall in-game aspect of about 152:232, not square; (docs/knowledge/sc2-portrait-models.md); checked with standalone tools/sc2model/portrait_check.py (FAIL if CameraPortrait is missing, WARN if CameraAvatar is missing, use_vertical_fov != 1, or a camera bone's rest-pose -Z axis (forward; stock camera bones use +X right, +Y up, -Z forward) points more than 45 degrees away from the model bounding centre and from Ref_Head, WARN for empty headroom above the head > 8% of the frame height (target <= 5%) or a top-corner empty square with a side >= 25% of the frame height, estimated from a rest-pose projection through CameraPortrait and only when that projection passes a plausibility check, otherwise INFO asking to measure on a render), framing, empty headroom and preview aspect by visual review on a tall-aspect render side by side with a stock portrait at the same aspect; the head reaches the top edge like stock portraits, with no large empty top corners Also check the face focal point: in the tall frame the face focal point (eyes, or the maw/main facial feature for eyeless creatures) sits at about 0.40-0.45 of the frame height, measured on the render."
+    },
+    "GEN-PORTRAIT-09": {
+      "manual": "portrait bone/vertex/file-size budget vs stock reference (docs/knowledge/sc2-portrait-models.md); warned by standalone tools/sc2model/portrait_check.py and tracked with check_size_budget.py"
+    },
+    "GEN-PORTRAIT-10": {
+      "manual": "setup of every test map, including portrait, model, animation, unit and ability test maps (loading/minimap preview, no auto-select, one change per unit, no known-broken variants, big visible labels); manual review against docs/knowledge/sc2-portrait-models.md"
+    },
+    "GEN-PORTRAIT-11": {
+      "manual": "comparison images for custom portraits, icons, wireframes and all other UI art show real stock reference (reference only, never embedded) in a consistent stock style, with honest self-review; manual review against docs/knowledge/sc2-portrait-models.md"
+    },
+    "GEN-PORTRAIT-12": {
+      "manual": "portrait teeth anchored in a jaw/gum line, arranged in rows, brightness matching the mouth lighting; close-up mouth crop review in several idle frames against the stock reference, mouth defects named, verdict covers every visible facial feature (docs/knowledge/sc2-portrait-models.md); manual review"
+    },
+    "GEN-PORTRAIT-13": {
+      "manual": "technical fix passes keep the accepted portrait look and apply only the technical fixes; before delivery compare against the original user reference AND the last accepted version (not only the stock reference) and name any regression (framing, background, mouth, skin colour/material) in the verdict (docs/knowledge/sc2-portrait-models.md); manual review"
+    },
+    "GEN-FEASIBILITY-01": {
+      "manual": "idea feasibility briefing before building: when the user proposes an idea or approach, tell them what the game and editor can and cannot do (hard limits, what works, partial options with trade-offs, realistic alternatives) and let them choose (docs/rules/general.md, idea feasibility briefing); manual because it is a conversation step before building"
+    },
+    "GEN-MOD-18": {
+      "manual": "checked by tools/checks/check_mod.py (GEN-MOD-18: CSound parents resolve to a mod or stock CSound; What, Yes and Attack as parents always FAIL; other unknown parents FAIL with --stock-data and WARN without it, custom unit actor SoundArray/DeathArray sound links resolve, referenced sound files exist with exact path case); a mod is not a map, so it is not a registered map check; its fixtures run in tools/selftest_mod.py, called by tools/selftest.py. Whether a unit should speak, and whether its test map carries the voice, are reviewed by hand with the pre-build and pre-delivery checklists"
+    },
+    "GEN-RESEARCH-01": {
+      "manual": "research before building an unfamiliar aspect: before working in an area not done before, research how it is done correctly (stock game files and data, editor and format docs, community references, concrete values), design an own comparison against the reference, write the findings as rules and checks before or while building, then build and state what is still untested (docs/rules/general.md, research before building an unfamiliar aspect); manual because it is a process step before building"
+    },
+    "GEN-PORTRAIT-14": {
+      "manual": "rebuilt assets re-apply and verify every previously accepted fix: when a portrait, model, or other asset is rebuilt from a raw or earlier source, diff the new build field by field against the last accepted version (cameras, bones and orientation, sequences and loop flags, materials, team colour) and restore lost fixes before delivery; manual review because it compares against an earlier project version that is not part of the repository, supported by tools/sc2model/portrait_check.py for portrait models"
+    },
+    "GEN-PORTRAIT-15": {
+      "manual": "non-zero SEQS bounding spheres on portrait models (radius > 0 and min != max); checked in portrait mode by standalone tools/sc2model/portrait_check.py (FAIL) (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-16": {
+      "manual": "portrait REGN bone_lookup_count should not exceed 40 (split the region); warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-17": {
+      "manual": "textured layer_emis1 must have valid, unique, non-zero AnimationReferenceHeader.id values, and on m3 version >= 29 is a known portrait crash pattern (prefer a diffuse/unlit layer); checked in portrait mode by standalone tools/sc2model/portrait_check.py (FAIL on 0/duplicate ids, WARN on v29+) (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-18": {
+      "manual": "empty diffuse bitmaps in used portrait materials should be stored as an empty-string ref (entries = 1), not entries = 0, and textured layers on m3 version >= 29 should not have uv_triplanar_scale (0, 0, 0); warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-19": {
+      "manual": "camera bones with animated flag 0x200 or valid loc/rot/scale AnimRef flags (0x6) must have matching STC tracks; warned in portrait mode by standalone tools/sc2model/portrait_check.py (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-20": {
+      "manual": "portrait rest-pose vertices outside CameraPortrait [near, far] or behind it (> 10%) and portrait .dds textures larger than 1024x1024 or totalling more than 4 MB; warned in portrait mode by standalone tools/sc2model/portrait_check.py (missing textures skipped silently) (selftest: tools/selftest_portrait.py)"
+    },
+    "GEN-PORTRAIT-21": {
+      "manual": "Portrait normal maps need readable macro forms: large shapes (brow ridges, cheek plates, jaw, scales, scars) must read at portrait size, with a macro/micro detail ratio of at least 0.45 (stock Hydralisk portrait about 0.57). The detail must be isotropic, not stretched, and not flat noise without large forms. Manual review: compare the normal map and a render with the stock portrait; no automatic check (measuring the ratio needs the texture and a render)."
+    },
+    "GEN-PORTRAIT-22": {
+      "manual": "Wet organic skin uses an envi reflection layer plus an envi mask with Fresnel. Stock Hydralisk portrait: filled layer_envi (reflection), envi mask taken from the diffuse alpha, Fresnel exponent about 2.0, fresnel_min 0.1, fresnel max offset 0.9. Static check: portrait_check.py warns for each used opaque textured non-background, non-eye material without a filled layer_envi, without a filled layer_envi_mask, or whose envi mask and envi layer both have fresnel_type 0; INFO when the envi mask does not use the alpha channel."
+    },
+    "GEN-PORTRAIT-23": {
+      "manual": "Portrait material flag bits: 0x4 = unfogged, 0x8 = two_sided, 0x10 = unshaded. Stock Hydralisk portrait body material uses 0x4 (unfogged). Set these deliberately; an unshaded (0x10) body loses lighting and looks flat. Static check: portrait_check.py emits INFO listing unshaded non-background materials so the author confirms it is intended."
+    },
+    "GEN-PORTRAIT-24": {
+      "manual": "This rule applies only if the creature design or reference actually has eyes. Never add eyes or other anatomy the reference lacks just to match a stock portrait. If the design has glowing eyes, they are an additive (blend_mode 2) emissive layer, not an opaque dark bitmap. Stock Hydralisk portrait eyes: blend_mode 2, layer_emis1 with an emissive colour and no diffuse bitmap. Static check: portrait_check.py warns for a used material whose name contains 'eye' that is not additive and is not an opaque material with a textured emissive layer (opaque eyes with a textured emissive layer, as in another stock portrait, are accepted)."
+    },
+    "GEN-PORTRAIT-25": {
+      "manual": "Spend triangles and texture UV space on the head/bust, the focus of the portrait: the focus area should fill more than 80% of the UV space, and the head should hold most of the triangles. A portrait whose head is a small share of the triangles or of the UV space looks soft and low-detail in the zoomed face view. Manual review with a UV layout and triangle counts per region; no automatic check (the checker cannot tell which regions are the head)."
+    },
+    "GEN-PORTRAIT-26": {
+      "manual": "Avoid baked internal lights that flatten the portrait into one hue. Stock portraits use 0 internal LITE lights and a varied palette (for example dark chitin, warm bone, orange eyes). Static check: portrait_check.py warns when a portrait defines internal LITE lights (GEN-PORTRAIT-04 also warns); the palette variety is a visual review against the stock portrait."
+    },
+    "GEN-PORTRAIT-27": {
+      "manual": "Idle (Stand) loops last 3-6 s with clearly visible motion, not about 2 s with only 2-4 degrees of motion. Static check: portrait_check.py warns when a Stand sequence is shorter than 3 s and emits INFO when it is longer than 6 s; the amount of visible motion is a visual review of the preview video."
+    },
+    "GEN-PORTRAIT-28": {
+      "manual": "Engine limits for portrait looks: the StarCraft II portrait shader is Blinn-Phong style, with no PBR materials and no subsurface scattering. A realistic HDR look depends on the in-game lighting and environment reflection, so judge portrait materials in the game or in a render that matches it, and do not promise PBR or subsurface effects. Manual note; explain these limits before building a portrait look."
+    },
+    "GEN-PORTRAIT-29": {
+      "manual": "Reference before stock lessons: before applying any stock-derived look lesson (for example eye glow, eye line in framing, or other features taken from a stock portrait), check the creature's own reference or design. Stock lessons adapt to the design; they never add, remove or reshape anatomy against it. A creature whose design has no eyes gets no eyes and no eye glow. Manual review."
+    },
+    "GEN-PORTRAIT-30": {
+      "manual": "Flipbook/video portrait talk animations: the engine cuts a portrait's talk animation when the voice sound ends (observed in game). Build one talk sequence per voice line, with unique sequence names (Talk, Talk B, Talk C, ...); numbered names such as \"Talk 01\" are random variants of the same animation, not separate per-line animations. Each sequence is at most the sound length minus 0.1 s, ends on the idle frame, and has its mouth openings aligned to the audio peaks. Wire each line's SoundData asset via FacialAnim/PortraitAnim to its own sequence. Static check: portrait_check.py --sound-data <SoundData.xml, unpacked folder or map/mod archive> warns when a named sequence is longer than its sound minus 0.1 s (selftest: tools/selftest_portrait.py). Per-line talk sequences are not yet confirmed in game."
+    },
+    "GEN-PORTRAIT-31": {
+      "manual": "Flipbook/video portrait talk endings: portrait sequences must loop, so in the gap between the sequence end and the sound end the first frames of the sequence play again. Start talk sequences with idle-like frames, and never let a closing frame go past the idle pose (for example a jaw or mandibles pinched tighter than idle), because the following idle frame then reads as a brief reopening. Measure the relevant spread (mouth, jaw or mandible opening) per frame through the ending and the wrap into the first frames, and replace over-closed frames with real source frames at idle width. Manual review of per-frame measurements and the preview."
+    },
+    "GEN-PORTRAIT-32": {
+      "manual": "Flipbook/video portrait lip sync is measured, not assumed: after building or retiming a talk sequence, cross-correlate the per-frame mouth-open curve with the audio RMS envelope (about 10 ms steps) and check discrete events (bites, roar onsets) against audio onsets. Target residual 40 ms or less. Shift only by the measured offset when fixing a late or early line. If the source video is in sync with its own audio, keep the source timing 1:1. Manual review."
+    },
+    "GEN-PORTRAIT-33": {
+      "manual": "Flipbook/video portrait: no cross-clip splices inside one talk line. Splicing frames from a different clip mid-line causes a head-pose jump and breaks the sync with the audio; use the source clip's own continuation, even if it costs extra atlas cells. Manual checklist item (source clip per frame, frame-to-frame visual distance spikes)."
+    },
+    "GEN-AI-01": {
+      "checks": [
+        "ai_economy"
+      ],
+      "partial": "Log every gas construction order with time, player, current mineral workers, total workers and stored minerals; flag any first gas order below the threshold. Static script review: every gas-construction branch depends on mineral worker counts. ai_economy finds recognized AI economy functions that build gas without a worker-count condition."
+    },
+    "GEN-AI-02": {
+      "manual": "At each additional gas construction order, check the logged occupancy of all existing gas buildings with gas remaining. Each must have at least 2 workers, or the log must state an explicit exception reason."
+    },
+    "GEN-AI-03": {
+      "manual": "No completed gas building with gas remaining has 0 workers for more than 15 seconds while the team has at least 6 mineral workers and the base is safe; no gas building exceeds 3 assigned workers across the team. Check the per-building occupancy and remaining gas in the log."
+    },
+    "GEN-AI-04": {
+      "checks": [
+        "ai_economy"
+      ],
+      "partial": "In each minute's log, the total number of workers equals the sum of mutually exclusive activity categories. Flag an AI that has more than one worker idle for longer than 10 seconds in two consecutive minutes. ai_economy finds recognized transfers of busy workers to gas without a ratio rule. Manual script review and a logged test confirm that a reassigned worker carrying resources first returns its cargo to a nearby drop-off before starting the queued gather order."
+    },
+    "GEN-AI-05": {
+      "checks": [
+        "ai_unit_permissions"
+      ],
+      "partial": "The check simulates recognized faction permission tables, unrolled faction restrictions and removal lists. Worker recovery and other permission schemes need a logged game."
+    },
+    "GEN-AI-06": {
+      "manual": "Static script review confirms that the attack routine stores wave state and returns to regrouping or retargeting. In the log, every launched wave has a unique id and eventually exactly one outcome, or a final state when the game ends."
+    },
+    "GEN-AI-07": {
+      "checks": [
+        "ai_defense_readiness"
+      ],
+      "partial": "The check warns when a recognized attack routine decides readiness from a raw unit count without a strength measure. Repeated launches and timeouts are measured in the log."
+    },
+    "GEN-AI-08": {
+      "manual": "Log every retarget with wave id, time, target and reason. Wave units are not idle in enemy territory for more than 10 seconds while known targets remain."
+    },
+    "GEN-AI-09": {
+      "checks": [
+        "ai_defense_readiness"
+      ],
+      "partial": "The check fails when a recognized defense branch uses an unfiltered unit group and returns from the update, unless the design note documents AI_DEFENSE_OK. The response to harmless units is verified in a runtime test."
+    },
+    "GEN-AI-10": {
+      "manual": "Log the weakened flag, its reason and the time it became true. An attack or reinforcement starts within 30 seconds if the forces exist."
+    },
+    "GEN-AI-11": {
+      "manual": "Flag any AI whose combat units remain idle at staging for more than 90 seconds while known enemy positions exist and its army meets the minimum force, unless it is defending against a real threat."
+    },
+    "GEN-AI-12": {
+      "manual": "Fill the intelligence memory with minor structures in a test and confirm that a newly discovered hall is still remembered. With the whole map explored and no enemy known, the AI still chooses a patrol or search target."
+    },
+    "GEN-AI-13": {
+      "checks": [
+        "ai_economy"
+      ],
+      "partial": "Static review of every possible AI team composition confirms at least one detector that the team is allowed to produce and whose prerequisites it can build. In a runtime log, a mobile detector exists within 120 seconds after the team reaches the required technology. ai_economy warns when a recognized scripted AI reaches no detector and hidden enemies are present."
+    },
+    "GEN-AI-14": {
+      "checks": [
+        "ai_economy"
+      ],
+      "partial": "In a runtime test with a hidden enemy attacking, a detector reaches the location or static detection covers it within 60 seconds. Log the suspicion, the evidence and the time from suspicion to detection. ai_economy warns when a recognized scripted AI reaches no detector and hidden enemies are present."
+    },
+    "GEN-AI-15": {
+      "manual": "Log the number of detectors per AI player and team every minute, and the detector count of every wave. At least 90% of waves launched after the team owns a mobile detector include one. A team without any detector may launch, but the missing detector must be logged."
+    },
+    "GEN-AI-16": {
+      "checks": [
+        "ai_logging"
+      ],
+      "partial": "The check finds recognized fixed limits on snapshot logging. The presence and correctness of all logged fields, including the final record, are verified from a logged game."
+    },
+    "GEN-AI-17": {
+      "manual": "Every wave start has a matching end or final-state record; every build order has a timestamp and a result. Repeated status events are logged only on change. Overflow counters remain zero or are reported."
+    },
+    "GEN-AI-18": {
+      "manual": "Loading two consecutive games produces no leftover keys from the first. Metadata identifies every AI player, and a deliberately rejected AI order increases the failed-order counter."
+    },
+    "GEN-AI-19": {
+      "manual": "Before delivery, evaluate at least one complete logged game against GEN-AI-01 to GEN-AI-18 and report which checks ran in game and which were static only. If no in-game test was possible, state that the AI is untested in game."
+    },
+    "GEN-AI-20": {
+      "checks": [
+        "ai_wave_terminal"
+      ],
+      "partial": "The check finds recognized attack flags that permanently disable later waves. Repeated waves, retargeting and finishing weakened enemies are verified in a runtime test."
+    },
+    "GEN-AI-21": {
+      "checks": [
+        "ai_caster_abilities"
+      ],
+      "partial": "The check compares active abilities of custom units named in the script with autocast data and script references. It cannot prove that a cast happens in game."
+    },
+    "GEN-AI-22": {
+      "checks": [
+        "ai_periodic_budget"
+      ],
+      "partial": "The check finds recognized frequent periodic triggers that reach unbounded whole-map unit groups. Staggering and actual performance are checked by review and in a stress test."
+    },
+    "GEN-AI-23": {
+      "checks": [
+        "ai_decision_log"
+      ],
+      "partial": "The check warns about missing decision reason codes and fails on recognized event logs that discard events. Completeness of every decision record is verified from a logged game."
+    },
+    "GEN-AI-25": {
+      "checks": [
+        "ai_expansion_placement"
+      ],
+      "partial": "The check follows recognized Galaxy data flow from a single resource to a town-hall build or creation order. Occupancy, fallback, caching and logging are verified by review and in a logged game; tools/scan_expansion_spots.py checks terrain and resource geometry offline."
+    },
+    "GEN-AI-26": {
+      "checks": [
+        "ai_attack_liveness"
+      ],
+      "partial": "The check reads recognized AI attack cycles in Galaxy scripts for gathering and defense timeouts, superiority and supply-cap launches, retargeting, local-only retreat comparisons and decision logs. Repeated retreat loops and actual movement are verified in a logged game."
+    },
+    "GEN-AI-27": {
+      "checks": [
+        "ai_research"
+      ],
+      "partial": "The check follows recognized AI functions and literal or table-based research and production commands. Whether research completes in game, technology requirements and coordination between teammates are verified by review and in a logged game."
+    },
+    "GEN-TEST-01": {
+      "manual": "Blocking manual delivery item: the reviewer confirms that every mod or map build ships an in-game unit test map that asserts the built unit data, weapons, abilities and AI behaviour and logs PASS/FAIL to a bank. The reviewer also confirms numeric catalog comparisons with an epsilon, harvesting started at t=0 in timed tests, and asynchronous side effects checked in a later phase. Size tests must also cover footprint and placement size, and custom attacking units need a force-attack-on-own-unit test. Every custom morph and build is tested in game for an existing visible unit actor, and custom supply displays are compared with the stock UI. After every custom building morph or upgrade, the tests assert that the previous building's production, research and tech unlocks still work."
+    },
+    "GEN-TEST-02": {
+      "manual": "Blocking manual delivery item: the reviewer compares every assertion, including earlier automated tests, with the current design decisions and removes assertions of superseded states."
+    },
+    "GEN-WORKER-01": {
+      "manual": "Blocking manual delivery item: custom workers carrying resources return them when right-clicking a drop-off, also when not gathering automatically; verified by a script and data review and an in-game unit test."
+    },
+    "GEN-GALAXY-01": {
+      "manual": "Blocking manual delivery item: build scripts embed Galaxy code through raw strings or files, and the reviewer checks the build script and the generated script for broken string literals. This includes generated build scripts."
+    },
+    "GEN-GALAXY-02": {
+      "manual": "Blocking manual delivery item: every verifier runs a strict Galaxy compile check and cross-checks the unit, actor, player and playable bounds of every UnitCreate call. Both the library and the embedded MapScript are compiled separately with strict plaxtony."
+    },
+    "GEN-PROOF-01": {
+      "manual": "Blocking manual delivery item: the reviewer confirms that every data fact in the delivery report was read from the exact delivered build file."
+    },
+    "GEN-WARN-01": {
+      "manual": "Blocking manual delivery item: every WARN is fixed or listed with a specific reason in the self-review and the delivery report."
+    },
+    "GEN-PORTRAIT-34": {
+      "manual": "Blocking manual delivery item: each added detail is viewed at in-game portrait size and compared with the reference design to exclude fake anatomy."
+    },
+    "GEN-PORTRAIT-35": {
+      "manual": "Blocking manual delivery item: every portrait delivery report states the storage of the model plus its textures, measured from the delivered files."
+    },
+    "GEN-ALT-01": {
+      "manual": "Blocking manual delivery item: an alternative requested by the user is delivered alongside the unchanged approved version, and both remain available."
+    },
+    "GEN-SIZE-01": {
+      "checks": [
+        "restored_stock_size"
+      ],
+      "partial": "The check verifies Footprint and PlacementFootprint of units declared restored to stock size. Model scale and the radii are compared manually with the stock values."
+    },
+    "GEN-FORCE-01": {
+      "checks": [
+        "force_attack_filters"
+      ],
+      "partial": "The check warns about custom weapons whose own or locally inherited TargetFilters exclude friendly targets; the in-game test verifies the actual force attack."
+    },
+    "GEN-BUFF-01": {
+      "checks": [
+        "behavior_display"
+      ]
+    },
+    "GEN-SUPPLY-01": {
+      "checks": [
+        "supply_display_cap"
+      ],
+      "partial": "The check follows supplied supply in Galaxy scripts to recognized UI functions. Other resource values and unusual script data flows are compared manually with the stock UI."
+    },
+    "GEN-MORPH-01": {
+      "checks": [
+        "morph_actor_creation"
+      ],
+      "partial": "An unknown source unit or an unknown actor condition gives a warning; a clear miss fails. In-game unit tests assert that the actor exists after every custom morph and build."
+    },
+    "GEN-MORPH-02": {
+      "checks": [
+        "morph_keeps_unlocks"
+      ],
+      "partial": "The check reads catalog data for building morphs. Scripted replacements and queued production during a morph are reviewed manually. In-game unit tests assert that the old unlocks still work after the morph."
+    },
+    "GEN-TEST-03": {
+      "manual": "Blocking build gate: tools/checks/check_unittest_coverage.py compares the mod catalogs with the unit test scripts and fails the build on any untested id without a reasoned allowlist entry; selftest in tools/selftest_unittest_coverage.py."
+    },
+    "GEN-TEST-04": {
+      "manual": "Blocking manual delivery item: the unit test map is an isolated arena without melee start, AI opponents, victory or defeat, and it never ends by itself."
+    },
+    "GEN-TEST-05": {
+      "manual": "Blocking manual delivery item: isolated checks measure every custom unit, building, morph, weapon, ability, upgrade, behaviour and shared mechanic, and conditional mechanics in both states; GEN-TEST-10 defines their parallel execution."
+    },
+    "GEN-TEST-06": {
+      "manual": "Blocking manual delivery item: every result compares a measured value with the current expected-values table; full values are logged to log and bank, while the screen shows a compact live HUD, final summary and chat commands (GEN-TEST-09); no hardcoded PASS."
+    },
+    "GEN-TEST-07": {
+      "manual": "Blocking manual delivery item: no opaque observer autotest maps are shipped; AI behaviour is captured through the main map's normal game logs."
+    },
+    "GEN-TEST-08": {
+      "manual": "Blocking manual delivery item: custom burrowed forms and FX attachments have actors that are actually created; unit_actor_wiring on the embedding test map and the mod checks are run, and the in-game test asserts visibility."
+    },
+    "GEN-TEST-09": {
+      "checks": [
+        "unittest_display"
+      ],
+      "partial": "The check reads Galaxy scripts of unit test maps for overlapping dialogs, titles and labels, per-check message output, full measurement text on screen, long lines and unbounded accumulation. Dynamic layouts and relative positions may be unresolved. Contrast, font size and the rendered layout are verified with a screenshot or a layout description in the design note."
+    },
+    "GEN-TEST-10": {
+      "checks": [
+        "unittest_parallel"
+      ],
+      "partial": "The check reads Galaxy scripts of unit test maps to verify parallel cell scheduling (independent triggers or a multi-cell loop, up to 6 cells), per-cell state arrays, per-cell regions and the absence of RegionEntireMap() unit-group scans or clears. Player-wide state batching, spatial interference and in-game runtime are still verified by review and in-game runs."
+    },
+    "GEN-LOG-01": {
+      "manual": "Blocking manual delivery item: maps with logging detect rejected orders, failed spawns, and morphs or research that do not start, and write the reason and location into the same bank log; engine errors are checked with the Editor Trigger Debugger and the per-launch ScriptError.txt and Alerts.txt files, analyzed together with the bank log."
+    },
+    "GEN-UPGRADE-01": {
+      "checks": [
+        "upgrade_icons"
+      ],
+      "partial": "The check compares weapon and armor icons with the upgrade line expected from race, attributes, plane and weapon melee option. Custom races and unusual hybrid units need a documented exception or manual review."
+    },
+    "GEN-UI-02": {
+      "checks": [
+        "command_card_layout"
+      ],
+      "partial": "The check reads command cards, literal script restrictions, Show requirements and declared per-player availability. Dynamic availability must be declared; tech order without declared tiers and the in-game view are reviewed manually. Custom production and construction cards must also form a balanced block over the first two rows."
+    },
+    "GEN-MORPH-03": {
+      "manual": "Blocking manual review: every building morph shows a cocoon or morph animation during the morph, and completion and cancellation are checked."
+    },
+    "GEN-COMPOSE-10": {
+      "manual": "Blocking manual review: a side-by-side preview shows the variant, its stock namesake and its siblings; the variant keeps the namesake silhouette and siblings are distinguishable."
+    },
+    "GEN-AI-24": {
+      "manual": "Script review and analysis of a logged game: flag any AI base above ideal mineral or gas worker counts for more than about 60 seconds."
+    },
+    "GEN-AI-28": {
+      "checks": [
+        "ai_timed_life_attack"
+      ],
+      "partial": "Static check ai_timed_life_attack fails when map or mod data defines a timed-life combat unit that a custom AI can spawn and the AI script has no recognized behaviour check or unit-type selection connected to an attack order. Exclusion from waves, rallies and defense, target choice and re-ordering idle units are confirmed by script review and a logged game."
+    },
+    "MIS-TEAM-02": {
+      "manual": "Blocking manual review: allied players can push each other in both directions; an in-game test confirms idle allied units make way and units with conflicting orders are preserved."
+    },
+    "GEN-UI-03": {
+      "checks": [
+        "command_card_layout"
+      ],
+      "partial": "The check reads command cards and behaviours attached to units. Hidden passives without an icon or marker must be declared; script-applied behaviours and removal of timed effects in game are reviewed manually. Jump, timed-life, hidden periodic behaviours and custom upgrades are detected; other scripted traits must be declared."
+    },
+    "GEN-UI-04": {
+      "checks": [
+        "command_card_layout"
+      ],
+      "partial": "The check follows behaviours attached to custom units to custom damage effects. Script-applied damage and the displayed range, period and tooltip are reviewed manually."
+    },
+    "GEN-MISSILE-01": {
+      "checks": [
+        "missile_data"
+      ],
+      "partial": "The check verifies projectile catalog links and inherited defaults. Whether the projectile is visibly drawn is verified in the in-game unit test."
+    },
+    "GEN-CLONE-01": {
+      "checks": [
+        "inherited_ability_requirements"
+      ],
+      "partial": "The check warns about inherited requirements tied to a caster unit form or behaviour. Other inherited requirements and validators need review, and the unit test casts the ability."
+    },
+    "GEN-RANGE-01": {
+      "checks": [
+        "range_indicators"
+      ]
+    },
+    "GEN-COMPOSE-11": {
+      "manual": "compare the placement ghost with the finished composed building in game; geometry of imported merged models needs visual review"
+    },
+    "GEN-MODEL-BURROW-01": {
+      "checks": [
+        "imported_unit_models"
+      ],
+      "partial": "The main map and mod checks warn about fully hidden or mostly exposed burrow poses of imported models when m3studio is installed. Fragments, footprint and continuity need visual review."
+    },
+    "GEN-MODEL-SYMMETRY-01": {
+      "checks": [
+        "imported_unit_models"
+      ],
+      "partial": "The main map and mod checks warn about asymmetric mirrored bone pairs in imported models when m3studio is installed. Front and top-down renders are reviewed; exceptions are recorded in the design note."
+    },
+    "GEN-ASSET-01": {
+      "checks": [
+        "custom_unit_assets"
+      ],
+      "partial": "The check verifies that custom units and buildings ship their own icons, wireframes, portraits, sounds and strings. Visual style, animation quality and sound quality are reviewed manually against stock assets."
+    },
+    "GEN-RENDER-01": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/render_sanity.py rejects near-black, empty and unreadable preview frames and videos; the author still inspects the images."
+    },
+    "GEN-ICON-FACING-01": {
+      "manual": "Blocking manual visual review: compare every custom icon and wireframe side by side with stock images, which face right, and record the verdict."
+    },
+    "GEN-GALAXY-03": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/check_combined_galaxy.py applies all patches to a copy and strictly compiles every resulting Galaxy script before the build."
+    },
+    "GEN-AI-SIM-01": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/ai_attack_timeline.py evaluates an offline simulation tied to the current scripts; the in-game test remains required."
+    },
+    "GEN-VERSION-01": {
+      "manual": "Blocking comparison before delivery: run tools/checks/checks_visual_preservation.py version PREVIOUS NEW --decided decided.json. The previous delivered version is not stored inside the current map. Selftest: tools/selftest_visual_preservation.py"
+    },
+    "GEN-MORPH-04": {
+      "checks": [
+        "morph_actor_cleanup"
+      ],
+      "partial": "Checks local actor data. Inherited stock events and scripted actor changes need manual review; the resulting model is checked in game immediately after the morph."
+    },
+    "GEN-MODEL-MERGE-01": {
+      "checks": [
+        "merged_model_skeleton"
+      ],
+      "partial": "Automatic map and mod checks cover merged models recorded in StarSkillForge/merged_models.json; every merged model is also compared with the standalone merged command and a side-by-side idle render."
+    },
+    "GEN-MORPH-05": {
+      "checks": [
+        "morph_attachment_cleanup"
+      ],
+      "partial": "Checks local custom and overridden morph data together with derived stock morph events. Scripted actor changes and morphs that appear to share one actor need manual review; every morph is tested in game."
+    },
+    "GEN-COMPOSE-12": {
+      "checks": [
+        "attach_methods"
+      ],
+      "partial": "Checks attach query names against stock and project data, and checks launch and host queries against imported host models when those models and m3studio are available."
+    },
+    "GEN-COMPOSE-13": {
+      "checks": [
+        "attached_parts_on_mesh"
+      ],
+      "partial": "Measures ModelAddition host points against imported body meshes in Stand when m3studio is available. Stock host models and other animations need visual review."
+    },
+    "GEN-MORPH-06": {
+      "checks": [
+        "morph_return_buttons"
+      ],
+      "partial": "Merges command cards of custom units and checks reversible morph commands, ability presence and overlapping buttons. Commands granted dynamically by script need an in-game test."
+    },
+    "GEN-PORTRAIT-36": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/portrait_loop_check.py checks any MP4 regardless of origin: it measures the loop seam and compares both ends with the approved still; the author chooses a suitable loop construction method."
+    },
+    "GEN-PORTRAIT-37": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/portrait_loop_check.py measures motion and writes frame differences and a contact sheet; the author reports the measurements."
+    },
+    "GEN-PORTRAIT-38": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/portrait_loop_check.py detects and removes audio streams and flags colour changes; anatomy and a locked camera require manual review."
+    },
+    "GEN-PORTRAIT-39": {
+      "checks": [
+        "selftest"
+      ],
+      "partial": "tools/sc2model/portrait_loop_check.py detects clips with little pixel change; the author reviews which body parts move and offers a stronger-motion variant when needed."
+    },
+    "GEN-PORTRAIT-40": {
+      "manual": "Blocking manual planning step: offer the user the creation routes for the still image and the video separately, and record both chosen routes in the design note."
+    },
+    "MIS-SD-05": {
+      "checks": [
+        "story_opening",
+        "loading_screen"
+      ],
+      "partial": "Image fitness and mood are judged by eye in the self-review; source and chapter text are checked."
+    },
+    "MIS-SD-06": {
+      "checks": [
+        "story_opening"
+      ],
+      "partial": "Fade visibility in game still needs a playtest; order and wait timing are checked."
+    },
+    "MIS-TEST-01": {
+      "checks": [
+        "mission_test_run"
+      ],
+      "partial": "The check verifies the declared test map and purpose; running it in game is the playtest."
+    },
+    "MIS-OBJ-03": {
+      "checks": [
+        "objective_guard"
+      ],
+      "partial": "Static guard detection; the mission test run proves no premature end in game."
+    },
+    "MIS-BASE-02": {
+      "checks": [
+        "enemy_bases_preplaced"
+      ],
+      "partial": "Minimum presence is checked; challenge against the expected player force and whether objective defence covers the ground it can be attacked from (not anti-air only) are power-budget/editor judgements."
+    },
+    "GEN-DOOD-04": {
+      "checks": [
+        "place_readability"
+      ],
+      "partial": "Type variety, dominance and named places are checked; whether a place reads at a glance is the editor/top-down review."
+    },
+    "GEN-DOOD-05": {
+      "manual": "Whether an ambient animal species fits the world, tileset and habitat, and whether its group reads as living scenery instead of filler or combat strength, is a brief/self-review/editor judgement; catalog existence of the ids is covered by GEN-IDS-01/GEN-DOOD-01."
+    },
+    "MIS-CUSTOM-07": {
+      "checks": [
+        "custom_content"
+      ],
+      "partial": "catalog entry and pointer are checked; whether a custom unit fits the mission is design judgement"
+    }
   }
- }
 }
