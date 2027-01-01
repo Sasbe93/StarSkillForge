@@ -1,5 +1,5 @@
 """Main map and mod check that runs the unit-model animation checks on imported unit and building models."""
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -75,10 +75,41 @@ def exceptions_for(name, notes):
     return tuple(out)
 
 
+def texture_refs(data):
+    """Texture paths referenced inside an .m3 (material layers), as written."""
+    raw = data if isinstance(data, bytes) else data.encode('utf-8')
+    return sorted({m.decode('ascii', 'replace') for m in
+                   re.findall(rb'[A-Za-z0-9_./\\-]+\.(?:dds|tga)', raw, re.I)})
+
+def texture_findings(files, selected, notes=''):
+    """Imported-model texture references must resolve in the map archive.
+
+    Stock models reference textures with forward slashes
+    (Assets/Textures/<name>.dds); a backslash reference or a texture that is
+    not shipped in the archive renders untextured/team-colour in game.
+    A genuinely stock texture may be declared in the brief/notes as
+    STOCK_TEXTURE: <path> instead of shipping it.
+    """
+    shipped = {norm(n) for n in files}
+    declared = {norm(m.group(1)) for m in re.finditer(r'STOCK_TEXTURE:\s*(\S+)', notes or '')}
+    out = []
+    for name, data in selected:
+        for ref in texture_refs(data):
+            if '\\' in ref:
+                out.append(('FAIL', '%s %s: texture reference %r uses backslashes; stock models use forward-slash '
+                            'asset paths (Assets/Textures/<name>.dds) and a backslash reference renders untextured '
+                            'in game - fix the material layer path in the model' % (RULE, name, ref)))
+            elif norm(ref) not in shipped and norm(ref) not in declared:
+                out.append(('FAIL', '%s %s: referenced texture %r is not shipped in the map archive; ship it at '
+                            'exactly that path or declare a stock texture as STOCK_TEXTURE: %s in the brief'
+                            % (RULE, name, ref, ref)))
+    return out
+
 def check_files(files, notes=''):
     selected = unit_models(files)
     if not selected:
         return [('PASS', RULE + ' no imported unit or building models to check')]
+    tex = texture_findings(files, selected, notes)
     # The M3 file signature can be checked even when m3studio is not installed.
     invalid, readable = [], []
     for name, data in selected:
@@ -89,14 +120,14 @@ def check_files(files, notes=''):
             invalid.append(('FAIL', '%s %s: cannot read model: missing M3 file signature; export the model again' % (RULE, name)))
     if invalid:
         if not readable:
-            return invalid
+            return tex + invalid
         selected = readable
     studio = C.find_m3studio()
     if not studio:
-        return invalid + [('WARN', '%s %s: not checked because m3studio io_m3.py was not found; set M3STUDIO_DIR and rerun, '
+        return tex + invalid + [('WARN', '%s %s: not checked because m3studio io_m3.py was not found; set M3STUDIO_DIR and rerun, '
                  'or run python3 tools/sc2model/portrait_check.py --unit on this file before delivery' % (RULE, n))
                 for n, _ in selected]
-    out = list(invalid)
+    out = tex + list(invalid)
     with tempfile.TemporaryDirectory(prefix='unit_models_') as tmp:
         groups = {}
         names = {}

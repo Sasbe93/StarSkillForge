@@ -29,6 +29,7 @@ The ten parts of an exportable agent and where they live in this repository:
 | `format/README.md` and the other files in `format/` | What the SC2 Editor expects in a map archive (components, terrain, objects, triggers, editor invisibility) |
 | [Loading screens](api.md#loading-screens-gen-loading-01) | Required loading image, title and tip for every map, including test maps (`GEN-LOADING-01` in `rules/general.md`, blocking check `loading_screen`) |
 | `custom-content-notes.md` | Custom units, abilities and models: partly implemented API and checks, planned parts (editor loading unverified) |
+| [`knowledge/stock-model-export.md`](knowledge/stock-model-export.md) | Exporting stock models without a game installation: CASC online storage from Blizzard's CDN, tools, steps, licence limits |
 | [`knowledge/blender-workflow.md`](knowledge/blender-workflow.md) | Blender quality standard: add-ons, headless viewing, textures, cameras, measurements, comparisons, videos, import and export |
 | [`knowledge/sc2-attack-sounds.md`](knowledge/sc2-attack-sounds.md) | Custom attack sounds (GEN-SOUND-01) and the stock calibration allowlist |
 | [`knowledge/tech-references/`](knowledge/tech-references/README.md) | Internal tech lists per tech set (ability -> unit -> research -> building) and the custom-race/faction internal-list rule |

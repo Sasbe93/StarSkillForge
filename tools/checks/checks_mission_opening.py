@@ -2,7 +2,7 @@
 (MIS-SD-05, MIS-SD-06, MIS-OBJ-03, MIS-BASE-02, GEN-DOOD-04, MIS-TEST-01). Static only; the mission
 test run itself is played in game."""
 import collections, math, os, re, subprocess, tempfile
-from checks import check, P, F, TOWNHALLS, WORKERS
+from checks import check, P, F, TOWNHALLS, WORKERS, galaxy_illegal_escapes
 
 STRUCTURES = {'SpawningPool','RoachWarren','HydraliskDen','EvolutionChamber','SpineCrawler','SporeCrawler',
               'CreepTumorBurrowed','Extractor','BanelingNest','InfestationPit','NydusNetwork','UltraliskCavern',
@@ -259,6 +259,9 @@ def mission_test_run(c):
         out.append(F('spoiler/MainRun setup does not run at map init before the difficulty dialog: anti-spoiler black cover and MainRun autostart must not depend on the difficulty pick (setup inside MissionStart = no spoiler protection and a dead-looking TestRun when the pick path never fires) (MIS-TEST-01)'))
     if 'vsf_StartWatchdog' not in script:
         out.append(F('no mission-start watchdog: objectives/cinematic/MainRun must start even if the difficulty pick/timeout path never fires (MIS-TEST-01)'))
+    for _ln, _esc in galaxy_illegal_escapes(script)[:4]:
+        out.append(F('TestRun MapScript.galaxy illegal escape sequence %s at line %d: script load fails in game, '
+                     'so no init/spoiler/MainRun; double backslashes in asset paths or use forward slashes (MIS-TEST-01)' % (_esc, _ln)))
     # The delivered TestRun script itself must Galaxy-compile (plaxtony), not
     # only the mission script: a compile error means no init, no spoiler, no
     # MainRun in game while every marker-string check stays green.

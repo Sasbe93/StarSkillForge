@@ -258,6 +258,23 @@ def main():
     with zipfile.ZipFile(zp, 'w') as z:
         z.writestr('Map.SC2Map', 'x'); z.writestr('Map_TestRun.SC2Map', 'x'); z.writestr('Map_UnitTest.SC2Map', 'x')
     cases.append(('zip with declared artifacts complete', D.verify_zip_contents(zp, ['Map.SC2Map'] + [fn for _, fn in arts]) == []))
+    # Galaxy illegal escapes (EDITOR-08): single-backslash asset path fails script load in game.
+    esc_bad = 'void vsf_X () { HelpPanelAddHint(g, t, t, "Assets' + chr(92) + 'Textures' + chr(92) + 'btn-x.dds"); }'
+    esc_good = 'void vsf_X () { HelpPanelAddHint(g, t, t, "Assets' + chr(92)*2 + 'Textures' + chr(92)*2 + 'btn-x.dds"); }'
+    cases.append(('galaxy illegal escape bad', len(K.galaxy_illegal_escapes(esc_bad)) == 2))
+    cases.append(('galaxy escaped path good', K.galaxy_illegal_escapes(esc_good) == []))
+    cases.append(('galaxy forward slash path good', K.galaxy_illegal_escapes('void vsf_X () { f("Assets/Textures/btn-x.dds"); }') == []))
+    cases.append(('galaxy escape in comment ignored', K.galaxy_illegal_escapes('// "Assets' + chr(92) + 'Textures"\nvoid vsf_X () {}') == []))
+    # Imported-model texture references: backslash or unshipped texture fails, shipped/declared passes.
+    import checks_unit_models as UM
+    m3 = b'43DM' + b' Assets' + chr(92).encode() + b'Textures' + chr(92).encode() + b'x-diffuse.dds '
+    sel = [('Assets/Units/Zerg/EchoSpire/EchoSpire.m3', m3)]
+    cases.append(('model texture backslash bad', any('backslashes' in m for s, m in UM.texture_findings({}, sel) if s == 'FAIL')))
+    m3f = b'43DM Assets/Textures/x-diffuse.dds '
+    self_ = [('Assets/Units/Zerg/EchoSpire/EchoSpire.m3', m3f)]
+    cases.append(('model texture unshipped bad', any('not shipped' in m for s, m in UM.texture_findings({}, self_) if s == 'FAIL')))
+    cases.append(('model texture shipped good', UM.texture_findings({'Assets/Textures/x-diffuse.dds': b'x'}, self_) == []))
+    cases.append(('model texture declared stock good', UM.texture_findings({}, self_, 'STOCK_TEXTURE: Assets/Textures/x-diffuse.dds') == []))
     bad = [n for n, ok in cases if not ok]
     for n, ok in cases: print(('PASS ' if ok else 'FAIL ') + n)
     print('selftest_mission_opening: %d FAIL of %d' % (len(bad), len(cases)))

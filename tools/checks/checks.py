@@ -131,8 +131,47 @@ def triggers_persist(c):
 def _ext(*parts):
     return os.path.join(ROOT, 'external', *parts)
 
+def galaxy_illegal_escapes(script):
+    """Illegal escape sequences in Galaxy string literals, as (line, escape).
+
+    Galaxy rejects e.g. "Assets\\Textures\\x.dds" (single backslashes) at script
+    load - the whole script fails, so no cinematic/objectives/test run - while
+    plaxtony type-checking passes it. Valid escapes: \\\\ \\" \\n \\t \\r.
+    Asset paths in Galaxy strings need doubled backslashes or forward slashes.
+    """
+    out = []
+    i, n, line = 0, len(script), 1
+    while i < n:
+        ch = script[i]
+        if ch == '\n':
+            line += 1; i += 1; continue
+        if script.startswith('//', i):
+            j = script.find('\n', i); i = n if j < 0 else j; continue
+        if script.startswith('/*', i):
+            j = script.find('*/', i + 2); seg = script[i:n if j < 0 else j + 2]
+            line += seg.count('\n'); i += len(seg); continue
+        if ch == '"':
+            i += 1
+            while i < n and script[i] != '"':
+                if script[i] == '\n':
+                    line += 1; i += 1; continue
+                if script[i] == '\\':
+                    esc = script[i + 1] if i + 1 < n else ''
+                    if esc not in '\\"ntr':
+                        out.append((line, '\\' + esc))
+                    i += 2; continue
+                i += 1
+            i += 1; continue
+        i += 1
+    return out
+
 @check('galaxy_script', ['EDITOR-08'], 'static')
 def galaxy_script(c):
+    bad_esc = galaxy_illegal_escapes(c.script)
+    if bad_esc:
+        return [F('Galaxy illegal escape sequence %s at MapScript.galaxy line %d: script load fails in game '
+                  '(no cinematic/objectives/test run); double the backslashes in asset paths or use forward slashes (EDITOR-08)'
+                  % (esc, ln)) for ln, esc in bad_esc[:6]]
     plax = os.environ.get('VSF_PLAXTONY') or _ext('plaxtony', 'node_modules', 'plaxtony')
     libs = os.environ.get('VSF_TRIGGERLIBS') or _ext('TriggerLibs')
     if not (os.path.isdir(plax) and os.path.isdir(libs)):
