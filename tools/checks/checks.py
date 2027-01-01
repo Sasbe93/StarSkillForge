@@ -1549,7 +1549,7 @@ def _refs():
     if _REFS is None: _REFS = json.load(open(os.path.join(ROOT, 'tools', 'lib', 'sc2forge', 'data', 'sc2_catalog_refs.json')))
     return _REFS
 CUSTOM_CATS = (('CUnit', 'units'), ('CAbil', 'abilities'), ('CEffect', 'effects'), ('CBehavior', 'behaviors'), ('CButton', 'buttons'),
-               ('CWeapon', 'weapons'), ('CActor', 'actors'), ('CModel', 'models'))
+               ('CWeapon', 'weapons'), ('CActor', 'actors'), ('CModel', 'models'), ('CMover', 'movers'))
 STANDARD_KEYS = set('MSHPA')   # Move, Stop, Hold Position, Patrol, Attack on row 0 of every unit card
 
 def morph_form_of(cat, u):
@@ -1623,13 +1623,19 @@ def custom_content(c):
     files_lower = {n.lower() for n in c.files}
     icon_ok = lambda p: p.lower() in set(R['icons']) or p.lower() in files_lower
     gs, hk = _strings(c, 'GameStrings.txt'), _strings(c, 'GameHotkeys.txt')
+    declared_ov = {(d.get('cls'), d.get('id')) for d in c.manifest.get('custom', []) if d.get('kind') == 'override'}
     for k, s in mine.items():
         for i in s:
+            if any(cls and cls.startswith(pre) and oid == i for cls, oid in declared_ov
+                   for pre, kk in CUSTOM_CATS if kk == k):
+                continue    # declared stock override (e.g. ProtossBuild slot, Probe card button)
             if i in stockset[k] and k != 'actors' or (k == 'actors' and i in stockset['actors'] and i not in mine['units']):
                 out.append(F('custom %s id %s collides with a stock id' % (k[:-1], i)))
     for k, s in mine.items():
         for i in s:
             par = cat[k][i].get('parent')
+            if par and k == 'movers' and par in ('MissileDefault', 'MissileGround', 'MissileAir'):
+                continue    # stock mover templates (core MoverData), not in the names-only refs
             if par and not have(k, par): out.append(F('%s %s: parent %s does not resolve' % (k[:-1], i, par)))
     # removed parent abilities (Blizzard arrays remove by slot): the slot must exist in the merged stock array of the
     # parent and hold the ability the build asked to remove (manifest custom[].removed_abilities)
@@ -1660,6 +1666,7 @@ def custom_content(c):
         if e is not None: return float(e.get('value', 0)) > 0
         return depth < 8 and bool(el.get('parent')) and has_energy(el.get('parent'), depth + 1)
     for u, el in cat['units'].items():
+        if ('CUnit', u) in declared_ov: continue    # declared stock override (builder card button)
         if el.get('parent') == 'MISSILE': continue    # projectile ammo unit, drawn by its missile actor
         if not actors_for.get(u) and morph_form_of(cat, u): continue    # a burrowed/morph form served by its base unit's actor
         if len(actors_for.get(u, [])) != 1: out.append(F('custom unit %s has %d unit actors (needs exactly one with unitName=%s)' % (u, len(actors_for.get(u, [])), u)))
@@ -1683,6 +1690,7 @@ def custom_content(c):
         dup = [k for k, n in keys.items() if k and n > 1]
         if dup: out.append(F('unit %s: custom buttons share hotkeys %s' % (u, dup)))
     for i, el in cat['abilities'].items():
+        if (el.tag, i) in declared_ov: continue    # declared stock override (build slot)
         if not gs.get('Abil/Name/' + i): out.append(F('custom ability %s has no Abil/Name string' % i))
         for e in el.iter('Effect'):
             if e.get('value') and not have('effects', e.get('value')): out.append(F('ability %s: effect %s does not resolve' % (i, e.get('value'))))
@@ -1726,6 +1734,7 @@ def custom_content(c):
     if c.kind == 'mission':
         purposes = _brief_multi(c, 'CUSTOM_PURPOSE')
         for u in mine['units']:
+            if ('CUnit', u) in declared_ov: continue
             if cat['units'][u].get('parent') == 'MISSILE': continue
             if morph_form_of(cat, u): continue
             # Mission purpose (MIS-CUSTOM-07): showcase-only custom content does not
@@ -1760,6 +1769,67 @@ def custom_content(c):
             out.append(F('custom ability %s has no visible/audible feedback: no actor listens to its effect %s; '
                          'add effect_fx (impact model + sound, behavior visual) so the cast is readable in game '
                          '(MIS-CUSTOM-07)' % (aid, effs[0])))
+    # Valid mover/projectile/damage chain (MIS-CUSTOM-07): the MISSILE template sets
+    # <Mover value="##id##"/>, so a custom ammo unit needs a CMoverMissile with its own
+    # id (stock StalkerWeapon unit + mover). Without it the game spams "attempting to
+    # launch with an invalid mover", no projectile flies and no damage lands.
+    for i, el in cat['effects'].items():
+        if el.tag != 'CEffectLaunchMissile':
+            continue
+        ammo = el.find('AmmoUnit'); ammo = ammo.get('value') if ammo is not None else None
+        imp = el.find('ImpactEffect'); imp = imp.get('value') if imp is not None else None
+        if not ammo or not have('units', ammo):
+            out.append(F('launch effect %s: AmmoUnit %s does not resolve (MIS-CUSTOM-07)' % (i, ammo)))
+        elif ammo in mine['units'] and ammo not in mine.get('movers', set()):
+            out.append(F('launch effect %s: ammo unit %s has no CMoverMissile with id %s - the MISSILE '
+                         'template sets Mover=##id##, so the game launches with an invalid mover, no '
+                         'projectile and no damage; use custom_missile_weapon (MIS-CUSTOM-07)' % (i, ammo, ammo)))
+        if imp and imp in mine['effects'] and cat['effects'][imp].tag != 'CEffectDamage':
+            out.append(F('launch effect %s: ImpactEffect %s is %s, not damage (MIS-CUSTOM-07)'
+                         % (i, imp, cat['effects'][imp].tag)))
+        if ammo and not any(a.tag == 'CActorMissile' and a.get('unitName') == ammo for a in cat['actors'].values()):
+            out.append(F('launch effect %s: no CActorMissile with unitName=%s, the projectile would be '
+                         'invisible (MIS-CUSTOM-07)' % (i, ammo)))
+    # Buildable custom structures (MIS-CUSTOM-07): declared buildable in the manifest
+    # means the builder build ability has an InfoArray slot for the unit, the builder
+    # command card has its button, and the unit carries a cost - else no worker can
+    # build it and the tech tree lies.
+    for d in c.manifest.get('custom', []):
+        b = d.get('buildable') if d.get('kind') == 'unit' else None
+        if not b:
+            continue
+        uid = d['id']
+        abil = cat['abilities'].get(b['build_ability'])
+        slot = None
+        if abil is not None:
+            slot = next((x for x in abil.findall('InfoArray') if x.get('index') == b['slot']), None)
+        if slot is None or slot.get('Unit') != uid:
+            out.append(F('buildable structure %s: %s has no InfoArray %s slot for it, no worker can '
+                         'build it (MIS-CUSTOM-07)' % (uid, b['build_ability'], b['slot'])))
+        builder = cat['units'].get(b['builder'])
+        cmd = '%s,%s' % (b['build_ability'], b['slot'])
+        if builder is None or not any(x.get('AbilCmd') == cmd for x in builder.iter('LayoutButtons')):
+            out.append(F('buildable structure %s: builder %s command card has no %s button '
+                         '(MIS-CUSTOM-07)' % (uid, b['builder'], cmd)))
+        uel = cat['units'].get(uid)
+        if uel is None or uel.find('CostResource') is None:
+            out.append(F('buildable structure %s has no CostResource cost (MIS-CUSTOM-07)' % uid))
+        if uid not in mine['buttons']:
+            out.append(F('buildable structure %s has no build button face %s (MIS-CUSTOM-07)' % (uid, uid)))
+    # Same-race quality comparison + animation role audit declarations (MIS-CUSTOM-07):
+    # every custom unit/structure of a known faction declares both in the brief; the
+    # delivery gate must not silently skip them.
+    if c.kind == 'mission':
+        for field in ('QUALITY_COMPARISON', 'ANIMATION_AUDIT'):
+            decl = ' '.join(_brief_multi(c, field))
+            for u in mine['units']:
+                if ('CUnit', u) in declared_ov: continue
+                if cat['units'][u].get('parent') == 'MISSILE' or morph_form_of(cat, u):
+                    continue
+                if u not in decl:
+                    out.append(F('custom unit %s has no %s declaration in the brief: compare it side by '
+                                 'side with same-race stock and audit animations by role before delivery '
+                                 '(MIS-CUSTOM-07)' % (u, field)))
     n = sum(len(v) for v in mine.values())
     return out or [P('%d custom catalog entries (%d units, %d abilities, %d models); every link, string, icon and hotkey resolves (static; editor loading unverified)'
                      % (n, len(mine['units']), len(mine['abilities']), len(mine['models'])))]

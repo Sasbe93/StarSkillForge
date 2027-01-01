@@ -33,7 +33,9 @@ def unit_actor_wiring(c):
         for on in el.findall('On'):
             m = re.match(r'Create (\w+)$', on.get('Send') or '')
             if m: creates.add(m.group(1))
+    _ov = {(d.get('cls'), d.get('id')) for d in c.manifest.get('custom', []) if d.get('kind') == 'override'}
     for u, uel in cat['units'].items():
+        if ('CUnit', u) in _ov: continue    # declared stock override (builder card button)
         if uel.get('parent') == 'MISSILE': continue    # projectile ammo unit
         if uel.find('Name') is None and uel.get('parent') in _facts()['units']:
             out.append(F('unit %s inherits its Name from %s (shows "%s" in game); set Name="Unit/Name/%s"' % (u, uel.get('parent'), uel.get('parent'), u)))
@@ -114,7 +116,9 @@ def ability_slots_unique(c):
     atk |= {i for i, el in cat['abilities'].items() if el.tag == 'CAbilAttack'}; mov |= {i for i, el in cat['abilities'].items() if el.tag == 'CAbilMove'}
     morph = {a for u in Fx['units'].values() for a in u.get('morph', [])}
     pre = c.manifest.get('prefix') or CU.PREFIX          # an embedded mod names its own prefix (e.g. XX_); its stock overrides are checked in custom_content
+    _ov = {(d.get('cls'), d.get('id')) for d in c.manifest.get('custom', []) if d.get('kind') == 'override'}
     for u, el in cat['units'].items():
+        if ('CUnit', u) in _ov: continue    # declared stock override with reason (build button)
         if not u.startswith(pre): out.append(F('map data edits the stock unit %s (morph and clone units of it change too)' % u)); continue
         par = el.get('parent'); lst = list(CU.abil_arrays().get(par, []) if par not in cat['units'] else [])
         for ab in el.findall('AbilArray'):

@@ -44,6 +44,22 @@ def main():
     if len(sys.argv) != 2: sys.exit(__doc__)
     mp = sys.argv[1]; name = os.path.basename(mp)[:-len('.SC2Map')]; d = os.path.dirname(os.path.abspath(mp))
     rows = run_all.run(mp)
+    # Custom-content checks are blocking and unavoidable (MIS-CUSTOM-07): if the map
+    # carries custom catalog data, every one of these checks must have run and be in
+    # the delivery report - a missing check is a FAIL, never a silent skip.
+    try:
+        _files = reader.read_map(mp).files
+        _custom = any(n.startswith('Base.SC2Data\\GameData\\') and n.endswith('.xml') for n in _files)
+    except Exception:
+        _custom = False
+    if _custom:
+        for req in ('custom_content', 'custom_unit_assets', 'imported_unit_models', 'unit_producible'):
+            if req not in {r.get('check') for r in rows}:
+                rows.append(dict(check=req, level='static', status='FAIL',
+                                 msg='required custom-content check %s did not run; delivery refused '
+                                     '(buildable/tech-tree, mover/projectile, wireframe, icon style, '
+                                     'material, animation and quality checks are blocking, MIS-CUSTOM-07)' % req,
+                                 rules=['MIS-CUSTOM-07']))
     if 'selfcontained_delivery' not in {r.get('check') for r in rows}:
         for st, msg in CSP.check(mp):
             rows.append(dict(check='selfcontained_delivery', level='structural', status=st, msg=msg, rules=['GEN-PKG-01']))

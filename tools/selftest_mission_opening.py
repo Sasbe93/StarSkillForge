@@ -251,6 +251,31 @@ def main():
         return c
     cases.append(('shared custom model bad', any('share the same model' in m for m in fails(K.custom_content, model_ctx('Colossus')))))
     cases.append(('distinct custom models good', not any('share the same model' in m for m in fails(K.custom_content, model_ctx('GreaterSpire')))))
+    # Mover chain + buildable + declarations (MIS-CUSTOM-07).
+    def chain_ctx(mover, build_slot=True, decl=True):
+        c = model_ctx('GreaterSpire')
+        gd = 'Base.SC2Data' + chr(92) + 'GameData' + chr(92)
+        c.files[gd+'UnitData.xml'] = b'<Catalog><CUnit id="VSF_A" parent="PhotonCannon"><CostResource index="Minerals" value="200"/></CUnit><CUnit id="VSF_B" parent="EvolutionChamber"/><CUnit id="VSF_BoltWeapon" parent="MISSILE"/><CUnit id="Probe"><CardLayouts index="1"><LayoutButtons Face="VSF_A" Type="AbilCmd" AbilCmd="ProtossBuild,Build9" Row="1" Column="2"/></CardLayouts></CUnit></Catalog>'
+        c.files[gd+'EffectData.xml'] = b'<Catalog><CEffectLaunchMissile id="VSF_BoltLaunch" parent="ParticleDisruptors"><AmmoUnit value="VSF_BoltWeapon"/><ImpactEffect value="VSF_BoltDamage"/></CEffectLaunchMissile><CEffectDamage id="VSF_BoltDamage"><Amount value="20"/></CEffectDamage></Catalog>'
+        c.files[gd+'ActorData.xml'] = b'<Catalog><CActorUnit id="VSF_A" unitName="VSF_A"><Model value="VSF_AModel"/></CActorUnit><CActorUnit id="VSF_B" unitName="VSF_B"><Model value="VSF_BModel"/></CActorUnit><CActorMissile id="VSF_BoltMissile" parent="GenericAttackMissile" unitName="VSF_BoltWeapon"><Model value="VSF_BoltWeapon"/></CActorMissile></Catalog>'
+        c.files[gd+'AbilData.xml'] = ('<Catalog><CAbilBuild id="ProtossBuild">%s</CAbilBuild></Catalog>' % ('<InfoArray index="Build9" Unit="VSF_A" Time="45"><Button DefaultButtonFace="VSF_A"/></InfoArray>' if build_slot else '')).encode()
+        c.files[gd+'ButtonData.xml'] = b'<Catalog><CButton id="VSF_A"><Icon value="Assets\\Textures\\btn-a.dds"/></CButton></Catalog>'
+        c.files['Assets\\Textures\\btn-a.dds'] = b'x'
+        if mover:
+            c.files[gd+'MoverData.xml'] = b'<Catalog><CMoverMissile id="VSF_BoltWeapon" parent="MissileDefault"/></Catalog>'
+        c.manifest['custom'] += [
+            {'kind':'unit','id':'VSF_A','model':'VSF_AModel','buildable':{'builder':'Probe','build_ability':'ProtossBuild','slot':'Build9','time':45}},
+            {'kind':'override','cls':'CAbilBuild','id':'ProtossBuild'},
+            {'kind':'override','cls':'CUnit','id':'Probe'}]
+        if decl:
+            base = c.text
+            c.text = lambda name: base(name) + 'QUALITY_COMPARISON: VSF_A vs PhotonCannon, VSF_B vs GreaterSpire\nANIMATION_AUDIT: VSF_A idle attack work n/a, VSF_B idle attack work n/a\n'
+        return c
+    cases.append(('missile weapon without mover bad', any('invalid mover' in m for m in fails(K.custom_content, chain_ctx(False)))))
+    cases.append(('missile weapon with mover good', not any('invalid mover' in m for m in fails(K.custom_content, chain_ctx(True)))))
+    cases.append(('buildable without build slot bad', any('no worker can' in m for m in fails(K.custom_content, chain_ctx(True, build_slot=False)))))
+    cases.append(('buildable complete good', not any('buildable structure' in m for m in fails(K.custom_content, chain_ctx(True)))))
+    cases.append(('quality/animation declaration missing bad', any('QUALITY_COMPARISON declaration' in m for m in fails(K.custom_content, chain_ctx(True, decl=False)))))
     # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).
     d = tempfile.mkdtemp()
     open(os.path.join(d, 'Design_Brief.md'), 'w').write(

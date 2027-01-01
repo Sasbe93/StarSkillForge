@@ -140,7 +140,7 @@ class Catalog:
     def custom_unit(self, uid, parent, name, *, actor_parent=None, model=None, portrait=None, fields=None, abilities=(),
                     remove_abilities=(), buttons=(), remove_buttons=(), heroic=False, role='', showcase='', description=None,
                     keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason='', actor_extra=(), weapons=None,
-                    icon=None, wireframe=None, group_icon=None, wireframe_shield=()):
+                    icon=None, wireframe=None, group_icon=None, wireframe_shield=(), buildable=None, cost=None, flags=None):
         """CUnit <uid> parented on a stock unit plus a working CActorUnit (docs/knowledge/sc2-data-editor-units.md).
 
         Identity: Name, Description and the Leader/Hotkey/Select/Subgroup aliases and ReviveType are set to <uid>.
@@ -222,6 +222,10 @@ class Catalog:
         body = ['<Name value="Unit/Name/%s"/>' % uid, '<Description value="Button/Tooltip/%s"/>' % uid]
         body += ['<%s value="%s"/>' % (k, uid) for k in ('LeaderAlias', 'HotkeyAlias', 'SelectAlias', 'SubgroupAlias', 'ReviveType')]
         body += ['<%s value=%s/>' % (k, qa(_num(v))) for k, v in f.items()]
+        for res, amt in (cost or {}).items():
+            body.append('<CostResource index=%s value=%s/>' % (qa(res), qa(_num(amt))))
+        for fl, val in (flags or {}).items():
+            body.append('<FlagArray index=%s value=%s/>' % (qa(fl), qa(_num(val))))
         if heroic: body.append('<Attributes index="Heroic" value="1"/>')
         body += ['<AbilArray index="%d" removed="1"/>' % i for i, _ in sorted(removed)]
         body += ['<AbilArray Link=%s/>' % qa(a) for a in abilities]
@@ -263,7 +267,30 @@ class Catalog:
             assert not re.search(r'<(Wireframe|GroupIcon|WireframeShield)\s+value=', x), \
                 'unit %s: %s uses the ignored value form; Wireframe/GroupIcon are structs, pass wireframe=/group_icon= to custom_unit' % (uid, x)
         self._unit_actor(uid, parent, apar, model, portrait, extra_events, actor_extra=asset_extra + list(actor_extra))
-        self.meta.append(dict(kind='unit', id=uid, parent=parent, model=model, role=role, showcase=showcase,
+        if buildable:
+            # Buildable custom structure (MIS-CUSTOM-07): the builder's build ability gets an
+            # InfoArray slot for this unit and the builder command card a button for it, as
+            # stock ProtossBuild/Probe do (empty slot Build9, submenu card PBl1 index 1).
+            # Without both, the structure exists in data but no worker can ever build it.
+            b = dict(builder='Probe', build_ability='ProtossBuild', slot='Build9', time=45,
+                     requirement=None, card_index=1, row=1, col=2, hotkey='R')
+            b.update(buildable)
+            assert icon, 'buildable unit %s needs icon= for its build button' % uid
+            self.custom_button(uid, icon, name,
+                               (description or role or name) + ' Build time %ss.' % _num(b['time']), b['hotkey'])
+            req = ' Requirements=%s' % qa(b['requirement']) if b['requirement'] else ''
+            self.override('CAbilBuild', b['build_ability'],
+                          'custom buildable structure %s in the %s build menu' % (uid, b['builder']),
+                          ['<InfoArray index=%s Unit=%s Time=%s>' % (qa(b['slot']), qa(uid), qa(_num(b['time']))),
+                           '    <Button DefaultButtonFace=%s%s/>' % (qa(uid), req), '</InfoArray>'])
+            self.override('CUnit', b['builder'],
+                          'build button for custom structure %s on the %s command card' % (uid, b['builder']),
+                          ['<CardLayouts index="%d">' % b['card_index'],
+                           '    <LayoutButtons Face=%s Type="AbilCmd" AbilCmd=%s Row="%d" Column="%d"/>'
+                           % (qa(uid), qa('%s,%s' % (b['build_ability'], b['slot'])), b['row'], b['col']),
+                           '</CardLayouts>'])
+            buildable = b
+        self.meta.append(dict(kind='unit', id=uid, parent=parent, model=model, role=role, showcase=showcase, buildable=buildable,
                               removed_abilities=[[i, a] for i, a in sorted(removed)], scale=sc, scale_reason=scale_reason,
                               scale_cue=scale_cue, actor_parent=apar, behaviors=list(behaviors), removed_behaviors=list(remove_behaviors),
                               stats=stats, power_reason=power_reason))   # stats: MIS-CUSTOM-05; power_reason: MIS-CUSTOM-06
@@ -503,7 +530,7 @@ class Catalog:
     def custom_missile_weapon(self, wid, parent_weapon, *, damage, ammo_unit, missile_model,
                               launch_effect_parent='ParticleDisruptors', launch_attach='Head',
                               launch_model=None, impact_model=None, launch_sound=None, impact_sound=None,
-                              range_=None, period=None):
+                              range_=None, period=None, target_filters=None):
         """A custom ranged weapon with a visible travelling projectile: damage
         effect, launch-missile effect, missile unit/model/actor and an attack
         action actor whose launch attach query names a point the custom model
@@ -513,6 +540,11 @@ class Catalog:
         self._add('CEffectLaunchMissile', launch, launch_effect_parent,
                   ['<AmmoUnit value=%s/>' % qa(ammo_unit), '<ImpactEffect value=%s/>' % qa(dmg)])
         self._add('CUnit', ammo_unit, 'MISSILE', [])
+        # The MISSILE template sets <Mover value="##id##"/>: the mover id must equal the
+        # ammo unit id, as stock StalkerWeapon (unit) + StalkerWeapon (CMoverMissile
+        # parent MissileDefault). Without this entry the game spams "attempting to
+        # launch with an invalid mover" and the projectile never flies or damages.
+        self._add('CMoverMissile', ammo_unit, 'MissileDefault', [])
         self._add('CModel', ammo_unit, missile_model, [])
         self._add('CActorMissile', wid + 'Missile', 'GenericAttackMissile',
                   ['<Model value=%s/>' % qa(ammo_unit)], attrs={'unitName': ammo_unit})
@@ -529,6 +561,7 @@ class Catalog:
         wbody = ['<Effect value=%s/>' % qa(launch), '<DisplayEffect value=%s/>' % qa(dmg)]
         if range_ is not None: wbody.append('<Range value=%s/>' % qa(_num(range_)))
         if period is not None: wbody.append('<Period value=%s/>' % qa(_num(period)))
+        if target_filters: wbody.append('<TargetFilters value=%s/>' % qa(target_filters))
         self._add('CWeaponLegacy', wid, parent_weapon, wbody)
         self.meta.append(dict(kind='weapon', id=wid, parent=parent_weapon, damage=damage,
                               ammo_unit=ammo_unit, missile_model=missile_model))

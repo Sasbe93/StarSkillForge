@@ -245,7 +245,7 @@ Each map check is a function registered with `@check(name, rules, ...)`; the run
 | `dead_pauses` | MIS-COH-02 | map | Completing an objective must not be followed by a >20 s Wait or TimerStart without immediate player feedback. |
 | `dependencies` | EDITOR-09 | map | - |
 | `dependency_stack` | GEN-DEPS-02 | map | Exactly one dependency stack per map (multiplayer = Liberty/Swarm/Void/Void Multi; one campaign stack as in |
-| `design_brief` | MIS-PACE-01, MIS-PACE-02, MIS-DIFF-02 | delivery | - |
+| `design_brief` | MIS-PACE-01, MIS-PACE-02, MIS-DIFF-02, MIS-PLOT-01 | delivery | - |
 | `difficulty` | MIS-DIFF-01, MIS-DIFF-02 | map | - |
 | `difficulty_easy` | MIS-DIFF-03 | map | Easy is meaningfully easier, and the scaling reaches the pre-placed forces, not only scripted waves (Hollin Reach |
 | `doodad_mix` | GEN-TER-08 | map | - |
