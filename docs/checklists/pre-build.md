@@ -5,6 +5,7 @@ Tick every line before you build a map. Each line points to the rule docs in `do
 - [ ] Every delivered map is planned as a self-contained map with all mod content embedded (GEN-PKG-01).
 - [ ] I read `AGENTS.md`, `docs/quality-bar.md`, `docs/rules/general.md` and the StarCraft II rule files.
 - [ ] I build only what was asked; any extra idea goes into the report as a proposal (GEN-BUILD-ONLY-WHAT-WAS-ASKED).
+- [ ] For own campaign/mission content, the user was asked which model sources are acceptable (multi-select: stock / reimported composed / reimported optimized / externally imported / newly self-made / all / your choice) and the answer is recorded as `MODEL_SOURCE:` in the brief (GEN-ASK-MODEL-SOURCE).
 - [ ] The design brief exists from `templates/Design_Brief_template.md` (saved as `output/<name>/Design_Brief.md`) with TARGET_DURATION, POWER_BUDGET, FIRST_CONTACT and
       VARIETY filled with concrete values of this map.
 - [ ] The enemy is clearly stronger than the player and owns more than one base or outpost (GEN-ENEMY-HAS-OUTPOSTS).

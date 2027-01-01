@@ -84,6 +84,7 @@ ALLIED_MOVEMENT: <how allied players push each other, and any scripted move-asid
 PRODUCTION: <producer command for each custom unit, building and morph; one REPLACES: <custom unit> :: <stock unit> line per replaced stock unit; PRODUCE_OK: <unit> :: <reason> only for units intentionally placed or scripted> (GEN-PROD-01)
 
 PASSIVE_ABILITIES: <passive abilities per unit and their Row 1 buttons; declare each hidden passive with PASSIVE_ABILITY if needed> (GEN-UI-03) PASSIVE_OK only for genuine, documented intent. Include custom upgrades and scripted traits.
+MODEL_SOURCE: <allowed sources the user picked, multi-select: stock|reimported-composed|reimported-optimized|external|new|all|your-choice, comma-separated> :: <reason> (GEN-ASK-MODEL-SOURCE; ask before building own campaign/mission content)
 CUSTOM_ASSETS: <own button icon, wireframe, group icon, portrait, responses and death sound per custom unit or building; CUSTOM_ASSET_OK only for genuine, documented intent> (GEN-ASSET-01)
 DAMAGE_DISPLAY: <damage from behaviours, periodic effects or abilities and the display-only weapons that show it> (GEN-UI-04)
 

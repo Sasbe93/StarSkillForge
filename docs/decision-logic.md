@@ -36,6 +36,7 @@ Decide design details yourself and defend sound designs (`GEN-DECIDE-AND-DEFEND`
 | The user questions a design that follows the rules | Explain why it is right first; change it only if the user still wants that. |
 | The request is ambiguous about WHICH mission, map or file is meant | Ask (or verify) before changing anything. |
 | An extra idea would improve the map but was not requested | Do not build it. Put it in the report as a proposal. |
+| Own campaign/mission or custom units/heroes/structures | Ask which model sources are acceptable as a multi-select (stock / reimported composed / reimported optimized / externally imported / newly self-made / all / your choice) before building (`GEN-ASK-MODEL-SOURCE`). |
 | New or changed units, heroes, buildings or abilities | Proactively offer a provided test map or an agent self-test before building, also for standalone content (`GEN-ASK-HOW-NEW-CONTENT-IS-TESTED`). |
 | A required tool or data set is missing (`DEPENDENCIES.md`, `external/`) | Install it yourself (`DEPENDENCIES.md`, `external/README.md`, `python3 tools/sc2/fetch_external.py`); stop and ask the user only if it is truly impossible without them. No silent downgrade, no flat placeholder map. |
 | The map may have been edited in the SC2 Editor | Check the provenance record; tell the user a rebuild replaces their editor changes. |

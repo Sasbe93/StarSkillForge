@@ -54,6 +54,9 @@
     "GEN-ASK-HOW-NEW-CONTENT-IS-TESTED": {
       "manual": "Exported rule, judged by the author and reviewer: Design note records the answer; manual."
     },
+    "GEN-ASK-MODEL-SOURCE": {
+      "manual": "Ask which model sources are acceptable (multi-select incl. all and your-choice) before creating own campaign/mission content; design brief records MODEL_SOURCE and delivery report names source used per custom entity; manual."
+    },
     "GEN-BUILD-ONLY-WHAT-WAS-ASKED": {
       "manual": "Exported rule, judged by the author and reviewer: Design note lists each mechanic with its source (request, outline, or a rule here). Reviewer reads the list."
     },
