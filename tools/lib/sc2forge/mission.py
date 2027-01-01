@@ -944,7 +944,7 @@ class MapProject:
         code = RUNTIME
         for k, v in (('AI_EASY', d['ai']['easy']), ('AI_NORMAL', d['ai']['normal']), ('AI_HARD', d['ai']['hard']), ('AI_BRUTAL', d['ai']['brutal']),
                      ('SCALE_EASY', d['scale']['easy']), ('SCALE_NORMAL', d['scale']['normal']), ('SCALE_HARD', d['scale']['hard']),
-                     ('SCALE_BRUTAL', d['scale']['brutal']), ('PICK_TIMEOUT', self.pick_timeout), ('MISSION_CODE', (getattr(self, 'pre_code', '') + getattr(self, 'stealth_code', '') + self.cine_code + self.code).strip()),
+                     ('SCALE_BRUTAL', d['scale']['brutal']), ('PICK_TIMEOUT', self.pick_timeout), ('EARLY_INIT', getattr(self, 'early_init', '')), ('MISSION_CODE', (getattr(self, 'pre_code', '') + getattr(self, 'stealth_code', '') + self.cine_code + self.code).strip()),
                      ('START_MINERALS', int(self.start_resources['minerals'])), ('START_GAS', int(self.start_resources['gas'])),
                      ('LIGHTING', self.terrain.lighting), ('TIME_OF_DAY', self.time_of_day or ''),
                      ('TEAMS', self._teams_code()), ('TECH', self._tech_code()), ('UNIT_SETUP', self._unit_setup_code()), ('TIERS', self._tiers_code())):

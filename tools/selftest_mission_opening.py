@@ -135,7 +135,10 @@ def main():
                  '    vsf_MainLog("cinematic", vsf_cineCompleted, "intro completed");\n'
                  '    vsf_MainLog("victory", vsf_victoryPending && vsf_won, "mission victory fired");\n'
                  '    BankValueSetFromString(vsf_bank, "MainRun", "summary", "MAINRUN PASS 7 FAIL 0");\n    BankSave(vsf_bank);\n    return true;\n}\n'
-                 'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n')
+                 'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n'
+                 'bool vsf_StartWatchdog (bool testConds, bool runActions) {\n Wait(30.0, c_timeReal); return true;\n}\n'
+                 'void vsf_DifficultyDialog () { }\n'
+                 'void vsf_MissionInit () {\n vsf_MainSpoilerSetup();\n vsf_DifficultyDialog();\n}\n')
     _reader.read_map = lambda path: _FakeMap(good_main)
     cases.append(('automated mainrun good', not fails(M.mission_test_run, ctx)))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_MainStage("', 'vsf_MainStageX("'))
@@ -191,6 +194,10 @@ def main():
     _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_victoryPending && vsf_won', 'vsf_mainSeq > 0'))
     cases.append(('mainrun victory no pending assert bad', any('does not assert the mission victory' in m for m in fails(M.mission_test_run, ctx))))
     cases.append(('portrait wait for load bad', any('PortraitWaitForLoad' in m for m in fails(M.story_opening, Ctx(GOOD_SCRIPT.replace('Wait(duration + 0.5, c_timeReal);', 'PortraitWaitForLoad(1); Wait(duration + 0.5, c_timeReal);'))))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_MainSpoilerSetup();\n vsf_DifficultyDialog();', 'vsf_DifficultyDialog();'))
+    cases.append(('mainrun spoiler setup not at map init bad', any('map init before the difficulty dialog' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('vsf_StartWatchdog', 'vsf_WatchdogGone'))
+    cases.append(('mainrun no start watchdog bad', any('watchdog' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = _orig
     type_only = GOOD_SCRIPT + 'bool vsf_Count (bool testConds, bool runActions) { int left = UnitGroupCount(UnitGroup("SporeCrawler", 2, RegionEntireMap(), UnitFilter(0, 0, 0, 0), 0), c_unitCountAlive); if (vsf_targetsKilled >= 3 && left <= 0) { return true; } return true; }\n'
     five = [unit('SporeCrawler', 10 + i * 4, 40) for i in range(5)]

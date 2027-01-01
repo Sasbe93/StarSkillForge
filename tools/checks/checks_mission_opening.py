@@ -247,6 +247,35 @@ def mission_test_run(c):
               if ('mainrun stage ' + s) in script.lower() or ('vsf_mainstage("' + s + '"') in script.lower()]
     if len(stages) < 6:
         out.append(F('MainRun covers only stages %s; it must drive opening, do-nothing, objective, event, dialogue, wave (where the mission has waves) and victory stages (MIS-TEST-01)' % (', '.join(stages) or 'none')))
+    # Spoiler/MainRun setup must run at MAP INIT, before the difficulty dialog:
+    # setup inside MissionStart (after the difficulty pick) meant a pick path
+    # that never fired left no black cover, no MainRun, no cinematic and no
+    # objectives - the whole script looked dead in game (MIS-TEST-01).
+    init_body = _fns(script).get('vsf_MissionInit', '')
+    _sp = [i for i in (init_body.find('vsf_MainSpoilerSetup()'), init_body.find('vsf_SetSpoilerSuppress(true)')) if i >= 0]
+    spoiler_at = min(_sp) if _sp else -1
+    dialog_at = init_body.find('vsf_DifficultyDialog()')
+    if spoiler_at < 0 or (0 <= dialog_at < spoiler_at):
+        out.append(F('spoiler/MainRun setup does not run at map init before the difficulty dialog: anti-spoiler black cover and MainRun autostart must not depend on the difficulty pick (setup inside MissionStart = no spoiler protection and a dead-looking TestRun when the pick path never fires) (MIS-TEST-01)'))
+    if 'vsf_StartWatchdog' not in script:
+        out.append(F('no mission-start watchdog: objectives/cinematic/MainRun must start even if the difficulty pick/timeout path never fires (MIS-TEST-01)'))
+    # The delivered TestRun script itself must Galaxy-compile (plaxtony), not
+    # only the mission script: a compile error means no init, no spoiler, no
+    # MainRun in game while every marker-string check stays green.
+    _root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    _plax = os.environ.get('VSF_PLAXTONY') or os.path.join(_root, 'external', 'plaxtony', 'node_modules', 'plaxtony')
+    _libs = os.environ.get('VSF_TRIGGERLIBS') or os.path.join(_root, 'external', 'TriggerLibs')
+    if os.path.isdir(_plax) and os.path.isdir(_libs):
+        with tempfile.NamedTemporaryFile('w', suffix='.galaxy', delete=False) as _t:
+            _t.write(script); _tn = _t.name
+        try:
+            _r = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'galaxy', 'gcheck.js'), _plax, _libs, _tn],
+                                capture_output=True, text=True, timeout=300)
+            _errs = [l for l in _r.stdout.splitlines() if ' ERROR ' in l]
+            if _r.returncode or _errs:
+                out.append(F('TestRun MapScript.galaxy does not Galaxy-compile: %s (MIS-TEST-01)' % ('; '.join(_errs[:4]) or _r.stderr[-200:])))
+        finally:
+            os.unlink(_tn)
     started = bool(re.search(r'TriggerExecute\s*\(\s*TriggerCreate\s*\(\s*"vsf_MainRun"', script)) or \
         bool(re.search(r'(\w+)\s*=\s*TriggerCreate\s*\(\s*"vsf_MainRun"\s*\)\s*;[^}]*TriggerExecute\s*\(\s*\1\b', script, re.S))
     if not started:

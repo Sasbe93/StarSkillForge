@@ -711,10 +711,20 @@ bool vsf_OnTimeout (bool testConds, bool runActions) {
     return true;
 }
 
+bool vsf_StartWatchdog (bool testConds, bool runActions) {
+    // Independent of the difficulty dialog: if the pick/timeout path never
+    // fires (dialog interaction differs per launch mode), the mission still
+    // starts - objectives, cinematic and (TestRun) spoiler/MainRun must not
+    // silently never happen.
+    Wait(@PICK_TIMEOUT@.0 + 10.0, c_timeReal);
+    if (!vsf_difficultyChosen) { vsf_FinishPick(); }
+    return true;
+}
+
 void vsf_FinishPick () {
     if (vsf_difficultyChosen) { return; }
     vsf_difficultyChosen = true;
-    DialogSetVisible(vsf_dialog, PlayerGroupAll(), false);
+    if (vsf_dialog != c_invalidDialogId) { DialogSetVisible(vsf_dialog, PlayerGroupAll(), false); }
     UnitPauseAll(false);
     UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText(vsf_DifficultyName(vsf_difficulty)));
     vsf_ApplyTiers();
@@ -739,6 +749,11 @@ void vsf_DifficultyDialog () {
     string[5] names;
     names[1] = "Easy"; names[2] = "Normal"; names[3] = "Hard"; names[4] = "Brutal";
     UnitPauseAll(true);
+    // Timeout/auto-start triggers first: mission start must not depend on
+    // dialog creation succeeding.
+    vsf_trigTimeout = TriggerCreate("vsf_OnTimeout");
+    TriggerAddEventTimeElapsed(vsf_trigTimeout, @PICK_TIMEOUT@.0, c_timeReal);
+    TriggerExecute(TriggerCreate("vsf_StartWatchdog"), true, false);
     vsf_dialog = DialogCreate(420, 380, c_anchorCenter, 0, 0, true);
     DialogSetTitle(vsf_dialog, StringToText("Choose difficulty"));
     while (b <= 4) {
@@ -751,8 +766,6 @@ void vsf_DifficultyDialog () {
     DialogSetVisible(vsf_dialog, PlayerGroupAll(), true);
     vsf_trigPick = TriggerCreate("vsf_OnPick");
     TriggerAddEventDialogControl(vsf_trigPick, c_playerAny, c_invalidDialogControlId, c_triggerControlEventTypeClick);
-    vsf_trigTimeout = TriggerCreate("vsf_OnTimeout");
-    TriggerAddEventTimeElapsed(vsf_trigTimeout, @PICK_TIMEOUT@.0, c_timeReal);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -812,5 +825,6 @@ void vsf_MissionInit () {
     vsf_TechInit();
     vsf_UnitSetup();
     vsf_InitPlayers();
+@EARLY_INIT@
     vsf_DifficultyDialog();
 }
