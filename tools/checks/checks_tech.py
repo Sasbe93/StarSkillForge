@@ -123,6 +123,9 @@ def tech_chapter_fit(c):
         if extra: out.append(F('chapter %d offers tech the outline does not give it yet: %s' % (n, ', '.join(extra[:8]))))
         hi = max(m['levels'].values() or [0])
         if hi > ch['levels']: out.append(F('upgrade level %d available, chapter %d allows %d' % (hi, n, ch['levels'])))
+        for ab, link in sorted(TT.ability_links(v, race).items()):
+            if link['research'] and link['research'] in m['upgrades'] and link['unit'] not in m['units']:
+                out.append(F('research %s is buyable but its ability %s belongs to %s, which chapter %d does not hand out; hand out the unit/morph target or deny the research (MIS-TECH-04)' % (link['research'], ab, link['unit'], n)))
     return out or [P('chapter %d: tech equals the outline list, level %s' % (n, ch['level']))]
 
 def progression(text, name='outline'):

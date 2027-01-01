@@ -314,6 +314,7 @@ Each map check is a function registered with `@check(name, rules, ...)`; the run
 | `placement_walkable` | MIS-PLACE-03 | map | Every placed ground unit (not a structure or resource) stands on walkable cells of one cliff level, and every |
 | `playable_outline` | GEN-EDGE-01 | map | - |
 | `player_morphs` | MIS-TECH-02 | map | Player units show only morphs the mission lets them use (Hollin Reach v2: Zergling->Baneling and Hydralisk->Lurker |
+| `powered_start` | MIS-TECH-04 | map | Preplaced Protoss buildings that need power stand inside a placed pylon field (radius 6.5); |
 | `provenance` | GEN-DEL-02 | delivery | - |
 | `ramp_cell_flags` | GEN-TER-15 | map | Inside ramp cliff cells (cliffCellList f=2) bit 0 of t3CellFlags is set exactly on the three outer 2x2 cliff |
 | `ramp_template` | GEN-TER-13 | map | Every diagonal ramp matches the measured Blizzard ramp (729 ramps on 33 ladder maps, all of them PASS): |

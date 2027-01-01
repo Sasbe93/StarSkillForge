@@ -36,6 +36,8 @@ def story_opening(c):
     if fade < 0 or (0 <= dialog < fade):
         out.append(F('screen is not covered black at map init before the difficulty dialog/game view; fade to black first in vsf_MissionInit (MIS-SD-06)'))
     say = _fns(s).get('vsf_SayFrom', '')
+    if say and 'HideAllCinematicPortraits' not in say:
+        out.append(F('vsf_SayFrom cleanup hides only the portrait id; the cinematic portrait frame stays standing at the left edge in normal play - hide all cinematic portraits when the dialogue queue empties (MIS-SD-02)'))
     if say and ('c_timeGame' in say or 'TransmissionWait(' in say):
         out.append(F('speech path vsf_SayFrom waits in game time or unbounded TransmissionWait while a cinematic pauses the world; the intro then ends only on a manual skip - use bounded c_timeReal waits so every cinematic ends by itself (MIS-SD-06)'))
     brief = c.brief() or {}
@@ -78,6 +80,12 @@ def objective_guard(c):
     # same type also stands as non-objective content (base static defence, waves): arming then
     # fails and victory stays unreachable while those units live. Count the placed objective
     # units by identity (position/unit set/dedicated type), one set for arming/counter/victory.
+    # Position re-identification at death time miscounts movable/uprootable targets: they die
+    # away from their spawn point, the kill is never counted and manual victory never fires,
+    # although a test run killing them in place passes. Register the placed unit set at setup.
+    for name, body in _fns(s).items():
+        if re.search(r'IsObjective|ObjectiveUnit', name) and 'DistanceBetweenPoints' in body:
+            out.append(F('%s re-identifies objective targets by spawn position; movable targets die elsewhere and victory never fires in manual play - capture the placed objective unit set at setup and count that set by identity (MIS-OBJ-03)' % name))
     if not re.search(r'IsObjective|Objective\w*Left|objectiveUnits|ObjectiveUnit', s):
         for typ, pid in re.findall(r'UnitGroup\(\s*"(\w+)"\s*,\s*(\d+)\s*,\s*RegionEntireMap', s):
             placed = sum(1 for u in c.units if u['type'] == typ and u['player'] == pid)
@@ -107,6 +115,26 @@ def enemy_bases_preplaced(c):
                 out.append(F('enemy base P%s %s at %.0f,%.0f is not campaign-challenging in the editor: %d extra structures (need 3), %d defenders (need 4), %d workers (need 6); preplace economy, production/tech, static defence and defenders, or document ENEMY_PREPLACED_OK with a cinematic reason (MIS-BASE-02)'
                              % (pid, h['type'], h['x'], h['y'], len(structs), len(combat), len(workers))))
     return out or [P('enemy bases preplaced with structures, defenders and workers')]
+
+POWERED = {'Gateway','WarpGate','CyberneticsCore','Forge','PhotonCannon','ShieldBattery','Stargate',
+           'RoboticsFacility','TwilightCouncil','TemplarArchive','DarkShrine','FleetBeacon','RoboticsBay'}
+
+@check('powered_start', ['MIS-TECH-04'], 'static', kinds=('mission',))
+def powered_start(c):
+    """Preplaced Protoss buildings that need power stand inside a placed pylon field (radius 6.5);
+    a start Gateway just outside the field is unpowered at minute one."""
+    out = []
+    pylons = {}
+    for u in c.units:
+        if u['type'] == 'Pylon': pylons.setdefault(str(u['player']), []).append(u)
+    for u in c.units:
+        if u['type'] not in POWERED: continue
+        ps = pylons.get(str(u['player']), [])
+        if not ps: continue
+        d = min(math.hypot(u['x'] - p['x'], u['y'] - p['y']) for p in ps)
+        if d > 6.5:
+            out.append(F('preplaced %s at %.1f,%.1f is %.1f from the nearest own pylon, outside its power field; move it or the pylon so the start building is powered (MIS-TECH-04)' % (u['type'], u['x'], u['y'], d)))
+    return out or [P('preplaced powered buildings inside a pylon field')]
 
 @check('place_readability', ['GEN-DOOD-04'], 'static', kinds=('mission',))
 def place_readability(c):

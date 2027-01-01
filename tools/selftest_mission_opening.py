@@ -32,6 +32,7 @@ bool vsf_Cine_intro (bool testConds, bool runActions) {
 }
 void vsf_SayFrom (string a, string b, text c, text d, fixed duration, bool cine) {
     Wait(duration + 0.5, c_timeReal);
+    libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll());
 }
 bool vsf_Check (bool testConds, bool runActions) {
     if (vsf_objArmed && vsf_targetsKilled >= 3) {
@@ -66,6 +67,19 @@ def main():
     cases.append(('place readable many types', not fails(M.place_readability, Ctx(doodads=places, brief=brief_places))))
     pile = [dict(type='Type%02d' % (i % 36)) for i in range(900)]
     cases.append(('place pile density many types', any('pile density' in m for m in fails(M.place_readability, Ctx(doodads=pile, brief=brief_places)))))
+    cases.append(('portrait cleanup missing bad', any('portrait' in m for m in fails(M.story_opening, Ctx(GOOD_SCRIPT.replace('    libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll());\n',''))))))
+    pos_id = GOOD_SCRIPT + 'bool vsf_IsObjectiveTarget (unit u) {\n    return DistanceBetweenPoints(UnitGetPosition(u), Point(10.0, 10.0)) < 3.0;\n}\n'
+    cases.append(('objective position identity bad', any('spawn position' in m for m in fails(M.objective_guard, Ctx(pos_id)))))
+    set_id = GOOD_SCRIPT + 'bool vsf_IsObjectiveTarget (unit u) {\n    return UnitGroupHasUnit(vsf_objGroup, u);\n}\n'
+    cases.append(('objective unit set identity good', not fails(M.objective_guard, Ctx(set_id))))
+    cases.append(('gateway outside pylon bad', len(fails(M.powered_start, Ctx(units=[unit('Pylon',100,72,1),unit('Gateway',108,70,1)]))) == 1))
+    cases.append(('gateway inside pylon good', not fails(M.powered_start, Ctx(units=[unit('Pylon',100,72,1),unit('Gateway',105,70,1)]))))
+    from sc2forge import techtree as TT
+    ol = TT.parse_outline('TECH_RACE: Protoss\nTECH_VERSION: lotv\nTECH_CHAPTER: 1 :: early :: +Gateway, +CyberneticsCore :: levels 1\n')
+    cases.append(('warpgate research denied with morph target', 'WarpGateResearch' in TT.tech_chapter('lotv','Protoss',ol,1)['deny_upgrades']))
+    ol2 = TT.parse_outline('TECH_RACE: Protoss\nTECH_VERSION: lotv\nTECH_CHAPTER: 1 :: early :: +Gateway, +WarpGate, +CyberneticsCore :: levels 1\n')
+    cases.append(('warpgate research usable with morph target', 'WarpGateResearch' not in TT.tech_chapter('lotv','Protoss',ol2,1)['deny_upgrades']))
+    cases.append(('ability link chain documented', TT.ability_links('lotv','Protoss')['UpgradeToWarpGate'] == dict(unit='WarpGate', research='WarpGateResearch', building='CyberneticsCore')))
     cases.append(('place unnamed brief', len(fails(M.place_readability, Ctx(doodads=places, brief={'PLACES': 'somewhere'}))) == 1))
     landmark_pile = [dict(type='Type%02d' % (i % 32)) for i in range(286)] + [dict(type='XelNaga_Cavern_Shrine') for _ in range(34)]
     cases.append(('place landmark pile bad', any('landmark' in m for m in fails(M.place_readability, Ctx(doodads=landmark_pile, brief=brief_places)))))

@@ -1047,7 +1047,8 @@
     },
     "MIS-TECH-04": {
       "checks": [
-        "tech_chapter_fit"
+        "tech_chapter_fit",
+        "powered_start"
       ]
     },
     "MIS-TECH-05": {

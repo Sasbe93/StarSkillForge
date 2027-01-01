@@ -136,6 +136,8 @@ def tech_level(v, race, level, drop=(), add=()):
     R = race_data(v, race); cap = CAP.get(level, 3); dup = set()
     for uid, r in R['research'].items():
         if r['researched_at'] in off or upgrade_family(uid)[1] > cap and uid[-1].isdigit() and 'Level' in uid: dup.add(uid)
+    # ABILITY_LINKS is defined below; resolved at call time
+    _deny_unusable_research(v, race, off, dup)
     return dict(deny_units=sorted(off), deny_upgrades=sorted(dup - set(add)))
 
 def differences(a, b):
@@ -196,6 +198,56 @@ UPGRADE_FOR = {'NeuralParasite': 'Infestor', 'InfestorEnergyUpgrade': 'Infestor'
                'GraviticDrive': 'WarpPrism', 'ObserverGraviticBooster': 'Observer', 'AdeptPiercingAttack': 'Adept', 'PhoenixRangeUpgrade': 'Phoenix',
                'CarrierLaunchSpeedUpgrade': 'Carrier', 'DarkTemplarBlinkUpgrade': 'DarkTemplar'}
 
+# Ability links: ability -> (unit/building that uses it, research that unlocks it or None,
+# building the research sits at or None). The tree must show the whole chain ability -> research
+# -> building, and a research handed out while its ability's unit/morph target is denied is a
+# dead button (Warp Gate research buyable, Warp Gate morph denied).
+ABILITY_LINKS = {
+    'UpgradeToWarpGate': ('WarpGate', 'WarpGateResearch', 'CyberneticsCore'),
+    'Charge': ('Zealot', 'Charge', 'TwilightCouncil'),
+    'Blink': ('Stalker', 'BlinkTech', 'TwilightCouncil'),
+    'PsiStorm': ('HighTemplar', 'PsiStormTech', 'TemplarArchive'),
+    'Feedback': ('HighTemplar', None, None),
+    'ForceField': ('Sentry', None, None), 'GuardianShield': ('Sentry', None, None),
+    'Hallucination': ('Sentry', None, None), 'AdeptPhaseShift': ('Adept', None, None),
+    'ResonatingGlaives': ('Adept', 'AdeptPiercingAttack', 'TwilightCouncil'),
+    'GravitonBeam': ('Phoenix', None, None),
+    'PhoenixRangeUpgrade': ('Phoenix', 'PhoenixRangeUpgrade', 'FleetBeacon'),
+    'ExtendedThermalLance': ('Colossus', 'ExtendedThermalLance', 'RoboticsBay'),
+    'GraviticDrive': ('WarpPrism', 'GraviticDrive', 'RoboticsBay'),
+    'ObserverGraviticBooster': ('Observer', 'ObserverGraviticBooster', 'RoboticsFacility'),
+    'Stimpack': ('Marine', 'Stimpack', 'BarracksTechLab'),
+    'CombatShield': ('Marine', 'ShieldWall', 'BarracksTechLab'),
+    'ConcussiveShells': ('Marauder', 'PunisherGrenades', 'BarracksTechLab'),
+    'PersonalCloaking': ('Ghost', 'PersonalCloaking', 'GhostAcademy'),
+    'BansheeCloak': ('Banshee', 'BansheeCloak', 'StarportTechLab'),
+    'SiegeMode': ('SiegeTank', None, None), 'StimPackMarauder': ('Marauder', 'Stimpack', 'BarracksTechLab'),
+    'Burrow': ('Zergling', 'Burrow', 'Hatchery'),
+    'ZerglingSpeed': ('Zergling', 'zerglingmovementspeed', 'SpawningPool'),
+    'CentrifugalHooks': ('Baneling', 'CentrificalHooks', 'BanelingNest'),
+    'GlialReconstitution': ('Roach', 'GlialReconstitution', 'RoachWarren'),
+    'TunnelingClaws': ('Roach', 'TunnelingClaws', 'RoachWarren'),
+    'GroovedSpines': ('Hydralisk', 'EvolveGroovedSpines', 'HydraliskDen'),
+    'MuscularAugments': ('Hydralisk', 'EvolveMuscularAugments', 'HydraliskDen'),
+    'NeuralParasite': ('Infestor', 'NeuralParasite', 'InfestationPit'),
+    'ChitinousPlating': ('Ultralisk', 'ChitinousPlating', 'UltraliskCavern'),
+    'DiggingClaws': ('LurkerMP', 'DiggingClaws', 'LurkerDen'),
+}
+
+def ability_links(v=None, race=None):
+    """ability -> dict(unit, research, building): the ability/research/building chain of a race."""
+    out = {}
+    for ab, (unit, res, bld) in ABILITY_LINKS.items():
+        if race and find(v or 'lotv', unit)[0] != race: continue
+        out[ab] = dict(unit=unit, research=res, building=bld)
+    return out
+
+def _deny_unusable_research(v, race, off, dup):
+    """A research whose linked ability unit/morph target is denied is itself denied."""
+    for ab, (unit, res, bld) in ABILITY_LINKS.items():
+        if res and unit in off: dup.add(res)
+    return dup
+
 def tech_chapter(v, race, outline, n, drop_upgrades=()):
     """Deny lists that make a player's tech exactly the outline's cumulative list for chapter n (like the BW/WC3 per-chapter tech)."""
     ch = outline['chapters'][n]; ok = allowed_ids(outline, n) | basics(v, race)
@@ -205,6 +257,7 @@ def tech_chapter(v, race, outline, n, drop_upgrades=()):
     for uid, r in race_data(v, race)['research'].items():
         f, lvl = upgrade_family(uid)
         if r['researched_at'] in off or UPGRADE_FOR.get(uid) in off or ('Level' in uid and lvl > ch['levels']): dup.add(uid)
+    _deny_unusable_research(v, race, off, dup)
     return dict(deny_units=sorted(off), deny_upgrades=sorted(dup))
 
 def parse_brief_tech(text):

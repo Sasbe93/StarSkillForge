@@ -143,7 +143,7 @@ void vsf_SayFrom (string soundId, string speakerUnit, text speaker, text line, f
     if (!cine) { vsf_sayServing += 1; }
     // Portrait cleanup is unconditional once no line is queued, cinematic lines included:
     // hiding only outside cinematics left the video portrait standing at the left edge.
-    if (vsf_sayTicket < vsf_sayServing) { PortraitSetVisible(vsf_sayPortrait, PlayerGroupAll(), false, false); }
+    if (vsf_sayTicket < vsf_sayServing) { PortraitSetVisible(vsf_sayPortrait, PlayerGroupAll(), false, false); libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll()); }
     vsf_talking = false;
 }
 void vsf_Say (string soundId, string speakerUnit, text speaker, text line, fixed duration) {
