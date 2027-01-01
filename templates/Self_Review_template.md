@@ -55,7 +55,7 @@ A:
 A:
 - Were all inherited Requirements and Validators of cloned abilities reviewed, and was every cloned ability cast from each intended unit form (GEN-CLONE-01)?
 
-- [ ] Loading art and custom models: the loading image is new for this mission with composition/colors distinct from the previous chapter (or its reuse has a declared story fit), every custom model is new or its reuse/similarity vs the previous mission and sibling objects is declared and story-fitting, and every shielded custom Protoss imported model carries e_attachShield/dynamic shield attach (MIS-SD-05, MIS-CUSTOM-07/08).
+- [ ] Loading art and custom models: the loading image is new for this mission with composition/colors distinct from the previous chapter (or its reuse has a declared story fit), every custom model is new or its reuse/similarity vs the previous mission and sibling objects is declared and story-fitting, and every shielded custom Protoss imported model carries Ref_Shield@Vol_Shield with an ATVL volume (MIS-SD-05, MIS-CUSTOM-07/08).
 - [ ] Range indicators: checked with the owner, an ally and an enemy; selection and building placement show and remove them correctly, creep tumor placement does not show them, and they are absent from the minimap (GEN-RANGE-01).
 
 - [ ] Flipbook/video portraits: the user chose the still and video routes from the options offered, and the recorded choices were followed (GEN-PORTRAIT-40).

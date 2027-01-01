@@ -899,9 +899,15 @@ def ui_layout_refs(c):
     Rest comes from Blizzard's own lobby (Glue) layouts, not from the map (docs/format/components.md)."""
     lay = [n for n in c.files if n.lower().endswith('.sc2layout')]
     hook = re.findall(r'DialogControlHookup[A-Za-z]*\s*\([^;]*"([^"]+)"', c.script)
+    # PremiumIcon exists only in Blizzard lobby layouts; a shipped file naming
+    # it (layout, hookup or Desc reference) is the map's own doing and FAILs.
+    # With no such file the in-game line is unproven client noise, never
+    # claimed fixed (docs/format/components.md A/B test).
     out = []
     if lay: out.append(F('map ships UI layout files: %s' % ', '.join(lay[:4])))
     if hook: out.append(F('script hooks Blizzard UI frames by path: %s' % ', '.join(hook[:4])))
+    prem = [n for n, d in c.files.items() if b'PremiumIcon' in (d if isinstance(d, bytes) else str(d).encode('utf-8', 'replace'))]
+    if prem: out.append(F('shipped files name the Blizzard lobby frame PremiumIcon: %s; remove the layout/hookup/Desc reference (GEN-UI-01)' % ', '.join(prem[:4])))
     return out or [P('no SC2Layout files and no UI frame hookups (dialogs are created by the script only)')]
 
 @check('counter_placement', ['MIS-COUNTER-02'], 'static', kinds=('mission',))

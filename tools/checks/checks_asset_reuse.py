@@ -8,9 +8,10 @@ unless the brief declares the reuse with a story-fit justification. Similarity
 beyond those measurable signals (composition, colours, silhouette) is judged in
 the brief provenance lines and the self-review. A shielded custom Protoss unit or
 structure with an imported .m3 model must carry a shield attachment point
-(e_attachShield or a dynamic shield attach) in that model, else the shield effect
-has nowhere to attach. Static only; in-game appearance still needs a game test."""
-import hashlib, io, json, os, re
+(Ref_Shield on a Vol_Shield bone with an ATVL attachment volume, the stock
+dynamic shield attach) in that model, else the shield effect has nowhere to
+attach; a point name alone does not count. Static only; in-game appearance still needs a game test."""
+import hashlib, io, json, os, re, struct
 import xml.etree.ElementTree as ET
 from checks import check, P, F, ROOT
 
@@ -25,7 +26,59 @@ PROTOSS_PARENTS = {
     'Stargate', 'RoboticsFacility', 'RoboticsBay', 'TwilightCouncil',
     'TemplarArchive', 'DarkShrine', 'FleetBeacon', 'KhaydarinMonolith',
 }
-SHIELD_ATTACH = re.compile(rb'e_attachshield|ref_shield|shielddynamic|dynamicshield', re.I)
+def _m3_shield_volume(data):
+    """(ok, reason): parse an MD34 .m3 structurally for the stock dynamic
+    shield attach - a Ref_Shield attachment point (ATT_) on a Vol_Shield bone
+    (BONE) carrying a positive-size attachment volume (ATVL). A point name
+    alone (Ref_Shield or a literal e_attachShield string) is NOT enough: in
+    game CActorShield still reports no dynamic shield attach, because stock
+    Protoss models (Immortal/Pylon/Gateway) carry the ATVL sphere on
+    Vol_Shield. String search must never pass this."""
+    try:
+        if len(data) < 12 or data[:4] != b'43DM':
+            return False, 'not an MD34 .m3 model'
+        off, count = struct.unpack_from('<II', data, 4)
+        if off + 16 * count > len(data):
+            return False, 'truncated .m3 index'
+        idx = []
+        for i in range(count):
+            tag, o, n, v = struct.unpack_from('<4sIII', data, off + 16 * i)
+            idx.append((tag[::-1], o, n, v))
+        def entries(tag, sizes):
+            out = []
+            for t, o, n, v in idx:
+                if t != tag or not n:
+                    continue
+                if v not in sizes:
+                    raise ValueError('unsupported %s version %d' % (tag.decode(), v))
+                size = sizes[v]
+                if o + size * n > len(data):
+                    raise ValueError('truncated %s section' % tag.decode())
+                out += [data[o + j * size:o + (j + 1) * size] for j in range(n)]
+            return out
+        def chars(ref):
+            n, i = struct.unpack_from('<II', ref, 0)
+            if not n or i >= len(idx):
+                return ''
+            o = idx[i][1]
+            return data[o:o + n].split(b'\x00')[0].decode('utf-8', 'replace')
+        bones = [chars(b[4:16]) for b in entries(b'BONE', {1: 160})]
+        shield_bones = set()
+        for a in entries(b'ATT_', {1: 20}):
+            if chars(a[4:16]).lower() == 'ref_shield':
+                bone = struct.unpack_from('<I', a, 16)[0]
+                if bone < len(bones) and bones[bone].lower() == 'vol_shield':
+                    shield_bones.add(bone)
+        if not shield_bones:
+            return False, 'no Ref_Shield attachment point on a Vol_Shield bone'
+        for vol in entries(b'ATVL', {0: 116}):
+            bone0, bone1, shape, bone2 = struct.unpack_from('<IIII', vol, 0)
+            size0, size1, size2 = struct.unpack_from('<fff', vol, 104)
+            if bone0 in shield_bones and bone1 == bone0 and bone2 == bone0 and size0 > 0:
+                return True, 'Ref_Shield@Vol_Shield with ATVL shape %d size %.2f' % (shape, size0)
+        return False, 'Ref_Shield@Vol_Shield carries no attachment volume (ATVL); a point name alone is not a dynamic shield attach'
+    except Exception as e:
+        return False, 'cannot parse .m3 shield attach: %s' % e
 JUST_MIN = 40
 
 
@@ -357,15 +410,19 @@ def shield_findings(files, manifest=None):
         hit = by_norm.get(_norm(u['imported']))
         if hit is None:
             out.append(F('shielded custom Protoss %s: imported model %s is not in the archive, so its '
-                         'e_attachShield point cannot be verified (MIS-CUSTOM-08)' % (u['id'], u['imported'])))
-        elif not SHIELD_ATTACH.search(hit[1]):
-            out.append(F('shielded custom Protoss %s: imported model %s has no e_attachShield / dynamic '
-                         'shield attachment point; add the shield attach point to the .m3 (as stock Protoss '
-                         'models carry) so the shield effect attaches to the body instead of failing or '
-                         'sitting at the origin (MIS-CUSTOM-08)' % (u['id'], hit[0])))
+                         'dynamic shield attach cannot be verified (MIS-CUSTOM-08)' % (u['id'], u['imported'])))
+        else:
+            ok, reason = _m3_shield_volume(hit[1] if isinstance(hit[1], bytes) else hit[1].encode('utf-8', 'replace'))
+            if not ok:
+                out.append(F('shielded custom Protoss %s: imported model %s has no dynamic shield attach '
+                             '(%s); stock Protoss models carry Ref_Shield on a Vol_Shield bone with a '
+                             'spherical attachment volume (ATVL) - add that volume to the .m3, a '
+                             'Ref_Shield/e_attachShield point name alone still raises CActorShield '
+                             '"Could not find e_attachShield or a dynamic shield attach" in game '
+                             '(MIS-CUSTOM-08)' % (u['id'], hit[0], reason)))
     if out:
         return out
-    return [P('%d shielded custom Protoss imported model(s) carry e_attachShield/dynamic shield attach'
+    return [P('%d shielded custom Protoss imported model(s) carry Ref_Shield@Vol_Shield with an attachment volume (dynamic shield attach)'
               % checked)] if checked else [P('no shielded custom Protoss imported models to check')]
 
 

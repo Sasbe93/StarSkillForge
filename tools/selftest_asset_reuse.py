@@ -9,8 +9,50 @@ import checks_asset_reuse as R
 JUST = 'the same shrine returns as the chapter objective, so its established look is the story point here'
 IMG_A = b'DDS ' + bytes(200) + b'alpha-image'
 IMG_B = b'DDS ' + bytes(200) + b'beta-image-different'
-M3_SHIELD = b'43DM .... e_attachShield .... Ref_Head'
-M3_PLAIN = b'43DM .... Ref_Head Ref_Weapon'
+def make_m3(bones, points, volumes):
+    # Minimal MD34: header, section index, BONE/ATT_/ATVL/CHAR sections.
+    import struct as _st
+    secs = []  # (tag, version, payload)
+    char_secs = []
+    def char_ref(name):
+        raw = name.encode() + b'\x00'
+        char_secs.append(raw)
+        return raw
+    bone_payload = b''
+    refs = []
+    for bname in bones:
+        refs.append(char_ref(bname))
+    point_refs = [char_ref(pname) for pname, _ in points]
+    # section order: BONE, ATT_, ATVL, then CHAR sections; refs index into it
+    base = 3
+    for i, raw in enumerate(refs):
+        e = bytearray(160); _st.pack_into('<II', e, 4, len(raw), base + i); bone_payload += bytes(e)
+    att_payload = b''
+    for j, ((pname, bone), raw) in enumerate(zip(points, point_refs)):
+        e = bytearray(20); _st.pack_into('<i', e, 0, -1)
+        _st.pack_into('<II', e, 4, len(raw), base + len(refs) + j)
+        _st.pack_into('<I', e, 16, bone); att_payload += bytes(e)
+    vol_payload = b''
+    for bone, shape, size0 in volumes:
+        e = bytearray(116); _st.pack_into('<IIII', e, 0, bone, bone, shape, bone)
+        _st.pack_into('<fff', e, 104, size0, 0.0, 0.0); vol_payload += bytes(e)
+    secs = [(b'BONE', 1, bone_payload, len(bones)), (b'ATT_', 1, att_payload, len(points)),
+            (b'ATVL', 0, vol_payload, len(volumes))]
+    secs += [(b'CHAR', 0, raw, len(raw)) for raw in char_secs]
+    index_off = 12
+    data_off = index_off + 16 * len(secs)
+    index, payload, off = b'', b'', data_off
+    for tag, ver, raw, n in secs:
+        index += _st.pack('<4sIII', tag[::-1], off, n, ver); payload += raw; off += len(raw)
+    return b'43DM' + _st.pack('<II', index_off, len(secs)) + index + payload
+
+# Stock form: Ref_Shield on Vol_Shield bone with ATVL sphere.
+M3_SHIELD = make_m3(['Root', 'Vol_Shield'], [('Ref_Head', 0), ('Ref_Shield', 1)], [(1, 1, 1.55)])
+# Known-bad playtest form: point names only, no volume - passed the old
+# string check, raised CActorShield in game.
+M3_POINT_ONLY = make_m3(['Root', 'Vol_Shield'], [('Ref_Shield', 1), ('e_attachShield', 1)], [])
+M3_WRONG_BONE = make_m3(['Root', 'AP_Shield'], [('Ref_Shield', 1)], [(1, 1, 1.55)])
+M3_PLAIN = make_m3(['Root'], [('Ref_Head', 0)], [])
 GD = 'Base.SC2Data\\GameData\\'
 
 
@@ -174,15 +216,19 @@ def run_tests(ok):
         return Ctx('', files, manifest)
     case('shield attach present good', not fails(R.protoss_shield_attach, shield_ctx(M3_SHIELD)))
     case('shield attach missing bad',
-         any('e_attachShield' in m for m in fails(R.protoss_shield_attach, shield_ctx(M3_PLAIN))))
-    case('shield dynamic attach good',
-         not fails(R.protoss_shield_attach, shield_ctx(b'43DM Ref_ShieldDynamic')))
+         any('dynamic shield attach' in m for m in fails(R.protoss_shield_attach, shield_ctx(M3_PLAIN))))
+    case('shield point name without volume bad (playtest regression)',
+         any('no attachment volume' in m for m in fails(R.protoss_shield_attach, shield_ctx(M3_POINT_ONLY))))
+    case('shield volume on wrong bone bad',
+         any('Vol_Shield bone' in m for m in fails(R.protoss_shield_attach, shield_ctx(M3_WRONG_BONE))))
+    case('shield literal string without structure bad',
+         bool(fails(R.protoss_shield_attach, shield_ctx(b'43DM e_attachShield Ref_Shield Vol_Shield'))))
     case('shieldless protoss clone exempt good',
          not fails(R.protoss_shield_attach, shield_ctx(M3_PLAIN, shields=0)))
     case('non-protoss imported model exempt good',
          not fails(R.protoss_shield_attach, shield_ctx(M3_PLAIN, parent='EvolutionChamber')))
     case('explicit shields on protoss race bad without attach',
-         any('e_attachShield' in m for m in fails(R.protoss_shield_attach,
+         any('dynamic shield attach' in m for m in fails(R.protoss_shield_attach,
              shield_ctx(M3_PLAIN, parent='Immortal', shields=100))))
     for name, cond in cases:
         ok(cond, 'asset reuse: %s' % name)

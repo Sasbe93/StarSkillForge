@@ -20,7 +20,7 @@ Proof level: from Blizzard GameData (read locally) and public editor guides. Not
 - **Composed in the editor**: existing Blizzard models combined through actors, attach sites, scale, tint, swaps and particle add-ons. No file import. The look is new, the geometry is stock.
 - **Imported**: a new `.m3` model (with `.dds` textures and optional `.m3a` animations) shipped inside the map archive.
 - Choose deliberately and record `VISUAL <id> :: composed|imported :: parts :: reason`. Imports are allowed and wanted when they raise quality (see licensing in section 4).
-- Prefer a new model per custom object and per mission; declare `MODEL_PROVENANCE: <id> :: new|reused :: <source> :: <similarity judgement>` in the brief and reuse a look only with a `MODEL_REUSE` story-fit justification (MIS-CUSTOM-07). A shielded custom Protoss unit/structure on an imported `.m3` must carry `e_attachShield` or a dynamic shield attachment point in the model (`protoss_shield_attach`, MIS-CUSTOM-08).
+- Prefer a new model per custom object and per mission; declare `MODEL_PROVENANCE: <id> :: new|reused :: <source> :: <similarity judgement>` in the brief and reuse a look only with a `MODEL_REUSE` story-fit justification (MIS-CUSTOM-07). A shielded custom Protoss unit/structure on an imported `.m3` must carry the stock dynamic shield attach in the model: Ref_Shield point on a Vol_Shield bone with a spherical attachment volume (ATVL); a point name alone still errors in game (`protoss_shield_attach` parses the structure, MIS-CUSTOM-08).
 
 ## 1. The visual chain
 `CUnit` <- `CActorUnit unitName="<unit>"` -> `CModel` (`.m3` path) ; portrait `CModel`; death models via `DeathArray index="Normal|Blast|..." ModelLink= SoundLink=` on the unit actor.
