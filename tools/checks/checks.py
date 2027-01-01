@@ -1925,8 +1925,8 @@ def oob_terrain(c):
     if n >= 200:
         hstd = float(cellh[oc].std())
         dd = sum(1 for d in c.doodads if 0 <= int(d['y']) < Hc and 0 <= int(d['x']) < Wc and oc[int(d['y']), int(d['x'])]) * 100.0 / n
-        if hstd < E.OOB_HSTD_MIN and dd < E.OOB_DOODADS_MIN and not any(k in ts for k in E.SPACE_TILESETS):
-            out.append(F('out-of-bounds area (%d cells) is a flat, bare band: height spread %.2f (need %.1f) and %.2f doodads per 100 cells (need %.1f); Blizzard maps dress it (MapProject.dress_edges)' % (n, hstd, E.OOB_HSTD_MIN, dd, E.OOB_DOODADS_MIN)))
+        if (hstd < E.OOB_HSTD_MIN or dd < E.OOB_DOODADS_MIN) and not any(k in ts for k in E.SPACE_TILESETS):
+            out.append(F('out-of-bounds area (%d cells) is empty scenery: height spread %.2f (need %.1f) and %.2f doodads per 100 cells (need %.1f), both required; the band outside the playable area and bare cliff rims are what the player sees beyond the map - dress them as scenery (MapProject.dress_edges with varied types/height), not a flat empty band (GEN-EDGE-02)' % (n, hstd, E.OOB_HSTD_MIN, dd, E.OOB_DOODADS_MIN)))
         else: out.append(P('out-of-bounds area dressed: height spread %.2f, %.2f doodads per 100 cells' % (hstd, dd)))
     tex = c.files.get('t3SyncTextureInfo', b'')
     if tex[:4] == b'RTXT' and c.manifest:          # our writer's layout: 8 texture names, then one slot per cell

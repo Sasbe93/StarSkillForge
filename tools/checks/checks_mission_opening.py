@@ -38,6 +38,8 @@ def story_opening(c):
     say = _fns(s).get('vsf_SayFrom', '')
     if say and ('vsf_HidePortraits' not in say or 'TransmissionClearAll' not in say):
         out.append(F('vsf_SayFrom cleanup hides only the portrait id; the cinematic portrait frame stays standing at the left edge in normal play - clear transmissions and hide every cinematic portrait position when the dialogue queue empties, then hide again after a short wait so a restore/transmission re-show cannot leave it standing (MIS-SD-02)'))
+    if say and 'PortraitWaitForLoad(' in say:
+        out.append(F('speech path vsf_SayFrom waits unbounded in PortraitWaitForLoad: a portrait that never finishes loading stalls the cinematic (intro ends only on manual skip) with the portrait standing - drop it and end every line with a bounded c_timeReal wait (MIS-SD-06)'))
     if say and ('c_timeGame' in say or 'TransmissionWait(' in say):
         out.append(F('speech path vsf_SayFrom waits in game time or unbounded TransmissionWait while a cinematic pauses the world; the intro then ends only on a manual skip - use bounded c_timeReal waits so every cinematic ends by itself (MIS-SD-06)'))
     brief = c.brief() or {}
@@ -68,7 +70,7 @@ def objective_guard(c):
         for kind in ('Victory', 'Defeat'):
             if 'c_gameOver' + kind not in body: continue
             before = body.split('c_gameOver' + kind)[0]
-            guarded = bool(re.search(r'\b\w*(?:Armed|SetupComplete|ObjectivesReady|objReady)\w*\b', before)) \
+            guarded = bool(re.search(r'\b\w*(?:Armed|SetupComplete|ObjectivesReady|objReady|won|Won|victoryPending|VictoryPending)\w*\b', before)) \
                 or bool(re.search(r'\b\w*(?:Done|Killed|Completed|Destroyed)\w*\s*>=\s*[1-9]', before)) \
                 or name.startswith('vsf_Expire_') or bool(re.search(r'(\w+)\s*=\s*TriggerCreate\("%s"\);[^}]*TriggerAddEventTimer\(\1,' % name, s, re.S))
             empty = bool(re.search(r'(?:==\s*0|<=\s*0|<\s*1)', before))
@@ -318,6 +320,24 @@ def mission_test_run(c):
         out.append(F('MainRun never asserts portrait visibility: calling a hide function is not proof the video portrait closed - assert PortraitVisible(...) == false for the cinematic portrait positions after dialogue/cinematic sequences (MIS-TEST-01)'))
     if not re.search(r'vsf_MainStage\(\s*"manual', main_fn):
         out.append(F('MainRun has no manual-path stage: killing objective targets in place with script kills does not prove manual play - move/morph an objective target away from its spawn point, kill it through unit orders/damage, and assert counter/objective/victory fire (MIS-TEST-01)'))
+    # Spoiler-off is source suppression, not only a black fade (MIS-TEST-01): a fade
+    # covers the world, but character video portraits, voices and plot/mission text
+    # (subtitles, objective/counter panels) render over black. The spoiler handling
+    # must switch suppression on/off and the speech path must honor it.
+    if not any('vsf_SetSpoilerSuppress' in b for b in spoiler_fns.values()):
+        out.append(F('spoiler-off only fades black: character video portraits, voices and plot/mission text still show/hear over the black screen - spoiler handling must call vsf_SetSpoilerSuppress(!spoilerOn) so transmissions are not sent, dialogue/voice channels are muted and objective/counter UI is hidden while spoilers are off (MIS-TEST-01)'))
+    say_fn = _fns(script).get('vsf_SayFrom', '')
+    if say_fn and 'vsf_spoilerSuppress' not in say_fn:
+        out.append(F('vsf_SayFrom ignores spoiler suppression: it sends portrait, voice and subtitle even with spoilers off - return without a transmission while vsf_spoilerSuppress is on (MIS-TEST-01)'))
+    # Real victory proof (MIS-TEST-01): a MainRun that suppresses the mission
+    # GameOver and calls GameOver itself at the end proves nothing about manual
+    # play. The mission victory condition must fire in mission code (pending/won
+    # flag asserted by the victory stage); the MainRun only releases it after
+    # the summary/log.
+    if 'GameOver(' in main_fn:
+        out.append(F('MainRun calls GameOver itself: a self-triggered end proves nothing about the real victory condition in manual play - let the mission victory path fire (objective completed + won/pending flag), assert that flag in the victory stage, write the summary, then release the pending mission victory (MIS-TEST-01)'))
+    if not re.search(r'MainLog\(\s*"victory"[^;]*(?:victoryPending|vsf_won|VictoryPending)', main_fn):
+        out.append(F('victory stage does not assert the mission victory condition fired (won/victoryPending flag): counting dead targets is not proof the game ends in manual play - assert the mission-owned victory flag before the summary (MIS-TEST-01)'))
     errs = _galaxy_errors(script)
     if errs:
         out.append(F('test map script does not compile, so no MainRun stage, cinematic or bank log can run in game: %s (MIS-TEST-01)' % '; '.join(errs)))

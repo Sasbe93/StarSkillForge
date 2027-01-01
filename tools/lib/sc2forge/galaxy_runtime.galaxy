@@ -89,6 +89,7 @@ bool vsf_talking = false;
 bool vsf_sayInCine = false;
 bool vsf_inCinematic = false;
 bool vsf_cineCompleted = false;
+bool vsf_spoilerSuppress = false;
 int vsf_sayTicket = 0;
 int vsf_sayServing = 1;
 int vsf_sayPortrait = c_invalidPortraitId;
@@ -116,6 +117,7 @@ void vsf_HidePortraits () {
     int pos = 0;
     while (pos <= 5) {
         PortraitSetVisible(libNtve_gf_CinematicPortrait(pos), PlayerGroupAll(), false, false);
+        PortraitForceTransition(libNtve_gf_CinematicPortrait(pos), false, true);
         pos += 1;
     }
     libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll());
@@ -123,6 +125,12 @@ void vsf_HidePortraits () {
 void vsf_SayFrom (string soundId, string speakerUnit, text speaker, text line, fixed duration, bool cine) {
     int ticket = 0;
     int tr = c_invalidTransmissionId;
+    if (vsf_spoilerSuppress) {
+        // No portrait, voice or subtitle while spoilers are off; a short bounded
+        // real-time beat keeps cinematic timing/auto-end intact.
+        Wait(0.1, c_timeReal);
+        return;
+    }
     if (!cine) {
         if (soundId == vsf_sayLastId && GameGetMissionTime() - vsf_sayLastAt < vsf_sayCooldown) { return; }
         vsf_sayLastId = soundId;
@@ -144,7 +152,9 @@ void vsf_SayFrom (string soundId, string speakerUnit, text speaker, text line, f
     TransmissionSendForPlayer(PlayerGroupAll(), TransmissionSourceFromUnitType(speakerUnit, true), vsf_sayPortrait, "", "Talk",
                               SoundLink(soundId, c_soundIndexAny), speaker, line, duration + 0.2, c_transmissionDurationSet, false, c_maxPlayers);
     tr = TransmissionLastSent();
-    PortraitWaitForLoad(vsf_sayPortrait);
+    // No PortraitWaitForLoad: it is unbounded and a portrait that never finishes
+    // loading stalls the whole cinematic (intro ends only on manual skip) with the
+    // portrait standing. The bounded real-time wait below ends every line.
     vsf_PortraitTalk(vsf_sayPortrait, true);
     // Bounded real-time wait for the line: TransmissionWait plus game-time waits stall forever
     // while a cinematic pauses the world, so the intro only ended on a manual skip.
@@ -206,10 +216,39 @@ void vsf_CounterShow (int i, text title, int total) {
     DialogControlSetSize(vsf_counterLabel[i], PlayerGroupAll(), 290, 40);
     DialogControlSetPosition(vsf_counterLabel[i], PlayerGroupAll(), c_anchorCenter, 0, 0);
     vsf_CounterSet(i, 0);
-    DialogSetVisible(vsf_counterDialog[i], PlayerGroupAll(), true);
+    DialogSetVisible(vsf_counterDialog[i], PlayerGroupAll(), !vsf_spoilerSuppress);
 }
 void vsf_CounterHide (int i) {
     DialogSetVisible(vsf_counterDialog[i], PlayerGroupAll(), false);
+}
+// Spoiler suppression (MIS-TEST-01): a black fade alone still shows character video
+// portraits, plays voices and prints plot/mission subtitles over the black screen.
+// While suppressed, vsf_SayFrom sends no transmission at all (no portrait, no voice,
+// no subtitle) and counters stay hidden; only MainRun stage status remains visible.
+void vsf_SetSpoilerSuppress (bool on) {
+    int i = 0;
+    vsf_spoilerSuppress = on;
+    if (on) {
+        TransmissionClearAll();
+        vsf_HidePortraits();
+        UIClearMessages(PlayerGroupAll(), c_messageAreaSubtitle);
+        UIClearMessages(PlayerGroupAll(), c_messageAreaCinematic);
+        UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeObjectivePanel, false);
+        SoundChannelMute(PlayerGroupAll(), c_soundCategoryDialogue, true);
+        SoundChannelMute(PlayerGroupAll(), c_soundCategoryVoice, true);
+        while (i < 5) {
+            if (vsf_counterDialog[i] != 0) { DialogSetVisible(vsf_counterDialog[i], PlayerGroupAll(), false); }
+            i += 1;
+        }
+    } else {
+        UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeObjectivePanel, true);
+        SoundChannelMute(PlayerGroupAll(), c_soundCategoryDialogue, false);
+        SoundChannelMute(PlayerGroupAll(), c_soundCategoryVoice, false);
+        while (i < 5) {
+            if (vsf_counterDialog[i] != 0 && vsf_counterTotal[i] > 0) { DialogSetVisible(vsf_counterDialog[i], PlayerGroupAll(), true); }
+            i += 1;
+        }
+    }
 }
 
 // Visible countdown (MIS-TIMER-01): a timer window with its title and remaining time. When it runs out the trigger
@@ -265,7 +304,9 @@ void vsf_TimersPause (bool pause) {
 void vsf_CineBegin (bool pauseWorld) {
     vsf_inCinematic = true;
     vsf_cineCompleted = false;
-    while (vsf_talking && !vsf_sayInCine) { Wait(0.0625, c_timeGame); }
+    // Bounded real-time queue wait: game time is paused by the difficulty dialog /
+    // cinematic setting, so a game-time wait here can stall the intro forever.
+    while (vsf_talking && !vsf_sayInCine) { Wait(0.0625, c_timeReal); }
     CinematicFade(false, 0.5, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);
     libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0);
     libNtve_gf_GlobalCinematicSetting(true);
@@ -309,6 +350,17 @@ void vsf_CineEnd (point home, bool pauseWorld) {
     if (!vsf_cineCompleted) { CinematicFade(false, 0.5, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); }
     if (pauseWorld) { UnitPauseAll(false); }
 }
+bool vsf_PortraitRehide (bool testConds, bool runActions) {
+    // A cinematic restore / transmission re-show can put the left portrait back
+    // after the immediate hide; re-hide over the next seconds (real time).
+    int i = 0;
+    while (i < 6) {
+        Wait(0.5, c_timeReal);
+        if (!vsf_talking) { TransmissionClearAll(); vsf_HidePortraits(); }
+        i += 1;
+    }
+    return true;
+}
 void vsf_CineRestore (point home) {
     CameraApplyInfo(1, CameraInfoDefault(), 0.0, -1, 10.0, false);
     CameraPan(1, home, 0.0, -1, 10.0, false);
@@ -318,7 +370,15 @@ void vsf_CineRestore (point home) {
     vsf_TimersPause(false);
     vsf_inCinematic = false;
     vsf_HidePortraits();
-    CinematicFade(true, 1.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false);
+    TriggerExecute(TriggerCreate("vsf_PortraitRehide"), true, false);
+    if (vsf_spoilerSuppress) {
+        // Cinematic restore fades in and restores UI/volumes: re-apply spoiler
+        // suppression so portraits, voices and plot text stay hidden (MIS-TEST-01).
+        vsf_SetSpoilerSuppress(true);
+        CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);
+    } else {
+        CinematicFade(true, 1.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false);
+    }
 }
 
 // Minimap and world ping for all players.
