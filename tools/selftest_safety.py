@@ -80,12 +80,15 @@ def run_tests(ok):
         d.update(kw); return d
     def line(lid, unit, speaker, text):
         return dict(id='VSF_' + lid, unit=unit, speaker=speaker, text=text)
-    queen = spk('Broodmother Skarra', 'Queen', 'zerg', 'swarm', 'major', 'dialogue:Q01')
+    queen = spk('Broodmother Skarra', 'Queen', 'zerg', 'swarm', 'major', 'dialogue:Q01', age='ancient', role='broodmother', fx='zerg')
     intro_line = line('Q01', 'DarkTemplar', 'Executor Nerath', 'Broodmother Skarra is listening. Speak carefully.')
-    thalor = spk('Executor Nerath', 'DarkTemplar', 'protoss', 'nerazim', 'major', 'briefing:Nerath opens the briefing and names his fleet')
+    thalor = spk('Executor Nerath', 'DarkTemplar', 'protoss', 'nerazim', 'major', 'briefing:Nerath opens the briefing and names his fleet', voice='am_adam', gender='male', age='ancient', role='executor', fx='protoss')
     good_lines = [intro_line, line('Q02', 'Queen', 'Broodmother Skarra', 'Executor. We kept your words warm.')]
-    brief = ('SPEAKERS: Broodmother Skarra :: race=zerg :: faction=swarm :: importance=major :: portrait=Queen :: intro=dialogue:Q01\n'
-             'SPEAKERS: Executor Nerath :: race=protoss :: faction=nerazim :: importance=major :: portrait=DarkTemplar :: intro=briefing:Nerath opens the briefing and names his fleet\n')
+    brief = ('SPEAKERS: Broodmother Skarra :: race=zerg :: faction=swarm :: importance=major :: portrait=Queen :: intro=dialogue:Q01 :: gender=female :: voice=af_sky :: age=ancient :: role=broodmother :: fx=zerg\n'
+             'SPEAKERS: Executor Nerath :: race=protoss :: faction=nerazim :: importance=major :: portrait=DarkTemplar :: intro=briefing:Nerath opens the briefing and names his fleet :: gender=male :: voice=am_adam :: age=ancient :: role=executor :: fx=protoss\n')
+    ok(S.voice_fit_problems('zerg', 'ancient', 'broodmother', 'none') != [], 'voice_fit rejects unprocessed human voice for a broodmother')
+    ok(S.voice_fit_problems('protoss', 'adult', 'phase-smith', 'protoss') == [], 'voice_fit accepts Protoss echo for a Protoss engineer')
+    ok(S.voice_fit_problems('terran', 'adult', 'captain', 'zerg') != [], 'voice_fit rejects Zerg growl for a Terran')
     probs = S.speaker_registry_problems(manifest([queen, thalor], good_lines), brief)
     ok(probs == [], 'speaker_registry accepts a broodmother on a Queen portrait, introduced by name before her first line (%s)' % probs)
     # the reported defect: same character through a Terran Banshee pilot portrait

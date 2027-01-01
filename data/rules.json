@@ -1818,6 +1818,12 @@
         "design_brief"
       ],
       "partial": "the declared chain is checked; whether the visible effect reads in game is playtest judgement"
+    },
+    "MIS-VOICE-07": {
+      "checks": [
+        "speaker_registry"
+      ],
+      "partial": "Registry agreement, gender fit and race fx are checked; whether the cast voice sounds like the character (age/role) is a playtest judgement."
     }
   }
 }

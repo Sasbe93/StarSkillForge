@@ -12,7 +12,7 @@ PREMISE: <two to four sentences: who, where, why now>
 CHARACTERS: <name - role - trait - goal - flaw; one per character, separated by ";">
 ANTAGONIST: <named enemy leader and what they want>
 VOICE_CAST: <character=voice id; ...>
-SPEAKERS: <name> :: race=<terran|protoss|zerg|hybrid|xel'naga|neutral> :: faction=<faction or -> :: importance=<major|recurring|minor> :: portrait=<unit type> :: intro=<dialogue:<line id>|visual:<beat>|objective:<beat>|briefing:<beat>|previous:<where introduced>|none>   (one line per dialogue speaker, MIS-VOICE-06; the portrait unit's race/faction must match the character, major/recurring speakers are introduced at or before their first line, minor extras speak 1-2 lines; the same fields go into MapProject.speaker(..., race=, faction=, importance=, intro=))
+SPEAKERS: <name> :: race=<terran|protoss|zerg|hybrid|xel'naga|neutral> :: faction=<faction or -> :: importance=<major|recurring|minor> :: portrait=<unit type> :: intro=<dialogue:<line id>|visual:<beat>|objective:<beat>|briefing:<beat>|previous:<where introduced>|none> :: gender=<female|male> :: voice=<tts voice id> :: age=<young|adult|old|ancient> :: role=<character role> :: fx=<protoss|zerg|terran-radio|none>   (one line per dialogue speaker, MIS-VOICE-06/07; voice gender and fx fit gender and race, the portrait unit's race/faction must match the character, major/recurring speakers are introduced at or before their first line, minor extras speak 1-2 lines; the same fields go into MapProject.speaker(..., race=, faction=, importance=, intro=, age=, role=, fx=))
 SPEAKER_PORTRAIT_OK: <only for a deliberate, story-explained portrait/race mismatch: speaker name> :: <story reason, 25+ characters; else leave out>
 BRIEFING: <what the opening shows and says, in order>
 

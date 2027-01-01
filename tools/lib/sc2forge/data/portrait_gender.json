@@ -49,6 +49,14 @@
   "QueenMP": {
    "gender": "female",
    "source": "Zerg Queen / broodmother caste - female stock portrait and voice"
+  },
+  "Oracle": {
+   "gender": "female",
+   "source": "Oracle pilot - female stock voice"
+  },
+  "Mothership": {
+   "gender": "female",
+   "source": "Selendis - Mothership commander"
   }
  }
 }

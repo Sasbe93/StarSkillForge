@@ -217,8 +217,11 @@ class Catalog:
             # Drag selection prefers army units over buildings (stock Zealot SubgroupPriority 5
             # + ArmySelect, PhotonCannon/Gateway 2 without): a custom structure must stay below
             # units or box selection picks the building over the army inside it.
-            f.setdefault('SubgroupPriority', 1)
-            flags = dict(flags or {}); flags.setdefault('ArmySelect', 0)
+            f.setdefault('SubgroupPriority', 2)
+            # No ArmySelect FlagArray entry at all: stock buildings carry none, and an
+            # explicit value=0 entry still registered the structure for army box selection
+            # in game (drag box picked the building over the army inside it).
+            flags = {k: v for k, v in dict(flags or {}).items() if k != 'ArmySelect'}
         if scaled:
             for k in ('radius', 'separationradius', 'innerradius', 'minimapradius'):
                 if k in pf:
@@ -313,7 +316,7 @@ class Catalog:
                            % (qa(uid), qa('%s,%s' % (b['build_ability'], b['slot'])), b['row'], b['col']),
                            '</CardLayouts>'])
             buildable = b
-        self.meta.append(dict(kind='unit', id=uid, parent=parent, model=model, role=role, showcase=showcase, buildable=buildable,
+        self.meta.append(dict(kind='unit', id=uid, name=name, description=description or '', icon=icon, parent=parent, model=model, role=role, showcase=showcase, buildable=buildable,
                               removed_abilities=[[i, a] for i, a in sorted(removed)], scale=sc, scale_reason=scale_reason,
                               scale_cue=scale_cue, actor_parent=apar, behaviors=list(behaviors), removed_behaviors=list(remove_behaviors),
                               stats=stats, power_reason=power_reason))   # stats: MIS-CUSTOM-05; power_reason: MIS-CUSTOM-06
@@ -492,10 +495,17 @@ class Catalog:
         return bid
 
     def custom_target_ability(self, aid, name, tooltip, effect, *, icon, hotkey, range_, cursor_effect=None, energy=0, cooldown=0, novel=''):
-        """CAbilEffectTarget (unit or point target, like Psionic Storm): Effect, Range, CursorEffect (an enum-area
+        """CAbilEffectTarget (unit or point target, like Psionic Storm): Effect, Range, Arc, CursorEffect (an enum-area
         effect whose radius the targeting cursor shows), Cost; button with the same id. Script reactions use
-        TriggerAddEventUnitAbility(..., AbilityCommand(aid, 0), c_abilEffectStageCast) and EventUnitTargetPoint()."""
-        body = ['<Effect index="0" value=%s/>' % qa(effect), '<Range value="%s"/>' % _num(float(range_))]
+        TriggerAddEventUnitAbility(..., AbilityCommand(aid, 0), c_abilEffectStageCast) and EventUnitTargetPoint().
+        Arc=360 always: stock point abilities on casters that cannot turn to face the target
+        (ScannerSweep/CalldownMULE/SupplyDrop/MassRecall on structures, Blink/Vortex/TimeWarp)
+        carry Arc 360; PsiStorm/FungalGrowth/EMP omit it only because their mobile caster
+        turns. Without Arc a structure caster (Turnable=0) can select practically no ground
+        point manually, while a script order still casts - manual targeting must be diffed
+        against the stock template, not only script-tested."""
+        body = ['<Effect index="0" value=%s/>' % qa(effect), '<Range value="%s"/>' % _num(float(range_)),
+                '<Arc value="360"/>']
         if cursor_effect: body.append('<CursorEffect value=%s/>' % qa(cursor_effect))
         cost = []
         if energy: cost.append('    <Vital index="Energy" value="%s"/>' % _num(energy))

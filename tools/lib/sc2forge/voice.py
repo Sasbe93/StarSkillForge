@@ -17,7 +17,16 @@ def _kokoro():
         if _engine is None: raise RuntimeError('Kokoro model not found; set VSF_KOKORO_DIR')
     return _engine
 
-def synthesize(text, voice='am_michael', speed=1.0, gain_db=3.0):
+FX_FILTERS = {
+    # race voice treatment (MIS-VOICE-07): Protoss speak through a resonant echo, Zerg through a
+    # pitched, layered growl; Terran stays human (optional radio). Intelligibility first.
+    'protoss': 'rubberband=pitch=0.94,aecho=0.8:0.55:55:0.35,chorus=0.6:0.9:50:0.4:0.25:2',
+    'zerg': 'rubberband=pitch=0.72,aecho=0.85:0.6:70:0.4,tremolo=f=9:d=0.35,lowpass=f=5200',
+    'terran-radio': 'highpass=f=300,lowpass=f=3400,acompressor',
+    'none': '',
+}
+
+def synthesize(text, voice='am_michael', speed=1.0, gain_db=3.0, fx='none'):
     """Return Ogg Vorbis bytes (mono 22.05 kHz) and the duration in seconds."""
     samples, sr = _kokoro().create(text, voice=voice, speed=speed, lang='en-us')
     samples = np.asarray(samples, dtype=np.float32)

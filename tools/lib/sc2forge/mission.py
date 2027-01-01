@@ -453,7 +453,7 @@ class MapProject:
 
     # ---------- voice and logic ----------
     def speaker(self, name, unit, voice, gender, race=None, faction='-', importance=None, intro=None,
-                portrait_exception=None):
+                portrait_exception=None, age=None, role=None, fx=None):
         """Declare a speaker (MIS-VOICE-04/06): the portrait unit and the voice must match the character's
         gender (data/portrait_gender.json, Kokoro voice id), and the portrait unit's race/faction
         (data/portrait_race.json) must match the character - a Zerg broodmother never speaks through a Terran
@@ -469,10 +469,11 @@ class MapProject:
         Returns (unit, name, voice)."""
         from . import safety
         bad = safety.speaker_problems(unit, voice, gender)
+        bad += safety.voice_fit_problems(race, age, role, fx) if (age or role or fx) else []
         if race and not portrait_exception: bad += safety.speaker_race_problems(unit, race, faction)
         assert not bad, 'speaker %s: %s' % (name, '; '.join(bad))
         self.speakers[name] = dict(name=name, unit=unit, voice=voice, gender=gender, race=race,
-                                   faction=faction or '-', importance=importance, intro=intro,
+                                   faction=faction or '-', importance=importance, intro=intro, age=age, role=role, fx=fx,
                                    portrait_exception=portrait_exception)
         return (unit, name, voice)
 
@@ -512,7 +513,7 @@ class MapProject:
         text = re.sub(r'\s*\(\d+(\.\d+)?\)\s*', ' ', re.sub(r'\*([^*]+)\*', r'\1', text)).strip()
         tts = re.sub(r'\s*\(\d+(\.\d+)?\)\s*', ', ', re.sub(r'\*([^*]+)\*', r'\1', marked)).strip()
         spk = self.speakers.get(speaker_name) or {}
-        self.lines.append(dict(id=sid, unit=speaker_unit, speaker=speaker_name, text=text, voice=voice_name, marked=marked, tts=tts, delivery=delivery or '', gender=spk.get('gender')))
+        self.lines.append(dict(id=sid, unit=speaker_unit, speaker=speaker_name, text=text, voice=voice_name, marked=marked, tts=tts, delivery=delivery or '', gender=spk.get('gender'), fx=spk.get('fx')))
         # duration is filled in at build time from the synthesized audio (@DUR_<id>@)
         return 'vsf_Say("%s", "%s", StringToText("%s"), StringToText("%s"), @DUR_%s@);' % (sid, speaker_unit, speaker_name.replace('"', ''), text.replace('"', "'"), sid)
     def mission_code(self, code): self.code += code + '\n'
@@ -1003,7 +1004,7 @@ class MapProject:
         audio = {}
         if self.lines and tts:
             for ln in self.lines:
-                ogg, dur = voice.synthesize(ln.get('tts') or ln['text'], ln['voice']); ln['duration'] = round(dur, 2); audio[ln['id']] = ogg
+                ogg, dur = voice.synthesize(ln.get('tts') or ln['text'], ln['voice'], fx=ln.get('fx') or 'none'); ln['duration'] = round(dur, 2); audio[ln['id']] = ogg
         if getattr(self, '_melee', False): trig_xml, script, tstrings = triggers.build_melee(self.title, seed=self.seed)
         else: trig_xml, script, tstrings = triggers.build(self.runtime_code(), self.title, seed=self.seed)
         files['Triggers'] = trig_xml; files['MapScript.galaxy'] = script

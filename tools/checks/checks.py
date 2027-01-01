@@ -1715,6 +1715,30 @@ def custom_content(c):
         # point abilities use '-;exclusions' and Launch/ImpactLocation TargetPoint.
         decl = next((d for d in c.manifest.get('custom', []) if d.get('kind') == 'ability' and d.get('id') == i), {})
         if decl.get('target') == 'point':
+            # Stock-template diff (PsiStorm/FungalGrowth/EMP/ForceField on mobile casters,
+            # ScannerSweep/CalldownMULE/MassRecall on structures): Effect, Range, Arc,
+            # CursorEffect, Cost, CmdButtonArray Execute, no unit-demanding TargetFilters.
+            # The field that silently breaks manual ground selection on a caster that
+            # cannot turn (structure, Turnable=0) is a missing Arc: mobile casters turn
+            # to face the point, structures cannot, so stock structure point abilities
+            # carry Arc=360. A script order casts anyway - only the player cursor fails.
+            arc = el.find('Arc')
+            if arc is None or float(arc.get('value', 0)) < 360:
+                out.append(F('point ability %s: Arc %s, stock structure point abilities (ScannerSweep, '
+                             'CalldownMULE, MassRecall) carry Arc=360; without it a caster that cannot '
+                             'turn can select practically no ground point manually (MIS-CUSTOM-07)'
+                             % (i, arc.get('value') if arc is not None else 'missing')))
+            if el.find('CursorEffect') is None:
+                out.append(F('point ability %s: no CursorEffect, stock point abilities (PsiStorm, '
+                             'FungalGrowth, EMP) show the area cursor (MIS-CUSTOM-07)' % i))
+            if not any(b.get('index') == 'Execute' for b in el.iter('CmdButtonArray')):
+                out.append(F('point ability %s: no CmdButtonArray Execute like stock PsiStorm '
+                             '(MIS-CUSTOM-07)' % i))
+            tf = el.find('TargetFilters')
+            if tf is not None and tf.get('value', '').split(';', 1)[0].strip() not in ('', '-'):
+                out.append(F('point ability %s: TargetFilters %r demands a unit target, empty ground '
+                             'cannot be selected; stock point abilities omit it or use \'-;exclusions\' '
+                             '(MIS-CUSTOM-07)' % (i, tf.get('value'))))
             for e in el.iter('Effect'):
                 eel = cat['effects'].get(e.get('value'))
                 if eel is None: continue
@@ -1805,8 +1829,36 @@ def custom_content(c):
                 out.append(F('custom unit %s has no mission purpose: add CUSTOM_PURPOSE: %s :: <objective/mechanic it serves> :: <why the mission needs it, placed vs producible> to the brief, or remove it - a showcase probe (e.g. placed defence in an assault mission) is not mission content (MIS-CUSTOM-07)' % (u, u)))
             if ('TechTreeUnitHelp(' not in c.script) or ('"%s"' % u not in c.script):
                 out.append(F('custom unit %s has no in-game catalog entry: call TechTreeUnitHelp(player, "%s", true) so it appears in the help panel (MIS-CUSTOM-07)' % (u, u)))
-            elif 'HelpPanelAddTutorial(' not in c.script and 'HelpPanelAddHint(' not in c.script:
-                out.append(F('custom unit %s is in the catalog but never pointed to: add a HelpPanelAddTutorial/AddHint at a fitting moment naming it (MIS-CUSTOM-07)' % u))
+            else:
+                # Pointer per unit, after the intro, naming the catalogue itself: a hint
+                # fired before the intro cinematic is never seen, and a generic hint
+                # elsewhere does not point at this entry.
+                _name = next((d.get('name') for d in c.manifest.get('custom', []) if d.get('id') == u), u)
+                _hints = [m.start() for m in re.finditer(r'HelpPanelAdd(?:Tutorial|Hint)\([^;]*' + re.escape(_name or u), c.script)]
+                _intro = c.script.find('vsf_PlayCinematic_intro()')
+                if not _hints:
+                    out.append(F('custom unit %s is in the catalog but no tutorial/hint names it (%s): add HelpPanelAddTutorial naming it and the help catalogue at a fitting moment (MIS-CUSTOM-07)' % (u, _name)))
+                elif _intro >= 0 and all(h < _intro for h in _hints):
+                    out.append(F('custom unit %s catalogue hint fires before the intro cinematic and is never seen: point to the help catalogue entry after the intro (MIS-CUSTOM-07)' % u))
+                elif 'help catalogue' not in c.script.lower() and 'help panel' not in c.script.lower():
+                    out.append(F('custom unit %s hint never mentions the help catalogue/panel: the player must learn where the entry is (MIS-CUSTOM-07)' % u))
+            # Catalogue text scope: general unit description (role/abilities/counters),
+            # not mission specifics (objective, place, story consequence).
+            _desc = next((d.get('description') or '' for d in c.manifest.get('custom', []) if d.get('id') == u), '')
+            if _desc and re.search(r'\b(destroy all|beachhead|fleet can land|this mission|objective)\b', _desc, re.I):
+                out.append(F('custom unit %s catalogue description is mission-specific (%r): write a general unit description - role, abilities, strengths and counters - mission context belongs in objectives/hints (MIS-CUSTOM-07)' % (u, _desc[:80])))
+    # Custom ability icon distinct from its caster unit/building icon (MIS-CUSTOM-07):
+    # reusing the building button for its ability reads as the building, not the ability.
+    _unit_icons = {}
+    for d in c.manifest.get('custom', []):
+        if d.get('kind') == 'unit' and d.get('icon'): _unit_icons[d['id']] = d['icon']
+    for aid, el in cat['abilities'].items():
+        _btn = cat.get('buttons', {}).get(aid)
+        _icon = None
+        if _btn is not None:
+            _ie = _btn.find('Icon'); _icon = _ie.get('value') if _ie is not None else None
+        if _icon and _icon in _unit_icons.values():
+            out.append(F('custom ability %s reuses a unit/building icon %s: every custom ability gets its own fitting icon, distinct from its caster (MIS-CUSTOM-07)' % (aid, _icon)))
     # Ranged custom weapons and custom abilities need visible feedback
     # (MIS-CUSTOM-07): a custom weapon must launch a missile (visible
     # projectile) or be declared hitscan in the brief; a custom target
@@ -1895,9 +1947,17 @@ def custom_content(c):
             if not v or '  ' in v:
                 out.append(F('buildable structure %s string %s is %r: build button needs a clean name and '
                              'tooltip like stock buildings (MIS-CUSTOM-07)' % (uid, key, v)))
-        if uel is not None and any(x.get('index') == 'ArmySelect' and x.get('value') == '1' for x in uel.findall('FlagArray')):
-            out.append(F('buildable structure %s has ArmySelect=1: box selection treats it as army; '
+        if uel is not None and any(x.get('index') == 'ArmySelect' for x in uel.findall('FlagArray')):
+            out.append(F('buildable structure %s carries an ArmySelect FlagArray entry: box selection treats it as army even at value 0; stock buildings carry no such entry; '
                          'buildings stay out of army selection (MIS-CUSTOM-07)' % uid))
+    # Role distinct from stock counterpart (MIS-CUSTOM-07): a custom structure cloned
+    # from a stock defence must not be just a stronger copy - role declares the distinct
+    # job and what it gives up vs the stock counterpart (e.g. no detector).
+    for d in c.manifest.get('custom', []):
+        if d.get('kind') == 'unit' and d.get('buildable'):
+            _role = (d.get('role') or '').lower()
+            if 'distinct' not in _role or 'no ' not in _role:
+                out.append(F('buildable custom structure %s role %r does not declare how it differs from its stock counterpart and what it gives up: a stronger copy of a stock building is not a design (MIS-CUSTOM-07)' % (d['id'], d.get('role'))))
     # Same-race quality comparison + animation role audit declarations (MIS-CUSTOM-07):
     # every custom unit/structure of a known faction declares both in the brief; the
     # delivery gate must not silently skip them.

@@ -53,6 +53,25 @@ def speaker_problems(unit, voice, gender):
     elif vg != gender: out.append('voice %s is %s, speaker is %s' % (voice, vg, gender))
     return out
 
+# ---- voice fit (MIS-VOICE-07): gender/race/age/role/fx registry ----
+SPEAKER_AGES = ('young', 'adult', 'old', 'ancient')
+VOICE_FX = ('protoss', 'zerg', 'terran-radio', 'none')
+_RACE_FX = {'protoss': 'protoss', 'zerg': 'zerg'}
+
+def voice_fit_problems(race, age, role, fx):
+    """Declared age/role/fx must exist and the fx must fit the race: a Zerg broodmother never
+    sounds like an unprocessed human, a Protoss never like a plain Terran (MIS-VOICE-07)."""
+    out = []
+    if age not in SPEAKER_AGES: out.append('age must be one of %s (got %r)' % ('/'.join(SPEAKER_AGES), age))
+    if not role or len(str(role)) < 3: out.append('role must name the character role (executor, engineer, broodmother, ...)')
+    if fx not in VOICE_FX: out.append('fx must be one of %s (got %r)' % ('/'.join(VOICE_FX), fx))
+    want = _RACE_FX.get((race or '').lower())
+    if want and fx != want:
+        out.append('%s speaker needs fx=%s voice treatment, declared fx=%r: the voice must fit the race' % (race, want, fx))
+    if (race or '').lower() == 'terran' and fx in ('protoss', 'zerg'):
+        out.append('terran speaker with fx=%s: human voices stay human (none or terran-radio)' % fx)
+    return out
+
 # ---- speaker registry (MIS-VOICE-06, check speaker_registry) ----
 SPEAKER_RACES = ('terran', 'protoss', 'zerg', 'hybrid', "xel'naga", 'neutral')
 SPEAKER_IMPORTANCE = ('major', 'recurring', 'minor')
@@ -223,7 +242,8 @@ def speaker_registry_problems(manifest, brief_text):
         # one source of truth per field; brief and build script must agree where both declare it
         fields = {}
         for key, mkey in (('race', 'race'), ('faction', 'faction'), ('importance', 'importance'),
-                          ('portrait', 'unit'), ('intro', 'intro')):
+                          ('portrait', 'unit'), ('intro', 'intro'), ('gender', 'gender'), ('voice', 'voice'),
+                          ('age', 'age'), ('role', 'role'), ('fx', 'fx')):
             mv = s.get(mkey); bv = (b or {}).get(key)
             if mv is not None: mv = str(mv).strip()
             if key == 'faction': mv = mv or '-'; bv = bv or '-'
@@ -232,7 +252,7 @@ def speaker_registry_problems(manifest, brief_text):
                 out.append('%s: brief SPEAKERS says %s=%s, MapProject.speaker() declares %s=%s: registry and '
                            'build script must agree' % (name, key, bv, key, mv))
             fields[key] = mv if mv is not None else bv
-            if fields[key] is None and name in declared:
+            if fields[key] is None and name in declared and not (key in ('age','role','fx') and (s.get('importance') or '').lower()=='minor'):
                 out.append('%s: no %s declared: MapProject.speaker(..., %s=...) and the brief SPEAKERS line '
                            'must both carry it (MIS-VOICE-06)' % (name, key, key))
         race = (fields.get('race') or '').lower(); faction = (fields.get('faction') or '-').lower()
@@ -260,6 +280,9 @@ def speaker_registry_problems(manifest, brief_text):
             if exception:
                 probs2 = [p for p in probs2 if 'has no known race' in p or 'race must be' in p]
             out += ['%s: %s' % (name, p) for p in probs2]
+        if name in declared and brief_text is not None and importance in ('major','recurring'):
+            out += ['%s: %s' % (name, p) for p in voice_fit_problems(race, (fields.get('age') or '').lower(), fields.get('role'), (fields.get('fx') or '').lower())]
+            out += ['%s: %s' % (name, p) for p in speaker_problems(portrait, fields.get('voice'), (fields.get('gender') or '').lower())] if portrait and fields.get('voice') else []
         if importance in SPEAKER_IMPORTANCE:
             out += _intro_problems(name, importance, fields.get('intro'), lines, first.get(name), race, declared)
     for name in exc:
