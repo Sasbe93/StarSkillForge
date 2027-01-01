@@ -35,6 +35,12 @@ def story_opening(c):
     dialog = init.find('vsf_DifficultyDialog()')
     if fade < 0 or (0 <= dialog < fade):
         out.append(F('screen is not covered black at map init before the difficulty dialog/game view; fade to black first in vsf_MissionInit (MIS-SD-06)'))
+    say = _fns(s).get('vsf_SayFrom', '')
+    if say and ('c_timeGame' in say or 'TransmissionWait(' in say):
+        out.append(F('speech path vsf_SayFrom waits in game time or unbounded TransmissionWait while a cinematic pauses the world; the intro then ends only on a manual skip - use bounded c_timeReal waits so every cinematic ends by itself (MIS-SD-06)'))
+    brief = c.brief() or {}
+    if brief and not re.search(r'generated|custom art|composed art', brief.get('LOADING_ART', ''), re.I):
+        out.append(F('brief LOADING_ART must declare generated/custom chapter art showing the campaign characters, place and objective like a Blizzard per-mission loading screen; code-drawn shapes/gradients are not loading art (MIS-SD-05)'))
     for name, body_fn in _fns(s).items():
         if name.startswith('vsf_Cine_') and 'Wait(' in body_fn and 'c_timeGame' in body_fn:
             out.append(F('cinematic %s waits in game time while the world is paused; use c_timeReal so the scene cannot stall after a line (MIS-SD-06)' % name))
@@ -132,6 +138,21 @@ def place_readability(c):
         places = [p.strip() for p in re.split(r'[;,]', brief.get('PLACES', '')) if len(p.strip()) >= 4]
         if len(places) < 5:
             out.append(F('brief PLACES names %d places (need 5+ named places with landmark/route/base identity, e.g. shore, corridor, nest): terrain must read as places, not scattered decoration (GEN-DOOD-04)' % len(places)))
+    # Expansion budget (GEN-DOOD-04): every free mineral cluster reads as an expansion the
+    # player expects to take or fight over; clusters beyond the brief's declared EXPANSIONS
+    # (default 2: one per side) are empty map filler.
+    minerals = [u for u in c.units if 'Mineral' in u['type']]
+    halls = [u for u in c.units if u['type'] in TOWNHALLS]
+    clusters = []
+    for u in minerals:
+        if not any(math.hypot(u['x'] - cx, u['y'] - cy) <= 12 for cx, cy in clusters):
+            clusters.append((u['x'], u['y']))
+    free = [cl for cl in clusters if not any(math.hypot(cl[0] - h['x'], cl[1] - h['y']) <= 14 for h in halls)]
+    declared = 2
+    m_exp = re.match(r'\s*(\d+)', brief.get('EXPANSIONS', '')) if brief else None
+    if m_exp: declared = int(m_exp.group(1))
+    if len(free) > declared:
+        out.append(F('%d free expansion clusters but brief EXPANSIONS declares %d: empty expansions with no base or fight read as filler - remove clusters or declare and design each expansion (GEN-DOOD-04)' % (len(free), declared)))
     return out or [P('%d doodad types, top type %s %.0f %%, named places declared' % (len(cnt), top, 100.0 * tk / len(ds)))]
 
 

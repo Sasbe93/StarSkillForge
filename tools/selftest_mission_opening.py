@@ -30,6 +30,9 @@ bool vsf_Cine_intro (bool testConds, bool runActions) {
     Wait(0.50, c_timeReal);
     return true;
 }
+void vsf_SayFrom (string a, string b, text c, text d, fixed duration, bool cine) {
+    Wait(duration + 0.5, c_timeReal);
+}
 bool vsf_Check (bool testConds, bool runActions) {
     if (vsf_objArmed && vsf_targetsKilled >= 3) {
         GameOver(1, c_gameOverVictory, true, true);
@@ -58,7 +61,7 @@ def main():
     ]
     mush = [dict(type='Type%02d' % (i % 11)) for i in range(300)]
     places = [dict(type='Type%02d' % (i % 32)) for i in range(320)]
-    brief_places = {'PLACES': 'east shore; landing corridor; north nest; centre shrine; west basin; south ford'}
+    brief_places = {'LOADING_ART': 'generated chapter art with characters and objective', 'PLACES': 'east shore; landing corridor; north nest; centre shrine; west basin; south ford'}
     cases.append(('place mush few types', len(fails(M.place_readability, Ctx(doodads=mush, brief=brief_places))) >= 1))
     cases.append(('place readable many types', not fails(M.place_readability, Ctx(doodads=places, brief=brief_places))))
     pile = [dict(type='Type%02d' % (i % 36)) for i in range(900)]
@@ -68,6 +71,9 @@ def main():
     cases.append(('place landmark pile bad', any('landmark' in m for m in fails(M.place_readability, Ctx(doodads=landmark_pile, brief=brief_places)))))
     landmark_ok = [dict(type='Type%02d' % (i % 32)) for i in range(314)] + [dict(type='TempleStatue') for _ in range(6)]
     cases.append(('place single landmark good', not fails(M.place_readability, Ctx(doodads=landmark_ok, brief=brief_places))))
+    exp_units = [unit('MineralField', 10 + i * 30, 10, p=0) for i in range(4)]
+    cases.append(('empty expansions over budget bad', any('free expansion' in m for m in fails(M.place_readability, Ctx(doodads=places, brief=brief_places, units=exp_units)))))
+    cases.append(('declared expansions good', not any('free expansion' in m for m in fails(M.place_readability, Ctx(doodads=places, brief=dict(brief_places, EXPANSIONS='4 :: designed'), units=exp_units)))))
     purpose = ('fully automated MainRun proves opening cover, do-nothing phase, objective flow, every event and dialogue beat, '
                'victory only after positive completion and defeat only under its stated condition')
     ctx = Ctx(brief={'MISSION_TEST_RUN': 'Map_TestRun.SC2Map :: ' + purpose})

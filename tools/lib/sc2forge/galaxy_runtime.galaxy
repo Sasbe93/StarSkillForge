@@ -120,10 +120,10 @@ void vsf_SayFrom (string soundId, string speakerUnit, text speaker, text line, f
     if (!cine) {
         vsf_sayTicket += 1;
         ticket = vsf_sayTicket;
-        while (vsf_talking || ticket != vsf_sayServing || vsf_inCinematic) { Wait(0.0625, c_timeGame); }
+        while (vsf_talking || ticket != vsf_sayServing || vsf_inCinematic) { Wait(0.0625, c_timeReal); }
     }
     else {
-        while (vsf_talking) { Wait(0.0625, c_timeGame); }
+        while (vsf_talking) { Wait(0.0625, c_timeReal); }
     }
     vsf_talking = true;
     vsf_sayInCine = cine;
@@ -135,9 +135,11 @@ void vsf_SayFrom (string soundId, string speakerUnit, text speaker, text line, f
     tr = TransmissionLastSent();
     PortraitWaitForLoad(vsf_sayPortrait);
     vsf_PortraitTalk(vsf_sayPortrait, true);
-    TransmissionWait(tr, 0.0);
+    // Bounded real-time wait for the line: TransmissionWait plus game-time waits stall forever
+    // while a cinematic pauses the world, so the intro only ended on a manual skip.
+    Wait(duration + 0.5, c_timeReal);
     vsf_PortraitTalk(vsf_sayPortrait, false);
-    Wait(0.3, c_timeGame);
+    Wait(0.3, c_timeReal);
     if (!cine) { vsf_sayServing += 1; }
     // Portrait cleanup is unconditional once no line is queued, cinematic lines included:
     // hiding only outside cinematics left the video portrait standing at the left edge.

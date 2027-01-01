@@ -122,8 +122,8 @@ def speaker_talk_anim(c):
     say = re.search(r'void vsf_SayFrom \(.*?\n\}', sc, re.S)
     if not say: out.append(F('vsf_SayFrom (dialogue runtime) is missing'))
     else:
-        b = say.group(0); on = b.find('vsf_PortraitTalk(vsf_sayPortrait, true)'); w = b.find('TransmissionWait('); off = b.find('vsf_PortraitTalk(vsf_sayPortrait, false)')
-        if not (0 <= on < w < off): out.append(F('vsf_SayFrom does not start the Talk animation before TransmissionWait and clear it after'))
+        b = say.group(0); on = b.find('vsf_PortraitTalk(vsf_sayPortrait, true)'); w = b.find('Wait(duration + 0.5, c_timeReal)'); off = b.find('vsf_PortraitTalk(vsf_sayPortrait, false)')
+        if not (0 <= on < w < off): out.append(F('vsf_SayFrom does not start the Talk animation before the bounded line wait and clear it after'))
         if re.search(r'c_transmissionDurationSet, true,', b): out.append(F('vsf_SayFrom sends the transmission with waitUntilDone=true, so the Talk animation would start after the line'))
     return out or [P('%d speaker portraits talk (%s); vsf_SayFrom plays Talk for each line and returns to Stand' % (len(kinds), ', '.join('%s %s' % kv for kv in sorted(kinds.items()))))]
 

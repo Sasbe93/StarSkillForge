@@ -355,7 +355,7 @@ def voice(c):
     say = re.search(r'void vsf_SayFrom \([^)]*\) \{(.*?)\n\}', c.script, re.S); sb = say.group(1) if say else ''
     if say:
         miss = [k for k, pat in (('talking-head portrait (libNtve_gf_CinematicPortrait)', 'libNtve_gf_CinematicPortrait'), ('fixed duration (c_transmissionDurationSet)', 'c_transmissionDurationSet'),
-                                  ('wait (TransmissionWait)', 'TransmissionWait'), ('line lock so lines never overlap', 'while (vsf_talking')) if pat not in sb]
+                                  ('bounded real-time line wait', 'Wait(duration + 0.5, c_timeReal)'), ('line lock so lines never overlap', 'while (vsf_talking')) if pat not in sb]
         out.append(F('vsf_SayFrom lacks: ' + ', '.join(miss)) if miss else P('vsf_SayFrom sends a portrait transmission with fixed duration, waits, and locks against overlap'))
     else: out.append(F('no vsf_SayFrom: lines must go through the queued portrait transmission function'))
     if say and 'PortraitSetVisible(vsf_sayPortrait, PlayerGroupAll(), false' not in sb:
@@ -390,7 +390,7 @@ def voice(c):
         elif st['dur'] < need: out.append(F('line %s lasts %.1f s, too short for %d characters' % (sid, st['dur'], len(text))))
         elif durs.get(sid, 0) + 0.25 < st['dur']: out.append(F('line %s: transmission duration %.2f s is shorter than its audio %.2f s' % (sid, durs.get(sid, 0), st['dur'])))
         else: out.append(P('line %s voiced (%.1f s, %.0f dB)' % (sid, st['dur'], st['rms'])))
-    if 'TransmissionWait' not in c.script: out.append(F('lines do not wait for each other (TransmissionWait missing)'))
+    if 'Wait(duration + 0.5, c_timeReal)' not in c.script: out.append(F('lines do not wait for each other (bounded real-time line wait missing)'))
     from sc2forge.shared import voice_audio as VA        # shared across the forges: size and byte-identical reuse
     out += [F(p) for p in VA.problems({sounds[sid]: c.files[sounds[sid]] for sid, *_ in calls if sounds.get(sid) in c.files})]
     return out
@@ -1760,7 +1760,7 @@ def story_delivery(c):
             ('vsf_CineBegin', 'vsf_TimersPause(true', 'countdowns paused'), ('vsf_CineRestore', 'libNtve_gf_CinematicMode(false', 'cinematic mode off'),
             ('vsf_CineRestore', 'libNtve_gf_GlobalCinematicSetting(false', 'AI and mission time resumed'), ('vsf_CineRestore', 'libNtve_gf_RestoreUnitSelection', 'selection restored'),
             ('vsf_CineEnd', 'TransmissionClearAll', 'lines cleared on skip'), ('vsf_CineEnd', 'UnitRemove', 'temporary units removed'),
-            ('vsf_SayFrom', 'libNtve_gf_CinematicPortrait', 'talking-head portrait'), ('vsf_SayFrom', 'TransmissionWait', 'lines wait for each other')]
+            ('vsf_SayFrom', 'libNtve_gf_CinematicPortrait', 'talking-head portrait'), ('vsf_SayFrom', 'Wait(duration + 0.5, c_timeReal)', 'lines wait for each other')]
     miss = [why for fn, pat, why in need if pat not in rt[fn]]
     if miss: out.append(F('runtime cinematic/transmission frame incomplete: ' + ', '.join(miss)))
     for k, b in cines.items():
