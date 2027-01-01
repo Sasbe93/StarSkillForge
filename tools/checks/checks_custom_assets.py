@@ -266,6 +266,7 @@ def check_files(files, note_texts=()):
         return False
 
     checked = 0
+    _asset_hashes = {}
     custom_units = sorted(i for (f, i) in cat.local if f == 'CUnit' and i not in stock_units and cat.e[(f, i)].tag == 'CUnit')
     for uid in custom_units:
         if flag(uid, 'NoDraw') and flag(uid, 'Unselectable'):
@@ -315,6 +316,14 @@ def check_files(files, note_texts=()):
             if key not in shipped:
                 F(uid, asset, '%s %s is not shipped in the map or mod (a stock %s of another unit)' % (label, base(v), label))
                 return
+            import hashlib as _hl
+            _h = _hl.md5(shipped[key]).hexdigest()
+            _prev = _asset_hashes.get((asset, _h))
+            if _prev and _prev != uid:
+                F(uid, asset, '%s is byte-identical to the %s of %s; every custom entity needs its own '
+                  'icon/wireframe matching its model, not a shared copy' % (label, label, _prev))
+            else:
+                _asset_hashes[(asset, _h)] = uid
             info = dds_info(shipped[key])
             if info and info != size:
                 F(uid, asset, '%s %s is %dx%d, expected %dx%d' % (label, base(v), info[0], info[1], size[0], size[1]))

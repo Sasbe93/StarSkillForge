@@ -109,6 +109,20 @@ def main():
             rows = U.check_files(files(read(good)))
         expect('crashed checker fails', len(rows) == 1 and rows[0][0] == 'FAIL' and 'could not run' in rows[0][1], rows)
 
+        # material audit: ARGB emissive + ADD blend floods the mesh (solid colour)
+        matbad = os.path.join(tmp, 'matbad.m3')
+        sl = io.M3SectionList.load(good); mm = sl[sl[0][0].model][0]
+        if mm.materials_standard.entries:
+            mat = sl[mm.materials_standard][0]
+            if mat.layer_emis1.entries:
+                sl[mat.layer_emis1][0].color_channels = 1
+                mat.blend_mode_emis1 = 2
+                sl.save(matbad)
+                rows = U.material_findings(files(read(matbad)), [(unit, read(matbad))])
+                expect('ARGB emissive ADD material fails the audit',
+                       any(r[0] == 'FAIL' and 'floods' in r[1] for r in rows), rows)
+                rows = U.material_findings(files(read(good)), [(unit, read(good))])
+                expect('stock-pattern material passes the audit', not rows, rows)
         build = os.path.join(tmp, 'build')
         os.makedirs(build)
         runpy.run_path(os.path.join(ROOT, 'tests', 'fixtures', 'good_mission.py'))['make']().build(

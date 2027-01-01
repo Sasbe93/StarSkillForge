@@ -139,7 +139,7 @@ class Catalog:
     # ---- units ----
     def custom_unit(self, uid, parent, name, *, actor_parent=None, model=None, portrait=None, fields=None, abilities=(),
                     remove_abilities=(), buttons=(), remove_buttons=(), heroic=False, role='', showcase='', description=None,
-                    keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason='', actor_extra=()):
+                    keep_morphs=(), scale_reason='', scale_cue='', footprint=None, behaviors=(), remove_behaviors=(), burrow=None, stats='', power_reason='', actor_extra=(), weapons=None):
         """CUnit <uid> parented on a stock unit plus a working CActorUnit (docs/knowledge/sc2-data-editor-units.md).
 
         Identity: Name, Description and the Leader/Hotkey/Select/Subgroup aliases and ReviveType are set to <uid>.
@@ -231,6 +231,13 @@ class Catalog:
             assert not sb or b in sb, 'behavior %s is not on %s (%s)' % (b, parent, sb)
             body.append('<BehaviorArray index="%d" removed="1"/>' % (sb.index(b) if sb else 0))
         body += ['<BehaviorArray Link=%s/>' % qa(b) for b in behaviors]
+        if weapons is not None:
+            # weapons=[] removes the inherited weapon (index 0); a list replaces
+            # WeaponArray slots by index, so a custom ranged unit can carry its
+            # own missile weapon instead of a hitscan stock weapon
+            if not weapons:
+                body.append('<WeaponArray index="0" removed="1"/>')
+            body += ['<WeaponArray index="%d" Link=%s/>' % (i, qa(w)) for i, w in enumerate(weapons)]
         if buttons or remove_buttons or rebind:
             body.append('<CardLayouts index="0">')
             body += ['    <LayoutButtons index="%d" AbilCmd=%s/>' % (i, qa(c)) for i, c in rebind]
@@ -477,6 +484,61 @@ class Catalog:
         self._add('CBehaviorBuff', bid, None, body)
         self.strings['Behavior/Name/' + bid] = name; self.strings['Behavior/Tooltip/' + bid] = tooltip
         return bid
+
+    # ---- ranged weapons, projectiles and effect visuals ----
+    def custom_missile_weapon(self, wid, parent_weapon, *, damage, ammo_unit, missile_model,
+                              launch_effect_parent='ParticleDisruptors', launch_attach='Head',
+                              launch_model=None, impact_model=None, launch_sound=None, impact_sound=None,
+                              range_=None, period=None):
+        """A custom ranged weapon with a visible travelling projectile: damage
+        effect, launch-missile effect, missile unit/model/actor and an attack
+        action actor whose launch attach query names a point the custom model
+        actually has. Returns wid; pass it as custom_unit(weapons=[wid])."""
+        dmg = wid + 'Damage'; launch = wid + 'Launch'
+        self._add('CEffectDamage', dmg, None, ['<Amount value=%s/>' % qa(_num(damage))])
+        self._add('CEffectLaunchMissile', launch, launch_effect_parent,
+                  ['<AmmoUnit value=%s/>' % qa(ammo_unit), '<ImpactEffect value=%s/>' % qa(dmg)])
+        self._add('CUnit', ammo_unit, 'MISSILE', [])
+        self._add('CModel', ammo_unit, missile_model, [])
+        self._add('CActorMissile', wid + 'Missile', 'GenericAttackMissile',
+                  ['<Model value=%s/>' % qa(ammo_unit)], attrs={'unitName': ammo_unit})
+        body = ['<LaunchAttachQuery Methods=%s/>' % qa(launch_attach),
+                '<Missile value=%s/>' % qa(wid + 'Missile')]
+        if launch_model or launch_sound:
+            body.append('<LaunchAssets%s%s/>' % (' Model=%s' % qa(launch_model) if launch_model else '',
+                                                  ' Sound=%s' % qa(launch_sound) if launch_sound else ''))
+        if impact_model or impact_sound:
+            body.append('<ImpactMap index="None"%s%s/>' % (' Model=%s' % qa(impact_model) if impact_model else '',
+                                                            ' Sound=%s' % qa(impact_sound) if impact_sound else ''))
+        self._add('CActorAction', wid + 'Attack', 'GenericAttack', body,
+                  attrs={'effectLaunch': launch, 'effectImpact': dmg})
+        wbody = ['<Effect value=%s/>' % qa(launch), '<DisplayEffect value=%s/>' % qa(dmg)]
+        if range_ is not None: wbody.append('<Range value=%s/>' % qa(_num(range_)))
+        if period is not None: wbody.append('<Period value=%s/>' % qa(_num(period)))
+        self._add('CWeaponLegacy', wid, parent_weapon, wbody)
+        self.meta.append(dict(kind='weapon', id=wid, parent=parent_weapon, damage=damage,
+                              ammo_unit=ammo_unit, missile_model=missile_model))
+        return wid
+
+    def effect_fx(self, fid, effect, *, model=None, sound=None, behavior=None):
+        """Visible/audible feedback for a custom effect or behavior: one-shot
+        model+sound actors on Effect.<effect>.Start, continuous model on
+        Behavior.<behavior>.On/Off. A custom ability without FX reads as a bug."""
+        if model:
+            if behavior:
+                self._add('CActorModel', fid + 'Viz', 'ModelAnimationStyleContinuous',
+                          ['<Model value=%s/>' % qa(model),
+                           '<On Terms="Behavior.%s.On" Send="Create"/>' % behavior,
+                           '<On Terms="Behavior.%s.Off" Send="Destroy"/>' % behavior])
+            else:
+                self._add('CActorModel', fid + 'Impact', 'ModelAnimationStyleOneShot',
+                          ['<Model value=%s/>' % qa(model),
+                           '<On Terms="Effect.%s.Start" Send="Create"/>' % effect])
+        if sound:
+            self._add('CActorSound', fid + 'Sound', 'SoundOneShot',
+                      ['<Sound value=%s/>' % qa(sound),
+                       '<On Terms="Effect.%s.Start" Send="Create"/>' % effect])
+        return fid
 
     # ---- output ----
     def override(self, cls, stock_id, reason, body, default=False):

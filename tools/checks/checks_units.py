@@ -34,6 +34,7 @@ def unit_actor_wiring(c):
             m = re.match(r'Create (\w+)$', on.get('Send') or '')
             if m: creates.add(m.group(1))
     for u, uel in cat['units'].items():
+        if uel.get('parent') == 'MISSILE': continue    # projectile ammo unit
         if uel.find('Name') is None and uel.get('parent') in _facts()['units']:
             out.append(F('unit %s inherits its Name from %s (shows "%s" in game); set Name="Unit/Name/%s"' % (u, uel.get('parent'), uel.get('parent'), u)))
         if uel.find('ReviveType') is None and uel.get('parent') in _facts()['units']:

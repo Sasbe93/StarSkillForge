@@ -269,6 +269,8 @@ class MapProject:
     def custom_effect(self, *a, **k): return self.custom.custom_effect(*a, **k)
     def custom_behavior(self, *a, **k): return self.custom.custom_behavior(*a, **k)
     def custom_button(self, *a, **k): return self.custom.custom_button(*a, **k)
+    def custom_missile_weapon(self, *a, **k): return self.custom.custom_missile_weapon(*a, **k)
+    def effect_fx(self, *a, **k): return self.custom.effect_fx(*a, **k)
 
     # ---------- dependency stack (exactly one per map; check dependency_stack, GEN-DEPS-02) ----------
     STACKS = {'multiplayer': list(components.DEPENDENCIES),

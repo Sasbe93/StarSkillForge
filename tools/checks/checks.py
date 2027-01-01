@@ -1660,6 +1660,7 @@ def custom_content(c):
         if e is not None: return float(e.get('value', 0)) > 0
         return depth < 8 and bool(el.get('parent')) and has_energy(el.get('parent'), depth + 1)
     for u, el in cat['units'].items():
+        if el.get('parent') == 'MISSILE': continue    # projectile ammo unit, drawn by its missile actor
         if not actors_for.get(u) and morph_form_of(cat, u): continue    # a burrowed/morph form served by its base unit's actor
         if len(actors_for.get(u, [])) != 1: out.append(F('custom unit %s has %d unit actors (needs exactly one with unitName=%s)' % (u, len(actors_for.get(u, [])), u)))
         if not gs.get('Unit/Name/' + u): out.append(F('custom unit %s has no Unit/Name string' % u))
@@ -1725,6 +1726,7 @@ def custom_content(c):
     if c.kind == 'mission':
         purposes = _brief_multi(c, 'CUSTOM_PURPOSE')
         for u in mine['units']:
+            if cat['units'][u].get('parent') == 'MISSILE': continue
             if morph_form_of(cat, u): continue
             # Mission purpose (MIS-CUSTOM-07): showcase-only custom content does not
             # belong in a campaign mission; the brief must state which objective or
@@ -1735,6 +1737,29 @@ def custom_content(c):
                 out.append(F('custom unit %s has no in-game catalog entry: call TechTreeUnitHelp(player, "%s", true) so it appears in the help panel (MIS-CUSTOM-07)' % (u, u)))
             elif 'HelpPanelAddTutorial(' not in c.script and 'HelpPanelAddHint(' not in c.script:
                 out.append(F('custom unit %s is in the catalog but never pointed to: add a HelpPanelAddTutorial/AddHint at a fitting moment naming it (MIS-CUSTOM-07)' % u))
+    # Ranged custom weapons and custom abilities need visible feedback
+    # (MIS-CUSTOM-07): a custom weapon must launch a missile (visible
+    # projectile) or be declared hitscan in the brief; a custom target
+    # ability effect needs an FX actor, else damage lands invisibly.
+    _actor_text = ' '.join(ET.tostring(el, encoding='unicode') for el in cat['actors'].values())
+    for wid, el in cat.get('weapons', {}).items():
+        eff = el.find('Effect')
+        ev = eff.get('value') if eff is not None else None
+        eel = cat['effects'].get(ev)
+        if eel is None or eel.tag != 'CEffectLaunchMissile':
+            if not any(p.startswith(wid + ' ::') for p in _brief_multi(c, 'HITSCAN_OK')):
+                out.append(F('custom weapon %s has no visible projectile: its effect %s is not a '
+                             'CEffectLaunchMissile chain (missile unit/model/actor + attack action), so ranged '
+                             'attacks land invisibly; use custom_missile_weapon or declare HITSCAN_OK: %s :: <reason> '
+                             'in the brief (MIS-CUSTOM-07)' % (wid, ev, wid)))
+    for aid, el in cat['abilities'].items():
+        if el.tag != 'CAbilEffectTarget':
+            continue
+        effs = [e.get('value') for e in el.iter('Effect') if e.get('value')]
+        if effs and not any(('Effect.%s.' % e) in _actor_text or ('Abil.%s.' % aid) in _actor_text for e in effs):
+            out.append(F('custom ability %s has no visible/audible feedback: no actor listens to its effect %s; '
+                         'add effect_fx (impact model + sound, behavior visual) so the cast is readable in game '
+                         '(MIS-CUSTOM-07)' % (aid, effs[0])))
     n = sum(len(v) for v in mine.values())
     return out or [P('%d custom catalog entries (%d units, %d abilities, %d models); every link, string, icon and hotkey resolves (static; editor loading unverified)'
                      % (n, len(mine['units']), len(mine['abilities']), len(mine['models'])))]

@@ -105,11 +105,48 @@ def texture_findings(files, selected, notes=''):
                             % (RULE, name, ref, ref)))
     return out
 
+
+def material_findings(files, selected):
+    """Material/layer audit vs stock body materials: an emissive layer with
+    ARGB channels + ADD blend floods the whole mesh in emissive/team colour
+    when its alpha is opaque (stock uses RGB+ADD with alpha ~0, or A-only
+    mask + TEAMEMIS); a diffuse layer must use uv_source_related -1 like
+    every sampled stock diffuse. Path strings alone do not prove texture."""
+    studio = C.find_m3studio()
+    if not studio:
+        return []
+    io = C.load_io_m3(studio)
+    out = []
+    with tempfile.TemporaryDirectory(prefix='mat_audit_') as tmp:
+        for i, (name, data) in enumerate(selected):
+            path = os.path.join(tmp, 'm%d.m3' % i)
+            with open(path, 'wb') as f:
+                f.write(data if isinstance(data, bytes) else data.encode('utf-8'))
+            try:
+                sl = io.M3SectionList.load(path)
+                m = sl[sl[0][0].model][0]
+            except Exception:
+                continue
+            for mm in sl[m.materials_standard]:
+                if mm.layer_diff.entries:
+                    lay = sl[mm.layer_diff][0]
+                    if getattr(lay, 'uv_source_related', -1) != -1:
+                        out.append(('FAIL', '%s %s: diffuse layer uv_source_related=%s, stock diffuse layers use -1; '
+                                    'fix the material layer in the model export' % (RULE, name, lay.uv_source_related)))
+                if mm.layer_emis1.entries:
+                    lay = sl[mm.layer_emis1][0]
+                    if getattr(lay, 'color_channels', 0) == 1 and getattr(mm, 'blend_mode_emis1', 0) == 2:
+                        out.append(('FAIL', '%s %s: emissive layer ARGB channels with ADD blend floods the mesh in '
+                                    'emissive/team colour (solid-colour model in game); use RGB channels with ADD '
+                                    'and alpha ~0, or an A-only mask with TEAMEMIS, as stock body materials do'
+                                    % (RULE, name)))
+    return out
+
 def check_files(files, notes=''):
     selected = unit_models(files)
     if not selected:
         return [('PASS', RULE + ' no imported unit or building models to check')]
-    tex = texture_findings(files, selected, notes)
+    tex = texture_findings(files, selected, notes) + material_findings(files, selected)
     # The M3 file signature can be checked even when m3studio is not installed.
     invalid, readable = [], []
     for name, data in selected:
