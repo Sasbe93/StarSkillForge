@@ -1062,11 +1062,6 @@
         "powered_start"
       ]
     },
-    "MIS-TECH-05": {
-      "checks": [
-        "tech_progression"
-      ]
-    },
     "MIS-TECH-06": {
       "checks": [
         "enemy_tech"
@@ -1821,6 +1816,12 @@
       ],
       "partial": "attachment-point names in the shipped imported .m3 are checked; the shield visual in game still needs a game test"
     },
+    "MIS-CUSTOM-09": {
+      "checks": [
+        "custom_model_tav"
+      ],
+      "partial": "attachment points and ATVL volumes in the shipped imported .m3 are checked structurally; impact visuals in game still need a game test"
+    },
     "MIS-PLOT-01": {
       "checks": [
         "design_brief"
@@ -1834,7 +1835,39 @@
       "partial": "Registry agreement, gender fit and race fx are checked; whether the cast voice sounds like the character (age/role) is a playtest judgement."
     },
     "MIS-FOG-01": {
-      "manual": "MapInfo fog Dark (black mask) by construction in mapinfo.py; delivery minimap palette in render.py; in-game fog/minimap appearance is a playtest judgement"
+      "checks": [
+        "campaign_fog"
+      ],
+      "partial": "effective MapInfo fog id, black opening cover and no whole-map reveal are checked; in-game fog/minimap appearance is a playtest judgement"
+    },
+    "MIS-CUSTOM-10": {
+      "checks": [
+        "custom_fx_unique"
+      ],
+      "partial": "impact FX model uniqueness across custom abilities/weapons in one map is checked; cross-chapter uniqueness and in-game readability are author/playtest judgements"
+    },
+    "MIS-DUR-01": {
+      "checks": [
+        "mission_duration"
+      ],
+      "partial": "declared estimate with route/event arithmetic is checked; actual play time is a playtest judgement"
+    },
+    "MIS-TECH-05": {
+      "checks": [
+        "tech_progression"
+      ]
+    },
+    "MIS-TECH-07": {
+      "checks": [
+        "tech_availability"
+      ],
+      "partial": "curated research-ability table for commonly fielded units; exotic units are a playtest judgement"
+    },
+    "MIS-OBJ-04": {
+      "checks": [
+        "objective_protection"
+      ],
+      "partial": "declared protection matched against invulnerable placed units; whether protection is needed is a design/playtest judgement"
     }
   }
 }

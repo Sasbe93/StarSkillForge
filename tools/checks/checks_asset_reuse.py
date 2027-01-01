@@ -1,4 +1,4 @@
-"""Fresh-or-justified asset reuse and Protoss shield-attach checks (MIS-SD-05, MIS-CUSTOM-07/08).
+"""Fresh-or-justified asset reuse, Protoss shield-attach and target-attach-volume checks (MIS-SD-05, MIS-CUSTOM-07/08/09).
 
 New loading art and new custom models are the default for every mission. Reuse is
 allowed when it fits the story, but only as a declared decision: an identical or
@@ -10,7 +10,11 @@ the brief provenance lines and the self-review. A shielded custom Protoss unit o
 structure with an imported .m3 model must carry a shield attachment point
 (Ref_Shield on a Vol_Shield bone with an ATVL attachment volume, the stock
 dynamic shield attach) in that model, else the shield effect has nowhere to
-attach; a point name alone does not count. Static only; in-game appearance still needs a game test."""
+attach; a point name alone does not count. Every custom imported model also
+needs target attach volumes (TAV) on its Ref_Center/Ref_Target bones, else
+stock attack impact monitors spam 'could not find target attach volume (TAV)
+on attach id [Ref_Center]' in game. Static only; in-game appearance still
+needs a game test."""
 import hashlib, io, json, os, re, struct
 import xml.etree.ElementTree as ET
 from checks import check, P, F, ROOT
@@ -79,6 +83,54 @@ def _m3_shield_volume(data):
         return False, 'Ref_Shield@Vol_Shield carries no attachment volume (ATVL); a point name alone is not a dynamic shield attach'
     except Exception as e:
         return False, 'cannot parse .m3 shield attach: %s' % e
+def _m3_attach_points(data):
+    """(points, error): parse MD34 BONE/ATT_/ATVL structurally.
+    points maps lower-case attachment point name -> (bone name, max ATVL
+    size0 on that bone or 0). String presence never counts."""
+    try:
+        if len(data) < 12 or data[:4] != b'43DM':
+            return None, 'not an MD34 .m3 model'
+        off, count = struct.unpack_from('<II', data, 4)
+        if off + 16 * count > len(data):
+            return None, 'truncated .m3 index'
+        idx = []
+        for i in range(count):
+            tag, o, n, v = struct.unpack_from('<4sIII', data, off + 16 * i)
+            idx.append((tag[::-1], o, n, v))
+        def entries(tag, sizes):
+            out = []
+            for t, o, n, v in idx:
+                if t != tag or not n:
+                    continue
+                if v not in sizes:
+                    raise ValueError('unsupported %s version %d' % (tag.decode(), v))
+                size = sizes[v]
+                if o + size * n > len(data):
+                    raise ValueError('truncated %s section' % tag.decode())
+                out += [data[o + j * size:o + (j + 1) * size] for j in range(n)]
+            return out
+        def chars(ref):
+            n, i = struct.unpack_from('<II', ref, 0)
+            if not n or i >= len(idx):
+                return ''
+            o = idx[i][1]
+            return data[o:o + n].split(b'\x00')[0].decode('utf-8', 'replace')
+        bones = [chars(b[4:16]) for b in entries(b'BONE', {1: 160})]
+        vol_size = {}
+        for vol in entries(b'ATVL', {0: 116}):
+            bone0 = struct.unpack_from('<I', vol, 0)[0]
+            size0 = struct.unpack_from('<f', vol, 104)[0]
+            vol_size[bone0] = max(vol_size.get(bone0, 0.0), size0)
+        points = {}
+        for a in entries(b'ATT_', {1: 20}):
+            bone = struct.unpack_from('<I', a, 16)[0]
+            points[chars(a[4:16]).lower()] = (
+                bones[bone] if bone < len(bones) else str(bone), vol_size.get(bone, 0.0))
+        return points, None
+    except Exception as e:
+        return None, 'cannot parse .m3 attachment points: %s' % e
+
+
 JUST_MIN = 40
 
 
@@ -429,3 +481,129 @@ def shield_findings(files, manifest=None):
 @check('protoss_shield_attach', ['MIS-CUSTOM-08'], 'static', kinds=('mission', 'ladder', 'mod'))
 def protoss_shield_attach(c):
     return shield_findings(c.files, c.manifest if isinstance(c.manifest, dict) else {})
+
+
+def tav_findings(files, manifest=None):
+    """Every custom unit/structure on an imported .m3 model (any race) needs
+    the stock attachment points Ref_Origin/Ref_Center/Ref_Overhead/Ref_Target
+    and positive-size target attach volumes (ATVL) on the Ref_Center and
+    Ref_Target bones. Stock models carry Ref_Target on Vol_Target bones with
+    spherical ATVL volumes; a model whose only volume is the shield volume
+    spams CActorAction 'could not find target attach volume (TAV) on attach
+    id [Ref_Center]' from every stock attack actor in game."""
+    manifest = manifest or _manifest_of(files)
+    cat_units, actors, cat_models = _catalog(files)
+    by_norm = {_norm(k): (k, v) for k, v in (files or {}).items()}
+    entries, seen = [], set()
+    for u in _custom_units(manifest):
+        entries.append(u); seen.add(u['id'])
+    for uid, actor in actors.items():
+        if uid in seen or uid not in cat_units:
+            continue
+        mel = actor.find('Model')
+        mid = mel.get('value') if mel is not None else None
+        cm = cat_models.get(mid) if mid else None
+        if cm is None:
+            continue
+        path_el = cm.find('Model')
+        entries.append(dict(id=uid, parent=cat_units[uid].get('parent'), model=mid,
+                            base=cm.get('parent'),
+                            imported=path_el.get('value') if path_el is not None else None))
+    out, checked, seen_models = [], 0, set()
+    for u in entries:
+        if not u.get('imported') or not _norm(u['imported']).endswith('.m3'):
+            continue  # composed stock base keeps the stock points/volumes
+        if _norm(u['imported']) in seen_models:
+            continue
+        seen_models.add(_norm(u['imported']))
+        checked += 1
+        hit = by_norm.get(_norm(u['imported']))
+        if hit is None:
+            out.append(F('custom %s: imported model %s is not in the archive, so its '
+                         'target attach volumes cannot be verified (MIS-CUSTOM-09)'
+                         % (u['id'], u['imported'])))
+            continue
+        points, err = _m3_attach_points(
+            hit[1] if isinstance(hit[1], bytes) else hit[1].encode('utf-8', 'replace'))
+        if err:
+            out.append(F('custom %s: imported model %s has no readable attachment '
+                         'points/volumes (%s); add Ref_Origin/Ref_Center/Ref_Overhead/'
+                         'Ref_Target points with ATVL volumes on the Ref_Center and '
+                         'Ref_Target bones (MIS-CUSTOM-09)' % (u['id'], hit[0], err)))
+            continue
+        for point in ('ref_origin', 'ref_center', 'ref_overhead', 'ref_target'):
+            if point not in points:
+                out.append(F('custom %s: imported model %s lacks the %s attachment point; '
+                             'stock models carry Ref_Origin/Ref_Center/Ref_Overhead/'
+                             'Ref_Target (MIS-CUSTOM-09)'
+                             % (u['id'], hit[0], 'Ref_' + point[4:].capitalize())))
+        for point in ('ref_center', 'ref_target'):
+            if point in points and points[point][1] <= 0:
+                out.append(F('custom %s: imported model %s has %s on bone %s without a '
+                             'target attach volume (ATVL); stock attack impact monitors '
+                             'spam "could not find target attach volume (TAV) on attach id '
+                             '[Ref_Center]" in game - add a positive-size spherical ATVL '
+                             'volume on that bone (stock Vol_Target pattern), a point name '
+                             'or a shield volume alone is not enough (MIS-CUSTOM-09)'
+                             % (u['id'], hit[0], 'Ref_' + point[4:].capitalize(), points[point][0])))
+    if out:
+        return out
+    return [P('%d custom imported model(s) carry Ref_Origin/Ref_Center/Ref_Overhead/'
+              'Ref_Target with target attach volumes (ATVL) on Ref_Center and Ref_Target'
+              % checked)] if checked else [P('no custom imported models to check for target attach volumes')]
+
+
+@check('custom_model_tav', ['MIS-CUSTOM-09'], 'static', kinds=('mission', 'ladder', 'mod'))
+def custom_model_tav(c):
+    return tav_findings(c.files, c.manifest if isinstance(c.manifest, dict) else {})
+
+
+def fx_unique_findings(xml):
+    """Distinct custom abilities/weapons must not share the identical impact
+    FX model: two point abilities with the same lightning-storm impact read
+    as the same effect in game. Compares every custom effect-FX actor
+    (CActorModel *Impact/*Viz on Effect.*.Start / Behavior.*.On) and every
+    custom weapon ImpactMap model; a model reused by two different custom
+    effect/weapon ids FAILs."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(xml)
+    except Exception:
+        root = None
+    if root is None:
+        return [F('custom FX uniqueness cannot be verified: no parseable ActorData '
+                  'in the archive (MIS-CUSTOM-10)')]
+    seen = {}
+    for el in root.iter():
+        aid = el.get('id') or ''
+        if el.tag == 'CActorModel' and aid:
+            model = None; terms = ''
+            for ch in el:
+                if ch.tag == 'Model':
+                    model = ch.get('value')
+                if ch.tag == 'On':
+                    terms += ch.get('Terms') or ''
+            if model and ('Effect.' in terms or 'Behavior.' in terms):
+                seen.setdefault(model, set()).add(aid)
+        if el.tag == 'CActorAction' and aid:
+            for ch in el:
+                if ch.tag == 'ImpactMap' and ch.get('Model'):
+                    seen.setdefault(ch.get('Model'), set()).add(aid)
+    out = []
+    for model, ids in sorted(seen.items()):
+        # Only custom (VSF_) actors count; stock reuse is stock design.
+        custom = sorted(i for i in ids if i.startswith('VSF_'))
+        if len(custom) > 1:
+            out.append(F('custom abilities/weapons %s share the identical impact FX '
+                         'model %r: distinct abilities need distinct visual effects, '
+                         'not the same lightning storm twice (MIS-CUSTOM-10)'
+                         % (', '.join(custom), model)))
+    if out:
+        return out
+    return [P('every custom ability/weapon impact FX model is distinct (%d checked)'
+              % sum(1 for ids in seen.values() if any(i.startswith('VSF_') for i in ids)))]
+
+@check('custom_fx_unique', ['MIS-CUSTOM-10'], 'static', kinds=('mission', 'ladder', 'mod'))
+def custom_fx_unique(c):
+    data = next((v for k, v in c.files.items() if k.replace('\\', '/').lower().endswith('gamedata/actordata.xml')), b'')
+    return fx_unique_findings(data.decode('utf-8', 'replace') if isinstance(data, bytes) else data)

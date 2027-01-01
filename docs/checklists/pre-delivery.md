@@ -38,7 +38,7 @@ Tick every line before you hand a map over. The gate checks some lines itself; t
 
 ## Loading screens
 - [ ] The final map embeds its own loading screen, including test maps; a ladder or melee map shows its current top-down view, unless the forge manifest declares a `loading_screen.override` whose source and reason were reviewed. After any post-build changes to terrain or objects, the loading screen was regenerated. The blocking `loading_screen` check passes, and the embedded DDS decoded from the delivered archive and the title and tip were reviewed: fitting image, no stretching, no cut-off text, English and no story spoilers. The loading screen is listed for the in-game test until it has been seen in game (`GEN-LOADING-01`).
-- [ ] `loading_art_freshness`, `model_reuse` and `protoss_shield_attach` pass: loading art new/distinct or reuse story-justified, model provenance declared with no undeclared reuse vs sibling/previous-mission objects, shielded custom Protoss imported models carry Ref_Shield@Vol_Shield with an ATVL volume, not just a point name (MIS-SD-05, MIS-CUSTOM-07/08).
+- [ ] `loading_art_freshness`, `model_reuse`, `protoss_shield_attach` and `custom_model_tav` pass: loading art new/distinct or reuse story-justified, model provenance declared with no undeclared reuse vs sibling/previous-mission objects, shielded custom Protoss imported models carry Ref_Shield@Vol_Shield with an ATVL volume, not just a point name, and every custom imported model carries Ref_Origin/Ref_Center/Ref_Overhead/Ref_Target with ATVL target attach volumes on Ref_Center and Ref_Target (MIS-SD-05, MIS-CUSTOM-07/08/09).
 
 ## Custom AI (`docs/rules/ai.md`)
 
@@ -122,3 +122,4 @@ Tick these lines when the map has a custom AI; otherwise mark the section as not
 - [ ] Custom AI attack and retreat logic was simulated offline over at least ten minutes with superior and inferior armies (tools/ai_attack_timeline.py, GEN-AI-SIM-01).
 - [ ] **BLOCKING:** Every model preview image and video frame is readable, rendered with Workbench and the model's diffuse texture or with lit EEVEE, and passes tools/sc2model/render_sanity.py (GEN-RENDER-01).
 - [ ] **BLOCKING:** Custom icons and wireframes face right like the stock unit icons and wireframes, were rendered from the stock-side camera without flipping, use dynamic three-quarter poses and match stock lighting in a side-by-side comparison (GEN-ICON-FACING-01).
+- [ ] Campaign fog is black mask in effect: MapInfo fog id `Black` (not `Dark`), all black until the first cinematic, no whole-map reveal/mask disable outside spoiler handling (`campaign_fog`, MIS-FOG-01).

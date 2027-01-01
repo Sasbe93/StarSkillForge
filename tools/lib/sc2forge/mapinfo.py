@@ -75,7 +75,7 @@ def write(m):
 
 CONTROL = {'user': 1, 'computer': 2, 'neutral': 3, 'hostile': 4}
 
-def new(width, height, playable, lighting, players, stamp=1733380000):
+def new(width, height, playable, lighting, players, stamp=1733380000, fog='Black'):
     """players: list of dicts {id, control ('user'|'computer'|'neutral'|'hostile'), race ('Terr'|'Zerg'|'Prot'|''),
     team, color, start_loc}. Neutral (0) and hostile (15) are added when missing."""
     pl = {p['id']: p for p in players}
@@ -86,7 +86,8 @@ def new(width, height, playable, lighting, players, stamp=1733380000):
         out.append({'id': i, 'control': CONTROL[p['control']], 'team': p.get('team', 0 if p['control'] in ('neutral', 'hostile') else -1),
                     'race': p.get('race', ''), 'color': p.get('color', 0), 'start_loc': p.get('start_loc', 0), 'res_flags': 0, 'decal': ''})
     return {'width': width, 'height': height, 'locale_mode': 1, 'preview_type': 1, 'minimap_image': '', 'hover_image': '',
-            'minimap_res': 1, 'difficulty': 0, 'fog': 'Dark', 'lighting': lighting, 'playable': list(playable),
+            # fog = Unexplored Areas Fog-of-War data id: 'Black' Black Mask, 'BlackNoUnhide' reduced radius; 'Dark' is NOT black mask (grey-mask fallback)
+            'minimap_res': 1, 'difficulty': 0, 'fog': fog, 'lighting': lighting, 'playable': list(playable),
             'base_height': 30720, 'loading_type': 0, 'loading_image': '', 'loading_bar': '', 'loading_scale': 0,
             'loading_text': [-1, 0, 0, 800, 600], 'layout': '', 'layout_key': '', 'str27': '', 'flags': 16384, 'speed': 0,
             'sim_frame': 0, 'sim_max': 8192, 'sim_a': stamp, 'sim_b': stamp, 'speed_below': 16, 'authors': [], 'music': '',

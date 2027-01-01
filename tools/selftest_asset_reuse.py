@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Selftest: fresh-or-justified loading art / model reuse, Protoss shield attach
-(MIS-SD-05, MIS-CUSTOM-07/08). Known-bad and known-good per requirement."""
+"""Selftest: fresh-or-justified loading art / model reuse, Protoss shield attach,
+target attach volumes (MIS-SD-05, MIS-CUSTOM-07/08/09). Known-bad/known-good."""
 import hashlib, json, os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'checks')); sys.path.insert(0, os.path.join(HERE, 'lib'))
@@ -53,6 +53,15 @@ M3_SHIELD = make_m3(['Root', 'Vol_Shield'], [('Ref_Head', 0), ('Ref_Shield', 1)]
 M3_POINT_ONLY = make_m3(['Root', 'Vol_Shield'], [('Ref_Shield', 1), ('e_attachShield', 1)], [])
 M3_WRONG_BONE = make_m3(['Root', 'AP_Shield'], [('Ref_Shield', 1)], [(1, 1, 1.55)])
 M3_PLAIN = make_m3(['Root'], [('Ref_Head', 0)], [])
+# Target attach volumes (MIS-CUSTOM-09): stock points, ATVL on Center+Target.
+_TAV_BONES = ['Root', 'Vol_Center', 'Vol_Target', 'Ref_Overhead', 'Vol_Shield']
+_TAV_POINTS = [('Ref_Origin', 0), ('Ref_Center', 1), ('Ref_Target', 2),
+               ('Ref_Overhead', 3), ('Ref_Shield', 4)]
+M3_TAV = make_m3(_TAV_BONES, _TAV_POINTS, [(1, 1, 1.2), (2, 1, 0.9), (4, 1, 2.2)])
+M3_TAV_SHIELD_ONLY = make_m3(_TAV_BONES, _TAV_POINTS, [(4, 1, 2.2)])
+M3_TAV_CENTER_ONLY = make_m3(_TAV_BONES, _TAV_POINTS, [(1, 1, 1.2)])
+M3_TAV_TARGET_ONLY = make_m3(_TAV_BONES, _TAV_POINTS, [(2, 1, 0.9)])
+M3_TAV_NO_POINTS = make_m3(['Root', 'Vol_Shield'], [('Ref_Head', 0), ('Ref_Shield', 1)], [(1, 1, 1.55)])
 GD = 'Base.SC2Data\\GameData\\'
 
 
@@ -230,6 +239,30 @@ def run_tests(ok):
     case('explicit shields on protoss race bad without attach',
          any('dynamic shield attach' in m for m in fails(R.protoss_shield_attach,
              shield_ctx(M3_PLAIN, parent='Immortal', shields=100))))
+    # ---- target attach volumes (MIS-CUSTOM-09), any race
+    case('tav center+target volumes good', not fails(R.custom_model_tav, shield_ctx(M3_TAV)))
+    case('tav shield-only volume bad (playtest regression)',
+         len(fails(R.custom_model_tav, shield_ctx(M3_TAV_SHIELD_ONLY))) == 2)
+    case('tav center-only volume bad',
+         any('Ref_Target' in m for m in fails(R.custom_model_tav, shield_ctx(M3_TAV_CENTER_ONLY))))
+    case('tav target-only volume bad',
+         any('Ref_Center' in m for m in fails(R.custom_model_tav, shield_ctx(M3_TAV_TARGET_ONLY))))
+    case('tav missing stock points bad',
+         len(fails(R.custom_model_tav, shield_ctx(M3_TAV_NO_POINTS))) == 4)
+    case('tav non-protoss imported model also checked bad',
+         bool(fails(R.custom_model_tav, shield_ctx(M3_TAV_SHIELD_ONLY, parent='EvolutionChamber'))))
+    case('tav literal strings without structure bad',
+         bool(fails(R.custom_model_tav, shield_ctx(b'43DM Ref_Center Ref_Target ATVL'))))
+    dup = ('<Catalog><CActorModel id="VSF_AFxImpact"><Model value="PsiStorm"/>'
+           '<On Terms="Effect.VSF_A.Start" Send="Create"/></CActorModel>'
+           '<CActorModel id="VSF_BFxImpact"><Model value="PsiStorm"/>'
+           '<On Terms="Effect.VSF_B.Start" Send="Create"/></CActorModel></Catalog>')
+    case('fx duplicate lightning storm across custom abilities bad',
+         any('identical impact FX' in m for st, m in R.fx_unique_findings(dup) if st == 'FAIL'))
+    uniq = dup.replace('id="VSF_BFxImpact"><Model value="PsiStorm"',
+                       'id="VSF_BFxImpact"><Model value="FeedbackImpact"')
+    case('fx distinct impact models good',
+         not [m for st, m in R.fx_unique_findings(uniq) if st == 'FAIL'])
     for name, cond in cases:
         ok(cond, 'asset reuse: %s' % name)
     return all(c for _, c in cases)

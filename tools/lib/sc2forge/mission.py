@@ -1001,7 +1001,7 @@ class MapProject:
         objects = self._objects_xml()
         plist = [dict(id=p['id'], control=p['control'], team=p['team'], race=p['race'], color=p['color'], start_loc=p['start_id'])
                  for p in sorted(self.players.values(), key=lambda p: p['id'])]
-        files['MapInfo'] = mapinfo.write(mapinfo.new(W, H, self.playable, self.terrain.lighting, plist))
+        files['MapInfo'] = mapinfo.write(mapinfo.new(W, H, self.playable, self.terrain.lighting, plist, fog='Dark' if getattr(self, '_melee', False) else 'Black'))  # MIS-FOG-01: campaign black mask, melee grey mask
         audio = {}
         if self.lines and tts:
             for ln in self.lines:

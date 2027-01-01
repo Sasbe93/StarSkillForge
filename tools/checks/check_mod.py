@@ -420,6 +420,7 @@ def run(path):
     out += CPROD.check_files(CPROD.with_notes(path, files))
     import checks_asset_reuse as CARU
     out += CARU.shield_findings(files)
+    out += CARU.tav_findings(files)
     return out
 
 

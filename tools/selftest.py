@@ -543,7 +543,8 @@ def main():
         __import__('selftest_portrait_loop').run_tests(ok)
         __import__('selftest_command_cards').run_tests(ok)
         __import__('selftest_stock_cards').run_tests(ok)  # stock command-card table from the clean layers
-        __import__('selftest_asset_reuse').run_tests(ok)  # MIS-SD-05, MIS-CUSTOM-07/08 fresh-or-justified reuse, shield attach
+        __import__('selftest_asset_reuse').run_tests(ok)  # MIS-SD-05, MIS-CUSTOM-07/08/09 fresh-or-justified reuse, shield attach, target attach volumes
+        __import__('selftest_fog').run_tests(ok)  # MIS-FOG-01 campaign black-mask fog, black opening
         # 2a. NO_BASE mode accepts a real no-base mission (brief line with a reason, no player hall or worker)
         nbd = os.path.join(tmp, 'nobase', 'comp'); shutil.copytree(comp, nbd); _strip_bases(nbd, False)
         open(os.path.join(tmp, 'nobase', 'Design_Brief.md'), 'w', encoding='utf-8').write('NO_BASE: ' + NB_REASON + '\n')
