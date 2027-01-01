@@ -358,6 +358,8 @@ def mission_test_run(c):
         out.append(F('MainRun pans the camera without resetting to the default camera: leftover cinematic distance/pitch/yaw makes the run view unstable and dark - CameraApplyInfo with CameraInfoDefault before the stages (MIS-TEST-01)'))
     if 'PortraitVisible' not in main_fn:
         out.append(F('MainRun never asserts portrait visibility: calling a hide function is not proof the video portrait closed - assert PortraitVisible(...) == false for the cinematic portrait positions after dialogue/cinematic sequences (MIS-TEST-01)'))
+    if 'vsf_cineCompleted' not in main_fn.split('vsf_MainLog("opening"')[0]:
+        out.append(F('MainRun does not wait for intro completion before its stages: objectives are armed before the cinematic, so an arming-only wait runs portrait/cinematic/custom/attack stages during the paused intro and they fail on a working mission - wait for vsf_cineCompleted && vsf_objArmed in the opening watchdog (MIS-TEST-01)'))
     if not re.search(r'vsf_MainLog\(\s*"cinematic"[^;]*vsf_cineCompleted', main_fn):
         out.append(F('MainRun has no cinematic stage asserting the intro actually completed (vsf_cineCompleted): cinematics can silently vanish after a change while stage markers still pass - log a cinematic PASS/FAIL from measured completion state (MIS-TEST-01)'))
     if not re.search(r'vsf_MainStage\(\s*"manual', main_fn):
@@ -378,6 +380,12 @@ def mission_test_run(c):
     # hidden, camera input unlocked so the tester can watch freely; spoiler off re-locks.
     if 'CameraLockInput(1, false)' not in script and 'CameraLockInput(1,false)' not in script:
         out.append(F('TestRun never unlocks camera input: with -spoiler on the tester must have camera control (CameraLockInput(1, false) in the spoiler-on handling, re-locked with -spoiler off) (MIS-TEST-01)'))
+    _restore = _fns(script).get('vsf_CineRestore', '')
+    if _restore and 'c_syncFrameTypeMinimapPanel, true' not in _restore:
+        out.append(F('cinematic restore does not re-show the minimap panel: cinematic mode hides every UI frame and restore brings back the pre-cinematic (spoiler-off: minimap hidden) state, so with -spoiler on the minimap stays invisible after a cinematic - UISetFrameVisible c_syncFrameTypeMinimapPanel true and hide vsf_spoilerMinimapCover in the non-suppressed branch of vsf_CineRestore (MIS-TEST-01)'))
+    _apply = _fns(script).get('vsf_MainSpoilerApply', '')
+    if _apply and 'c_syncFrameTypeMinimapPanel, true' not in _apply:
+        out.append(F('spoiler-on handling does not explicitly restore the minimap panel in vsf_MainSpoilerApply: relying on suppression-off alone leaves the minimap hidden when a cinematic or frame restore intervened - hide the cover and UISetFrameVisible c_syncFrameTypeMinimapPanel true in the spoiler-on branch (MIS-TEST-01)'))
     if 'c_syncFrameTypeMinimapPanel, true' not in script:
         out.append(F('spoiler-on does not restore the minimap panel (UISetFrameVisible c_syncFrameTypeMinimapPanel true): with spoilers on the minimap must be visible again (MIS-TEST-01)'))
     for marker in ('vsf_spoilerMinimapCover', 'c_syncFrameTypeMinimapPanel'):

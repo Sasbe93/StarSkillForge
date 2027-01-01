@@ -138,9 +138,13 @@ def _own_assets(out_path):
         else:
             d.ellipse((k, k, size - k, size - k), fill=(60, 120, 220, 255), outline=(230, 240, 255, 255), width=max(2, size // 16))
             d.ellipse((size // 3, size // 4, size // 2, size // 3), fill=(255, 255, 255, 230))
-        b = io.BytesIO()
-        im.save(b, 'DDS')
-        return b.getvalue()
+        import os, subprocess, tempfile
+        with tempfile.TemporaryDirectory() as td:
+            png, dds_path = os.path.join(td, 'a.png'), os.path.join(td, 'a.dds')
+            im.save(png)
+            subprocess.run(['convert', png, '-define', 'dds:compression=dxt5',
+                            '-define', 'dds:mipmaps=0', dds_path], check=True)
+            return open(dds_path, 'rb').read()
 
     B = chr(92)
     add = {'Assets\\Textures\\btn-unit-protoss-vsffixturewarden.dds': icon(76),

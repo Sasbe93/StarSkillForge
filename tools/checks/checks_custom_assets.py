@@ -142,12 +142,37 @@ def dds_info(b):
 
 
 def alpha_cutout(b):
+    # Stock button icons and wireframes are cut out on transparency: measured
+    # stock examples are 32-76% transparent. A render on an opaque backdrop
+    # with a few transparent corners is not the stock style.
     try:
         from PIL import Image
         im = Image.open(io.BytesIO(b)).convert('RGBA')
-        a = im.getchannel('A')
-        lo, hi = a.getextrema()
-        return lo < 128
+        px = list(im.getdata())
+        return sum(1 for x in px if x[3] < 10) / len(px) >= 0.25
+    except Exception:
+        return None
+
+
+def wireframe_style(b):
+    # Stock wireframes are shaded monochrome silhouettes on transparency:
+    # silver/grey (Protoss, Terran) or a single orange hue (Zerg). A
+    # full-colour render is not a wireframe.
+    try:
+        import colorsys
+        from PIL import Image
+        im = Image.open(io.BytesIO(b)).convert('RGBA')
+        hues = []
+        for r, g, bl, a in im.getdata():
+            if a <= 200:
+                continue
+            h, sat, _v = colorsys.rgb_to_hsv(r / 255, g / 255, bl / 255)
+            if sat > 0.25:
+                hues.append(int(h * 12) % 12)
+        if len(hues) < 50:
+            return True
+        top = max(hues.count(h) for h in set(hues))
+        return top / len(hues) >= 0.8
     except Exception:
         return None
 
@@ -305,7 +330,7 @@ def check_files(files, note_texts=()):
         building = flag(uid, 'Structure')
         aid = sorted(acts)[0]
 
-        def texture(asset, label, size, cutout=False):
+        def texture(asset, label, size, cutout=False, wireframe=False):
             v, src = actor_field(aid, asset)
             if asset in ('Wireframe', 'GroupIcon') and not v and asset == 'GroupIcon':
                 v, src = actor_field(aid, 'Wireframe')
@@ -324,6 +349,9 @@ def check_files(files, note_texts=()):
                   'icon/wireframe matching its model, not a shared copy' % (label, label, _prev))
             else:
                 _asset_hashes[(asset, _h)] = uid
+            if shipped[key][84:88] != b'DXT5':
+                F(uid, asset, '%s %s is not DXT5 DDS like every stock icon/wireframe; uncompressed or '
+                  'mis-encoded DDS can fail to resolve in game and show no wireframe/icon' % (label, base(v)))
             info = dds_info(shipped[key])
             if info and info != size:
                 F(uid, asset, '%s %s is %dx%d, expected %dx%d' % (label, base(v), info[0], info[1], size[0], size[1]))
@@ -332,10 +360,14 @@ def check_files(files, note_texts=()):
                 if cut is False:
                     F(uid, asset, '%s %s has no transparent background; use the stock icon style, cut out on transparency'
                       % (label, base(v)))
+            if wireframe and wireframe_style(shipped[key]) is False:
+                F(uid, asset, '%s %s is a full-colour image, not a stock wireframe; use a shaded monochrome '
+                  'silhouette on transparency (silver for Protoss/Terran, single orange hue for Zerg)'
+                  % (label, base(v)))
 
         texture('UnitIcon', 'button icon', (76, 76), cutout=True)
-        texture('Wireframe', 'wireframe', (140, 140))
-        texture('GroupIcon', 'group icon', (140, 140))
+        texture('Wireframe', 'wireframe', (140, 140), cutout=True, wireframe=True)
+        texture('GroupIcon', 'group icon', (140, 140), cutout=True, wireframe=True)
 
         pm, src = actor_field(aid, 'PortraitModel')
         if not pm:

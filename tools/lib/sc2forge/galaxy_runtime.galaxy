@@ -402,6 +402,13 @@ void vsf_CineRestore (point home) {
         vsf_SetSpoilerSuppress(true);
         CinematicFade(false, 0.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);
     } else {
+        // Cinematic mode hid every UI frame; restoring it brings back the
+        // pre-cinematic frame state, which spoiler-off had set to minimap
+        // hidden. With spoilers on the minimap must be visible again, so
+        // re-show the panels and hide the cover explicitly after restore.
+        if (vsf_spoilerMinimapCover != 0) { DialogSetVisible(vsf_spoilerMinimapCover, PlayerGroupAll(), false); }
+        UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeMinimapPanel, true);
+        UISetFrameVisible(PlayerGroupAll(), c_syncFrameTypeObjectivePanel, true);
         CinematicFade(true, 1.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false);
     }
 }

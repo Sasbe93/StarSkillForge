@@ -24,17 +24,30 @@ def cat(xml):
     return ('<Catalog>' + xml + '</Catalog>').encode()
 
 
+def dds_img(im):
+    import subprocess, tempfile, os
+    with tempfile.TemporaryDirectory() as td:
+        png, dds_path = os.path.join(td, 'a.png'), os.path.join(td, 'a.dds')
+        im.save(png)
+        subprocess.run(['convert', png, '-define', 'dds:compression=dxt5',
+                        '-define', 'dds:mipmaps=0', dds_path], check=True)
+        return open(dds_path, 'rb').read()
+
+
 def dds(w, h, compressed=True, transparent=True):
     im = Image.new('RGBA', (w, h), (120, 90, 60, 255))
     if transparent:
-        im.putpixel((0, 0), (0, 0, 0, 0))
-        for y in range(h // 4):
-            for x in range(w // 4):
+        for y in range(h):
+            for x in range(w // 2):
                 im.putpixel((x, y), (0, 0, 0, 0))
     if compressed:
-        b = io.BytesIO()
-        im.save(b, 'DDS', pixel_format='DXT5')
-        return b.getvalue()
+        import subprocess, tempfile, os
+        with tempfile.TemporaryDirectory() as td:
+            png, dds_path = os.path.join(td, 'a.png'), os.path.join(td, 'a.dds')
+            im.save(png)
+            subprocess.run(['convert', png, '-define', 'dds:compression=dxt5',
+                            '-define', 'dds:mipmaps=0', dds_path], check=True)
+            return open(dds_path, 'rb').read()
     flags = 0x1 | 0x2 | 0x4 | 0x1000 | 0x8
     header = struct.pack('<4s7I44x', b'DDS ', 124, flags, h, w, w * 4, 0, 0)
     header += struct.pack('<2I4s5I', 32, 0x41, b'\0\0\0\0', 32, 0x00ff0000, 0x0000ff00, 0x000000ff, 0xff000000)
@@ -95,7 +108,7 @@ def run_tests(ok):
               A.check_files(with_file(wire, dds(140, 140, True))))
         raw = dds(140, 140, False)
         ok(len(raw) == 78528 and A.dds_info(raw) == (140, 140), 'GEN-ASSET-01 uncompressed wireframe fixture has the stock layout')
-        exact('GEN-ASSET-01', '140x140 uncompressed wireframe and group icon pass', A.check_files(with_file(wire, raw)))
+        bad('uncompressed wireframe fails', with_file(wire, raw), 'is not DXT5', 2)
         exact('GEN-ASSET-01', 'mis-sized shared wireframe reports wireframe',
               A.check_files(with_file(wire, dds(128, 128))), 'wireframe wireframe-protoss-vsffixturewarden.dds is 128x128, expected 140x140', 1)
         exact('GEN-ASSET-01', 'mis-sized shared wireframe reports group icon',
@@ -113,6 +126,17 @@ def run_tests(ok):
         bad('removed wireframe fails', with_file(wire, None), 'wireframe wireframe-protoss-vsffixturewarden.dds is not shipped', 1)
         bad('wrong button icon size fails', with_file(icon, dds(64, 64)), 'is 64x64, expected 76x76')
         bad('opaque button icon fails', with_file(icon, dds(76, 76, True, False)), 'has no transparent background')
+        backdrop = Image.new('RGBA', (76, 76), (40, 50, 70, 255))
+        backdrop.putpixel((0, 0), (0, 0, 0, 0))
+        bad('backdrop button icon fails', with_file(icon, dds_img(backdrop)), 'has no transparent background')
+        bad('opaque wireframe fails', with_file(wire, dds(140, 140, True, False)), 'has no transparent background', 2)
+        colour = Image.new('RGBA', (140, 140), (0, 0, 0, 0))
+        for y in range(140):
+            for x in range(35, 70):
+                colour.putpixel((x, y), (220, 30, 30, 255))
+            for x in range(70, 105):
+                colour.putpixel((x, y), (30, 200, 220, 255))
+        bad('full-colour wireframe fails', with_file(wire, dds_img(colour)), 'not a stock wireframe', 2)
         bad('stock portrait fails', actor_override(base, '<PortraitModel value="HydraliskPortrait"/>'),
             'portrait model HydraliskPortrait is a stock portrait')
 

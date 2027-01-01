@@ -89,3 +89,5 @@ Embed Galaxy code only through raw strings or files (GEN-GALAXY-01). Every verif
 ## Build facts and checker warnings
 
 Read every data fact from the exact build file (GEN-PROOF-01). Fix every WARN or list it with a specific reason before delivery (GEN-WARN-01); see docs/rules/general.md.
+
+- Confirmed-good MainRun stages (user playtest bank log, PASS opening/objective/victory/bombard/manual-path): the opening watchdog, objective identity counting, mission-owned victory flag, spore-shell bombard stage and manual-path stage (moved objective killed by army orders) are proven-good patterns; keep their stage assertions as known-good fixtures and do not weaken them when fixing neighbouring stages.

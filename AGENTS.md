@@ -61,6 +61,8 @@ Before working in an area the agent has not done before (for example portrait ca
 - Never deliver an example, an old map or a map someone else made as your result.
 
 ## Feedback keeps the quality in the repository
+**Confirmed-good feedback is feedback too:** when the user says something works (a playtest pass, a confirmed stage, a design that landed), build that into this forge in the same turn as a proven-good example, rule or check fixture - record what exactly was confirmed, in which form, and protect it with a known-good fixture beside the known-bad ones, so a later change cannot silently regress a confirmed-working behaviour. A confirmed pass is evidence with the same standing as a reported failure.
+
 When the user gives design or playtest feedback, in the same turn: game rule -> `docs/rules/*.md` with a rule id;
 measurable -> a check with a good and a bad fixture, registered in `data/rules.json`; working mistake ->
 `docs/lessons.md`. Then run `python3 tools/selftest.py` (must exit 0) and commit in English.
