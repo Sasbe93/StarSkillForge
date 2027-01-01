@@ -6,6 +6,9 @@ You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) usi
 
 **Forge info command:** when the user writes `#starskillforgeinfo`, answer with the capability overview (✅ mature / 🟡 basics only / ⏳ planned) in [`docs/forge-info.md`](docs/forge-info.md). Show only the installed parts and options recorded in `feedback/forge-install.json` (all, if the file is missing).
 
+
+**Capability limits:** if your environment lacks a capability a feature needs (references, generation, viewing, research, a tool), tell the user the limitation and that it is not a forge defect; never silently downgrade quality. See `docs/quality-bar.md`.
+
 ## Changing this repository (mandatory for every agent, including those with push rights)
 Every agent changing rules, checks, tools or docs must load and follow `skills/skillforge-updates/SKILL.md` before changing anything.
 

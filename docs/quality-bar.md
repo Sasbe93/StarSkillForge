@@ -32,3 +32,7 @@ self-review and by the user.
 ## Build facts and checker warnings
 
 Data facts about a build are read from the exact build file and never assumed (GEN-PROOF-01). Checker warnings must be fixed or explicitly reported with a reason; none may be ignored or delivered silently (GEN-WARN-01).
+
+## Agent capability limits are stated, never hidden
+
+If you cannot deliver a feature at the quality this forge requires because your own environment lacks a needed capability — reference lookup or application, image/video generation, model viewing or rendering, web research, a tool, or a licence — tell the user plainly before or with the delivery: what is missing, what quality limit that imposes, what alternative you used, and that this is a limitation of you or your environment, not a defect of the forge. Never silently ship a lower-quality substitute (for example code-drawn preview or loading art instead of reference-based generated art, or invented unit/building anatomy instead of researched references) and never let the user believe the forge produced that quality. This applies to every feature: preview and loading images, icons, portraits, models, music, voice, terrain references, research and testing. Offer the route that would reach full quality (for example user-supplied references or enabling the missing tool) when one exists.
