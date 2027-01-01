@@ -601,7 +601,7 @@ class MapProject:
             elif k == 'wait':
                 body.append('    Wait(%.2f, c_timeReal);' % st[1])
             elif k == 'fade':
-                body.append('    CinematicFade(%s, %.2f, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true);' % ('true' if st[1] == 'in' else 'false', st[2]))
+                body.append('    if (!vsf_spoilerSuppress || "%s" == "false") { CinematicFade(%s, %.2f, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, true); }' % ('true' if st[1] == 'in' else 'false', 'true' if st[1] == 'in' else 'false', st[2]))
             elif k == 'code':
                 body.append('    ' + st[1])
                 if len(st) > 2: final.append('    ' + st[2])
@@ -612,7 +612,7 @@ class MapProject:
             'trigger vsf_trigCine_%s;\n' % key +
             'bool vsf_Cine_%s (bool testConds, bool runActions) {\n%s' % (key, decl) +
             '    TriggerSkippableBegin(PlayerGroupAll(), 0, null, true, false);\n'
-            '    CinematicFade(true, 1.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false);\n' +
+            '    if (!vsf_spoilerSuppress) { CinematicFade(true, 1.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false); }\n' +
             '\n'.join(body) + '\n    vsf_cineCompleted = true;\n    return true;\n}\n' +
             'void vsf_CineFinal_%s () {\n%s\n}\n' % (key, '\n'.join(final) or '    // no end state to restore') +
             'void vsf_PlayCinematic_%s () {\n' % key +
