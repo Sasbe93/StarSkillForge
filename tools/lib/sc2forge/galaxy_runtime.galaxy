@@ -109,6 +109,17 @@ void vsf_PortraitTalk (int p, bool on) {
     if (on) { ActorSend(a, "AnimPlay Talk Talk PlayForever"); }
     else { ActorSend(a, "AnimClear Talk"); }
 }
+void vsf_HidePortraits () {
+    // Hide every cinematic portrait position explicitly (stock campaign practice, Galaxy API
+    // reference PortraitSetVisible): HideAllCinematicPortraits alone left the left portrait
+    // standing in normal play after a transmission/cinematic restore re-showed it.
+    int pos = 0;
+    while (pos <= 5) {
+        PortraitSetVisible(libNtve_gf_CinematicPortrait(pos), PlayerGroupAll(), false, false);
+        pos += 1;
+    }
+    libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll());
+}
 void vsf_SayFrom (string soundId, string speakerUnit, text speaker, text line, fixed duration, bool cine) {
     int ticket = 0;
     int tr = c_invalidTransmissionId;
@@ -143,7 +154,12 @@ void vsf_SayFrom (string soundId, string speakerUnit, text speaker, text line, f
     if (!cine) { vsf_sayServing += 1; }
     // Portrait cleanup is unconditional once no line is queued, cinematic lines included:
     // hiding only outside cinematics left the video portrait standing at the left edge.
-    if (vsf_sayTicket < vsf_sayServing) { PortraitSetVisible(vsf_sayPortrait, PlayerGroupAll(), false, false); libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll()); }
+    if (vsf_sayTicket < vsf_sayServing) {
+        TransmissionClearAll();
+        vsf_HidePortraits();
+        Wait(0.3, c_timeReal);
+        vsf_HidePortraits();
+    }
     vsf_talking = false;
 }
 void vsf_Say (string soundId, string speakerUnit, text speaker, text line, fixed duration) {
@@ -284,8 +300,7 @@ void vsf_CineEnd (point home, bool pauseWorld) {
     unitgroup g = vsf_cineTemp;
     int i = UnitGroupCount(g, c_unitCountAll);
     TransmissionClearAll();
-    if (vsf_sayPortrait != c_invalidPortraitId) { PortraitSetVisible(vsf_sayPortrait, PlayerGroupAll(), false, false); }
-    libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll());
+    vsf_HidePortraits();
     if (vsf_talking && vsf_sayInCine) { vsf_talking = false; }
     while (i >= 1) {
         UnitRemove(UnitGroupUnit(g, i));
@@ -302,6 +317,7 @@ void vsf_CineRestore (point home) {
     libNtve_gf_GlobalCinematicSetting(false);
     vsf_TimersPause(false);
     vsf_inCinematic = false;
+    vsf_HidePortraits();
     CinematicFade(true, 1.0, c_fadeStyleNormal, ColorWithAlpha(0.0, 0.0, 0.0, 0.0), 0.0, false);
 }
 

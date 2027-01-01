@@ -36,8 +36,8 @@ def story_opening(c):
     if fade < 0 or (0 <= dialog < fade):
         out.append(F('screen is not covered black at map init before the difficulty dialog/game view; fade to black first in vsf_MissionInit (MIS-SD-06)'))
     say = _fns(s).get('vsf_SayFrom', '')
-    if say and 'HideAllCinematicPortraits' not in say:
-        out.append(F('vsf_SayFrom cleanup hides only the portrait id; the cinematic portrait frame stays standing at the left edge in normal play - hide all cinematic portraits when the dialogue queue empties (MIS-SD-02)'))
+    if say and ('vsf_HidePortraits' not in say or 'TransmissionClearAll' not in say):
+        out.append(F('vsf_SayFrom cleanup hides only the portrait id; the cinematic portrait frame stays standing at the left edge in normal play - clear transmissions and hide every cinematic portrait position when the dialogue queue empties, then hide again after a short wait so a restore/transmission re-show cannot leave it standing (MIS-SD-02)'))
     if say and ('c_timeGame' in say or 'TransmissionWait(' in say):
         out.append(F('speech path vsf_SayFrom waits in game time or unbounded TransmissionWait while a cinematic pauses the world; the intro then ends only on a manual skip - use bounded c_timeReal waits so every cinematic ends by itself (MIS-SD-06)'))
     brief = c.brief() or {}
@@ -314,6 +314,10 @@ def mission_test_run(c):
         out.append(F('MainRun camera pans with unset (-1, -1) velocity parameters: the view drifts and jumps between stages - reset CameraApplyInfo/CameraInfoDefault once, lock input, and pan instantly or with runtime shot parameters (-1, 10.0) to each stage target (MIS-TEST-01)'))
     if 'CameraPan(' in main_fn and 'CameraInfoDefault' not in script and 'vsf_Shot(' not in main_fn:
         out.append(F('MainRun pans the camera without resetting to the default camera: leftover cinematic distance/pitch/yaw makes the run view unstable and dark - CameraApplyInfo with CameraInfoDefault before the stages (MIS-TEST-01)'))
+    if 'PortraitVisible' not in main_fn:
+        out.append(F('MainRun never asserts portrait visibility: calling a hide function is not proof the video portrait closed - assert PortraitVisible(...) == false for the cinematic portrait positions after dialogue/cinematic sequences (MIS-TEST-01)'))
+    if not re.search(r'vsf_MainStage\(\s*"manual', main_fn):
+        out.append(F('MainRun has no manual-path stage: killing objective targets in place with script kills does not prove manual play - move/morph an objective target away from its spawn point, kill it through unit orders/damage, and assert counter/objective/victory fire (MIS-TEST-01)'))
     errs = _galaxy_errors(script)
     if errs:
         out.append(F('test map script does not compile, so no MainRun stage, cinematic or bank log can run in game: %s (MIS-TEST-01)' % '; '.join(errs)))

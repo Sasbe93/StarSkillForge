@@ -32,7 +32,8 @@ bool vsf_Cine_intro (bool testConds, bool runActions) {
 }
 void vsf_SayFrom (string a, string b, text c, text d, fixed duration, bool cine) {
     Wait(duration + 0.5, c_timeReal);
-    libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll());
+    TransmissionClearAll();
+    vsf_HidePortraits();
 }
 bool vsf_Check (bool testConds, bool runActions) {
     if (vsf_objArmed && vsf_targetsKilled >= 3) {
@@ -67,7 +68,7 @@ def main():
     cases.append(('place readable many types', not fails(M.place_readability, Ctx(doodads=places, brief=brief_places))))
     pile = [dict(type='Type%02d' % (i % 36)) for i in range(900)]
     cases.append(('place pile density many types', any('pile density' in m for m in fails(M.place_readability, Ctx(doodads=pile, brief=brief_places)))))
-    cases.append(('portrait cleanup missing bad', any('portrait' in m for m in fails(M.story_opening, Ctx(GOOD_SCRIPT.replace('    libNtve_gf_HideAllCinematicPortraits(PlayerGroupAll());\n',''))))))
+    cases.append(('portrait cleanup missing bad', any('portrait' in m for m in fails(M.story_opening, Ctx(GOOD_SCRIPT.replace('    TransmissionClearAll();\n    vsf_HidePortraits();\n',''))))))
     pos_id = GOOD_SCRIPT + 'bool vsf_IsObjectiveTarget (unit u) {\n    return DistanceBetweenPoints(UnitGetPosition(u), Point(10.0, 10.0)) < 3.0;\n}\n'
     cases.append(('objective position identity bad', any('spawn position' in m for m in fails(M.objective_guard, Ctx(pos_id)))))
     set_id = GOOD_SCRIPT + 'bool vsf_IsObjectiveTarget (unit u) {\n    return UnitGroupHasUnit(vsf_objGroup, u);\n}\n'
@@ -122,6 +123,7 @@ def main():
                  '    vsf_bank = BankLoad("MainRun", 1);\n'
                  '    libNtve_gf_CinematicMode(true, PlayerGroupAll(), 0.0); CameraApplyInfo(1, CameraInfoDefault(), 0.0, -1, 10.0, false); CameraPan(1, Point(10.0, 10.0), 0.0, -1, 10.0, false);\n' + stages + '\n'
                  '    UIDisplayMessage(PlayerGroupAll(), c_messageAreaSubtitle, StringToText("MAINRUN PASS opening MAINRUN FAIL none log: Documents\\\\StarCraft II\\\\Accounts\\\\<account>\\\\<region>\\\\Banks\\\\<author-id>\\\\MainRun.SC2Bank"));\n'
+                 '    vsf_MainStage("manual-path", "moved objective killed by orders"); if (PortraitVisible(libNtve_gf_CinematicPortrait(4), 1)) { vsf_MainLog("portrait", false, "visible"); }\n'
                  '    BankValueSetFromString(vsf_bank, "MainRun", "summary", "MAINRUN PASS 7 FAIL 0");\n    BankSave(vsf_bank);\n    return true;\n}\n'
                  'void vsf_MissionStart () { vsf_trigMainRun = TriggerCreate("vsf_MainRun"); TriggerExecute(vsf_trigMainRun, true, false); }\n')
     _reader.read_map = lambda path: _FakeMap(good_main)
@@ -156,6 +158,10 @@ def main():
     cases.append(('mainrun dialog overlaps counter bad', any('counter panels' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = lambda path: _FakeMap(good_main.replace('CameraPan(1, Point(10.0, 10.0), 0.0, -1, 10.0, false);', 'CameraPan(1, Point(10.0, 10.0), 0.5, -1.0, -1.0, false);'))
     cases.append(('mainrun unstable camera pan bad', any('unset (-1, -1)' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('PortraitVisible', 'PortraitGone'))
+    cases.append(('mainrun no portrait assert bad', any('portrait visibility' in m for m in fails(M.mission_test_run, ctx))))
+    _reader.read_map = lambda path: _FakeMap(good_main.replace('manual-path', 'objective'))
+    cases.append(('mainrun no manual path bad', any('manual-path' in m for m in fails(M.mission_test_run, ctx))))
     _reader.read_map = _orig
     type_only = GOOD_SCRIPT + 'bool vsf_Count (bool testConds, bool runActions) { int left = UnitGroupCount(UnitGroup("SporeCrawler", 2, RegionEntireMap(), UnitFilter(0, 0, 0, 0), 0), c_unitCountAlive); if (vsf_targetsKilled >= 3 && left <= 0) { return true; } return true; }\n'
     five = [unit('SporeCrawler', 10 + i * 4, 40) for i in range(5)]
