@@ -350,6 +350,7 @@ def mutations(c):
     d.update(__import__('selftest_producible').mutations(c, sub, rewrite))  # GEN-PROD-01 production through command cards
     d.update(__import__('selftest_safety').mutations(c, sub, rewrite))  # speakers, talk anim, rescues, repair sites, stats, power, remake areas
     d.update(__import__('selftest_asset_reuse').mutations(c))  # MIS-CUSTOM-08 shield attach
+    d.update(__import__('selftest_regression_mutations').mutations(c, sub, rewrite))  # opening, mission, terrain and ability-gate checks
     return d
 
 def _terrain_arrays(c):
@@ -492,6 +493,7 @@ def main():
         load(os.path.join(FX, 'good_mission.py')).make().build(good); PV.record_build(good, 'tests/fixtures/good_mission.py')
         with open(os.path.join(os.path.dirname(good), 'Design_Note.md'), 'w', encoding='utf-8') as fh:
             fh.write('PRODUCE_OK: VSF_FixtureWarden :: single preplaced story unit that revives after death; the player cannot train another' + chr(10))
+            fh.write('AI_CASTER_OK: VSF_FixtureWarden :: unique preplaced player-controlled story unit; the enemy trains only Marines and never has this unit' + chr(10))
         with open(os.path.join(os.path.dirname(good), 'Design_Brief.md'), 'w', encoding='utf-8') as fh:
             fh.write('CUSTOM_PURPOSE: VSF_FixtureWarden :: guards the fixture objective :: preplaced story unit the player protects' + chr(10)
                      + 'QUALITY_COMPARISON: VSF_FixtureWarden vs Sentry side by side' + chr(10)
@@ -499,6 +501,9 @@ def main():
                      + 'LOADING_ART: new generated art for this mission :: fixture warden :: composition/colors distinct from the previous chapter: first fixture chapter' + chr(10)
                      + 'MODEL_PROVENANCE: VSF_FixtureWarden :: new :: composed Sentry fragments :: silhouette differs from sibling and previous custom objects' + chr(10)
                      + 'PREVIOUS_MISSION_BRIEF: none (first chapter)' + chr(10)
+                     + 'SKETCH_CHOICE: existing :: existing fixture map; testing delivery of the current fixture' + chr(10)
+                     + 'PLACES: northern grove; southern raider camp; central basin; eastern meadow; western ridge' + chr(10)
+                     + 'SPEAKERS: Fixture Speaker :: race=protoss :: faction=nerazim :: importance=major :: portrait=DarkTemplar :: intro=briefing:the fixture speaker opens the briefing and names the basin :: age=adult :: role=basin commander :: fx=protoss' + chr(10)
                      + 'MAP_SIZE: 96x96' + chr(10)
                      + 'ESTIMATED_DURATION: 22-28 min' + chr(10)
                      + 'DURATION_EVIDENCE: route_units=540 objective_speed=1.0 travel_min=9 event_min=6 combat_min=9' + chr(10)

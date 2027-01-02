@@ -32,10 +32,10 @@ def make():
                     ('Zergling',96.5,98.5),('Zergling',98.5,96.5),('Roach',104.5,96.5),('Queen',101.5,106.5),('CreepTumorBurrowed',98.5,104.5)]:
         m.unit(typ,x,y,2)
     m.shape_outline(inset=(3, 12), lobes=3)
-    m.dress_edges(['CharDuneRock', 'CharDuneRockLarge', 'CharRock', 'CharBones', 'CharCrystal', 'CharCrystalLarge', 'CharTendrils', 'CharWeed', 'CharRockLarge', 'CharSpineLarge', 'CharCliffStructureSmall', 'CharBridge'])
-    m.decorate(['CharDuneRock', 'CharDuneRockLarge', 'CharRock', 'CharBones', 'CharCrystal', 'CharRockLarge', 'CharSpineLarge', 'CharCliffStructureSmall', 'CharRibs', 'CharHorn', 'CharClaws'], 210, 'edges', min_dist=1.6, groups=(2, 5))
-    m.decorate(['CharDuneRockGiant', 'CharCrystalLarge', 'CharTendrils', 'CharCrystalHuge', 'CharCliffStructureLarge', 'CharIntestines', 'CharArm', 'CharWorm', 'CharBlisterEgg', 'CharGlowingPods'], 170, 'low', min_dist=2.2, groups=(2, 5))
-    m.decorate(['CharFlowerSmall', 'CharWeed', 'CharCrater', 'CharFlower', 'CharFoliage', 'CharTree', 'CharTendrilsCliff', 'RockSmall', 'Rock', 'CrystalLarge'], 170, 'open', min_dist=3.2, groups=(2, 5))
+    m.dress_edges(['CharDuneRock', 'CharDuneRockLarge', 'CharRock', 'CharCrystal', 'CharCrystalLarge', 'CharTendrils', 'CharWeed', 'CharSpineLarge', 'CharCliffStructureSmall', 'CharBridge'])
+    m.decorate(['CharDuneRock', 'CharDuneRockLarge', 'CharRock', 'CharCrystal', 'CharRockLarge', 'CharSpineLarge', 'CharWeed', 'CharCliffStructureSmall', 'CharRibs', 'CharHorn', 'CharClaws'], 210, 'edges', min_dist=1.6, groups=(2, 5), max_type_share=0.15)
+    m.decorate(['CharDuneRockGiant', 'CharCrystalLarge', 'CharTendrils', 'CharCrystalHuge', 'CharCliffStructureLarge', 'CharIntestines', 'CharArm', 'CharWorm', 'CharBlisterEgg', 'CharGlowingPods'], 170, 'low', min_dist=2.2, groups=(2, 5), max_type_share=0.15)
+    m.decorate(['CharFlowerSmall', 'CharWeed', 'CharCrater', 'CharFlower', 'CharFoliage', 'CharTree', 'CharTendrilsCliff', 'RockSmall', 'Rock', 'CrystalLarge'], 170, 'open', min_dist=3.2, groups=(2, 5), max_type_share=0.15)
     m.speaker('Sergeant Hale', 'Marine', 'am_michael', 'male', race='terran', importance='major', age='adult', role='militia sergeant', fx='terran-radio',
               intro='briefing:Sergeant Hale briefs the commander by name in the opening transmission')
     line = m.say('L01', 'Marine', 'Sergeant Hale', 'Commander, the brood is digging in on the far ridge. Burn it out before it spreads.', delivery='emotion: urgent, pace: brisk')

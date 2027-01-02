@@ -81,7 +81,7 @@ def run_tests(ok):
     def line(lid, unit, speaker, text):
         return dict(id='VSF_' + lid, unit=unit, speaker=speaker, text=text)
     queen = spk('Broodmother Skarra', 'Queen', 'zerg', 'swarm', 'major', 'dialogue:Q01', age='ancient', role='broodmother', fx='zerg')
-    intro_line = line('Q01', 'DarkTemplar', 'Executor Nerath', 'Broodmother Skarra is listening. Speak carefully.')
+    intro_line = line('Q01', 'Queen', 'Broodmother Skarra', 'I am Broodmother Skarra. Speak carefully.')
     thalor = spk('Executor Nerath', 'DarkTemplar', 'protoss', 'nerazim', 'major', 'briefing:Nerath opens the briefing and names his fleet', voice='am_adam', gender='male', age='ancient', role='executor', fx='protoss')
     good_lines = [intro_line, line('Q02', 'Queen', 'Broodmother Skarra', 'Executor. We kept your words warm.')]
     brief = ('SPEAKERS: Broodmother Skarra :: race=zerg :: faction=swarm :: importance=major :: portrait=Queen :: intro=dialogue:Q01 :: gender=female :: voice=af_sky :: age=ancient :: role=broodmother :: fx=zerg\n'
@@ -94,7 +94,7 @@ def run_tests(ok):
     # the reported defect: same character through a Terran Banshee pilot portrait
     bad = dict(queen, unit='Banshee')
     probs = S.speaker_registry_problems(manifest([bad, thalor],
-        [intro_line, line('Q02', 'Banshee', 'Broodmother Skarra', 'Executor. We kept your words warm.')]), None)
+        [dict(intro_line, unit='Banshee'), line('Q02', 'Banshee', 'Broodmother Skarra', 'Executor. We kept your words warm.')]), None)
     ok(len(probs) == 1 and 'portrait Banshee is terran, the character is zerg' in probs[0],
        'speaker_registry fails a Zerg broodmother speaking through a Terran Banshee portrait (%s)' % probs)
     # deliberate mismatch with a story reason in speaker() and the brief passes; a short reason does not
@@ -102,10 +102,10 @@ def run_tests(ok):
     exc_brief = brief.replace('portrait=Queen', 'portrait=Banshee') + \
         'SPEAKER_PORTRAIT_OK: Broodmother Skarra :: she puppeteers a captured Terran pilot, shown in the intro shot\n'
     probs = S.speaker_registry_problems(manifest([exc, thalor],
-        [intro_line, line('Q02', 'Banshee', 'Broodmother Skarra', 'Executor. We kept your words warm.')]), exc_brief)
+        [dict(intro_line, unit='Banshee'), line('Q02', 'Banshee', 'Broodmother Skarra', 'Executor. We kept your words warm.')]), exc_brief)
     ok(probs == [], 'speaker_registry accepts a declared, story-explained portrait mismatch (%s)' % probs)
     probs = S.speaker_registry_problems(manifest([dict(bad, portrait_exception='intended'), thalor],
-        [intro_line, line('Q02', 'Banshee', 'Broodmother Skarra', 'Executor.')]),
+        [dict(intro_line, unit='Banshee'), line('Q02', 'Banshee', 'Broodmother Skarra', 'Executor.')]),
         exc_brief.replace('she puppeteers a captured Terran pilot, shown in the intro shot', 'intended'))
     ok(any('SPEAKER_PORTRAIT_OK needs a story reason' in p for p in probs) and
        any('portrait Banshee is terran' in p for p in probs),
@@ -115,7 +115,7 @@ def run_tests(ok):
     ok(len(probs) == 1 and 'does not name them' in probs[0],
        'speaker_registry fails an intro line that never names the character (%s)' % probs)
     late = [line('Q01', 'Queen', 'Broodmother Skarra', 'Executor.'),
-            line('Q02', 'DarkTemplar', 'Executor Nerath', 'That was Broodmother Skarra.')]
+            line('Q02', 'Queen', 'Broodmother Skarra', 'I am Broodmother Skarra, executor.')]
     probs = S.speaker_registry_problems(manifest([dict(queen, intro='dialogue:Q02'), thalor], late), None)
     ok(len(probs) == 1 and 'comes after their first line' in probs[0],
        'speaker_registry fails an introduction that lands after the first line (%s)' % probs)
@@ -140,7 +140,7 @@ def run_tests(ok):
     ok(any('no SPEAKERS registry' in p for p in probs),
        'speaker_registry fails a brief without a SPEAKERS registry (%s)' % probs)
     probs = S.speaker_registry_problems(manifest([spk('Broodmother', 'Queen', 'zerg', 'swarm', 'major',
-        'visual:the broodmother rises over the nest in the opening shot')],
+        'visual:the broodmother rises over the nest in the opening shot', age='ancient', role='broodmother', fx='zerg')],
         [line('Q01', 'Queen', 'Broodmother', 'Executor.')]), None)
     ok(len(probs) == 1 and 'generic' in probs[0],
        'speaker_registry fails a bare role as the subtitle name (%s)' % probs)

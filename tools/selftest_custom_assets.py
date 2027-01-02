@@ -181,13 +181,29 @@ def run_tests(ok):
             f = dict(base)
             ua = ET.Element('CActorUnit', {'id': 'VSF_FixtureTower', 'unitName': 'VSF_FixtureTower'})
             for ch in list(own):
-                if ch.tag in ('UnitIcon', 'Wireframe', 'GroupIcon', 'PortraitModel', 'SoundArray', 'DeathArray'):
+                if ch.tag in ('UnitIcon', 'HeroIcon', 'Wireframe', 'GroupIcon', 'PortraitModel', 'SoundArray', 'DeathArray'):
                     ua.append(copy.deepcopy(ch))
             unit = ('<CUnit id="VSF_FixtureTower" parent="Zergling"><FlagArray index="Structure" value="1"/>'
                     + ('<Footprint value="Footprint2x2"/>' if 'Footprint' in fields else '') + '</CUnit>')
             for tag in ('PlacementModel', 'BuildModel'):
                 if tag in fields:
                     ET.SubElement(ua, tag, {'value': 'VSF_FixtureWardenModel'})
+            # The tower has its own images; custom entities never share icon or wireframe files.
+            from PIL import ImageDraw
+            for ch in list(ua):
+                if ch.tag not in ('UnitIcon', 'HeroIcon', 'Wireframe', 'GroupIcon'):
+                    continue
+                target = ch if ch.get('value') else ch.find('Image')
+                if target is None:
+                    continue
+                size = 76 if ch.tag in ('UnitIcon', 'HeroIcon') else 140
+                im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+                k = size // 5
+                fill = (170, 80, 200, 255) if size == 76 else (225, 225, 225, 255)
+                ImageDraw.Draw(im).rectangle((k, k, size - k, size - k), fill=fill)
+                path = 'Assets' + B + 'Textures' + B + 'tower-' + ch.tag.lower() + '-own.dds'
+                f[path] = dds_img(im)
+                target.set('value', path)
             f['Base.SC2Data' + B + 'GameData' + B + 'SelftestTower.xml'] = cat(unit + ET.tostring(ua, encoding='unicode'))
             for n in list(f):
                 if n.lower().endswith('gamestrings.txt'):

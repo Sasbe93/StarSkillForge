@@ -43,15 +43,20 @@ def make():
     m.tech(2, add_levels={'TerranInfantryWeaponsLevel1': 1})
     m.base((19.5, 41.5), 'SW'); m.base((76.5, 54.5), 'NE')
     m.shape_outline(inset=(3, 12), lobes=3)
-    m.dress_edges(['AgriaDebris', 'AgriaDebrisLarge', 'AgriaShrub', 'AgriaUnderbrush', 'Rock', 'RockLarge', 'AgriaTree', 'AgriaFoliage', 'AgriaCrops'])
-    m.decorate(['AgriaDebris', 'AgriaDebrisLarge', 'AgriaShrub', 'AgriaUnderbrush', 'Rock'], 110, 'edges', min_dist=1.6, groups=(2, 5))
-    m.decorate(['RockLarge', 'AgriaTree', 'AgriaDebrisLarge', 'RockGiant'], 140, 'edges', min_dist=1.6, groups=(2, 5))
-    m.decorate(['AgriaCrops', 'AgriaFoliage', 'RockSmall', 'AgriaCurtain', 'AgriaDebris', 'AgriaTree'], 170, 'open', min_dist=3.0, groups=(2, 5))
+    variety = ['AgriaDebris', 'AgriaDebrisLarge', 'AgriaShrub', 'AgriaUnderbrush', 'AgriaFoliage', 'AgriaCrops', 'AgriaTree',
+               'Aiur_GroundCover', 'Aiur_Overgrowth', 'Aiur_Plantlife', 'Aiur_Temple_Inlay', 'Aiur_Temple_Bricks',
+               'Aiur_Trees_Log_Small', 'Aiur_City_Weeds', 'ShakurasBrush', 'Shakuras_SmallBrush', 'Shakuras_SmallBrush_Windy',
+               'Shakuras_TallGrass', 'Shakuras_TallGrass_Windy', 'BelShirAlienPlant', 'MarSaraBones', 'MarSaraCrack',
+               'MarSaraGroundProps', 'MarSaraSkeletonSmall', 'ZergBonePileSmall', 'Tarsonis_Garden_Plant', 'Rock', 'RockSmall', 'AiurFoliage_Ex2', 'Aiur_Puddle', 'Aiur_Temple_GroundDecal', 'KorhalFlag']
+    m.dress_edges(variety)
+    m.decorate(variety[:14], 110, 'edges', min_dist=1.6, groups=(2, 5), max_type_share=0.15)
+    m.decorate(variety[14:] + ['RockLarge'], 140, 'edges', min_dist=1.6, groups=(2, 5), max_type_share=0.15)
+    m.decorate(variety, 170, 'open', min_dist=3.0, groups=(2, 5), max_type_share=0.15)
     cnt = m.counter('towers', 'Towers silenced', 1)
     cd = m.countdown('relief', 'Relief arrives in')
     field = m.area_buff('wardenfield', warden, 6, 'VSF_FixtureSlow', 2, interval=1.0)
     m.speaker('Fixture Speaker', 'DarkTemplar', 'am_michael', 'male', race='protoss', faction='nerazim',
-              importance='major', intro='briefing:the fixture speaker opens the briefing and names the basin')
+              importance='major', age='adult', role='basin commander', fx='protoss', intro='briefing:the fixture speaker opens the briefing and names the basin')
     down = m.say('F02', 'DarkTemplar', 'Fixture Speaker', 'The warden fell. It will rise again at the gate.', delivery='emotion: calm')
     rv = m.revive('warden', warden, '30.0', 26.0, 62.0, 'Warden returns in', down, energy=50)
     tint = m.tint(warden, (200, 120, 255))
@@ -68,6 +73,10 @@ def make():
         ('say', i1),
         ('shot', 40.0, 48.0, 28.0, 38.0, 100.0, 3.0, 0.5),
         ('anim', 'UnitFromId(%d)' % warden, 'Stand'),
+        ('move', 'scout', 62.5, 34.5),
+        ('attack', 'scoutB', 64.5, 36.5),
+        ('temp', 'guard', 'Zealot', 1, 28.5, 68.5, 315.0, 32.5, 64.5),
+        ('attack', 'guard', 38.5, 58.5),
         ('say', i2),
         ('shot', 22.5, 73.5, 30.0, 50.0, 90.0, 2.0, 0.5),
     ], home=(22.5, 73.5), role='intro')
@@ -85,8 +94,11 @@ def make():
     m.mission_code('''
 int vsf_objMain = c_invalidObjectiveId;
 void vsf_MissionStart () {
-    %s
     vsf_objMain = ObjectiveCreate(StringToText("Survive"), StringToText("Fixture objective."), c_objectiveStateActive, true);
+    TechTreeUnitHelp(1, "VSF_FixtureWarden", true);
+    TechTreeAbilityAllow(1, AbilityCommand("VSF_FixturePulseAbil", 0), true);
+    %s
+    HelpPanelAddTutorial(PlayerGroupSingle(1), StringToText("Fixture Warden"), StringToText("The Fixture Warden is listed in the help panel."), "", "", false);
     vsf_Ping(Point(66.5, 30.5), 5.0);
     TriggerExecute(TriggerCreate("vsf_WT_fixture"), false, false);
     %s
@@ -108,6 +120,7 @@ bool vsf_Expire_relief (bool testConds, bool runActions) {
     # GEN-ASSET-01: the custom warden gets its own button icon, wireframe, group icon, portrait, responses and death sound
     m.custom.override('CActorUnit', 'VSF_FixtureWarden', 'Fixture Warden own assets', [
         '<UnitIcon value="Assets\\Textures\\btn-unit-protoss-vsffixturewarden.dds"/>',
+        '<HeroIcon value="Assets\\Textures\\btn-hero-protoss-vsffixturewarden.dds"/>',
         '<Wireframe><Image value="Assets\\Textures\\wireframe-protoss-vsffixturewarden.dds"/></Wireframe>',
         '<GroupIcon><Image value="Assets\\Textures\\wireframe-protoss-vsffixturewarden.dds"/></GroupIcon>',
         '<PortraitModel value="VSF_FixtureWardenPortrait"/>'] + [
@@ -149,6 +162,7 @@ def _own_assets(out_path):
 
     B = chr(92)
     add = {'Assets\\Textures\\btn-unit-protoss-vsffixturewarden.dds': icon(76),
+               'Assets\\Textures\\btn-hero-protoss-vsffixturewarden.dds': icon(76),
            'Assets\\Textures\\wireframe-protoss-vsffixturewarden.dds': icon(140, wire=True),
            'Assets\\Portraits\\Protoss\\VSF_FixtureWardenPortrait\\VSF_FixtureWardenPortrait.m3': b'MD34' + b'\0' * 64}
     roles = ('Ready', 'What', 'Yes', 'Attack', 'Pissed', 'Death')

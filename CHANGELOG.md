@@ -8,6 +8,8 @@
 
 - Current good examples (MIS-STORY-03, MIS-VOICE-06, MIS-CUSTOM-10). Problem: the good mission examples created objectives after the intro, had too few cinematic actions and omitted speaker details; maps using only stock content had no ActorData catalog. Fix: updated the example missions and made the builder write an empty ActorData catalog when no custom actors exist, without changing the check.
 
+- Updated selftest fixtures. Problem: the main known-good fixture, asset fixtures and speaker fixtures no longer matched later content checks, and several checks had no saved-map mutation. Fix: updated those fixtures and the example briefs and added a known-bad mutation for every previously uncovered map check.
+
 - Clarify ambiguous requests (GEN-CLARIFY-01, issue #55). Problem: an ambiguous referent or scope could be guessed, applying work to the wrong map, variant or set of items. Fix: workflow and decision documents require one focused question before acting, and delivery checks recorded CLARIFIED_SCOPE entries.
 
 - Optional sketch offer (GEN-SKETCH-01, issue #54). Problem: users were not consistently offered a layout sketch before building. Fix: every new map starts with an offer of a sketch, a direct build or delegation; the choice and any chosen sketch are recorded and checked, while a missing sketch itself never blocks delivery.

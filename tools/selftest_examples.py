@@ -135,6 +135,9 @@ def good(case_ids):
             out = os.path.join(tmp, gid, 'Example.SC2Map')
             try:
                 load(src).make().build(out)
+                brief = os.path.join(os.path.dirname(src), 'Design_Brief.md')
+                if os.path.isfile(brief):
+                    shutil.copy(brief, os.path.join(os.path.dirname(out), 'Design_Brief.md'))
                 bad = [r['check'] + ': ' + r['msg'] for r in run_all.run(out, ('map',)) if r['status'] == 'FAIL']
             except Exception as e:
                 bad = ['build failed: %s' % e]
