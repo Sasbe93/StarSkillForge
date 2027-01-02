@@ -2,6 +2,9 @@
 
 Tick every line before you build a map. Each line points to the rule docs in `docs/rules/`.
 
+- [ ] Every playable chamber is declared as CHAMBER with its own name and composition (GEN-DOOD-04); every ability gate is declared as ABILITY_GATE, and main objectives describe mission outcomes (MIS-GATE-01, MIS-OBJ-05).
+- [ ] Ambiguous intent, referent or scope was clarified with one focused question before acting, and the answer is recorded as CLARIFIED_SCOPE (GEN-CLARIFY-01).
+- [ ] For a new map, the user was offered a sketch, a direct build or "your choice"; SKETCH_CHOICE records the result, and any chosen sketch was approved (GEN-SKETCH-01).
 - [ ] Every delivered map is planned as a self-contained map with all mod content embedded (GEN-PKG-01).
 - [ ] I read `AGENTS.md`, `docs/quality-bar.md`, `docs/rules/general.md` and the StarCraft II rule files.
 - [ ] I build only what was asked; any extra idea goes into the report as a proposal (GEN-BUILD-ONLY-WHAT-WAS-ASKED).

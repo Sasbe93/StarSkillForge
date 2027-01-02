@@ -6,6 +6,9 @@ inside a step are in `docs/decision-logic.md`; the tools are listed in `docs/too
 > **Examples are for learning, never for copying.** No workflow step permits copying layout, terrain, story, names, numbers
 > or triggers from an example mission, design brief or good/bad case.
 
+## Before every workflow (mandatory)
+**Before any action, clarify an ambiguous request (GEN-CLARIFY-01):** if it is unclear which variant, map, mission, sketch, build, file or scope the user means, ask one focused question naming the plausible options, plus "your choice" where delegation is appropriate, and wait; record the answer as CLARIFIED_SCOPE. Decide ordinary design details yourself. **Before building a new map or mission, offer a sketch (GEN-SKETCH-01):** sketch first for approval, build directly, or "your choice". Record SKETCH_CHOICE; proceed without a sketch when the user declines or chooses direct build, and decide from layout risk without asking again when the user delegates.
+
 ## 1. New campaign or mission (outline -> random chapter -> design brief -> build -> gate -> deliver)
 1. **Read first:** `AGENTS.md`, `docs/lessons.md`, `docs/quality-bar.md`, `docs/rules/`, `docs/checklists/pre-build.md`. Once per checkout: `python3 tools/sc2/fetch_external.py`, `python3 tools/selftest.py` (0 FAIL).
 2. **Log the prompt** in the provenance record (`python3 tools/provenance.py add-prompt ...`, `docs/provenance.md`).

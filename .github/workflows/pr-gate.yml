@@ -44,6 +44,8 @@ jobs:
           python3 tools/selftest.py
           python3 tools/selftest_ai_timed_life.py
           python3 tools/selftest_examples.py
+          python3 tools/selftest_planning_choices.py
+          python3 tools/selftest_visual_gates.py
           python3 tools/selftest_safety.py
           python3 tools/feedback/selftest_feedback.py
           python3 tools/lint_blender_addons.py --selftest

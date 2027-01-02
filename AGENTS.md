@@ -34,6 +34,9 @@ Every agent changing rules, checks, tools or docs must load and follow `skills/s
 8. **Report honestly:** the box you run on cannot start StarCraft II or its editor. Say which checks are structural
    (`docs/quality-system.md`, "Proof levels") and list what the user must test in the editor and in game.
 
+## Before acting on any request (mandatory)
+**Before any action, clarify an ambiguous request (GEN-CLARIFY-01):** if it is unclear which variant, map, mission, sketch, build, file or scope the user means, ask one focused question naming the plausible options, plus "your choice" where delegation is appropriate, and wait; record the answer as CLARIFIED_SCOPE. Decide ordinary design details yourself. **Before building a new map or mission, offer a sketch (GEN-SKETCH-01):** sketch first for approval, build directly, or "your choice". Record SKETCH_CHOICE; proceed without a sketch when the user declines or chooses direct build, and decide from layout risk without asking again when the user delegates. See docs/decision-logic.md, section 2.
+
 ## Idea feasibility briefing (every area)
 Whenever the user proposes an idea or approach (for example "make the unit portrait from my video", "use a video as background", or any asset, terrain, trigger, model, sound, UI, campaign or tooling idea), **before building** tell the user plainly what the target game and its editor can and cannot do for it: hard limits, what works, what works only partly and with which trade-offs, and realistic alternatives. Then let the user choose. Rule and known-limits pointers: `GEN-FEASIBILITY-01` in `docs/rules/general.md`.
 

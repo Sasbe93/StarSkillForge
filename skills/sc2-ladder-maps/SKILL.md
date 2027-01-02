@@ -7,6 +7,10 @@ description: Use when designing or building StarCraft II ladder/melee maps with 
 
 # SC2 ladder maps (StarSkillForge)
 
+**Visible impassable terrain (GEN-TER-16):** paint no-pathing only along cliff lips or under solid obstacles; never leave broad invisible blockers on flat ground.
+
+**Before any action, clarify an ambiguous request (GEN-CLARIFY-01):** if it is unclear which variant, map, mission, sketch, build, file or scope the user means, ask one focused question naming the plausible options, plus "your choice" where delegation is appropriate, and wait; record the answer as CLARIFIED_SCOPE. Decide ordinary design details yourself. **Before building a new map or mission, offer a sketch (GEN-SKETCH-01):** sketch first for approval, build directly, or "your choice". Record SKETCH_CHOICE; proceed without a sketch when the user declines or chooses direct build, and decide from layout risk without asking again when the user delegates.
+
 ## Loading screen
 Every ladder, melee and ranked map shows its own top-down view on the loading screen (`GEN-LOADING-01`). `LadderProject.build()` generates it from the final map. Set the English title and tip with `m.set_loading_screen(title='My Ladder Map', tip='Scout early and take your natural expansion.')`; do not pass a custom image unless you declare an explicit override. Only when another image fits better, for example on a melee map that belongs to a mod, pass `override={'source': 'custom', 'reason': '...'}` with an image, or `override={'source': 'composed', 'reason': '...'}` without one; review the recorded reason. After editing the built map, regenerate the loading screen with `sc2forge.loading_screen.apply(files, kind='ladder')`, passing the image and override again if the map uses one. See the [loading screen API](../../docs/api.md#loading-screens-gen-loading-01).
 

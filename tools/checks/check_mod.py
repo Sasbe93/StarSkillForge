@@ -421,6 +421,8 @@ def run(path):
     import checks_asset_reuse as CARU
     out += CARU.shield_findings(files)
     out += CARU.tav_findings(files)
+    import checks_visual_gates as CVG
+    out += CVG.mod_creep_findings(files)
     return out
 
 

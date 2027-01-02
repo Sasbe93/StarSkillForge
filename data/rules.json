@@ -1778,7 +1778,8 @@
     },
     "MIS-TEST-01": {
       "checks": [
-        "mission_test_run"
+        "mission_test_run",
+        "mainrun_blocking_helpers"
       ],
       "partial": "The check verifies the declared test map and purpose; running it in game is the playtest."
     },
@@ -1796,7 +1797,8 @@
     },
     "GEN-DOOD-04": {
       "checks": [
-        "place_readability"
+        "place_readability",
+        "composed_chambers"
       ],
       "partial": "Type variety, dominance and named places are checked; whether a place reads at a glance is the editor/top-down review."
     },
@@ -1869,6 +1871,40 @@
         "objective_protection"
       ],
       "partial": "declared protection matched against invulnerable placed units; whether protection is needed is a design/playtest judgement"
+    },
+    "GEN-CLARIFY-01": {
+      "checks": [
+        "clarified_scope"
+      ],
+      "partial": "recorded clarifications are checked; asking the question itself is a workflow step"
+    },
+    "GEN-SKETCH-01": {
+      "checks": [
+        "sketch_choice"
+      ],
+      "partial": "the recorded choice and recorded sketch are checked; the visual sketch is reviewed manually"
+    },
+    "GEN-TER-16": {
+      "checks": [
+        "visual_impassable"
+      ]
+    },
+    "MIS-GATE-01": {
+      "checks": [
+        "gate_blockers"
+      ],
+      "partial": "placed blockers of declared gates are checked; visual integration is reviewed in the top-down view"
+    },
+    "MIS-OBJ-05": {
+      "checks": [
+        "ability_objectives"
+      ],
+      "partial": "primary objective titles are checked; the full wording is reviewed manually"
+    },
+    "MIS-CREEP-01": {
+      "checks": [
+        "creep_removal"
+      ]
     }
   }
 }

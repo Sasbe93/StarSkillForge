@@ -8,6 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checks as K
 import checks_loading  # noqa: E402,F401  (blocking loading screen on every map, GEN-LOADING-01)
 import checks_mission_opening  # noqa: E402,F401  (story opening, objective guard, enemy bases, mission test run)
+import checks_planning  # noqa: E402,F401
+import checks_visual_gates  # noqa: E402,F401
 
 def run(map_path, scopes=('map', 'delivery', 'repo')):
     rows = []

@@ -2636,3 +2636,5 @@ def range_indicators(c):
 import checks_mission_opening  # noqa: E402,F401
 import checks_asset_reuse  # noqa: E402,F401
 import checks_fog  # noqa: E402,F401
+import checks_planning  # noqa: E402,F401
+import checks_visual_gates  # noqa: E402,F401

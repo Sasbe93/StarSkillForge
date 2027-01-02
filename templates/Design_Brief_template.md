@@ -101,3 +101,21 @@ DAMAGE_DISPLAY: <damage from behaviours, periodic effects or abilities and the d
 
 ## Exceptions
 <!-- Only real, map-specific reasons. Format: RULE_OK: <rule id> - <reason naming places of this map>. At most 3. -->
+
+## Decisions before building
+SKETCH_CHOICE: <direct|sketch|delegated-direct|delegated-sketch|existing> :: <user decision, or layout risk for a delegated decision; for a sketch also how the user approved it>
+> Only for an ambiguous request, record each clarification:
+> CLARIFIED_SCOPE: <ambiguous request> :: <chosen referent and scope> :: <user answer or your choice>
+> Only when a sketch was chosen, add the following lines. Use the actual legend entries of the drawn sketch.
+> SKETCH_LEGEND: walls = <symbol>; elevation = <symbols>; impassable water = <symbol>; shallow walkable water = <symbol>; gorges = <symbol>; ramps = <symbol>
+> SKETCH_LAYOUT: main route = <places>; choices and shortcuts = <alternatives or none>; chambers = <places>; objectives and gates = <positions>
+> SKETCH_EXTRAS: <mission-design extras, or none>
+> SKETCH_ROUTE: <route name> :: <terrain> > <terrain> > <terrain>
+
+> SKETCH_ARMS: <measured separation and shortcut share where arms run close, or none: reason>
+
+## Chambers, ability gates and creep (when the mission has them)
+> CHAMBER: <descriptive name> :: <region or x0,y0,x1,y1> :: <composition of doodads>
+> ABILITY_GATE: <name> :: <region or x0,y0,x1,y1> :: <ability> :: <protected|destruction> :: <how it opens and blends into scenery>
+> ABILITY_CORE: <ability> :: <only when this ability is the central mechanic of the mission>
+> CREEP_REMOVAL: <ability> :: <Galaxy function>
