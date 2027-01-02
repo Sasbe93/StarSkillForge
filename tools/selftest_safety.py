@@ -72,7 +72,10 @@ def run_tests(ok):
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'lib'))
     from sc2forge import safety as S
-    def manifest(speakers, lines):
+    def manifest(speakers, lines, silent_nerath=False):
+        # Nerath speaks after the broodmother; only the stale-entry case leaves him silent.
+        if any(sp.get('name') == 'Executor Nerath' for sp in speakers) and not silent_nerath:
+            lines = list(lines) + [line('N01', 'DarkTemplar', 'Executor Nerath', 'My fleet holds the northern approach.')]
         return {'speakers': speakers, 'lines': lines, 'custom': []}
     def spk(name, unit, race, faction='-', importance='major', intro='none', **kw):
         d = dict(name=name, unit=unit, voice='af_sky', gender='female', race=race, faction=faction,
@@ -144,7 +147,7 @@ def run_tests(ok):
         [line('Q01', 'Queen', 'Broodmother', 'Executor.')]), None)
     ok(len(probs) == 1 and 'generic' in probs[0],
        'speaker_registry fails a bare role as the subtitle name (%s)' % probs)
-    probs = S.speaker_registry_problems(manifest([queen, thalor], [intro_line]), None)
+    probs = S.speaker_registry_problems(manifest([queen, thalor], [intro_line], silent_nerath=True), None)
     ok(any('declared but never speaks' in p for p in probs),
        'speaker_registry fails a stale registry entry that never speaks (%s)' % probs)
     probs = S.speaker_registry_problems(manifest([queen, thalor], good_lines),

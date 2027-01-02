@@ -44,7 +44,7 @@ Questionable LotV leftovers are kept with a `note` in the JSON (`ReaperSpeed` Ni
 carries it, the research that unlocks or improves it (`None` = innate) and the building that research
 sits at. It is derived data-driven from the stock ability arrays
 (`tools/lib/sc2forge/data/abil_arrays.json`, generic orders dropped) plus curated passive abilities
-without a button (Combat Shield, Resonating Glaives, Metabolic Boost, ...); the research building is
+without a button (Combat Shield, Resonating Glaives, Metabolic Boost, Dark Templar permanent cloak, ...), the Carrier's Interceptor production and the LotV multiplayer Immortal Barrier; the research building is
 read from `data/techtrees.json`, never hand-written. `techtree.research_links(v, race)` is the inverse:
 every research with its building, affected units and abilities, including generic weapon/armor/shield
 levels. Examples (LotV): Blink -> Stalker -> BlinkTech -> TwilightCouncil;

@@ -297,6 +297,20 @@ def _ability_units(v):
     for ab, unit in _ABILITY_EXTRA.items():
         out.setdefault(ab, [])
         if unit not in out[ab]: out[ab].append(unit)
+    # Protoss abilities outside the captured ability arrays: multiplayer Barrier and passive traits.
+    protoss = {
+        'CarrierHangar': 'Carrier',          # builds Interceptors; hangar queues remain excluded
+        'PermanentlyCloaked': 'DarkTemplar',
+        'Detector11': 'Observer',
+        'CliffWalk': 'Colossus',
+    }
+    if v == 'lotv':
+        protoss['ImmortalOverload'] = 'Immortal'
+    for ab, unit in protoss.items():
+        if unit in roster(v, 'Protoss'):
+            out.setdefault(ab, [])
+            if unit not in out[ab]:
+                out[ab].append(unit)
     # burrow buttons are per-unit ids of the one Burrow research
     for ab in list(out):
         if ab.startswith('Burrow') and ab.endswith('Down'): _ABILITY_RESEARCH.setdefault(ab, 'Burrow')
@@ -358,7 +372,7 @@ def tech_chapter(v, race, outline, n, drop_upgrades=()):
 
 def parse_brief_tech(text):
     """TECH_LEVEL: <level> :: <chapter, e.g. M2 of 8, or stand-alone> :: <what the player gets and why>  -> dict or None"""
-    m = re.search(r'^TECH_LEVEL:\s*(early|mid|middle|late|full)\b\s*(?:::\s*([^:\n]*?)\s*(?:::\s*(.*))?)?$', text or '', re.I | re.M)
+    m = re.search(r'^TECH_LEVEL:[ \t]*(early|mid|middle|late|full)\b[ \t]*(?:::[ \t]*([^:\n]*?)[ \t]*(?:::[ \t]*(.*))?)?$', text or '', re.I | re.M)
     if not m: return None
     lv = m.group(1).lower(); lv = 'mid' if lv == 'middle' else lv
     ch = (m.group(2) or '').strip(); n = re.search(r'(?:M|chapter\s*)(\d+)\s*of\s*(\d+)', ch, re.I)

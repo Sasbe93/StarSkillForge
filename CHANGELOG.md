@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Tech brief parsing and Protoss ability coverage (MIS-TECH-03, MIS-TECH-04). Problem: an empty TECH_LEVEL reason consumed the next brief line, and several Protoss abilities were absent from the ability links. The main selftest also used stale mutations and did not copy the examples' design briefs. Fix: TECH_LEVEL parsing stops at the end of its line; multiplayer and passive Protoss abilities are linked without changing ability-removal indices; selftests now copy example briefs and create their own invalid fixture states.
+
 - Visible impassable terrain, ability gates and bounded mission tests (GEN-TER-16, GEN-DOOD-04, MIS-GATE-01, MIS-OBJ-05, MIS-TEST-01, MIS-CREEP-01, issue #56). Problem: invisible no-pathing, empty chambers, destructible ability gates or gate objectives, hanging test helpers and incomplete creep removal could pass the checks. Fix: added visual_impassable, composed_chambers, gate_blockers, ability_objectives, mainrun_blocking_helpers and creep_removal checks with saved-map fixtures.
 
 - Shorter agent guide. Problem: AGENTS.md exceeded its 120-line limit. Fix: joined wrapped workflow lines and removed a duplicate blank line without removing any instruction.

@@ -30,6 +30,23 @@ def _open_plateau(c, k=21):
     w = CH._walk(K.Ctx(c)); g = (~ndi.binary_opening(w, np.ones((k, k)))).astype(np.uint8)
     open(os.path.join(c, 'CellAttribute_Pnp'), 'wb').write(b'\x00\x00\x00\x00' + g.tobytes())
 
+def _few_doodads(c):
+    p = os.path.join(c, 'Objects')
+    s = open(p, encoding='utf-8').read()
+    pat = r'(<ObjectDoodad\b[^>]*\bType=")([^"]+)'
+    types = list(dict.fromkeys(m.group(2) for m in re.finditer(pat, s)))[:10]
+    if not types:
+        return
+    keep = set(types)
+    n = [0]
+    def change(m):
+        if m.group(2) in keep:
+            return m.group(0)
+        t = types[n[0] % len(types)]
+        n[0] += 1
+        return m.group(1) + t
+    open(p, 'w', encoding='utf-8').write(re.sub(pat, change, s))
+
 def mutations(c, sub, rewrite):
     brief = lambda txt: open(os.path.join(os.path.dirname(os.path.abspath(c)), 'Design_Brief.md'), 'w', encoding='utf-8').write(txt)
     S = os.path.join(c, 'MapScript.galaxy')
@@ -58,7 +75,7 @@ def mutations(c, sub, rewrite):
         'WARN: hero mission with 1 vision reveal': ('hero_reveals', lambda: typ('hero')),
         'hero mission whose objectives are neither revealed nor pinged': ('hero_reveals', lambda: (typ('hero'), no_reveals())),
         'infiltration alarm network shown only by rings (no light or camera props)': ('hero_stealth_cues', lambda: (typ('infiltration'), alarm())),
-        'hero mission with 10 doodad types': ('hero_doodads', lambda: typ('hero')),
+        'hero mission with 10 doodad types': ('hero_doodads', lambda: (typ('hero'), _few_doodads(c))),
         'cave mission with a player Overseer (Hollin Reach v1)': ('hero_cave_air', lambda: (typ('cave'), sub(os.path.join(c, 'Objects'), '</PlacedObjects>', '    <ObjectUnit Id="930001" Position="30.0,66.0,0" Rotation="1.0" UnitType="Overseer" Player="1"/>\n</PlacedObjects>'))),
         'hero mission with two routes right at the start (Hollin Reach v1)': ('hero_start_routes', lambda: (typ('hero'), _start_at(c, 40, 56))),
     }

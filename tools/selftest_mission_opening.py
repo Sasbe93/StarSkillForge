@@ -288,7 +288,7 @@ def main():
     def mut_ctx(old, new, key='UnitData.xml'):
         c = chain_ctx(True); gd = 'Base.SC2Data' + chr(92) + 'GameData' + chr(92)
         c.files[gd+key] = c.files[gd+key].replace(old.encode(), new.encode()); return c
-    cases.append(('buildable unit-level subgroup bad', any('SubgroupPriority' in m for m in fails(K.custom_content, mut_ctx('value="1"/><CostResource', 'value="99"/><CostResource')))))
+    cases.append(('buildable unit-level subgroup bad', any('SubgroupPriority' in m for m in fails(K.custom_content, mut_ctx('<SubgroupPriority value="1"/>', '<SubgroupPriority value="99"/>')))))
     cases.append(('wireframe unindexed append bad', any('appends to the inherited' in m for m in fails(K.custom_content, mut_ctx('<Model value="VSF_BModel"/>', '<Model value="VSF_BModel"/><Wireframe><Image value="Assets/Textures/w.dds"/></Wireframe>', 'ActorData.xml')))))
     cases.append(('wireframe indexed replace good', not any('appends to the inherited' in m for m in fails(K.custom_content, mut_ctx('<Model value="VSF_BModel"/>', '<Model value="VSF_BModel"/><Wireframe><Image index="0" value="Assets/Textures/w.dds"/></Wireframe>', 'ActorData.xml')))))
     # Delivery ZIP contents: declared test artifacts must ship inside the ZIP (MIS-TEST-01).

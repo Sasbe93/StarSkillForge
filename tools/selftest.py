@@ -640,6 +640,9 @@ def main():
             src = open(ex).read(); ok('STRUCTURE-ONLY' in src, '%s is marked structure-only' % os.path.relpath(ex, ROOT))
             out = os.path.join(tmp, 'ex', os.path.basename(os.path.dirname(ex)), 'Example.SC2Map')
             load(ex).make().build(out)
+            ex_brief = os.path.join(os.path.dirname(ex), 'Design_Brief.md')
+            if os.path.isfile(ex_brief):
+                shutil.copy(ex_brief, os.path.join(os.path.dirname(out), 'Design_Brief.md'))
             bad = [r for r in __import__('run_all').run(out, ('map',)) if r['status'] == 'FAIL']
             ok(not bad, 'example %s passes all map checks %s' % (os.path.basename(os.path.dirname(ex)), [r['check'] + ': ' + r['msg'] for r in bad][:3]))
             ok(fails(out, 'not_example')[0], 'not_example rejects example %s' % os.path.basename(os.path.dirname(ex)))
