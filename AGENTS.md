@@ -6,36 +6,22 @@ You are an AI agent (Cursor, Claude Code, Codex, Copilot, Gemini, Grok, ...) usi
 
 **Forge info command:** when the user writes `#starskillforgeinfo`, answer with the capability overview (✅ mature / 🟡 basics only / ⏳ planned) in [`docs/forge-info.md`](docs/forge-info.md). Show only the installed parts and options recorded in `feedback/forge-install.json` (all, if the file is missing).
 
-
 **Capability limits:** if your environment lacks a capability a feature needs (references, generation, viewing, research, a tool), tell the user the limitation and that it is not a forge defect; never silently downgrade quality. See `docs/quality-bar.md`.
 
 ## Changing this repository (mandatory for every agent, including those with push rights)
 Every agent changing rules, checks, tools or docs must load and follow `skills/skillforge-updates/SKILL.md` before changing anything.
 
 ## Mandatory workflow (every map, in this order)
+**Before any action, clarify an ambiguous request (GEN-CLARIFY-01):** if it is unclear which variant, map, mission, sketch, build, file or scope the user means, ask one focused question naming the plausible options, plus "your choice" where delegation is appropriate, and wait; record the answer as CLARIFIED_SCOPE. Decide ordinary design details yourself. **Before building a new map or mission, offer a sketch (GEN-SKETCH-01):** sketch first for approval, build directly, or "your choice". Record SKETCH_CHOICE; proceed without a sketch when the user declines or chooses direct build, and decide from layout risk without asking again when the user delegates. See docs/decision-logic.md, section 2.
 0. **Check for forge updates & setup:** skip this step if `feedback/forge-install.json` has `"auto_updates": false`. Otherwise, at the start of every session and before each new map, mission or campaign task, run `git pull --ff-only` (or `git fetch` and fast-forward) in the repository root. If anything changed, read the new `CHANGELOG.md` entries and re-read any changed rules or docs before continuing; re-run setup/preflight if `DEPENDENCIES.md` changed. Never discard local user work — if uncommitted or local changes block the pull, stop and tell the user. Once per checkout (and whenever `DEPENDENCIES.md` changes), run `python3 tools/sc2/fetch_external.py` (Galaxy checker and trigger definitions into the git-ignored `external/`), then `python3 tools/selftest.py` must exit 0.
 1. **Read:** this file, `docs/checklists/pre-build.md` (tick every line), `docs/quality-system.md`, `docs/quality-bar.md`, `docs/lessons.md`, the rules for your task (`docs/rules/missions.md` or `docs/rules/ladder-maps.md`, plus `docs/rules/general.md`, `docs/rules/campaign-general.md` and `docs/rules/sc2-campaign.md`), `docs/api.md`, and `docs/format/README.md` (what the SC2 Editor needs). Ladder maps also `docs/ladder-map-design.md` and `docs/terrain/`.
-2. **Log the prompt:** `python3 tools/provenance.py add-prompt --map output/<name>/<name>.SC2Map --agent "<agent>"
-   --agent-version <v> --model "<exact model id or unknown>" --text-file prompt.txt`. Never guess a model name.
-3. **Design brief first:** copy `templates/Design_Brief_template.md` to `output/<name>/Design_Brief.md` and fill
-   every required field (target duration, power budget player vs enemy, `FIRST_CONTACT: <time> :: <fight> ::
-   objective <earliest completion>` with the contact first, variety vs previous maps, difficulty table, voice cast,
-   briefing). The gate reads it.
-4. **Build with the library:** write `output/<name>/build_<name>.py` on the high-level API in `docs/api.md`
-   (`tools/lib/sc2forge`; the script defines `make()` returning a `MapProject` or `LadderProject`), then
-   `python3 tools/build.py output/<name>/build_<name>.py output/<name>/<name>.SC2Map`. Do not hand-write
-   archive files. The examples in `examples/` show structure only; never copy their layout, story or numbers.
+2. **Log the prompt:** `python3 tools/provenance.py add-prompt --map output/<name>/<name>.SC2Map --agent "<agent>" --agent-version <v> --model "<exact model id or unknown>" --text-file prompt.txt`. Never guess a model name.
+3. **Design brief first:** copy `templates/Design_Brief_template.md` to `output/<name>/Design_Brief.md` and fill every required field (target duration, power budget player vs enemy, `FIRST_CONTACT: <time> :: <fight> :: objective <earliest completion>` with the contact first, variety vs previous maps, difficulty table, voice cast, briefing). The gate reads it.
+4. **Build with the library:** write `output/<name>/build_<name>.py` on the high-level API in `docs/api.md` (`tools/lib/sc2forge`; the script defines `make()` returning a `MapProject` or `LadderProject`), then `python3 tools/build.py output/<name>/build_<name>.py output/<name>/<name>.SC2Map`. Do not hand-write archive files. The examples in `examples/` show structure only; never copy their layout, story or numbers.
 5. **Check:** `python3 tools/checks/run_all.py output/<name>/<name>.SC2Map` (exit code 1 on any FAIL).
-6. **Self-review:** copy `templates/Self_Review_template.md` to `output/<name>/Self_Review.md` and answer every
-   question with this map's concrete names, places and times. Then tick `docs/checklists/pre-delivery.md`.
-7. **Gate:** `python3 tools/deliver.py output/<name>/<name>.SC2Map`. It runs every check, the brief and self-review
-   tests and the provenance test, and writes `output/delivery/<name>_delivery.zip` only with 0 FAIL.
-   **Deliver only that ZIP.**
-8. **Report honestly:** the box you run on cannot start StarCraft II or its editor. Say which checks are structural
-   (`docs/quality-system.md`, "Proof levels") and list what the user must test in the editor and in game.
-
-## Before acting on any request (mandatory)
-**Before any action, clarify an ambiguous request (GEN-CLARIFY-01):** if it is unclear which variant, map, mission, sketch, build, file or scope the user means, ask one focused question naming the plausible options, plus "your choice" where delegation is appropriate, and wait; record the answer as CLARIFIED_SCOPE. Decide ordinary design details yourself. **Before building a new map or mission, offer a sketch (GEN-SKETCH-01):** sketch first for approval, build directly, or "your choice". Record SKETCH_CHOICE; proceed without a sketch when the user declines or chooses direct build, and decide from layout risk without asking again when the user delegates. See docs/decision-logic.md, section 2.
+6. **Self-review:** copy `templates/Self_Review_template.md` to `output/<name>/Self_Review.md` and answer every question with this map's concrete names, places and times. Then tick `docs/checklists/pre-delivery.md`.
+7. **Gate:** `python3 tools/deliver.py output/<name>/<name>.SC2Map`. It runs every check, the brief and self-review tests and the provenance test, and writes `output/delivery/<name>_delivery.zip` only with 0 FAIL. **Deliver only that ZIP.**
+8. **Report honestly:** the box you run on cannot start StarCraft II or its editor. Say which checks are structural (`docs/quality-system.md`, "Proof levels") and list what the user must test in the editor and in game.
 
 ## Idea feasibility briefing (every area)
 Whenever the user proposes an idea or approach (for example "make the unit portrait from my video", "use a video as background", or any asset, terrain, trigger, model, sound, UI, campaign or tooling idea), **before building** tell the user plainly what the target game and its editor can and cannot do for it: hard limits, what works, what works only partly and with which trade-offs, and realistic alternatives. Then let the user choose. Rule and known-limits pointers: `GEN-FEASIBILITY-01` in `docs/rules/general.md`.

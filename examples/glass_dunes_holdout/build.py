@@ -34,9 +34,9 @@ def make():
     m.decorate(['ShakurasRuinDebris', 'ShakurasTempleWallDebris', 'Rock', 'Shakuras_SandDriftsLarge', 'Shakuras_Vines_Cliffs', 'Shakuras_Stone_Temple_Rubble', 'Shakuras_City_Debris', 'RockSmall','AiurTree','AiurFoliage','AiurUnderbrush','Aiur_Overgrowth','Aiur_Trees_Regular','ShakurasBrush','Shakuras_SmallBrush'], 205, 'edges', min_dist=1.6, groups=(2, 5))
     m.decorate(['Shakuras_Banners_Destroyed', 'RockLarge', 'ShakurasCurtain', 'Shakuras_PowerCrystal', 'CrystalLarge','AiurFoliage','ShakurasBrush','AiurUnderbrush','Aiur_Plantlife','BelShirFoliage','AiurTree','ShakurasRuinDebris','Shakuras_City_Debris_Splat'], 138, 'low', min_dist=2.4, groups=(2, 5))
     m.decorate(['ShakurasBrush', 'ShakurasFoliage', 'ShakurasTree', 'Shakuras_Banner_Torn', 'Shakuras_SmallBrush', 'Shakuras_SmallBrush_Windy', 'Shakuras_TallGrass', 'Shakuras_TallGrass_Windy', 'Shakuras_Highway', 'Shakuras_Temple_PlatesGiant','AiurFoliage_Ex2','Aiur_City_Weeds','BelShirTree','AiurTree_Ex2','Aiur_Trees_Tall'], 205, 'open', min_dist=3.2, groups=(2, 5))
-    m.speaker('Praetor Ivael', 'DarkTemplar', 'am_adam', 'male', race='protoss', faction='nerazim', importance='major',
+    m.speaker('Praetor Ivael', 'DarkTemplar', 'am_adam', 'male', race='protoss', faction='nerazim', importance='major', age='old', role='temple commander', fx='protoss',
               intro='briefing:Praetor Ivael opens the mission briefing and names the temple he holds')
-    m.speaker('Raider Chief Sorn', 'Marine', 'am_eric', 'male', race='terran', importance='recurring',
+    m.speaker('Raider Chief Sorn', 'Marine', 'am_eric', 'male', race='terran', importance='recurring', age='adult', role='raider leader', fx='terran-radio',
               intro='visual:the camera shows Sorn with his raider camp on the north dunes before he speaks')
     a = m.say('G01', 'DarkTemplar', 'Praetor Ivael', 'The raiders gather in the north dunes. Hold the temple until the shield wakes.', 'am_adam', delivery='emotion: calm, pace: slow')
     b = m.say('G02', 'Marine', 'Raider Chief Sorn', 'A temple full of crystals and three guards? I like those odds.', 'am_eric', delivery='emotion: smug, pace: quick')
@@ -53,7 +53,11 @@ def make():
         ('temp', 'raiderD', 'Hellion', 2, 38.5, 94.5, 300.0, 54.5, 70.5),
         ('say', b),
         ('shot', 63.5, 30.0, 30.0, 45.0, 95.0, 4.0, 0.5),
+        ('temp', 'guardA', 'Zealot', 1, 60.5, 28.5, 90.0, 60.5, 36.5),
+        ('temp', 'guardB', 'Zealot', 1, 66.5, 28.5, 90.0, 66.5, 36.5),
+        ('temp', 'guardC', 'Stalker', 1, 63.5, 30.5, 90.0, 63.5, 38.5),
         ('say', a),
+        ('attack', 'guardA', 58.5, 42.5),
         ('shot', 63.5, 24.5, 26.0, 50.0, 90.0, 2.0, 0.5),
     ], home=(63.5, 24.5), role='intro')
     outro = m.cinematic('outro', [
@@ -90,7 +94,6 @@ bool vsf_Waves (bool testConds, bool runActions) {
 }
 
 void vsf_MissionStart () {
-    %s
     vsf_objHold = ObjectiveCreate(StringToText("Hold the Temple"), StringToText("Keep the temple nexus alive for 12 minutes."), c_objectiveStateActive, true);
     vsf_holdTimer = TimerCreate();
     TimerStart(vsf_holdTimer, 720.0, false, c_timeGame);
@@ -98,6 +101,7 @@ void vsf_MissionStart () {
     TriggerAddEventTimer(vsf_trigWin, vsf_holdTimer);
     vsf_trigWaves = TriggerCreate("vsf_Waves");
     TriggerExecute(vsf_trigWaves, true, false);
+    %s
 }''' % (outro, c, f, d, intro))
     m.easy_tier([2], share=0.3)
     m.set_loading_screen(title='Glass Dunes Holdout', tip='Fortify the ramps before the next wave arrives.',

@@ -36,7 +36,7 @@ def make():
     m.decorate(['CharDuneRock', 'CharDuneRockLarge', 'CharRock', 'CharBones', 'CharCrystal', 'CharRockLarge', 'CharSpineLarge', 'CharCliffStructureSmall', 'CharRibs', 'CharHorn', 'CharClaws'], 210, 'edges', min_dist=1.6, groups=(2, 5))
     m.decorate(['CharDuneRockGiant', 'CharCrystalLarge', 'CharTendrils', 'CharCrystalHuge', 'CharCliffStructureLarge', 'CharIntestines', 'CharArm', 'CharWorm', 'CharBlisterEgg', 'CharGlowingPods'], 170, 'low', min_dist=2.2, groups=(2, 5))
     m.decorate(['CharFlowerSmall', 'CharWeed', 'CharCrater', 'CharFlower', 'CharFoliage', 'CharTree', 'CharTendrilsCliff', 'RockSmall', 'Rock', 'CrystalLarge'], 170, 'open', min_dist=3.2, groups=(2, 5))
-    m.speaker('Sergeant Hale', 'Marine', 'am_michael', 'male', race='terran', importance='major',
+    m.speaker('Sergeant Hale', 'Marine', 'am_michael', 'male', race='terran', importance='major', age='adult', role='militia sergeant', fx='terran-radio',
               intro='briefing:Sergeant Hale briefs the commander by name in the opening transmission')
     line = m.say('L01', 'Marine', 'Sergeant Hale', 'Commander, the brood is digging in on the far ridge. Burn it out before it spreads.', delivery='emotion: urgent, pace: brisk')
     mid1 = m.say('L02', 'Marine', 'Sergeant Hale', 'The central hill is ours. Their ridge is just beyond it.', delivery='emotion: calm')
@@ -51,7 +51,12 @@ def make():
         ('temp', 'broodlingB', 'Zergling', 2, 104.5, 98.5, 225.0, 98.5, 92.5),
         ('temp', 'roacher', 'Roach', 2, 106.5, 104.5, 225.0, 100.5, 98.5),
         ('say', line),
+        ('move', 'overseer', 72.5, 76.5),
+        ('attack', 'broodlingA', 78.5, 82.5),
+        ('attack', 'roacher', 82.5, 80.5),
         ('shot', 64.0, 64.0, 30.0, 40.0, 100.0, 4.0, 0.5),
+        ('temp', 'militia', 'Marine', 1, 62.5, 62.5, 45.0, 67.5, 67.5),
+        ('attack', 'militia', 72.5, 70.5),
         ('shot', 26.5, 26.5, 28.0, 50.0, 90.0, 3.0, 0.5),
     ], home=(26.5, 26.5), role='intro')
     outro = m.cinematic('outro', [
@@ -94,11 +99,11 @@ bool vsf_CheckEnd (bool testConds, bool runActions) {
 }
 
 void vsf_MissionStart () {
-    %s
     vsf_objMain = ObjectiveCreate(StringToText("Destroy the Ash Brood"), StringToText("Destroy every Zerg structure."), c_objectiveStateActive, true);
     vsf_objArmed = UnitGroupCount(UnitGroup(null, 2, RegionEntireMap(), UnitFilter(1 << c_targetFilterStructure, 0, 0, 0), 0), c_unitCountAlive) > 0;
     vsf_trigCheck = TriggerCreate("vsf_CheckEnd");
     TriggerAddEventTimePeriodic(vsf_trigCheck, 2.0, c_timeGame);
+    %s
 }''' % (mid1, mid2, mid3, outro, intro))
     m.easy_tier([2], share=0.3)
     m.set_loading_screen(title='Ash Ridge', tip='Gather resources, then cross the central hill with your army.',

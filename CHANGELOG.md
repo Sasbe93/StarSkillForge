@@ -4,6 +4,10 @@
 
 - Visible impassable terrain, ability gates and bounded mission tests (GEN-TER-16, GEN-DOOD-04, MIS-GATE-01, MIS-OBJ-05, MIS-TEST-01, MIS-CREEP-01, issue #56). Problem: invisible no-pathing, empty chambers, destructible ability gates or gate objectives, hanging test helpers and incomplete creep removal could pass the checks. Fix: added visual_impassable, composed_chambers, gate_blockers, ability_objectives, mainrun_blocking_helpers and creep_removal checks with saved-map fixtures.
 
+- Shorter agent guide. Problem: AGENTS.md exceeded its 120-line limit. Fix: joined wrapped workflow lines and removed a duplicate blank line without removing any instruction.
+
+- Current good examples (MIS-STORY-03, MIS-VOICE-06, MIS-CUSTOM-10). Problem: the good mission examples created objectives after the intro, had too few cinematic actions and omitted speaker details; maps using only stock content had no ActorData catalog. Fix: updated the example missions and made the builder write an empty ActorData catalog when no custom actors exist, without changing the check.
+
 - Clarify ambiguous requests (GEN-CLARIFY-01, issue #55). Problem: an ambiguous referent or scope could be guessed, applying work to the wrong map, variant or set of items. Fix: workflow and decision documents require one focused question before acting, and delivery checks recorded CLARIFIED_SCOPE entries.
 
 - Optional sketch offer (GEN-SKETCH-01, issue #54). Problem: users were not consistently offered a layout sketch before building. Fix: every new map starts with an offer of a sketch, a direct build or delegation; the choice and any chosen sketch are recorded and checked, while a missing sketch itself never blocks delivery.

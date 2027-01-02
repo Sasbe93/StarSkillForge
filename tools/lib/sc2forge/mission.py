@@ -566,8 +566,8 @@ class MapProject:
     # ---------- story delivery: in-mission cinematics (MIS-STORY-01..04, docs/knowledge/sc2-story-delivery.md) ----------
     def cinematic(self, key, steps, home, role='intro', pause_world=True):
         """In-engine cinematic in Blizzard's campaign frame (letterbox, input off, AI and timers paused, skippable,
-        cleaned up on skip). Returns the call to put where it plays: 'vsf_PlayCinematic_<key>();' (the intro at the
-        top of vsf_MissionStart before the objectives, the outro right before GameOver victory, mid cinematics anywhere).
+        cleaned up on skip). Returns the call to put where it plays: 'vsf_PlayCinematic_<key>();' (the intro in
+        vsf_MissionStart after creating and arming the objectives, the outro right before GameOver victory, mid cinematics anywhere).
         home: (x, y) where the camera returns afterwards (the player's base or the next goal).
         role: 'intro', 'mid' or 'outro' (recorded in the manifest; story_delivery checks the intro and the outro).
         steps (played in order):
@@ -1025,6 +1025,8 @@ class MapProject:
         files['enUS.SC2Data\\LocalizedData\\GameStrings.txt'] = components.strings_txt(gs)
         if self.custom.entries:
             files.update(self.custom.files())
+        # Write an explicit empty catalog for stock-only maps so the saved map proves which actors it defines (MIS-CUSTOM-10).
+        files.setdefault('Base.SC2Data\\GameData\\ActorData.xml', b'<?xml version="1.0" encoding="utf-8"?>\n<Catalog>\n</Catalog>\n')
         files.update(self.custom.assets)   # imported models/textures/icons shipped in the archive
         if self.custom.hotkeys: files['enUS.SC2Data\\LocalizedData\\GameHotkeys.txt'] = components.strings_txt(self.custom.hotkeys)
         files['enUS.SC2Data\\LocalizedData\\TriggerStrings.txt'] = components.strings_txt(tstrings)
